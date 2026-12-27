@@ -54,5 +54,8 @@ with sync_playwright() as p:
         page.select_option('#supply',supply)
         cells=page.locator('#results tbody td:not(:first-child)').all_text_contents()
         assert cells==values,cells
+        text=page.inner_text('#results')
+        expected='943 fewer units to 1,266 more' if supply=='75' else '2,157 fewer units to 2,924 more'
+        assert expected in text and 'NaN' not in text
     browser.close()
     print('Study comparisons passed')

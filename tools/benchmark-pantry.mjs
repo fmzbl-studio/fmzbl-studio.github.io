@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import init,{run} from '../assets/play/runtime.js'
 import {allocate,program,receipt} from '../pantry.mjs'
 import {scenario,compare,proportional} from '../pantry-history.mjs'
+import {bounds} from '../pantry-trial.mjs'
 import {review} from '../pantry-review.mjs'
 
 const cases=JSON.parse(readFileSync('pantry-cohorts.json'))
@@ -28,6 +29,16 @@ for(const {sponsor,program:scheme,days,records} of cases){
       const gaps=counts.map((n,i)=>Math.max(0,records[i][3]-n*12))
       result[method]=gaps.reduce((n,g)=>n+g,0)
       result[method+'Sites']=gaps.filter(Boolean).length
+      if(method==='pantry')continue
+      const intervals=counts.map((n,i)=>bounds(n*12,entries[i].planned*12,records[i][3],true))
+      for(const k of ['low','high','siteLow','siteHigh']){
+        result[method+'_'+k]=intervals.reduce((total,b)=>total+b[k],0)
+      }
+      // All sites can simultaneously exceed both plans. Equal supplies
+      // then give identical totals, so every interval must contain zero.
+      assert(result[method+'_low']<=0&&result[method+'_high']>=0)
+      assert(result[method+'_low']<=result[method]-result.pantry)
+      assert(result[method+'_high']>=result[method]-result.pantry)
     }
     results.push(result)
   }
