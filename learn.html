@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning roadmap and browser game · FMZBL Lab</title>
-<meta name="description" content="A staged roadmap from first Fresco Script expression to platform builder, with a real WebAssembly game and progress saved in your browser.">
+<title>Learning roadmap · FMZBL Lab</title>
+<meta name="description" content="A staged roadmap from first Fresco Script expression to platform builder, with browser challenges and progress saved in your browser.">
 <link rel="canonical" href="https://fmzbl.com/learn.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="learn.css">
 <script defer src="learn.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,16 +60,16 @@
       <div class="stage-head"><span class="stage-no">STAGE 1</span><span class="stage-time">3–4 h</span></div>
       <h3>First forms</h3>
       <p class="stage-outcome">Read nested expressions; define functions; handle strings, lists, conditionals and bad input.</p>
-      <p class="stage-project"><strong>Project:</strong> Save and run tables.fres; explain why 25 guests need five tables.</p>
-      <div class="stage-links"><a href="fresco-script.html#first">Learn Fresco Script · first forms →</a><a href="wiki-learn.html">Wiki: plan a room →</a><a href="wiki-values.html">Values and forms →</a></div>
+      <p class="stage-project"><strong>Project:</strong> Save and run invoice-batch.fres; reject malformed invoice lines before summing totals.</p>
+      <div class="stage-links"><a href="fresco-script.html#first">Learn Fresco Script · first forms →</a><a href="wiki-recipes.html#validate-an-invoice-batch">Wiki: validate an invoice →</a><a href="wiki-values.html">Values and forms →</a></div>
       <div class="stage-foot"><span class="stamp">Completion · First forms</span><button class="stage-done" type="button" data-stage="1" aria-pressed="false">Complete stage</button></div>
     </article>
 <article class="stage" data-stage="2">
       <div class="stage-head"><span class="stage-no">STAGE 2</span><span class="stage-time">6–8 h</span></div>
       <h3>Data and reasoning</h3>
       <p class="stage-outcome">Use map, filter, folds, sorting, recursion and edge cases to transform real input.</p>
-      <p class="stage-project"><strong>Project:</strong> Build a sign-up cleaner and a shipment checker.</p>
-      <div class="stage-links"><a href="fresco-script.html#clean">Clean sign-ups →</a><a href="fresco-script.html#dispatch">Check shipments →</a><a href="wiki-stdlib.html">Standard library →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+      <p class="stage-project"><strong>Project:</strong> Normalize contact records and reconcile shipment scans.</p>
+      <div class="stage-links"><a href="fresco-script.html#clean">Normalize contacts →</a><a href="fresco-script.html#dispatch">Reconcile shipments →</a><a href="wiki-stdlib.html">Standard library →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
       <div class="stage-foot"><span class="stamp">Completion · Data and reasoning</span><button class="stage-done" type="button" data-stage="2" aria-pressed="false">Complete stage</button></div>
     </article>
 <article class="stage" data-stage="3">
@@ -92,15 +92,15 @@
       <div class="stage-head"><span class="stage-no">STAGE 5</span><span class="stage-time">8–12 h</span></div>
       <h3>Fresco workspace</h3>
       <p class="stage-outcome">Run a project in Fresco; manage plugins, agents, Scheduler, evidence, storage and handoff.</p>
-      <p class="stage-project"><strong>Project:</strong> Complete The missing seat including the evidence and handoff steps.</p>
-      <div class="stage-links"><a href="fresco-start.html">The missing seat workshop →</a><a href="wiki-workspace.html">Workspace guide →</a><a href="wiki-project.html">Projects and agents →</a><a href="wiki-panels.html">Native panels →</a></div>
+      <p class="stage-project"><strong>Project:</strong> Complete the release readiness workshop including the evidence and handoff steps.</p>
+      <div class="stage-links"><a href="fresco-start.html">Release readiness workshop →</a><a href="wiki-workspace.html">Workspace guide →</a><a href="wiki-project.html">Projects and agents →</a><a href="wiki-panels.html">Native panels →</a></div>
       <div class="stage-foot"><span class="stamp">Completion · Fresco workspace</span><button class="stage-done" type="button" data-stage="5" aria-pressed="false">Complete stage</button></div>
     </article>
 <article class="stage" data-stage="6">
       <div class="stage-head"><span class="stage-no">STAGE 6</span><span class="stage-time">12–16 h</span></div>
       <h3>Plugins and panels</h3>
       <p class="stage-outcome">Turn a rule into a scoped plugin with hooks, a panel, settings and persistent state.</p>
-      <p class="stage-project"><strong>Project:</strong> Extend Meeting notes into a project plugin, then build a small stateful desk.</p>
+      <p class="stage-project"><strong>Project:</strong> Extend the commit title guard into a project plugin, then build a stateful release review desk.</p>
       <div class="stage-links"><a href="plugins.html">Plugin workshop →</a><a href="wiki-commit.html">Commit title workshop →</a><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-framework.html">Hooks and events →</a></div>
       <div class="stage-foot"><span class="stamp">Completion · Plugins and panels</span><button class="stage-done" type="button" data-stage="6" aria-pressed="false">Complete stage</button></div>
     </article>
@@ -175,11 +175,11 @@
   <div class="footer-brand">
     <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
     <p>Montevideo, Uruguay</p>
-    <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
+    <p class="footer-small">Software and language tools from Montevideo, Uruguay.</p>
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">The missing seat</a>
+    <a href="fresco-start.html">Release readiness</a>
     <a href="fresco-script.html">Fresco Script course</a>
     <a href="plugins.html">Plugin workshop</a>
     <a href="learn.html">Learning roadmap</a>

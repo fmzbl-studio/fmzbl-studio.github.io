@@ -31,7 +31,7 @@ def expand(match):
     return f'[Download {name}](assets/guides/{name})\n\n```{name}\n{data}\n```'
 
 groups = {
-    'Start here': [('wiki','Wiki home'), ('recipes','Live examples'), ('first-fix','01 · Reproduce the bug'),
+    'Start here': [('wiki','Wiki home'), ('recipes','Live examples'), ('first-fix','01 · Validate the invoice'),
                    ('review-route','02 · Route the review'), ('release-desk','03 · Build a release panel'),
                    ('release-notes','04 · Draft release notes')],
     'Fresco': [('workspace','Working in Fresco'), ('project','Projects and agents'),

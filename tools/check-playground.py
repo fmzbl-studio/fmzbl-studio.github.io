@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         assert page.inner_text("#status") == status and expected in result, result
         print(status, result.splitlines()[0][:100])
 
-    for name, expected in [("restock", "A5 notebooks: order 4 packs for a total of 41 units."),
+    for name, expected in [("restock", "Edge gateway: order 4 packs for a total of 41 units."),
                            ("agenda", "first-overrun 4 minutes-short 10"),
                            ("clean", "mia@example.org\nlee@example.org\nsam@example.org"),
                            ("dispatch", 'missing "B03" "C21"'), ("double", "42"), ("total", "200"), ("workflow", "total=42"),
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
 
     for name, inputs, expected in [
         ("agenda", "45 5 10 15 10 5", "minutes-left 0"),
-        ("restock", '"A5 notebooks" 34 40 6', "order 1 pack"),
+        ("restock", '"Edge gateway" 34 40 6', "order 1 pack"),
         ("clean", '" Lee@example.org " "lee@example.org" "  " "lee+team@example.org"',
          "lee@example.org\nlee+team@example.org"),
         ("dispatch", "A17 B03 C21 / C21 A17 B03", "((missing) (unexpected) (repeat-scans 0))"),
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
         run(expected)
 
     page.select_option("#example", "restock")
-    page.get_by_role("button", name="Full shelf").click()
+    page.get_by_role("button", name="Target met").click()
     run("no order needed")
     page.locator("#edit-label").click()
     assert page.locator("#source").is_visible()

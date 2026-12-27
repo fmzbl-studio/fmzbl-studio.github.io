@@ -1,43 +1,35 @@
-# Reproduce the missing seat
+# Validate the invoice batch
 
-The bug report says “Four tables for 25 guests.” Your first job is to give the next person a reliable way to see it.
+An import produces a malformed amount and the current total silently sums only the entries it could parse. Your first job is to make the failure reproducible and replace it with an all-or-nothing check.
 
-## Prepare a practice project
+## Compare the broken and corrected calculations
 
-Select **Edit and run** below and compare 24 and 25 guests with six seats. For the terminal steps, use [the current Fresco Script build](fresco-script.html#install) and Git. Create an empty folder for this exercise. The shell examples use Bash. Save [estimate.fres](assets/guides/estimate.fres) in the folder and open a terminal there.
+Select **Edit and run** below and use `1250 300 pending`. The first program drops the invalid line and returns a total that looks final. The corrected program rejects the batch instead of returning a partial total. For the terminal steps, install [the current Fresco Script build](fresco-script.html#install) and Git. Save [invoice-check.fres](assets/guides/invoice-check.fres) and [invoice-batch.fres](assets/guides/invoice-batch.fres) in an empty practice folder.
 
-{{source:estimate.fres}}
-
-The inputs arrive as text. The first two lines turn them into numbers. Integer division gives the number of *full* tables. It discards the one person left over.
+{{source:invoice-check.fres}}
 
 ```sh
-fres --safe estimate.fres 24 6
-fres --safe estimate.fres 25 6
+fres --safe invoice-check.fres 1250 300 pending
+fres --safe invoice-check.fres 1250 300 75
 ```
 
-Both commands return 4. Write down the expected result for 25 before changing anything. A change that always adds one table would break the first test.
+The first command prints a partial total; the second prints the valid total. A correct implementation must accept the valid batch and reject the malformed one.
 
-## Keep a failing case
+{{source:invoice-batch.fres}}
 
-Save [tables.fres](assets/guides/tables.fres) next to the original. The corrected program adds one less than the capacity before it divides. With six seats, 24 becomes 29 and still needs four tables. 25 becomes 30 and needs five.
-
-{{source:tables.fres}}
-
-A small check makes this reusable. Download [check-seats.sh](assets/guides/check-seats.sh) to the same folder.
-
-{{source:check-seats.sh}}
+The corrected program validates every parsed amount before summing. A failed validation returns a message instead of a number. Save [check-invoice.sh](assets/guides/check-invoice.sh) beside the scripts and run the regression check.
 
 ```sh
-bash check-seats.sh estimate.fres
+bash check-invoice.sh invoice-check.fres
 ```
 
-Expect a failure for 25. The script exits with status 1 so a build can catch the regression. Run it again with the replacement.
+Expect a failure on the malformed batch. The script exits with status 1 so a build can catch the regression. Run it against the replacement.
 
 ```sh
-bash check-seats.sh tables.fres
+bash check-invoice.sh invoice-batch.fres
 ```
 
-Expect five passing rows. Try a table size of eight by adding the cases 16, 17 and 18 with expected counts 2, 3 and 3. The script takes these cases one at a time. Give a zero seat count to the corrected program separately and read its validation message.
+Expect three passing rows. Add another case such as `100 0 25` with expected total `125` before changing the implementation.
 
 ## Put the fix under review
 
@@ -45,14 +37,14 @@ In a **new empty Git project** with the downloaded files and a configured Git id
 
 ```sh
 git init
-mkdir booking
-cp estimate.fres booking/tables.fres
-git add booking/tables.fres
-git commit -m 'chore: add the original booking calculation'
-cp tables.fres booking/tables.fres
-bash check-seats.sh booking/tables.fres
-git add booking/tables.fres check-seats.sh
+mkdir release
+cp invoice-check.fres release/invoice-batch.fres
+git add release/invoice-batch.fres
+git commit -m 'chore: add the original invoice calculation'
+cp invoice-batch.fres release/invoice-batch.fres
+bash check-invoice.sh release/invoice-batch.fres
+git add release/invoice-batch.fres check-invoice.sh
 git diff --cached
 ```
 
-Leave the change staged for [the review plugin](wiki-review-route.html). For a second opinion, [ask Scheduler to review the boundary](fresco-start.html#scheduler) and compare its reasoning with the test output. The model step is optional.
+Leave the change staged for [the review plugin](wiki-review-route.html). For a second opinion, [ask Scheduler to review the validation boundary](fresco-start.html#scheduler) and compare its reasoning with the test output. The model step is optional.

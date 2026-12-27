@@ -1,13 +1,13 @@
 # Draft release notes from Git history
 
-A seating fix is ready to ship. Before tagging the release, find the changes that need a migration note, collect the fixes and catch any commits that slipped past your naming convention. This Fresco Script command turns Git subjects into a Markdown draft for review.
+A release candidate is ready to ship. Before tagging the release, find the changes that need a migration note, collect the fixes and catch any commits that slipped past your naming convention. This Fresco Script command turns Git subjects into a Markdown draft for review.
 
 ## Try a four-commit release
 
 Save the complete program below as `release-notes.fres`. Open Bash or zsh in that folder. You need Git and the standalone `fres` command. The browser playground cannot read a shell pipeline.
 
 ```sh
-printf '%s\n' 'fix(seating): count a partial table' 'docs: explain guest limits' 'feat(api)!: rename seats to capacity' 'Review the sample venue' |
+printf '%s\n' 'fix(api): validate invoice batches' 'docs: document retry limits' 'feat(api)!: rename invoice status' 'Review the rollout plan' |
   fres --allow terminal release-notes.fres v1.4.1
 ```
 
@@ -18,19 +18,19 @@ The title comes from the command arguments. The breaking change moves to the top
 
 ## Breaking changes
 
-- feat(api)!: rename seats to capacity
+- feat(api)!: rename invoice status
 
 ## Fixes
 
-- fix(seating): count a partial table
+- fix(api): validate invoice batches
 
 ## Documentation
 
-- docs: explain guest limits
+- docs: document retry limits
 
 ## Review manually
 
-- Review the sample venue
+- Review the rollout plan
 ```
 
 The script only needs the terminal capability to read standard input. Git runs in the shell. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.
@@ -59,7 +59,7 @@ If your team writes the release summary on merge commits, try `git log --first-p
 
 ## Read the complete program
 
-The table at the top controls both order and membership. Each subject gets one heading. Within each group the script keeps Git’s input order. A scope such as `(seating)` stays in the bullet for context. The classifier uses only the first colon followed by a space, so later punctuation survives.
+The table at the top controls both order and membership. Each subject gets one heading. Within each group the script keeps Git’s input order. A scope such as `(api)` stays in the bullet for context. The classifier uses only the first colon followed by a space, so later punctuation survives.
 
 {{source:release-notes.fres}}
 
@@ -75,11 +75,11 @@ Suppose the team uses `hotfix:` for urgent patches and `ops:` for deployment cha
 Use lowercase type names. The first matching row wins, so move an existing type out of its previous group if you reassign it. Keep the headings unique. The special names `Breaking changes` and `Review manually` are also used in `classify`.
 
 ```sh
-printf '%s\n' 'ops: restart workers' 'hotfix(ui): restore the guest field' 'ops!: replace queue format' |
+printf '%s\n' 'ops: restart workers' 'hotfix(ui): restore retry limit' 'ops!: replace queue format' |
   fres --allow terminal release-notes.fres
 ```
 
-With no title argument, expect `Unreleased`. The queue change should appear first under Breaking changes. The guest field belongs under Fixes and the worker restart under Deployment.
+With no title argument, expect `Unreleased`. The queue change should appear first under Breaking changes. The retry-limit fix belongs under Fixes and the worker restart under Deployment.
 
 ## Check the boundaries
 
@@ -93,11 +93,11 @@ git log --format='%s' HEAD..HEAD |
 Expect the heading `Unreleased` and the sentence `No commits in this range.` Then test two fixes, a blank line and an unfamiliar type.
 
 ```sh
-printf '%s\n' 'fix: preserve names' '' 'FIX(ui): label: guest count' 'venue: confirm access' |
+printf '%s\n' 'fix: preserve names' '' 'FIX(ui): label: retry count' 'release: confirm signing' |
   fres --allow terminal release-notes.fres
 ```
 
-The two fixes should stay in order, including the second colon. The blank line disappears. The venue item goes under Review manually. In the website repository, run `python3 tools/check-release-notes.py` against the original script to check all seven groups using a temporary Git history.
+The two fixes should stay in order, including the second colon. The blank line disappears. The release item goes under Review manually. In the website repository, run `python3 tools/check-release-notes.py` against the original script to check all seven groups using a temporary Git history.
 
 ## Edit the draft for readers
 
@@ -107,4 +107,4 @@ The classifier recognizes a breaking marker in a subject like `feat(api)!:`. It 
 git log --format='%h %s%n%b' --grep='BREAKING[ -]CHANGE:' "$base..HEAD"
 ```
 
-Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the seating fix, a useful release note is “With six seats per table, a booking for 25 guests now reserves five tables.” For the API change, show callers exactly which field to rename and when the old one stops working.
+Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the validation change, a useful release note is “An invoice batch containing an invalid line is now rejected as a whole instead of returning a partial total.” For the API change, show callers exactly which field to rename and when the old one stops working.

@@ -1,7 +1,7 @@
 (() => {
   const el = id => document.getElementById(id)
   const examples = {
-    restock: ['"A5 notebooks" 17 40 6', 'Inputs: item, stock on hand, target, pack size. Change 17 to 34 to see when one pack covers the gap.'],
+    restock: ['"Edge gateway" 17 40 6', 'Inputs: item, stock on hand, target, pack size. Change 17 to 34 to see when one pack covers the gap.'],
     clean: ['', 'Leave empty for sample rows or pass contact strings separated by spaces.'],
     agenda: ['45 5 15 20 10 5', 'Enter the time budget followed by each item in minutes. Try a 60-minute budget.'],
     dispatch: ['A17 B03 C21 / A17 A17 D09', 'Enter expected parcel IDs before the slash and scanned IDs after it, separated by spaces.'],
@@ -13,12 +13,12 @@
     forecast: ['1000000', 'The three values are the healthy, degraded and offline shares. Try 0, 1 and 2 hours.']
   }
   const labels = {
-    restock: 'Calculate reorder quantity', clean: 'Normalize contacts', agenda: 'Check agenda timing',
+    restock: 'Calculate reorder quantity', clean: 'Normalize contacts', agenda: 'Detect schedule overrun',
     dispatch: 'Reconcile shipments', double: 'Function basics', total: 'Validate invoice totals',
     workflow: 'Run a local workflow', review: 'Inspect a review workflow', plan: 'Plan dependent tasks', forecast: 'Forecast service availability'
   }
   const scenarios = {
-    restock: [['Exact fit', '"A5 notebooks" 34 40 6'], ['Full shelf', '"A5 notebooks" 40 40 6'], ['Invalid pack', '"A5 notebooks" 17 40 0']],
+    restock: [['Exact fit', '"Edge gateway" 34 40 6'], ['Target met', '"Edge gateway" 40 40 6'], ['Invalid pack', '"Edge gateway" 17 40 0']],
     clean: [['Repeated entry', '" Lee@example.org " lee@example.org lee+team@example.org'], ['Blank rows', '" " "  "']],
     agenda: [['Shorter activities', '45 5 10 15 10 5'], ['Longer slot', '60 5 15 20 10 5']],
     dispatch: [['All matched', 'A17 B03 C21 / C21 A17 B03'], ['Duplicate scan', 'A17 B03 / B03 A17 A17']],

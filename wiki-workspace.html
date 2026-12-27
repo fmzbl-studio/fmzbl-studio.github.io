@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The missing seat · a first project in Fresco · FMZBL Lab wiki</title>
-<meta name="description" content="The missing seat · a first project in Fresco — FMZBL Lab wiki reference.">
+<title>The missing CI batch · a first project in Fresco · FMZBL Lab wiki</title>
+<meta name="description" content="The missing CI batch · a first project in Fresco — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-workspace.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -12,7 +12,7 @@
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
 <a href="wiki-recipes.html">Live examples</a>
-<a href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
@@ -53,9 +53,9 @@
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
-<article><h1 id="the-missing-seat--a-first-project-in-fresco">The missing seat · a first project in Fresco</h1>
-<p class="lead">A venue seats six people at each table. Its booking program reserves four tables for 24 guests. Add one guest and it still reserves four. In this workshop you'll reproduce the bug, repair the program, then leave a test another person can run.</p>
-<p>Fresco is the workspace. Fresco Script is the language you'll use to write the booking rule. A plugin gives Fresco a reusable action such as checking your change title. Scheduler can review the fix if you connect a model. The rest of this workshop works offline once you have the tools and example files.</p>
+<article><h1 id="the-missing-ci-batch--a-first-project-in-fresco">The missing CI batch · a first project in Fresco</h1>
+<p class="lead">A CI runner schedules six tests per batch. Its estimator allocates four batches for 24 tests. Add one test and it still allocates four. In this workshop you'll reproduce the bug, repair the calculation, then leave a test another engineer can run.</p>
+<p>Fresco is the workspace. Fresco Script is the language you'll use to write the CI batching rule. A plugin gives Fresco a reusable action such as checking your change title. Scheduler can review the fix if you connect a model. The rest of this workshop works offline once you have the tools and example files.</p>
 <ul>
 <li><a href="wiki-workspace.html#part-1-install-fresco">Install both commands</a> if you're new.</li>
 <li><a href="wiki-workspace.html#part-2-open-the-desktop-app">Open a practice project</a> if Fresco is installed.</li>
@@ -63,7 +63,7 @@
 <li><a href="fresco-start.html">Use the illustrated workshop</a> for screenshots and downloadable desktop panels.</li>
 </ul>
 <section><h2 id="start-without-writing-code">Start without writing code</h2>
-<p>The team calls this ticket <code>APP-42</code>. Try the <a href="fresco-start.html#no-code">change title checker</a> in your browser. Enter <code>APP-42 Round seats up</code>. It exceeds the 20-character limit by one. Try <code>APP-42 Round up</code> instead. The browser preview keeps the input in the page. Part 3 installs the same rule in your project.</p>
+<p>The team calls this ticket <code>CI-42</code>. Try the <a href="fresco-start.html#no-code">change title checker</a> in your browser. Enter <code>CI-42 Batch tests by worker count</code>. It exceeds the 20-character limit. Try <code>CI-42 Batch tests</code> instead. The browser preview keeps the input in the page. Part 3 installs the same rule in your project.</p>
 </section><section><h2 id="part-1-install-fresco">Part 1: Install Fresco</h2>
 <p>Use the desktop installer if you want to follow the illustrated steps. The 0.1.0 terminal release can run the command-line exercises. Both installers fetch current source, set up Rust if needed, replace earlier Cargo installs of <code>fresco</code> and <code>fres</code>, and add a launcher.</p>
 <h3 id="linux-and-macos">Linux and macOS</h3>
@@ -92,76 +92,76 @@ fres --version</code></pre></div>
 </section><section><h2 id="part-2-open-the-desktop-app">Part 2: Open the desktop app</h2>
 <p>Create a fresh folder. If you already have a folder with this name, use another name throughout.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cd ~
-mkdir fresco-seating
-cd fresco-seating
+mkdir ci-batching
+cd ci-batching
 fresco bundle init</code></pre></div>
 <p>Look for <code>BUNDLE</code> and the folder path. The hidden <code>.bundle</code> directory gives this project its own settings and plugin store. Plain directories can otherwise share the same store. Run initialization once.</p>
-<p>Launch the desktop with <code>fresco visual</code>. Confirm the top bar points to <code>fresco-seating</code>. Leave the launch terminal open and use a second one in the same folder for the remaining commands. If you prefer a terminal, continue in the initialized directory without opening the desktop.</p>
+<p>Launch the desktop with <code>fresco visual</code>. Confirm the top bar points to <code>ci-batching</code>. Leave the launch terminal open and use a second one in the same folder for the remaining commands. If you prefer a terminal, continue in the initialized directory without opening the desktop.</p>
 </section><section><h2 id="part-3-install-and-run-your-first-plugin">Part 3: Install and run your first plugin</h2>
 <p>Choose one installation route. Both use the <code>commit-check</code> plugin. It checks titles you submit. Installing it alone does not enforce a Git commit policy.</p>
 <h3 id="desktop-route">Desktop route</h3>
 <ol type="1">
 <li>Choose <strong>Activity → Plugins → Project → Simple</strong>. Under <strong>Install a plugin</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</li>
 <li>Open <strong>Review source</strong>. Check the ID <code>commit-check</code> and empty list of capabilities. Choose <strong>Install</strong>.</li>
-<li>Select <strong>commit-check</strong> under <strong>Installed</strong>. Switch to <strong>Advanced</strong>. Under <strong>Try a hook</strong>, enter <code>Fix seating</code> in <strong>Check a commit title</strong> and select <strong>Run</strong>. The default prefix is blank and the limit is 72. The result should be <code>OK</code>.</li>
-<li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Choose <strong>Save settings</strong>. Repeat the title. Expect <code>Start with APP-</code>.</li>
+<li>Select <strong>commit-check</strong> under <strong>Installed</strong>. Switch to <strong>Advanced</strong>. Under <strong>Try a hook</strong>, enter <code>Fix CI batching</code> in <strong>Check a commit title</strong> and select <strong>Run</strong>. The default prefix is blank and the limit is 72. The result should be <code>OK</code>.</li>
+<li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>CI-</code> and <code>limit</code> to <code>20</code>. Choose <strong>Save settings</strong>. Repeat the title. Expect <code>Start with CI-</code>.</li>
 </ol>
 <h3 id="terminal-route">Terminal route</h3>
-<p>If you have this repository locally, copy <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/examples/plugins/commit-check.fres">commit-check.fres</a> to <code>fresco-seating</code>. Otherwise download that example from the repository.</p>
+<p>If you have this repository locally, copy <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/examples/plugins/commit-check.fres">commit-check.fres</a> to <code>ci-batching</code>. Otherwise download that example from the repository.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>curl -fsSLo commit-check.fres https://raw.githubusercontent.com/fmzbl-studio/fresco/v0.1.0/examples/plugins/commit-check.fres</code></pre></div>
 <p>In Windows PowerShell, use <code>curl.exe</code> for the download. Read the source before trying it. Run these commands from the project folder.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check commit-check.fres
-fresco plugin try commit-check.fres check "Fix seating"
+fresco plugin try commit-check.fres check "Fix CI batching"
 fresco plugin install commit-check.fres
-fresco plugin set commit-check prefix APP-
+fresco plugin set commit-check prefix CI-
 fresco plugin set commit-check limit 20</code></pre></div>
 <p>The first two commands should print <code>commit-check ok</code> and <code>OK</code>. The trial uses defaults. The installed copy reads your project settings.</p>
 <h3 id="check-the-saved-rule">Check the saved rule</h3>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin settings commit-check
-fresco plugin run commit-check check "Fix seating"
-fresco plugin run commit-check check "APP-42 Round seats up"
-fresco plugin run commit-check check "APP-42 Round up"</code></pre></div>
+fresco plugin run commit-check check "Fix CI batching"
+fresco plugin run commit-check check "CI-42 Batch tests"
+fresco plugin run commit-check check "CI-42 Batch"</code></pre></div>
 <p>Expect the following output.</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>limit="20"
-prefix="APP-"
-Start with APP-
+prefix="CI-"
+Start with CI-
 Over limit by 1
 OK</code></pre></div>
-<p>Try <code>APP-99 Round up</code> as well. It passes even though it names another ticket. The rule tests the prefix and length. A human still has to verify which ticket the change belongs to.</p>
+<p>Try <code>CI-99 Batch</code> as well. It passes even though it names another ticket. The rule tests the prefix and length. A human still has to verify which ticket the change belongs to.</p>
 </section><section><h2 id="what-just-happened">What just happened?</h2>
 <p>A <strong>hook</strong> names an action in a plugin. The desktop form and terminal both called <code>check</code> with a single title. The settings changed the outcome without changing the source. This plugin requests no additional <strong>capabilities</strong>. By comparison, a task board requests <code>state</code> to save its entries.</p>
 <p>Use <code>fresco plugin reset commit-check</code> to restore the original settings, <code>fresco plugin disable commit-check</code> to pause it or <code>fresco plugin remove commit-check</code> to remove this project copy.</p>
 </section><section><h2 id="part-4-a-first-look-at-fresco-script">Part 4: A first look at Fresco Script</h2>
 <h3 id="reproduce-the-bug">Reproduce the bug</h3>
 <p>Open <strong>Scripts → New .fres</strong> or a text editor. Save these three expressions as <code>estimate.fres</code> inside your practice folder.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define guests (string-&gt;number (car args)))
-(define seats (string-&gt;number (cadr args)))
-(quotient guests seats)</code></pre></div>
-<p>The first two lines convert text arguments to numbers. The last expression counts complete groups. Try two adjacent bookings.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define tests (string-&gt;number (car args)))
+(define workers (string-&gt;number (cadr args)))
+(quotient tests workers)</code></pre></div>
+<p>The first two lines convert text arguments to numbers. The last expression counts complete batches. Try two adjacent suite sizes.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco script check estimate.fres
 fresco script run estimate.fres 24 6
 fresco script run estimate.fres 25 6</code></pre></div>
-<p>The check accepts three expressions. Both runs print <code>4</code>. The second booking needs five tables. A program can be valid Fresco Script and still calculate the wrong answer.</p>
+<p>The check accepts three expressions. Both runs print <code>4</code>. The second suite needs five batches. A program can be valid Fresco Script and still calculate the wrong answer.</p>
 <h3 id="repair-the-calculation">Repair the calculation</h3>
 <p>Replace only the last line. Save this version as <code>round.fres</code>.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(quotient (+ guests (- seats 1)) seats)</code></pre></div>
-<p>For six seats, adding five takes 24 to 29 and 25 to 30. Dividing by six now produces four tables for the first group and five for the second.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(quotient (+ tests (- workers 1)) workers)</code></pre></div>
+<p>For six workers, adding five takes 24 to 29 and 25 to 30. Dividing by six now produces four batches for the first suite and five for the second.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco script run round.fres 24 6
 fresco script run round.fres 25 6
 fres --safe round.fres 25 6</code></pre></div>
 <p>Expect <code>4</code>, <code>5</code> and <code>5</code>. The last command uses the standalone interpreter. In the desktop editor you can also enter <code>25 6</code> in <strong>Optional run arguments</strong> and select <strong>Run</strong>.</p>
 <h3 id="check-bad-input-before-dividing">Check bad input before dividing</h3>
-<p>The repaired expression still assumes two valid numbers. Save this more complete version as <code>tables.fres</code> or <a href="assets/guides/tables.fres">download the reference</a>.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define (tables guests seats)
-  (if (and (exact-integer? guests) (&gt;= guests 0)
-           (exact-integer? seats) (&gt; seats 0))
-      (quotient (+ guests (- seats 1)) seats)
-      "Enter a whole guest count of zero or more and a positive whole seat count."))
+<p>The repaired expression still assumes two valid numbers. Save this more complete version as <code>batches.fres</code> or <a href="assets/guides/batches.fres">download the reference</a>.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define (batches tests workers)
+  (if (and (exact-integer? tests) (&gt;= tests 0)
+           (exact-integer? workers) (&gt; workers 0))
+      (quotient (+ tests (- workers 1)) workers)
+      "Enter a whole test count of zero or more and a positive whole worker count."))
 
 (if (= (length args) 2)
-    (apply tables (map string-&gt;number args))
-    "Enter the number of guests and the seats per table.")</code></pre></div>
-<p>Run <code>fresco script run tables.fres 24 6</code>, replacing the final two arguments for each row. The first three cases check the result. The remaining cases check the explanation the caller receives.</p>
+    (apply batches (map string-&gt;number args))
+    "Enter the test count and workers per batch.")</code></pre></div>
+<p>Run <code>fresco script run batches.fres 24 6</code>, replacing the final two arguments for each row. The first three cases check the result. The remaining cases check the explanation the caller receives.</p>
 <table>
 <thead>
 <tr>
@@ -184,7 +184,7 @@ fres --safe round.fres 25 6</code></pre></div>
 </tr>
 <tr>
 <td><code>25 0</code></td>
-<td>Requests a positive whole seat count</td>
+<td>Requests a positive whole worker count</td>
 </tr>
 <tr>
 <td><code>typo 6</code></td>
@@ -199,11 +199,11 @@ fres --safe round.fres 25 6</code></pre></div>
 </section><section><h2 id="ask-scheduler-to-review-your-evidence">Ask Scheduler to review your evidence</h2>
 <p>This step is optional. On Home select a local model or configure a hosted provider under <strong>Settings → API keys</strong>. A hosted provider may receive project context and charge for requests. Keep credentials out of chat.</p>
 <p>Turn off <strong>Auto-accept</strong>. Choose <strong>Access → Answer only</strong> beside <strong>Ask</strong>. This disables tools for Scheduler and Portfolio workers. Paste this request followed by the final program.</p>
-<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Review the booking calculation for ticket APP-42.
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Review the CI batch calculation for ticket CI-42.
 Predict the results for 24 6, 25 6, 0 6 and 25 0.
 Quote the expression behind each prediction.
 Suggest one more boundary case and label it as untested.</code></pre></div>
-<p>Compare the reply with your own runs. For another check, try <code>25 1</code>. A single seat per table means exactly 25 tables. Include the inputs and observed outputs in your handoff so the next person can repeat the test.</p>
+<p>Compare the reply with your own runs. For another check, try <code>25 1</code>. A single worker per batch means exactly 25 batches. Include the inputs and observed outputs in your handoff so the next person can repeat the test.</p>
 </section><section><h2 id="where-to-go-next">Where to go next</h2>
 <ul>
 <li><a href="fresco-start.html#orchestrator">Delegate a file edit</a> and compare the candidate against your own fix.</li>

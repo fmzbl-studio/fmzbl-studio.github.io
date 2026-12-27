@@ -1,6 +1,6 @@
 # Turn a diff into a review plan
 
-Fresco can apply a hook to every line of input. Feed it a list of changed paths and it can prepare a review checklist for your pull request.
+Fresco can apply a hook to every line of input. Feed it a list of changed paths and it prepares a review checklist for your pull request.
 
 ## Make it yours
 
@@ -12,7 +12,7 @@ Save the generated file in a practice folder. Use the current Fresco CLI to chec
 
 ```sh
 fresco plugin check my-review.fres
-fresco plugin try my-review.fres run booking/tables.fres
+fresco plugin try my-review.fres run release/invoice-batch.fres
 ```
 
 To review a staged diff with this version, install it with `fresco plugin install my-review.fres` in a project where the name is available. Run `git diff --cached --name-only | fresco plugin pipe my-review run`. A file outside the rule receives a general review task. You can uninstall it with `fresco plugin remove my-review`.
@@ -23,14 +23,14 @@ Download [review-route.fres](assets/guides/review-route.fres). Run these command
 
 ```sh
 fresco plugin check review-route.fres
-fresco plugin try review-route.fres run booking/tables.fres
+fresco plugin try review-route.fres run release/invoice-batch.fres
 ```
 
 Expect the following output.
 
 ```text
 review-route ok
-- [ ] Test guest counts 24, 25 and 26 — booking/tables.fres
+- [ ] Verify the release checklist and rollback plan — release/invoice-batch.fres
 ```
 
 ## Read the rule
@@ -45,10 +45,10 @@ Check the project registry with `fresco plugin list`. If another plugin already 
 
 ```sh
 fresco plugin install review-route.fres
-printf '%s\n' booking/tables.fres docs/setup.md check-seats.sh | fresco plugin pipe review-route run
+printf '%s\n' release/invoice-batch.fres docs/release-notes.md check-invoice.sh | fresco plugin pipe review-route run
 ```
 
-The preview should give you three tasks. Now run it on the actual staged change from [the booking exercise](wiki-first-fix.html).
+The preview should give you three tasks. Now run it on the actual staged change from [the invoice validation exercise](wiki-first-fix.html).
 
 ```sh
 git diff --cached --name-only | fresco plugin pipe review-route run
@@ -60,23 +60,23 @@ This is a line-based review aid. Git may quote unusual paths. A rename, generate
 
 ## Add your own rule
 
-Suppose the booking team adds a payment service. Put these clauses before the general booking rule. The more specific prefix must come first.
+Suppose the team adds a payments service under `release/payments/`. Put these clauses before the general release rule. The more specific prefix must come first.
 
 ```fres
-((starts? "booking/payments/") "Check duplicate charges and failed refunds")
+((starts? "release/payments/") "Check duplicate charges and failed refunds")
 ((starts? "design/") "Check keyboard navigation and narrow screens")
 ```
 
 Bump the manifest version to `0.2.0`. Test both the new case and a neighboring file before updating the installed copy.
 
 ```sh
-fresco plugin try review-route.fres run booking/payments/refund.fres
-fresco plugin try review-route.fres run booking/tables.fres
+fresco plugin try review-route.fres run release/payments/refund.fres
+fresco plugin try review-route.fres run release/invoice-batch.fres
 fresco plugin update review-route.fres
 ```
 
-The first case should mention refunds and the second should still mention guest counts. To remove this project installation, run `fresco plugin remove review-route`.
+The first case should mention refunds and the second should still mention the release checklist. To remove this project installation, run `fresco plugin remove review-route`.
 
 ## Save the evidence
 
-After inspecting the staged diff and running the checks in the practice repository, commit the two staged files with a short subject such as `fix: reserve a table for the last guest`. Keep the test output. The [release panel](wiki-release-desk.html) gives you a place to record what passed and what is still open.
+Keep the checklist with the staged diff or paste it into the review description. When the review is complete, [record the release evidence](wiki-release-desk.html) before you ship.

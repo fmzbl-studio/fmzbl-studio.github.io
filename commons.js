@@ -45,7 +45,7 @@
   document.body.append(dialog)
   const input = dialog.querySelector('input'), results = dialog.querySelector('.lab-hits')
   const top = [
-    ['index.html#workbench','Workbench','Run and save a .fres script'],
+    ['index.html#workbench','Workbench','Scripts, AI workflows, visual apps and local chat'],
     ['wiki-recipes.html','Live examples','Edit a working program'],
     ['wiki-review-route.html#make-it-yours','Plugin builder','Customize a review rule and export my-review.fres'],
     ['fresco-start.html','Fresco','Release readiness workshop'],

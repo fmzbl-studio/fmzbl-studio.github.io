@@ -16,13 +16,13 @@ expect() { grep -Fq "$1" page || { echo "Expected $1" >&2; cat page >&2; exit 1;
 absent() { if grep -Fq "$1" page; then echo "Unexpected $1" >&2; exit 1; fi; }
 plugin check "$source_file"
 plugin install "$source_file"
-plugin set fix-review team Booking
+plugin set fix-review team Platform
 send open
 expect 'Choose a name'
 send new '  '
 expect 'Enter a candidate'
 send new 'APP-42 rc1'
-expect 'Booking / APP-42 rc1'
+expect 'Platform / APP-42 rc1'
 expect '0 of 4 checks recorded'
 send a-repro '25 6 returned 4'
 send a-tests '25 6 now returns 5'

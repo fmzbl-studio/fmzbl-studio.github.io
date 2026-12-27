@@ -10,7 +10,7 @@
         "quotient",
         "whole packs"
       ],
-      "story": "A supplier ships notebooks in packs of six. The reorder sheet needs the number of whole packs that cover the gap between stock on hand and the target. A partial pack still counts as a full pack, so rounding down leaves the shelf short.",
+      "story": "A supplier ships edge gateways in packs of six. The reorder sheet needs the number of whole packs that cover the gap between stock on hand and the target. A partial pack still counts as a full pack, so rounding down leaves the order short.",
       "brief": "Arguments: gap (units missing) and pack (units per pack). Return the number of whole packs needed to cover the gap completely. A gap of 23 with packs of 6 needs 4 packs. An exact multiple such as 24 with packs of 6 also needs 4, and any gap smaller than one pack still needs 1.",
       "broken": "; gap: missing units; pack: units per pack.\n(define gap (string->number (car args)))\n(define pack (string->number (cadr args)))\n\n(quotient gap pack)",
       "fixed": "(define gap (string->number (car args)))\n(define pack (string->number (cadr args)))\n\n; Add pack - 1 so partial packs round up.\n(quotient (+ gap (- pack 1)) pack)",
@@ -99,7 +99,7 @@
         "string-downcase",
         "unique"
       ],
-      "story": "A sign-up export lists the same address several times with different spacing and capitalization. The contact list should keep each address once, in the order it first appears, so a later mailing does not send duplicates to the same person.",
+      "story": "A CRM export lists the same address several times with different spacing and capitalization. The export should keep each address once, in the order it first appears, so a later mailing does not send duplicates.",
       "brief": "Arguments: zero or more email addresses. Trim surrounding whitespace and fold each address to lowercase, drop blank rows, then remove duplicates while keeping the first occurrence. Return one address per line, or \"No contacts\" when nothing remains.",
       "broken": "(import \"std/list\")\n\n(define trimmed (map trim args))\n(define rows\n  (filter (lambda (s) (not (string=? s \"\")))\n          trimmed))\n\n; Remove duplicates, then fold case.\n(define contacts\n  (map string-downcase (unique rows)))\n\n(if (null? contacts)\n    \"No contacts\"\n    (string-join contacts \"\\n\"))",
       "fixed": "(import \"std/list\")\n\n(define (normalize address)\n  (string-downcase (trim address)))\n\n(define cleaned (map normalize args))\n(define rows\n  (filter (lambda (s) (not (string=? s \"\")))\n          cleaned))\n(define contacts (unique rows))\n\n(if (null? contacts)\n    \"No contacts\"\n    (string-join contacts \"\\n\"))",

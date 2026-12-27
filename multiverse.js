@@ -16,7 +16,7 @@
     },
     {
       id: 'reviewer', name: 'Reviewer', max: 60, temp: 0.2, seed: 23,
-      system: 'You are Reviewer, a strict software reviewer. Find one weakness in the request or plan. Reply with one sentence in this exact form: "Risk: If ..., then ...".\n\nExample:\nRisk: If a notebook has thousands of notes, then building the CSV could freeze the page.'
+      system: 'You are Reviewer, a strict software reviewer. Find one weakness in the request or plan. Reply with one sentence in this exact form: "Risk: If ..., then ...".\n\nExample:\nRisk: If an export has thousands of rows, then building the whole CSV in the tab could block the page.'
     },
     {
       id: 'tester', name: 'Tester', max: 60, temp: 0.2, seed: 31,
@@ -89,7 +89,7 @@
     setupError.hidden = false;
     setupError.textContent = message;
     setNote('Nothing is running.');
-    pill.textContent = 'No model loaded';
+    pill.textContent = 'Model off';
   }
 
   async function teardownModel() {
@@ -112,7 +112,7 @@
     setupDeclined.hidden = true;
     setupStart.disabled = true;
     setupSkip.disabled = true;
-    pill.textContent = 'Preparing setup';
+    pill.textContent = 'Preparing model';
     resetProgress('Loading runtime…');
     progressDetail.textContent = 'Fetching wllama 4.1.0 from jsDelivr…';
     const controller = new AbortController();
@@ -156,20 +156,20 @@
       setupController = null;
       ready = true;
       setProgress(100);
-      pill.textContent = 'Model loaded locally';
+      pill.textContent = 'Model loaded';
       consent.hidden = true;
       chat.hidden = false;
       modelStatus.textContent = `${MODEL.label} · running locally`;
-      chatStatus.textContent = 'Ready. Describe a small task to begin.';
+      chatStatus.textContent = 'Ready.';
       prompt.focus({ preventScroll: true });
     } catch (error) {
       const aborted = controller.signal.aborted || (error && (error.name === 'AbortError' || /abort/i.test(String(error))));
       if (setupController === controller) setupController = null;
       if (local && wllama === local) await teardownModel();
       if (aborted) {
-        pill.textContent = 'No model loaded';
+        pill.textContent = 'Model off';
         setSetupVisible('actions');
-        setNote('Setup cancelled. Nothing is running and no conversation started.');
+        setNote('Setup cancelled.');
       } else {
         failSetup('Setup failed: ' + messageOf(error) + '. Check your connection and try again.');
       }
@@ -181,23 +181,23 @@
     setupController.abort();
     setupController = null;
     if (wllama) teardownModel();
-    pill.textContent = 'No model loaded';
+    pill.textContent = 'Model off';
     setSetupVisible('actions');
-    setNote('Setup cancelled. Nothing is running and no conversation started.');
+    setNote('Setup cancelled.');
     setupStart.disabled = false;
     setupSkip.disabled = false;
   }
 
   function declineSetup() {
     if (setupController) return;
-    pill.textContent = 'Off · nothing loaded';
+    pill.textContent = 'Model off';
     setSetupVisible('declined');
   }
 
   function reopenSetup() {
-    pill.textContent = 'No model loaded';
+    pill.textContent = 'Model off';
     setSetupVisible('actions');
-    setNote('Nothing has been downloaded.');
+    setNote('Model not loaded.');
   }
 
   async function unloadModel() {
@@ -211,9 +211,9 @@
     busy = false;
     chat.hidden = true;
     consent.hidden = false;
-    pill.textContent = 'No model loaded';
+    pill.textContent = 'Model off';
     setSetupVisible('actions');
-    setNote('Model unloaded. It stays cached in your browser, so setup loads it again quickly.');
+    setNote('Model unloaded. The cached file remains in this browser.');
     setupStart.disabled = false;
     setupSkip.disabled = false;
     resetHint();

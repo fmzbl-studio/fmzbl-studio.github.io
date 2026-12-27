@@ -4,13 +4,14 @@
 
 ## Learning paths
 
-- [The missing seat](wiki-first-fix.html) follows a booking bug through review and release.
+- [Validate an invoice batch](wiki-first-fix.html) follows an all-or-nothing validation fix through review and release.
 - [Live examples](wiki-recipes.html) run inline. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
 - [Learn Fresco Script](fresco-script.html) combines ten editable programs with a local terminal course.
 - [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
 - [Learning roadmap](learn.html) maps eight stages from first expression to platform builder, with nine browser challenges, saved progress and links to every lesson.
+- [Workbench](index.html#workbench) runs Fresco Script, typechecks AI workflows, renders visual apps from Fresco JSON and mounts an opt-in local model chat.
 - [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
 - [Local multiverse](multiverse.html) is an optional small-model chat: after an explicit opt-in download it runs LFM2.5-350M locally through WebAssembly with visible Planner, Reviewer and Tester roles.
 
@@ -41,6 +42,13 @@ receipts through the WASM worker.
 without uploading or executing it. `museum.html` runs six debugging exhibits in
 the browser using the same WASM worker.
 
+The homepage workbench (`bench.js`) has four modes: Script, AI workflows, Visual
+app and Local chat. Visual apps are Fresco Script programs using `(std json)`
+whose JSON output renders through `assets/play/visual-preview.js`; actions and
+form values return to the program as a JSON argument. Local chat mounts
+`assets/play/local-chat.js` on first open and downloads nothing until setup is
+chosen.
+
 `multiverse.html` asks before downloading anything. On opt-in it loads the
 wllama 4.1.0 runtime (MIT, jsDelivr) and LFM2.5-350M Q4_K_M (229 MB, LFM Open
 License 1.0, Hugging Face, cached in browser storage), then streams replies
@@ -48,9 +56,9 @@ from Planner, Reviewer and Tester. No prompt or model output leaves the tab.
 
 ## Motion
 
-The landing shows the pure FMZBL Lab mark. Only its own disc and dot move,
-resting for most of each cycle. `motion.js` drives hover, click and pause
-states and respects `prefers-reduced-motion`.
+The landing uses the animated FMZBL Lab geometry mosaic. `motion.js` drives
+the idle cycle, the Rearrange control and the pause button, and respects
+`prefers-reduced-motion`. Outer-margin geometry is mirrored on both sides.
 
 ## Browser runtime
 
@@ -73,8 +81,10 @@ Commercial licensing: hello@fmzbl.com.
 With Python Playwright and Chromium installed, run
 `python3 tools/check-site.py`, `python3 tools/check-lab.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
 URL as the first argument to check a deployment. `python3 tools/check-multiverse.py`
-is an optional live check for the local model chat; it downloads the model once
-into a reusable browser profile unless cached already.
+is an optional live check for the full-page local chat; `tools/check-visual.py`
+checks the visual templates and renderer; `tools/check-local-chat.py` checks the
+workbench chat module. The live model checks download the model once into a
+reusable browser profile unless cached already.
 
 The guides also have executable checks:
 

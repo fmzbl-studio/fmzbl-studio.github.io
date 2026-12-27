@@ -12,7 +12,7 @@
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
 <a href="wiki-recipes.html">Live examples</a>
-<a href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html" aria-current="page">04 · Draft release notes</a>
@@ -54,29 +54,29 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="draft-release-notes-from-git-history">Draft release notes from Git history</h1>
-<p class="lead">A seating fix is ready to ship. Before tagging the release, find the changes that need a migration note, collect the fixes and catch any commits that slipped past your naming convention. This Fresco Script command turns Git subjects into a Markdown draft for review.</p>
+<p class="lead">A release candidate is ready to ship. Before tagging the release, find the changes that need a migration note, collect the fixes and catch any commits that slipped past your naming convention. This Fresco Script command turns Git subjects into a Markdown draft for review.</p>
 <section><h2 id="try-a-four-commit-release">Try a four-commit release</h2>
 <p>Save the complete program below as <code>release-notes.fres</code>. Open Bash or zsh in that folder. You need Git and the standalone <code>fres</code> command. The browser playground cannot read a shell pipeline.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix(seating): count a partial table' 'docs: explain guest limits' 'feat(api)!: rename seats to capacity' 'Review the sample venue' |
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix(api): validate invoice batches' 'docs: document retry limits' 'feat(api)!: rename invoice status' 'Review the rollout plan' |
   fres --allow terminal release-notes.fres v1.4.1</code></pre></div>
 <p>The title comes from the command arguments. The breaking change moves to the top even though the fix arrived first. Empty groups disappear.</p>
 <div class="sample"><div class="bar">markdown<button type="button">Copy</button></div><pre class="markdown" tabindex="0"><code># v1.4.1
 
 ## Breaking changes
 
-- feat(api)!: rename seats to capacity
+- feat(api)!: rename invoice status
 
 ## Fixes
 
-- fix(seating): count a partial table
+- fix(api): validate invoice batches
 
 ## Documentation
 
-- docs: explain guest limits
+- docs: document retry limits
 
 ## Review manually
 
-- Review the sample venue</code></pre></div>
+- Review the rollout plan</code></pre></div>
 <p>The script only needs the terminal capability to read standard input. Git runs in the shell. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.</p>
 </section><section><h2 id="select-what-actually-ships">Select what actually ships</h2>
 <p>Run these commands in your project. Start with the last deployed tag, which might differ from the most recent tag. Replace <code>v1.4.0</code> with that tag and update the new release title. Adjust the path to the script if you saved it elsewhere.</p>
@@ -90,7 +90,7 @@ git log --no-merges --format='%s (%h)' "$base..HEAD" |
 <p>Check for errors from either command. An invalid tag can give Git an error while the script sees an empty stream. When the preview looks right, append <code>&gt; release-draft.md</code> to the final command to save it. Use a fresh filename because shell redirection replaces existing contents.</p>
 <p>If your team writes the release summary on merge commits, try <code>git log --first-parent --format='%s (%h)' "$base..HEAD"</code> instead. Compare the two lists before choosing which to publish.</p>
 </section><section><h2 id="read-the-complete-program">Read the complete program</h2>
-<p>The table at the top controls both order and membership. Each subject gets one heading. Within each group the script keeps Git’s input order. A scope such as <code>(seating)</code> stays in the bullet for context. The classifier uses only the first colon followed by a space, so later punctuation survives.</p>
+<p>The table at the top controls both order and membership. Each subject gets one heading. Within each group the script keeps Git’s input order. A scope such as <code>(api)</code> stays in the bullet for context. The classifier uses only the first colon followed by a space, so later punctuation survives.</p>
 <p><a download="" href="assets/guides/release-notes.fres">Download release-notes.fres</a></p>
 <div class="sample"><div class="bar">release-notes.fres<button type="button">Copy</button></div><pre class="release-notes.fres" tabindex="0"><code>; Read one Git subject per line. Keep optional short hashes in the text.
 (import "std/string")
@@ -148,21 +148,21 @@ git log --no-merges --format='%s (%h)' "$base..HEAD" |
 <div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>("Fixes" "fix" "revert" "hotfix")
 ("Deployment" "ops" "deploy")</code></pre></div>
 <p>Use lowercase type names. The first matching row wins, so move an existing type out of its previous group if you reassign it. Keep the headings unique. The special names <code>Breaking changes</code> and <code>Review manually</code> are also used in <code>classify</code>.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'ops: restart workers' 'hotfix(ui): restore the guest field' 'ops!: replace queue format' |
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'ops: restart workers' 'hotfix(ui): restore retry limit' 'ops!: replace queue format' |
   fres --allow terminal release-notes.fres</code></pre></div>
-<p>With no title argument, expect <code>Unreleased</code>. The queue change should appear first under Breaking changes. The guest field belongs under Fixes and the worker restart under Deployment.</p>
+<p>With no title argument, expect <code>Unreleased</code>. The queue change should appear first under Breaking changes. The retry-limit fix belongs under Fixes and the worker restart under Deployment.</p>
 </section><section><h2 id="check-the-boundaries">Check the boundaries</h2>
 <p>Try an empty range. This is a valid Git query with no changes.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log --format='%s' HEAD..HEAD |
   fres --allow terminal release-notes.fres</code></pre></div>
 <p>Expect the heading <code>Unreleased</code> and the sentence <code>No commits in this range.</code> Then test two fixes, a blank line and an unfamiliar type.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix: preserve names' '' 'FIX(ui): label: guest count' 'venue: confirm access' |
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix: preserve names' '' 'FIX(ui): label: retry count' 'release: confirm signing' |
   fres --allow terminal release-notes.fres</code></pre></div>
-<p>The two fixes should stay in order, including the second colon. The blank line disappears. The venue item goes under Review manually. In the website repository, run <code>python3 tools/check-release-notes.py</code> against the original script to check all seven groups using a temporary Git history.</p>
+<p>The two fixes should stay in order, including the second colon. The blank line disappears. The release item goes under Review manually. In the website repository, run <code>python3 tools/check-release-notes.py</code> against the original script to check all seven groups using a temporary Git history.</p>
 </section><section><h2 id="edit-the-draft-for-readers">Edit the draft for readers</h2>
 <p>The classifier recognizes a breaking marker in a subject like <code>feat(api)!:</code>. It cannot see a <code>BREAKING CHANGE:</code> footer in the commit body. Inspect those separately before publishing.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log --format='%h %s%n%b' --grep='BREAKING[ -]CHANGE:' "$base..HEAD"</code></pre></div>
-<p>Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the seating fix, a useful release note is “With six seats per table, a booking for 25 guests now reserves five tables.” For the API change, show callers exactly which field to rename and when the old one stops working.</p>
+<p>Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the validation change, a useful release note is “An invoice batch containing an invalid line is now rejected as a whole instead of returning a partial total.” For the API change, show callers exactly which field to rename and when the old one stops working.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-release-desk.html"><small>Previous</small>03 · Build a release panel</a><a href="wiki-workspace.html"><small>Next</small>Working in Fresco</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

@@ -34,13 +34,13 @@ fres --version</code></pre></div><p>If either command is missing, see <a href="v
 <section id="args"><h2>Pass values to a script</h2>
 <p>Download <a download href="assets/guides/total.fres">total.fres</a> and open a terminal in its folder. The amounts represent cents.</p><div class="sample"><div class="bar">Two test cases</div><pre><code>fres --safe total.fres 125 75
 fres --safe total.fres 125 xx</code></pre></div><p>The first command returns <code>200</code>. The second asks for nonnegative amounts. The program converts the input strings to numbers and checks every value before summing. Silently skipping the invalid amount would give a plausible but incomplete total.</p>
-<p>For a second example, <a download href="assets/guides/tables.fres">download tables.fres</a> and try 24, 25 and 26 guests.</p><div class="sample"><div class="bar">Tables of six</div><pre><code>fres --safe tables.fres 24 6
-fres --safe tables.fres 25 6
-fres --safe tables.fres 26 6</code></pre></div><p>Expect 4, 5 and 5. See <a href="fresco-start.html#first-script">why the count changes</a> or <a href="fresco-script.html#seating">draw the result</a>.</p>
+<p>For a second example, <a download href="assets/guides/commit-title.fres">download commit-title.fres</a> and pass a full commit title as one argument.</p><div class="sample"><div class="bar">Commit title rule</div><pre><code>fres --safe commit-title.fres APP-42 Fix login
+fres --safe commit-title.fres Fix login
+fres --safe commit-title.fres APP-42 Release readiness check</code></pre></div><p>Expect <code>OK</code>, <code>Start with APP-</code> and <code>Over limit by 10</code>. See <a href="plugins.html">the commit guard workshop</a> or <a href="fresco-script.html#seating">package the rule as a panel</a>.</p>
 </section>
 <section id="hooks"><h2>Check a plugin</h2>
 <p>Download <a download href="assets/guides/tasks.fres">tasks.fres</a>. Read the manifest, especially the state it uses and the hooks it exposes.</p><div class="sample"><div class="bar">Validate the manifest</div><pre><code>fresco plugin check tasks.fres</code></pre></div><p>Expect <code>task-board ok</code>. The name comes from the plugin declaration inside the file. This file defines a <code>ui</code> hook. Follow <a href="fresco-start.html#tasks">Task Board</a> to open the panel.</p>
-<p>For a text hook, follow <a href="plugins.html">the meeting notes workshop</a>. A successful check tells you that the manifest is valid. Test the behavior separately with a sample input and one line that should be ignored.</p>
+<p>For a text hook, follow <a href="plugins.html">the plugin workshop</a>. A successful check tells you that the manifest is valid. Test the behavior separately with a sample input and one line that should be ignored.</p>
 </section>
 <section id="review"><h2>Review an agent run</h2>
 <p>Start with a clean practice folder. Write down the failing input, the expected result and the files the agent may edit. Choose the project access settings before giving the agent a task.</p>

@@ -12,7 +12,7 @@
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
 <a href="wiki-recipes.html" aria-current="page">Live examples</a>
-<a href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
@@ -55,96 +55,81 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="live-examples">Live examples</h1>
 <p class="lead">These programs run in this page. Select <strong>Edit and run</strong> beside a listing to change its input, edit its source or save your version as a <code>.fres</code> file. Each run starts fresh. Double quotes keep spaces inside an argument.</p>
-<section><h2 id="normalize-guest-contacts">Normalize guest contacts</h2>
-<p>A workshop has registrations from two forms. Some names are repeated with different capitalization. The program trims whitespace, folds case and keeps the first occurrence of each address.</p>
-<p><a download="" href="assets/guides/clean.fres">Download clean.fres</a></p>
-<div class="sample"><div class="bar">clean.fres<button type="button">Copy</button></div><pre class="clean.fres" tabindex="0"><code>(import "std/list")
+<section><h2 id="validate-an-invoice-batch">Validate an invoice batch</h2>
+<p>Each argument is an amount in cents. The program parses every entry before summing and rejects the whole batch when an entry is not a nonnegative whole number, so a malformed import never produces a final-looking partial total.</p>
+<p><a download="" href="assets/guides/total.fres">Download total.fres</a></p>
+<div class="sample"><div class="bar">total.fres<button type="button">Copy</button></div><pre class="total.fres" tabindex="0"><code>(define (cents? n)
+  (and (integer? n) (&gt;= n 0)))
 
-(define sample
-  '(" Mia@example.org " "lee@example.org" "   "
-    "mia@example.org" "Sam@example.org" " LEE@example.org"))
+(define amounts (map string-&gt;number args))
+(define valid (filter cents? amounts))
 
-(define (normalize address)
-  (string-downcase (trim address)))
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    "Enter one or more nonnegative amounts in cents")</code></pre></div>
+<p>Run <code>1250 300 75</code> to get <code>1625</code>. Change the middle amount to <code>pending</code> (<code>1250 pending 75</code>) to see the validation message. To run a saved copy locally, use <code>fres --safe total.fres 1250 300 75</code>. For larger imports, see <a href="wiki-cookbook.html#csv-with-stdcsv">the CSV examples</a>.</p>
+</section><section><h2 id="summarize-csv-metrics">Summarize CSV metrics</h2>
+<p>The program reads a CSV document with a numeric <code>score</code> column and reports the row count, sum, mean and median using the standard CSV and statistics modules. With no arguments it uses a built-in sample.</p>
+<p><a download="" href="assets/guides/csv_summary.fres">Download csv_summary.fres</a></p>
+<div class="sample"><div class="bar">csv_summary.fres<button type="button">Copy</button></div><pre class="csv_summary.fres" tabindex="0"><code>; Summarize a CSV document with a numeric "score" column using std/csv and
+; std/statistics. With no argument a small built-in sample is used.
+; Example: fres examples/csv_summary.fres "name,score\nana,4\nbo,8\n"
+(import "std/csv")
+(import "std/statistics")
 
-(define rows (if (null? args) sample args))
-(define cleaned (map normalize rows))
-(define nonempty (filter (lambda (s) (not (string=? s ""))) cleaned))
-(define contacts (unique nonempty))
+(define input
+  (if (null? args)
+      "name,score\nana,4\nbo,8\n"
+      (car args)))
+(define rows (csv-parse input))
+(define records (csv-rows-&gt;records rows))
+(define scores
+  (map (lambda (record)
+         (string-&gt;number (cdr (assoc "score" record))))
+       records))
+(string-append
+ "rows=" (number-&gt;string (length records))
+ " sum=" (number-&gt;string (stats-sum scores))
+ " mean=" (number-&gt;string (stats-mean scores))
+ " median=" (number-&gt;string (stats-median scores)))</code></pre></div>
+<p>With no arguments it prints <code>rows=2 sum=12 mean=6 median=6</code>. To check a larger export, replace the sample rows <code>"name,score\nana,4\nbo,8\n"</code> with <code>"name,score\nana,4\nbo,8\ncy,6\n"</code> to get <code>rows=3 sum=18 mean=6 median=6</code>.</p>
+</section><section><h2 id="gate-a-release-with-a-typed-ai-workflow">Gate a release with a typed AI workflow</h2>
+<p>The workflow describes a review prompt with two branches, checks that it typechecks, then runs a deterministic local expression on the supplied integer. No model is called.</p>
+<p><a download="" href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres</a></p>
+<div class="sample"><div class="bar">release-ai-gate.fres<button type="button">Copy</button></div><pre class="release-ai-gate.fres" tabindex="0"><code>; Validate a two-branch AI review workflow offline, then run a deterministic
+; local workflow. No model is called; ai-run evaluates only its local body.
+(import (std ai))
 
-(if (null? contacts)
-    "No addresses left"
-    (string-join contacts "\n"))</code></pre></div>
-<p>Try <code>" Sky@example.org " sky@example.org " "</code>. You should get one address. To keep the case of each entry, replace <code>(string-downcase (trim address))</code> with <code>(trim address)</code>. Now the same two entries are distinct. Decide which behavior fits your list.</p>
-</section><section><h2 id="plan-the-room">Plan the room</h2>
-<p>The number of whole tables is only part of the answer. The last guest may still need a table. The two inputs are guest count and capacity.</p>
-<p><a download="" href="assets/guides/tables.fres">Download tables.fres</a></p>
-<div class="sample"><div class="bar">tables.fres<button type="button">Copy</button></div><pre class="tables.fres" tabindex="0"><code>(define (tables guests seats)
-  (if (and (exact-integer? guests) (&gt;= guests 0)
-           (exact-integer? seats) (&gt; seats 0))
-      (quotient (+ guests (- seats 1)) seats)
-      "Enter a whole guest count of zero or more and a positive whole seat count."))
+(define review
+  '([p"Compare the two reviews and list unresolved risks."]
+    (-&gt; p"Inspect the change for missing tests."
+        p"Propose the smallest regression test.")
+    (-&gt; p"Inspect the change for compatibility risks."
+        p"Identify which callers could break.")))
 
-(if (= (length args) 2)
-    (apply tables (map string-&gt;number args))
-    "Enter the number of guests and the seats per table.")</code></pre></div>
-<p>Use <code>24 6</code> and <code>25 6</code>. If you need a spare table for equipment, add one to the result of the quotient inside the valid branch. Check what should happen for zero bookings. <a href="wiki-first-fix.html">Keep these checks in a project</a>.</p>
-</section><section><h2 id="reserve-enough-materials">Reserve enough materials</h2>
-<p>The venue has 17 notebooks and needs 40. Packs contain six. The last pack means an extra notebook will be left over.</p>
-<p><a download="" href="assets/guides/restock.fres">Download restock.fres</a></p>
-<div class="sample"><div class="bar">restock.fres<button type="button">Copy</button></div><pre class="restock.fres" tabindex="0"><code>(define (count? n)
-  (and (exact-integer? n) (&gt;= n 0)))
+(define adjustment "(= x (&amp;) |(+ x 2)|)")
 
-(define (restock item stock target pack)
-  (cond
-    ((or (string=? item "")
-         (not (count? stock))
-         (not (count? target))
-         (not (count? pack))
-         (= pack 0))
-     "Enter an item, two whole counts of zero or more, and a positive pack size.")
-    ((&gt;= stock target)
-     (string-append item ": no order needed."))
-    (else
-     (let* ((gap (- target stock))
-            (packs (quotient (+ gap (- pack 1)) pack))
-            (after (+ stock (* packs pack))))
-       (string-append item ": order "
-                      (number-&gt;string packs)
-                      (if (= packs 1) " pack" " packs")
-                      " for a total of "
-                      (number-&gt;string after)
-                      (if (= after 1) " unit." " units."))))))
+(if (ai-typecheck-ok? review)
+    (string-append "workflow=valid total=" (ai-run adjustment (car args)))
+    "workflow=invalid")</code></pre></div>
+<p>Run it with <code>40</code> to get <code>workflow=valid total=42</code>. Change <code>40</code> to <code>10</code> to get <code>workflow=valid total=12</code>.</p>
+</section><section><h2 id="check-a-commit-title">Check a commit title</h2>
+<p>The rule requires an <code>APP-</code> prefix and a title of at most 20 characters. It returns <code>OK</code>, <code>Start with APP-</code>, or the number of characters over the limit. Arguments are joined with spaces, so quoted and unquoted titles both work.</p>
+<p><a download="" href="assets/guides/commit-title.fres">Download commit-title.fres</a></p>
+<div class="sample"><div class="bar">commit-title.fres<button type="button">Copy</button></div><pre class="commit-title.fres" tabindex="0"><code>(define limit 20)
 
-(if (= (length args) 4)
-    (apply restock (car args) (map string-&gt;number (cdr args)))
-    "Usage: restock.fres ITEM STOCK TARGET PACK")</code></pre></div>
-<p>Change the first argument to <code>"Name badges"</code>, followed by <code>40 55 10</code>. A good order covers all 55 people and leaves five badges. For a smaller order, try <code>40 50 10</code>.</p>
-</section><section><h2 id="fit-the-agenda">Fit the agenda</h2>
-<p>The first number is the meeting length in minutes. The remaining numbers are the sessions in their planned order. The result names the first session that no longer fits and the total time over budget.</p>
-<p><a download="" href="assets/guides/agenda.fres">Download agenda.fres</a></p>
-<div class="sample"><div class="bar">agenda.fres<button type="button">Copy</button></div><pre class="agenda.fres" tabindex="0"><code>(define (minutes? n)
-  (and (integer? n) (exact? n) (&gt; n 0)))
+(define title (string-join args " "))
 
-(define times (map string-&gt;number args))
-
-(define (fit available topics position)
-  (cond
-    ((null? topics) (list 'minutes-left available))
-    ((&gt; (car topics) available)
-     (list 'first-overrun position
-           'minutes-short (- (fold-left + 0 topics) available)))
-    (else (fit (- available (car topics))
-               (cdr topics)
-               (+ position 1)))))
-
-(if (and (&gt;= (length times) 2)
-         (= (length times) (length (filter minutes? times))))
-    (fit (car times) (cdr times) 1)
-    "Enter a duration and at least one topic in positive whole minutes")</code></pre></div>
-<p>The original plan is ten minutes too long. Move the last five minutes to a follow-up email. You still need to save another five. Try <code>45 5 10 15 15</code> to see the exact fit.</p>
-</section><section><h2 id="check-the-delivery">Check the delivery</h2>
-<p>A courier returns three scans for three parcels. The counts match, but do the IDs? Put expected IDs before the slash and actual scans after it.</p>
+(cond
+  ((not (string-prefix? title "APP-")) "Start with APP-")
+  ((&gt; (string-length title) limit)
+   (string-append "Over limit by "
+                  (number-&gt;string (- (string-length title) limit))))
+  (else "OK"))</code></pre></div>
+<p>Run <code>APP-142 add invoice</code> (19 characters) to get <code>OK</code>. Change the argument to <code>APP-142 add invoice validation</code> to get <code>Over limit by 10</code>.</p>
+</section><section><h2 id="reconcile-shipment-scans">Reconcile shipment scans</h2>
+<p>Expected parcel IDs and received scans are separated by <code>/</code>. The program reports expected IDs that were never scanned, scans that are not in the expected list, and the number of repeat scans.</p>
 <p><a download="" href="assets/guides/dispatch.fres">Download dispatch.fres</a></p>
 <div class="sample"><div class="bar">dispatch.fres<button type="button">Copy</button></div><pre class="dispatch.fres" tabindex="0"><code>(import "std/list")
 
@@ -169,22 +154,38 @@
     (else (split (cdr rows) (cons (car rows) expected)))))
 
 (split args '())</code></pre></div>
-<p>Use <code>A17 B03 C21 / C21 A17 B03</code> to confirm that order is irrelevant. Now replace the last ID with <code>C21</code>. The duplicate conceals a missing parcel.</p>
-</section><section><h2 id="total-the-invoice">Total the invoice</h2>
-<p>Each input is an amount in cents. When one entry cannot be parsed, the program rejects the whole batch so that a partial total cannot be mistaken for a final amount.</p>
-<p><a download="" href="assets/guides/total.fres">Download total.fres</a></p>
-<div class="sample"><div class="bar">total.fres<button type="button">Copy</button></div><pre class="total.fres" tabindex="0"><code>(define (cents? n)
-  (and (integer? n) (&gt;= n 0)))
+<p>Run <code>A17 B03 C21 / A17 A17 D09</code> to get <code>((missing "B03" "C21") (unexpected "D09") (repeat-scans 1))</code>. Replace the scans after <code>/</code> with <code>C21 A17 B03</code> to confirm order does not matter: <code>((missing) (unexpected) (repeat-scans 0))</code>.</p>
+</section><section><h2 id="forecast-service-recovery">Forecast service recovery</h2>
+<p>Rows of the transition matrix give the next-state shares for healthy, degraded and offline service. The argument is the number of steps; the program advances the starting healthy row by matrix exponentiation.</p>
+<p><a download="" href="assets/guides/forecast.fres">Download forecast.fres</a></p>
+<div class="sample"><div class="bar">forecast.fres<button type="button">Copy</button></div><pre class="forecast.fres" tabindex="0"><code>; Rows represent the current state. Columns represent the next state.
+; State order is healthy, degraded, offline.
+(define transition
+  '((0.97 0.03 0.00)
+    (0.20 0.70 0.10)
+    (0.50 0.00 0.50)))
 
-(define amounts (map string-&gt;number args))
-(define valid (filter cents? amounts))
+(define (dot xs ys)
+  (fold-left + 0 (map * xs ys)))
 
-(if (and (pair? amounts)
-         (= (length valid) (length amounts)))
-    (fold-left + 0 valid)
-    "Enter one or more nonnegative amounts in cents")</code></pre></div>
-<p>Try <code>1250 300 75</code> and then <code>1250 pending 75</code>. To run a saved copy locally, use <code>fres --safe total.fres 1250 300 75</code>. For larger imports, see <a href="wiki-cookbook.html#csv-with-stdcsv">the CSV examples</a>.</p>
+(define (advance row matrix)
+  (map (lambda (column) (dot row column))
+       (apply map list matrix)))
+
+(define (square matrix)
+  (map (lambda (row) (advance row matrix)) matrix))
+
+(define (forecast row matrix n)
+  (cond ((zero? n) row)
+        ((even? n) (forecast row (square matrix) (quotient n 2)))
+        (else (forecast (advance row matrix) matrix (- n 1)))))
+
+(define steps (string-&gt;number (car args)))
+(if (and (integer? steps) (&gt;= steps 0))
+    (forecast '(1 0 0) transition steps)
+    "Use a nonnegative whole number of steps")</code></pre></div>
+<p>Run it with <code>2</code> to get <code>(0.9469 0.05009999999999999 0.003)</code>. Change <code>2</code> to <code>24</code> to see the longer-horizon distribution <code>(0.8928624670284188 0.08928251596332754 0.017855017008253152)</code>.</p>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki.html"><small>Previous</small>Wiki home</a><a href="wiki-first-fix.html"><small>Next</small>01 · Reproduce the bug</a></nav>
+<nav class="pager" aria-label="Continue reading"><a href="wiki.html"><small>Previous</small>Wiki home</a><a href="wiki-first-fix.html"><small>Next</small>01 · Validate the invoice</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#normalize-guest-contacts">Normalize guest contacts</a><a href="#plan-the-room">Plan the room</a><a href="#reserve-enough-materials">Reserve enough materials</a><a href="#fit-the-agenda">Fit the agenda</a><a href="#check-the-delivery">Check the delivery</a><a href="#total-the-invoice">Total the invoice</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#validate-an-invoice-batch">Validate an invoice batch</a><a href="#summarize-csv-metrics">Summarize CSV metrics</a><a href="#gate-a-release-with-a-typed-ai-workflow">Gate a release with a typed AI workflow</a><a href="#check-a-commit-title">Check a commit title</a><a href="#reconcile-shipment-scans">Reconcile shipment scans</a><a href="#forecast-service-recovery">Forecast service recovery</a></aside></div></body></html>

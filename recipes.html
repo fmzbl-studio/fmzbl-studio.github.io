@@ -109,7 +109,7 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
       (let ((task
               (cond
                 ((string=? path "") #f)
-                ((starts? "booking/") "Test guest counts 24, 25 and 26")
+                ((starts? "release/") "Verify the release checklist and rollback plan")
                 ((starts? "migrations/") "Review forward and rollback steps")
                 ((starts? "docs/") "Preview the rendered page and follow its links")
                 ((starts? "tests/") "Run the changed test and its neighboring cases")
@@ -127,15 +127,15 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
 
 ## Breaking changes
 
-- feat(api)!: rename seats to capacity
+- feat(api)!: rename invoice status
 
 ## Fixes
 
-- fix(seating): count a partial table
+- fix(api): validate invoice batches
 
 ## Review manually
 
-- Review the sample venue</code></pre>
+- Review the rollout plan</code></pre>
         <div class="recipe-links"><a download href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html">Read the full rule →</a></div>
       </div>
     </details>
@@ -174,22 +174,22 @@ fres --safe release-ai-gate.fres 40</div>
       <h2>Run Fresco Script in the browser.</h2>
       <p class="lede">The browser playground loads the real interpreter and runs each example locally in a worker. Change an argument, press Run, then continue in the terminal course.</p>
       <ul class="try-links">
-        <li><a href="fresco-script.html?example=restock#play"><span><strong>Restock the shelf</strong><small>Whole packs, validation, one order</small></span><em>→</em></a></li>
-        <li><a href="fresco-script.html?example=clean#play"><span><strong>Clean a sign-up list</strong><small>Text, imports and first-appearance order</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=restock#play"><span><strong>Calculate reorder quantity</strong><small>Whole packs, validation, one order</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=clean#play"><span><strong>Normalize contact data</strong><small>Text, imports and first-appearance order</small></span><em>→</em></a></li>
         <li><a href="fresco-script.html?example=workflow#play"><span><strong>Trace a typed workflow</strong><small>Inspect prompts and branches offline</small></span><em>→</em></a></li>
-        <li><a href="fresco-script.html?example=forecast#play"><span><strong>Skip ahead a million hours</strong><small>Matrices, recursion and state</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=forecast#play"><span><strong>Forecast service recovery</strong><small>Matrices, recursion and state</small></span><em>→</em></a></li>
       </ul>
       <div class="links"><a href="fresco-script.html">Read the full Fresco Script course →</a><a href="wiki-learn.html">Wiki version →</a></div>
     </div>
     <div class="code-card" aria-label="Fresco Script example">
-      <div class="code-bar"><span>fresco script</span><span>packs.fres</span></div>
+      <div class="code-bar"><span>fresco script</span><span>order-quantity.fres</span></div>
       <pre><code>(define (packs gap pack)
   (quotient (+ gap (- pack 1)) pack))
 
 (packs 23 6)   ; 4 packs
 (packs 17 6)   ; 3 packs</code></pre>
       <div class="code-result"><span>result</span><output>4</output></div>
-      <p class="code-note">The same rounding rule is used in the restock example and its tests.</p>
+      <p class="code-note">The same rounding rule is used in the reorder example and its tests.</p>
     </div>
   </div>
 </section>
@@ -280,11 +280,11 @@ fresco plugin set commit-check limit 20</div>
   <div class="footer-brand">
     <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
     <p>Montevideo, Uruguay</p>
-    <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
+    <p class="footer-small">Software and language tools from Montevideo, Uruguay.</p>
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">The missing seat</a>
+    <a href="fresco-start.html">Release readiness</a>
     <a href="fresco-script.html">Fresco Script course</a>
     <a href="plugins.html">Plugin workshop</a>
     <a href="learn.html">Learning roadmap</a>

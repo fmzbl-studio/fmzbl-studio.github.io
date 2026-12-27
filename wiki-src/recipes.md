@@ -2,50 +2,50 @@
 
 These programs run in this page. Select **Edit and run** beside a listing to change its input, edit its source or save your version as a `.fres` file. Each run starts fresh. Double quotes keep spaces inside an argument.
 
-## Normalize guest contacts
+## Validate an invoice batch
 
-A workshop has registrations from two forms. Some names are repeated with different capitalization. The program trims whitespace, folds case and keeps the first occurrence of each address.
-
-{{source:clean.fres}}
-
-Try `" Sky@example.org " sky@example.org " "`. You should get one address. To keep the case of each entry, replace `(string-downcase (trim address))` with `(trim address)`. Now the same two entries are distinct. Decide which behavior fits your list.
-
-## Plan the room
-
-The number of whole tables is only part of the answer. The last guest may still need a table. The two inputs are guest count and capacity.
-
-{{source:tables.fres}}
-
-Use `24 6` and `25 6`. If you need a spare table for equipment, add one to the result of the quotient inside the valid branch. Check what should happen for zero bookings. [Keep these checks in a project](wiki-first-fix.html).
-
-## Reserve enough materials
-
-The venue has 17 notebooks and needs 40. Packs contain six. The last pack means an extra notebook will be left over.
-
-{{source:restock.fres}}
-
-Change the first argument to `"Name badges"`, followed by `40 55 10`. A good order covers all 55 people and leaves five badges. For a smaller order, try `40 50 10`.
-
-## Fit the agenda
-
-The first number is the meeting length in minutes. The remaining numbers are the sessions in their planned order. The result names the first session that no longer fits and the total time over budget.
-
-{{source:agenda.fres}}
-
-The original plan is ten minutes too long. Move the last five minutes to a follow-up email. You still need to save another five. Try `45 5 10 15 15` to see the exact fit.
-
-## Check the delivery
-
-A courier returns three scans for three parcels. The counts match, but do the IDs? Put expected IDs before the slash and actual scans after it.
-
-{{source:dispatch.fres}}
-
-Use `A17 B03 C21 / C21 A17 B03` to confirm that order is irrelevant. Now replace the last ID with `C21`. The duplicate conceals a missing parcel.
-
-## Total the invoice
-
-Each input is an amount in cents. When one entry cannot be parsed, the program rejects the whole batch so that a partial total cannot be mistaken for a final amount.
+Each argument is an amount in cents. The program parses every entry before summing and rejects the whole batch when an entry is not a nonnegative whole number, so a malformed import never produces a final-looking partial total.
 
 {{source:total.fres}}
 
-Try `1250 300 75` and then `1250 pending 75`. To run a saved copy locally, use `fres --safe total.fres 1250 300 75`. For larger imports, see [the CSV examples](wiki-cookbook.html#csv-with-stdcsv).
+Run `1250 300 75` to get `1625`. Change the middle amount to `pending` (`1250 pending 75`) to see the validation message. To run a saved copy locally, use `fres --safe total.fres 1250 300 75`. For larger imports, see [the CSV examples](wiki-cookbook.html#csv-with-stdcsv).
+
+## Summarize CSV metrics
+
+The program reads a CSV document with a numeric `score` column and reports the row count, sum, mean and median using the standard CSV and statistics modules. With no arguments it uses a built-in sample.
+
+{{source:csv_summary.fres}}
+
+With no arguments it prints `rows=2 sum=12 mean=6 median=6`. To check a larger export, replace the sample rows `"name,score\nana,4\nbo,8\n"` with `"name,score\nana,4\nbo,8\ncy,6\n"` to get `rows=3 sum=18 mean=6 median=6`.
+
+## Gate a release with a typed AI workflow
+
+The workflow describes a review prompt with two branches, checks that it typechecks, then runs a deterministic local expression on the supplied integer. No model is called.
+
+{{source:release-ai-gate.fres}}
+
+Run it with `40` to get `workflow=valid total=42`. Change `40` to `10` to get `workflow=valid total=12`.
+
+## Check a commit title
+
+The rule requires an `APP-` prefix and a title of at most 20 characters. It returns `OK`, `Start with APP-`, or the number of characters over the limit. Arguments are joined with spaces, so quoted and unquoted titles both work.
+
+{{source:commit-title.fres}}
+
+Run `APP-142 add invoice` (19 characters) to get `OK`. Change the argument to `APP-142 add invoice validation` to get `Over limit by 10`.
+
+## Reconcile shipment scans
+
+Expected parcel IDs and received scans are separated by `/`. The program reports expected IDs that were never scanned, scans that are not in the expected list, and the number of repeat scans.
+
+{{source:dispatch.fres}}
+
+Run `A17 B03 C21 / A17 A17 D09` to get `((missing "B03" "C21") (unexpected "D09") (repeat-scans 1))`. Replace the scans after `/` with `C21 A17 B03` to confirm order does not matter: `((missing) (unexpected) (repeat-scans 0))`.
+
+## Forecast service recovery
+
+Rows of the transition matrix give the next-state shares for healthy, degraded and offline service. The argument is the number of steps; the program advances the starting healthy row by matrix exponentiation.
+
+{{source:forecast.fres}}
+
+Run it with `2` to get `(0.9469 0.05009999999999999 0.003)`. Change `2` to `24` to see the longer-horizon distribution `(0.8928624670284188 0.08928251596332754 0.017855017008253152)`.

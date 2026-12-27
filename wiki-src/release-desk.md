@@ -1,6 +1,6 @@
 # Build a release review panel
 
-The booking fix passes its tests. The venue still needs to verify the printable seating chart. Give your team a record of both facts before anyone decides to ship.
+The invoice validation fix passes its tests. The release still needs a reviewed migration note before anyone decides to ship. Give your team a record of both facts.
 
 ## Install Fix review
 
@@ -19,7 +19,7 @@ Read the source below. The only capability, `state`, lets the plugin store its o
 
 ```sh
 fresco plugin install release-desk.fres
-fresco plugin set fix-review team Booking
+fresco plugin set fix-review team Platform
 fresco visual
 ```
 
@@ -27,21 +27,21 @@ Choose **Fix review** in the top strip. If you prefer the desktop installer, use
 
 ## Open a build and capture evidence
 
-Type `APP-42 rc1` into the candidate field and select **Open or create**. Use a different name for each build. The heading should read **Booking / APP-42 rc1**.
+Type `APP-42 rc1` into the candidate field and select **Open or create**. Use a different name for each build. The heading should read **Platform / APP-42 rc1**.
 
-Record one line per check with **Save evidence**. Use the [failing example and test script](wiki-first-fix.html) to get real outputs. If you completed the [review plan](wiki-review-route.html), your corrected file is in the booking directory.
+Record one line per check with **Save evidence**. Use the [failing example and test script](wiki-first-fix.html) to get real outputs. If you completed the [review plan](wiki-review-route.html), your corrected file is in the release directory.
 
 ```sh
-fres --safe estimate.fres 25 6
-bash check-seats.sh booking/tables.fres
+fres --safe invoice-check.fres 1250 300 pending
+bash check-invoice.sh release/invoice-batch.fres
 ```
 
-The old program prints 4. The regression suite should print five passing cases. If you saved the corrected file in the project root, pass `tables.fres` instead.
+The old program prints a partial total of 1550. The regression suite should print three passing cases. If you saved the corrected file in the project root, pass `invoice-batch.fres` instead.
 
 | Field | What belongs here | Example for a practice build |
 | --- | --- | --- |
-| Reproduce | Input and actual failure | 25 guests at 6 seats returned 4 tables |
-| Retest | Build and observed result | rc1 passed all 5 cases in check-seats.sh |
+| Reproduce | Input and actual failure | Malformed invoice line returned a partial total of 1550 |
+| Retest | Build and observed result | rc1 passed all 3 cases in check-invoice.sh |
 | Peer review | Reviewer and review reference | Rae reviewed PR 94 |
 | Rollback | Owner and known good version | Sam can restore v0.9 |
 
@@ -49,23 +49,23 @@ The reviewer and version above are fictional. On a real build leave the field em
 
 ## Keep a blocker visible
 
-Add `Rae to verify the printed seating chart` under **Open blockers**. Even with four completed checks, the status reads **Blocked**. Select **Copy handoff**. Paste the result into a blank document.
+Add `Rae to confirm the migration note` under **Open blockers**. Even with four completed checks, the status reads **Blocked**. Select **Copy handoff**. Paste the result into a blank document.
 
 ```text
-Booking / APP-42 rc1
+Platform / APP-42 rc1
 Blocked
-[x] Reproduce - 25 guests at 6 seats returned 4 tables
-[x] Retest - rc1 passed all 5 cases in check-seats.sh
+[x] Reproduce - Malformed invoice line returned a partial total of 1550
+[x] Retest - rc1 passed all 3 cases in check-invoice.sh
 [x] Peer review - Rae reviewed PR 94
 [x] Rollback - Sam can restore v0.9
-Blocker - Rae to verify the printed seating chart
+Blocker - Rae to confirm the migration note
 ```
 
 This is the team's shareable record. Copying places it on your clipboard. The plugin has no shared server, network access or deployment command.
 
 Open `APP-42 rc2` as a new candidate. Expect zero recorded checks. Switch back to rc1 using **Candidate** and confirm the blocker is still there. Close and reopen the page to check that the notes persist.
 
-After checking the printed chart, select **Resolve** beside the blocker. The status becomes **Ready for decision** when all four checks have evidence. Select **Reopen** on Retest. The status should fall to **Needs evidence**. Rerun the test and save the fresh result.
+After confirming the migration note, select **Resolve** beside the blocker. The status becomes **Ready for decision** when all four checks have evidence. Select **Reopen** on Retest. The status should fall to **Needs evidence**. Rerun the test and save the fresh result.
 
 ## Trace a click through the program
 
@@ -75,7 +75,7 @@ Try this in a second terminal in the same project, with the first practice build
 
 ```sh
 fresco plugin run fix-review ui open preview
-fresco plugin run fix-review ui a-tests "rc1 passed all 5 cases in check-seats.sh"
+fresco plugin run fix-review ui a-tests "rc1 passed all 3 cases in check-invoice.sh"
 fresco plugin run fix-review ui open preview
 ```
 
@@ -83,37 +83,37 @@ Look for `[x] Retest` in the copy widget. Refresh the desktop page after a termi
 
 ## Adapt the checklist
 
-The team name is a setting shared across all candidates. Change it any time with `fresco plugin set fix-review team Platform`. To change the checks themselves, make a separate practice copy named `booking-review.fres`. Give it a new identity and strip label by replacing the first five declarations.
+The team name is a setting shared across all candidates. Change it any time with `fresco plugin set fix-review team Engineering`. To change the checks themselves, make a separate practice copy named `release-review.fres`. Give it a new identity and strip label by replacing the first five declarations.
 
 ```fres
-(plugin "booking-review"
+(plugin "release-review"
   (version "0.1.0")
-  (setting team "Booking")
+  (setting team "Platform")
   (capability state)
-  (page "Booking review" ui)
+  (page "Release review" ui)
 ```
 
 In the `checks` list insert this row immediately before the rollback row.
 
 ```fres
-("print" "Printed plan" "Venue, date and confirmed seat count")
+("migration" "Migration note" "Owner, target version and rollback steps")
 ```
 
 Each row supplies a storage key, a label and an input hint. Pick short unique keys. Leave the existing keys in place if you later update an installation. The progress calculation and handoff both read this list, so adding a row updates them together.
 
 ```sh
-fresco plugin check booking-review.fres
-fresco plugin try booking-review.fres ui new "APP-42 rc3"
-fresco plugin install booking-review.fres
+fresco plugin check release-review.fres
+fresco plugin try release-review.fres ui new "APP-42 rc3"
+fresco plugin install release-review.fres
 ```
 
-The trial should include `0 of 5 checks recorded` and a Printed plan card. Trials discard their data. Create the candidate again in **Booking review** to keep it. See the [plugin API](wiki-plugin-api.html) for controls and event handling.
+The trial should include `0 of 5 checks recorded` and a Migration note card. Trials discard their data. Create the candidate again in **Release review** to keep it. See the [plugin API](wiki-plugin-api.html) for controls and event handling.
 
 ## Clear a practice build
 
 Copy the handoff first. Select the candidate, expand **Clear this review**, enter its exact name including case and press **Clear review**. A mismatch preserves the record. A match clears its notes and blockers and frees a slot. Repeat for each practice build you want to remove. There is no undo.
 
-To remove only the extra practice installation, run `fresco plugin remove booking-review`. Keep the original panel to review the next build. With your evidence saved, [turn the commits into release notes](wiki-release-notes.html).
+To remove only the extra practice installation, run `fresco plugin remove release-review`. Keep the original panel to review the next build. With your evidence saved, [turn the commits into release notes](wiki-release-notes.html).
 
 ## Complete source
 

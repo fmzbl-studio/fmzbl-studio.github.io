@@ -41,19 +41,20 @@
     setTimeout(()=>URL.revokeObjectURL(link.href),1000)
   }
   const samples={
-    'estimate.fres':'25 6','tables.fres':'25 6','clean.fres':'" Lee@example.org " lee@example.org sam@example.org',
-    'agenda.fres':'45 5 15 20 10 5','total.fres':'1250 300 75','restock.fres':'"A5 notebooks" 17 40 6',
-    'dispatch.fres':'A17 B03 C21 / A17 A17 D09'
+    'invoice-check.fres':'1250 300 pending','invoice-batch.fres':'1250 300 pending',
+    'total.fres':'1250 300 75','csv_summary.fres':'','release-ai-gate.fres':'40',
+    'commit-title.fres':'APP-142 add invoice','dispatch.fres':'A17 B03 C21 / A17 A17 D09',
+    'forecast.fres':'2'
   }
   document.querySelectorAll('.sample').forEach((box,i)=>{
     const pre=box.querySelector('pre')
     const type=pre.classList[0]
     const original=pre.textContent
     const simple=page==='wiki-learn.html' && ['scheme','fres'].includes(type)
-    const workspace=page==='wiki-workspace.html' && /^\(define (guests|\(tables )/.test(original)
+    const workspace=page==='wiki-workspace.html' && /^\(define \(amounts|\(define amounts/.test(original)
     if(!Object.hasOwn(samples,type) && !simple && !workspace) return
     const label=Object.hasOwn(samples,type)?type:'example-'+(i+1)+'.fres'
-    const initial=samples[type] || (/\bargs\b/.test(original)?'25 6':'')
+    const initial=Object.hasOwn(samples,type)?samples[type]:(/batches-needed/.test(original)?'25 6':(/\bargs\b/.test(original)?'1250 300 75':''))
     const edit=document.createElement('button')
     edit.type='button'
     edit.className='edit-live'
@@ -97,10 +98,10 @@
   if(!host) return
   host.className='sample'
   host.innerHTML=`<div class="repl">
-  <label>Folder prefix<input maxlength="100" value="booking/"></label>
-  <label>Review task<input maxlength="180" value="Test guest counts 24, 25 and 26"></label>
-  <label>Changed paths, one per line<textarea rows="3" spellcheck="false">booking/tables.fres
-docs/seating.md</textarea></label>
+  <label>Folder prefix<input maxlength="100" value="release/"></label>
+  <label>Review task<input maxlength="180" value="Verify the release checklist and rollback plan"></label>
+  <label>Changed paths, one per line<textarea rows="3" spellcheck="false">release/invoice-batch.fres
+docs/release-notes.md</textarea></label>
   <button class="run" type="button">Preview tasks</button><button type="button" class="save">Save my-review.fres</button>
   <output aria-live="polite">Preview the rule before installing.</output>
   <details><summary>Generated source</summary><pre><code></code></pre></details></div>`

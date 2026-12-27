@@ -12,7 +12,7 @@
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html" aria-current="page">Wiki home</a>
 <a href="wiki-recipes.html">Live examples</a>
-<a href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
@@ -59,17 +59,17 @@
 <section><h2 id="choose-your-starting-point">Choose your starting point</h2>
 <div class="cards">
 <a class="card" href="fresco-start.html"><img alt="" src="assets/fresco.svg" width="56"/><small>Workspace</small><h3>Fresco</h3><p>A project workspace for agents, review decisions and local tools.</p></a>
-<a class="card" href="fresco-script.html#play"><img alt="" src="assets/fresco-script.svg" width="56"/><small>Language</small><h3>Fresco Script</h3><p>A language for turning a calculation into a command or a desktop panel.</p></a>
+<a class="card" href="fresco-script.html#play"><img alt="" src="assets/fresco-script.svg" width="56"/><small>Language</small><h3>Fresco Script</h3><p>A scripting language for calculations, commands and desktop panels.</p></a>
 </div>
 </section><section><h2 id="follow-one-fix">Follow one fix</h2>
-<p>A venue has four tables and six chairs at each. Its booking tool accepts 25 guests. Nobody notices the missing chair until the room is set up.</p>
+<p>A regression reaches a release candidate: one check fails while the rest of the suite passes. Work through the change from reproduction to release notes.</p>
 <ol class="steps" type="1">
-<li><strong><a href="wiki-first-fix.html">Reproduce the booking error</a>.</strong> Compare the broken calculation with a corrected one. Keep the tests.</li>
-<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan</a>.</strong> Give Fresco a new command that assigns a check to every changed file.</li>
-<li><strong><a href="wiki-release-desk.html">Build a release panel</a>.</strong> Record the test evidence, keep track of blockers and decide what still needs attention.</li>
+<li><strong><a href="wiki-first-fix.html">Validate the invoice batch</a>.</strong> Compare the broken program with a corrected version and keep a repeatable check.</li>
+<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan</a>.</strong> Give Fresco a command that assigns a verification step to every changed file.</li>
+<li><strong><a href="wiki-release-desk.html">Build a release panel</a>.</strong> Record test evidence, track blockers and decide what still needs attention.</li>
 <li><strong><a href="wiki-release-notes.html">Draft release notes from Git</a>.</strong> Group commits into a Markdown draft that a reviewer can edit.</li>
 </ol>
-<p>Use <strong>Edit and run</strong> beside a supported example to change its code or inputs. The first two calculations work in your browser. Each project includes sample inputs. You can start at any chapter. Work in a practice folder first. These examples run locally without a model once you have <a href="versions.html">the tools</a>.</p>
+<p>Use <strong>Edit and run</strong> beside a supported example to change its code or inputs. The first two calculations work in your browser. Each project includes sample inputs. You can start at any chapter. Work in a scratch directory first. These examples run locally without a model once you have <a href="versions.html">the tools</a>.</p>
 </section><section><h2 id="find-a-working-example">Find a working example</h2>
 <table>
 <thead>
@@ -81,7 +81,37 @@
 </thead>
 <tbody>
 <tr>
-<td>Check a change title</td>
+<td>Validate an invoice batch</td>
+<td><a href="wiki-recipes.html#validate-an-invoice-batch">Live example</a></td>
+<td>A total that rejects malformed entries</td>
+</tr>
+<tr>
+<td>Summarize CSV metrics</td>
+<td><a href="wiki-recipes.html#summarize-csv-metrics">Live example</a></td>
+<td>Row, sum, mean and median from a CSV export</td>
+</tr>
+<tr>
+<td>Gate a release with a typed AI workflow</td>
+<td><a href="wiki-recipes.html#gate-a-release-with-a-typed-ai-workflow">Live example</a></td>
+<td>A checked prompt workflow and a local gate</td>
+</tr>
+<tr>
+<td>Check a commit title</td>
+<td><a href="wiki-recipes.html#check-a-commit-title">Live example</a></td>
+<td>An <code>APP-</code> prefix and length rule for commit subjects</td>
+</tr>
+<tr>
+<td>Reconcile shipment scans</td>
+<td><a href="wiki-recipes.html#reconcile-shipment-scans">Live example</a></td>
+<td>Missing, unexpected and repeated scan counts</td>
+</tr>
+<tr>
+<td>Forecast service recovery</td>
+<td><a href="wiki-recipes.html#forecast-service-recovery">Live example</a></td>
+<td>State shares after a chosen number of steps</td>
+</tr>
+<tr>
+<td>Check a change title in a plugin</td>
 <td><a href="plugins.html">Plugin workshop</a></td>
 <td>A rule for commit messages</td>
 </tr>
@@ -104,11 +134,6 @@
 <td>Check a plugin before installing</td>
 <td><a href="inspect.html">Plugin triage</a></td>
 <td>Static manifest, capability and bundle review</td>
-</tr>
-<tr>
-<td>Clean a registration list</td>
-<td><a href="fresco-script.html?example=clean#play">Run the sign-up example</a></td>
-<td>A script for trimming and deduplicating addresses</td>
 </tr>
 </tbody>
 </table>
