@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare a delivery · Pantry · FMZBL Lab</title>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="pantry.css">
+<script defer src="commons.js"></script><script type="module" src="pantry-trial-ui.mjs"></script>
+</head><body class="lab-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+
+<div id="history">
+<h1>Compare a delivery</h1>
+<p class="lead">Would a different split have covered more requests?</p>
+<p>Keep your usual delivery in place. Save a second plan with <a href="pantry.html">Pantry</a> before the period starts. Compare both afterward using requests recorded even when supplies ran out.</p>
+<p><a href="#later">Already saved both plans? Check the results</a></p>
+<h2>Before delivery</h2>
+<p>Use one product and identical boxes. Paste spreadsheet rows with the header below. Use anonymous site codes, daily units, starting stock in units and your usual shipment in boxes. Both plans have the same box budget. The three prefilled rows are fictional.</p>
+<form id="delivery">
+<div class="settings">
+<label>Days<input type="number" id="days" min="1" max="365" required value="3"></label>
+<label>Units per box<input type="number" id="size" min="1" max="100000" required value="12"></label>
+</div>
+<label>Sites and usual shipments<textarea id="sheet" required maxlength="32768" rows="6" spellcheck="false">site,daily,stock,usual
+A,40,24,6
+B,32,36,6
+C,36,12,6</textarea></label>
+<button id="compare" type="submit">Compare plans</button>
+</form>
+<div id="preview" role="status"></div>
+<div id="exports" hidden>
+<p>Save both files from the same calculation. Each run creates a new delivery ID. Keep a dated copy of the plans outside this tab. Files are editable. The checker can verify the allocation rule but cannot verify when inputs were recorded.</p>
+<button id="plans">Save both plans</button>
+<button id="template">Save request sheet</button>
+<button id="audit">Save Cedron check</button>
+<p>The optional .cedr file checks the Pantry shipments in row order. Run your own export with <code>cedr --safe pantry.cedr</code>.</p>
+</div>
+<h2 id="later">After delivery</h2>
+<p>Use the same period and product. Fill only the requested column with total units requested per site, including unfilled requests. Keep the delivery IDs so both files match. Wait until all site totals are known. A blank is never treated as zero.</p>
+<form id="scoring">
+<label>Saved plans (.csv)<input type="file" required id="saved" accept=".csv"></label>
+<label>Completed request sheet (.csv)<input type="file" required id="requests" accept=".csv"></label>
+<button type="submit">Check both plans</button>
+</form>
+<div id="outcome" role="status"></div>
+<button id="export-result" hidden>Save site results</button>
+<p>Each gap counts requested units above starting stock plus the proposed shipment. This assumes immediate delivery, no other supply and no transfers. Requests can depend on availability, so this comparison cannot establish what people would have received.</p>
+<p>Files stay on this device. No entries are saved automatically. <a href="pantry-study.html">See the historical comparison</a>.</p>
+</div></main></body></html>

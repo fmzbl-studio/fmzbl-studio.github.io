@@ -8,7 +8,7 @@
 #main input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:19px;padding:10px;background:white;border:1px solid var(--rule);margin-top:5px}
 #main input:invalid{border-color:var(--action)}
 #main button,summary{cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
-#main #print{margin-right:16px;background:var(--ink);color:white;padding:12px 20px;text-decoration:none}
+#main #print,#main #compare{margin-right:16px;background:var(--ink);color:white;padding:12px 20px;text-decoration:none}
 #print:disabled{opacity:.5}
 #plan article{display:grid;grid-template-columns:1fr auto;gap:8px;margin:24px 0;overflow-wrap:anywhere}
 article div,article p{grid-column:1/-1}
@@ -42,3 +42,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 #history li,#results p{margin:12px 0}
 #results table{margin-top:16px}
 #floor{accent-color:var(--action)}#floor-label{font-weight:bold}#tradeoff{overflow-wrap:anywhere}#main [hidden]{display:none}
+#sheet{display:block;background:white;color:inherit;width:100%;box-sizing:border-box;font:16px/1.5 monospace;padding:10px;margin:6px 0 16px}
+#exports button{margin-right:16px}
+#scoring label{display:block;margin-top:16px}
+#scoring input{max-width:100%;font-size:16px}
+#preview,#outcome{overflow-wrap:anywhere}
