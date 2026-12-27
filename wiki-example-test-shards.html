@@ -56,7 +56,7 @@
 <p>The sample's total is 1100 ms. Worker 1 gets 600 ms and worker 2 gets 500 ms. Jobs are sorted longest first. Equal durations preserve input order. Each job goes to the worker with the least assigned time, breaking ties by worker number. Repeated rows represent separate jobs. An unused worker has a zero load.</p>
 <p>Use a recent successful run for timings. This is a heuristic for independent tests with comparable workers. Shared setup and contention can change actual times. It returns a plan and never executes test names. For large suites plan groups of tests together to keep inputs and runtime bounded.</p>
 <section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/test-shards">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/manifest.fres">Open test-shards/manifest.fres</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/test-shards">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/manifest.fres">Open test-shards/manifest.fres</a></p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Largest processing time first. Keep equal-duration jobs in input order.
 (plugin "test-shards"
   (version "0.1.0")
@@ -111,5 +111,5 @@
                     (loop (cdr rest) (place (car rest) bins (lightest bins))))))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-change-impact.html"><small>Previous</small>Change Impact</a><a href="wiki-example-patch-review.html"><small>Next</small>Patch Review</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>

@@ -63,7 +63,7 @@ fresco plugin run template-lab load welcome</code></pre></div>
 <p><code>render</code> refuses templates with missing variables or unclosed <code>{{</code> braces and otherwise substitutes values. <code>check</code> reports used, missing and unused variables and the exact status. Use <code>expected.txt</code> for the rendered sample and <code>expected_check.txt</code> for the incomplete check sample.</p>
 <p>Saved templates require <code>(capability state)</code>. <code>save</code> validates a 1-64 character name (<code>letters</code>, digits, <code>_</code>, <code>-</code>) and a template up to 16 KiB, stores it in this installation's private state and updates an index. <code>load</code> reads one by name; <code>list</code> prints saved names. State is plaintext runtime data shared by a Global installation, so do not save secrets. Rendering and checking need no model call and read no files. Directory project layout: <code>plugin.fres</code> imports <code>lib/templates.fres</code> (using embedded <code>std/template</code>) and <code>lib/report.fres</code>.</p>
 <section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/template-lab">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/template-lab/plugin.fres">Open template-lab/plugin.fres</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/template-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/template-lab/plugin.fres">Open template-lab/plugin.fres</a></p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Prompt and message template laboratory with optional saved templates.
 (import "lib/templates")
 (import "lib/report")
@@ -115,5 +115,5 @@ fresco plugin run template-lab load welcome</code></pre></div>
           (string-join (map (lambda (name) (string-append "- " name)) names) "\n")))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-number-lines.html"><small>Previous</small>number-lines</a><a href="wiki-example-desktop-demo.html"><small>Next</small>Desktop demo</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/template-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/template-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>

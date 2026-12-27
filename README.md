@@ -1,6 +1,6 @@
 # FMZBL Lab
 
-[FMZBL Lab](https://fmzbl.com/) is operated by BUSYCAPY SAS in Montevideo, Uruguay.
+[FMZBL Lab](https://fmzbl.com/) is operated by FMZBL Lab in Montevideo, Uruguay.
 
 ## Learning paths
 
@@ -45,15 +45,7 @@ see [Fresco Script for browsers](https://github.com/fmzbl-studio/fresco-script/t
 
 ## Licensing
 
-The original website source code (HTML markup, CSS, JavaScript and scripts)
-is available under [AGPL-3.0-only](LICENSE). Commercial use is permitted
-under the AGPL. Personal writing, artwork, photographs, logos and fonts are
-outside this grant. Third-party materials retain their own licenses.
-
-For this code, Fresco, Fresco Script or Fresco Plugins, you can
-[request a proprietary commercial license from BUSYCAPY SAS](mailto:hello@fmzbl.com).
-Only a separate written agreement grants proprietary rights, limited to
-material BUSYCAPY SAS owns or has authority to sublicense.
+See [LICENSE](LICENSE). For commercial licensing, contact hello@fmzbl.com.
 
 ## Browser checks
 

@@ -61,7 +61,7 @@ fresco plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code
 <p>Conventional prefixes (<code>feat</code>, <code>fix</code>, <code>docs</code>, <code>chore</code>, <code>security</code>, <code>perf</code>, <code>refactor</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>style</code>, <code>revert</code>) map to sections, optional <code>(scope)</code> is kept in parentheses and <code>!</code> adds a <code>**BREAKING**</code> marker. Plain bullets or text go to Other. Blank lines, comments beginning <code>#</code> and fence lines are skipped. <code>version</code> defaults to <code>Unreleased</code>; <code>date</code> is empty by default and both must be single-line settings.</p>
 <p>The plugin has no capabilities and does not inspect Git history, edit files or call a model. Supply output from <code>git log</code>, a file or a form. <code>input.txt</code> and <code>expected.txt</code> hold the sample draft. Directory project layout: <code>plugin.fres</code> imports <code>lib/parse.fres</code> and <code>lib/render.fres</code>.</p>
 <section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/changelog-draft">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/changelog-draft/plugin.fres">Open changelog-draft/plugin.fres</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/changelog-draft">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/changelog-draft/plugin.fres">Open changelog-draft/plugin.fres</a></p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Draft grouped release notes from conventional commit or bullet lines.
 (import "lib/parse")
 (import "lib/render")
@@ -87,5 +87,5 @@ fresco plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code
                 (render-changelog entries version date))))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-patch-review.html"><small>Previous</small>Patch Review</a><a href="wiki-example-release-desk.html"><small>Next</small>Release Desk</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/changelog-draft/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/changelog-draft/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>

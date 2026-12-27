@@ -113,7 +113,7 @@ for key,(group,title) in pages.items():
             folder=original[1].split('/')[0]
             manifest=next(folder+'/'+n for n in ('manifest.fres','plugin.fres') if folder+'/'+n in files)
             text=text.split('\n## License\n')[0]
-            text+='\n\n## Plugin source\n\n[All files and license]('+github(P,folder,'tree')+') · [Open '+manifest+']('+github(P,manifest)+')\n\n```fres\n'+read(P,manifest).rstrip()+'\n```\n'
+            text+='\n\n## Plugin source\n\n[All files]('+github(P,folder,'tree')+') · [Open '+manifest+']('+github(P,manifest)+')\n\n```fres\n'+read(P,manifest).rstrip()+'\n```\n'
     else:
         text=re.sub(r'(?m)^\{\{source:([\w.-]+)\}\}$',expand,(root/'wiki-src'/(key+'.md')).read_text())
     # Fresco Script is presented as its own complete programming language.
@@ -140,8 +140,29 @@ for key,(group,title) in pages.items():
     text=re.sub(r'(Fresco Script)(\s+\1)+', r'\1', text, flags=re.I)
     for i,t in enumerate(hidden): text=text.replace(f'\x00{i}\x00', t)
     text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'FMZBL Lab', text, flags=re.I)
+    text=re.sub(r'(?:is\s+)?operated by BUSYCAPY SAS', 'is based in Montevideo, Uruguay', text, flags=re.I)
+    text=text.replace('BUSYCAPY SAS','FMZBL Lab')
+    text=re.sub(r'FMZBL Lab(\s*·\s*FMZBL Lab)+', 'FMZBL Lab', text)
     rendered=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--no-highlight','--wrap=none'],input=text,text=True)
     doc=BeautifulSoup(rendered,'html.parser')
+    # Do not publish license details on site pages; point commercial questions to contact.
+    for h in list(doc.find_all('h2')):
+        if h.get('id') == 'license' or h.get_text(strip=True).lower() in ('license', 'licensing'):
+            node = h
+            while node is not None:
+                nxt = node.find_next_sibling()
+                if node is not h and node.name == 'h2':
+                    break
+                node.decompose()
+                node = nxt
+    for el in list(doc.find_all(['p', 'li', 'td'])):
+        txt = el.get_text(' ', strip=True)
+        if re.search(r'AGPL|commercial (dual )?license|commercial option|LICENSING|proprietary', txt, re.I):
+            if el.name == 'td':
+                s2 = re.sub(r',?\s*AGPL-3\.0-only', '', el.decode_contents())
+                el.clear(); el.append(BeautifulSoup(s2, 'html.parser'))
+            else:
+                el.clear(); el.append('Commercial licensing: contact hello@fmzbl.com.')
     if not doc.h1:
         h=doc.new_tag('h1'); h.string=title; doc.insert(0,h)
     if doc.h1.find_next_sibling() and doc.h1.find_next_sibling().name=='p':
@@ -238,7 +259,7 @@ for key,(doc,original) in docs.items():
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / {group}</div>
 <article>{doc}</article>
 <nav class="pager" aria-label="Continue reading">{pager}</nav>
-<footer>{origin}<a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
+<footer>{origin}<a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2>{''.join(toc) if toc else '<a href="#'+doc.h1.get('id','')+'">'+escape(title)+'</a>'}</aside></div></body></html>'''
     def external_link(match):
         tag=match.group(0)

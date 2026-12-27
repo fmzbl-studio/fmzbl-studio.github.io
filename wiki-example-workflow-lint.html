@@ -60,7 +60,7 @@ fresco plugin install workflow-lint</code></pre></div>
 <p><code>check</code> reports status, diagnostic, type and declared counts, the model-call cost floor (<code>fires</code> and <code>weight</code>), each diagnostic and each inferred or declared signature. It works on pasted text without executing the workflow. Malformed source returns a clear parse error.</p>
 <p><code>dry-run</code> requires <code>(capability ai)</code> and runs one fresh Fresco Script workflow with its inlet <code>(&amp;)</code> set to the supplied data. It allows no model calls, imports or external resources, with 64 KiB limits. It is intended for deterministic arithmetic, routing and transformation checks. The plugin does not edit files or call models. <code>input.txt</code> and <code>expected.txt</code> hold the sample check report. Directory project layout: <code>plugin.fres</code> imports <code>lib/report.fres</code>.</p>
 <section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/workflow-lint">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/workflow-lint/plugin.fres">Open workflow-lint/plugin.fres</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/workflow-lint">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/workflow-lint/plugin.fres">Open workflow-lint/plugin.fres</a></p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Type and cost check Fresco Script AI workflows, or dry-run deterministic ones.
 (import "lib/report")
 (plugin "workflow-lint"
@@ -76,5 +76,5 @@ fresco plugin install workflow-lint</code></pre></div>
     (render-dry-run source input)))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-case-reducer.html"><small>Previous</small>Case Reducer</a><a href="wiki-example-incident-desk.html"><small>Next</small>Incident Desk</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/workflow-lint/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/workflow-lint/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>

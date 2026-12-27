@@ -64,7 +64,7 @@ fresco plugin run case-reducer candidate</code></pre></div>
   sh -c 's=$(cat); case "$s" in *OPEN*CLOSE*) echo mismatch &gt;&amp;2; exit 7;; *) exit 0;; esac'</code></pre></div>
 <p>The output matches expected.txt. Use a separate output path to preserve the original. Fresco Script strings are UTF-8 text; the helper rejects NUL and inputs larger than 65,536 bytes. Unlike shell command substitution, the helper keeps trailing newlines. A very long fixture or slow command can exceed the process and invocation limits. Source: <code>reduce.fres</code>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/case-reducer">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/manifest.fres">Open case-reducer/manifest.fres</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/case-reducer">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/manifest.fres">Open case-reducer/manifest.fres</a></p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Minimize one known failing text fixture by deleting contiguous groups of lines.
 ; Fail means the SAME failure still occurs. A different failure counts as pass.
 (plugin "case-reducer"
@@ -135,5 +135,5 @@ fresco plugin run case-reducer candidate</code></pre></div>
         (else "Use pass or fail")))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-release-desk.html"><small>Previous</small>Release Desk</a><a href="wiki-example-workflow-lint.html"><small>Next</small>Workflow Lint</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#in-fresco">In Fresco</a><a href="#automatic-trials">Automatic trials</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>
