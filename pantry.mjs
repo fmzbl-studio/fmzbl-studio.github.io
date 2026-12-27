@@ -30,17 +30,7 @@ export function allocate({sites, days, size, boxes}, result) {
     return {...s,need,send:0,units:s.stock}
   })
   const required = rows.reduce((sum,s)=>sum+s.need,0)
-  // Compare coverage as fractions. At equal coverage maximize the next gain.
-  for (let i=0;i<Math.min(required,boxes);i++) {
-    let first
-    for (const s of rows) {
-      if (s.send === s.need) continue
-      const diff = first && s.units*first.daily-first.units*s.daily
-      if (!first || diff<0 || (diff===0 && s.daily<first.daily)) first=s
-    }
-    first.send++
-    first.units+=size
-  }
+  fillByCoverage(rows,Math.min(required,boxes),size,'need')
   return {rows,required}
 }
 
@@ -89,4 +79,18 @@ ${records.join('\n')}))
              (audit (cdr pending) (+ row 1) (+ required needed) (+ shipped sent))))))
 (audit deliveries 0 0 0)
 `
+}
+
+export function fillByCoverage(rows,count,size,limit){
+  // Compare coverage as fractions. At equal coverage maximize the next gain.
+  for (let i=0;i<count;i++) {
+    let first
+    for (const s of rows) {
+      if (s.send === s[limit]) continue
+      const diff = first && s.units*first.daily-first.units*s.daily
+      if (!first || diff<0 || (diff===0 && s.daily<first.daily)) first=s
+    }
+    first.send++
+    first.units+=size
+  }
 }

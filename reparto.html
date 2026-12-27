@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-UY"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reparto de donaciones · Pantry · FMZBL Lab</title>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="pantry.css">
+<script type="module" src="pantry-capacity-ui.mjs"></script>
+</head><body class="lab-home">
+<a class="skip" href="#main">Ir al cálculo</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a><a href="pantry.html" lang="en">Pantry</a></div></header>
+<main id="main"><div id="history">
+<h1>Reparto de donaciones</h1>
+<p class="lead">¿Cuántas cajas puede aprovechar cada centro?</p>
+<p>Probá con un lote de un solo producto y cajas del mismo tamaño. Calculá cuántas cajas enteras podría usar cada centro en el tiempo disponible y cuántas quedan sin destino.</p>
+<form id="delivery">
+<div class="settings">
+<label>Cajas disponibles<input id="boxes" type="number" value="18" min="1" max="100000" required></label>
+<label>Unidades por caja<input id="size" type="number" value="12" min="1" max="100000" required></label>
+</div>
+<p>Pegá hasta 50 filas de una planilla con estos encabezados. El ejemplo es ficticio. Usá códigos sin datos personales.</p>
+<ul>
+<li><b>centro</b> es un código único que empieza con una letra.</li>
+<li><b>consumo</b> es la cantidad estimada de unidades por día de actividad.</li>
+<li><b>dias</b> cuenta solo los días de actividad disponibles después de recibir el lote.</li>
+<li><b>stock</b> son las unidades que el centro ya tiene para ese período.</li>
+<li><b>tope</b> es el máximo de cajas que el centro confirmó que puede recibir. Si no lo confirmó, poné 0.</li>
+</ul>
+<label>Datos por centro<textarea id="sheet" rows="5" spellcheck="false" maxlength="32768" required>centro,consumo,dias,stock,tope
+A,40,3,24,8
+B,32,3,39,6
+C,36,2,12,4</textarea></label>
+<button type="submit" id="compare">Calcular reparto</button>
+</form>
+<section id="preview" aria-live="polite"></section>
+<div id="exports" hidden>
+<button id="csv">Guardar planilla</button>
+<button id="proof">Descargar cálculo de Cedron</button>
+<details><summary>Cómo comprobar el resultado</summary>
+<p>Orbit calcula cuántas cajas completarían el consumo previsto después de descontar el stock. Si falta lugar para parte de una caja, se redondea hacia abajo. También se respeta el tope de cada centro.</p>
+<p>Si faltan cajas, se asigna la siguiente al centro con menos días de stock entre los que aún tienen capacidad. En caso de empate se prioriza el que gana más días con una caja y luego el orden de la planilla.</p>
+<p>Para revisar tu descarga en Cedron Lab, ejecutá <code>cedr --safe reparto.cedr</code>. El resultado <code>#t</code> confirma los límites por centro y la cantidad mínima de cajas sin destino. La prueba no verifica el orden de prioridad ni los datos ingresados.</p>
+<pre id="source"></pre></details>
+</div>
+<p>Antes de coordinar la entrega, confirmá las cantidades, las fechas y las condiciones de recepción con cada centro. La herramienta no evalúa la inocuidad del producto ni coordina traslados.</p>
+<p>Los datos se procesan en este dispositivo. Guardá la planilla antes de cerrar la pestaña.</p>
+</div></main></body></html>
