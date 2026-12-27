@@ -156,7 +156,7 @@ function panelMarkup(mode) {
         <div class="fb-code-head"><label class="fb-label" for="fb-${mode}-source">${codeLabel} <span>${codeHint}</span></label><span class="fb-code-kind">.FRES</span></div>
         <textarea class="fb-source" id="fb-${mode}-source" data-source="${mode}" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${isWorkflow ? 'Fresco Script workflow' : 'Fresco Script program'}"></textarea>
         <div class="fb-runbar">
-          <button type="button" class="fb-run" data-primary="${mode}"><span class="fb-run-glyph">▶</span> ${MODE_INFO[mode].label} <kbd>Ctrl / ⌘ ↵</kbd></button>
+          <button type="button" class="fb-run" data-primary="${mode}"><span class="fb-run-glyph">▶︎</span> ${MODE_INFO[mode].label} <kbd>Ctrl / ⌘ ↵</kbd></button>
           ${isWorkflow ? '<button type="button" class="fb-quiet fb-inspect" data-inspect="workflow">Inspect workflow tree</button>' : ''}
           <div class="fb-runtime"><i></i><span>WebAssembly · local</span></div>
         </div>
@@ -185,7 +185,7 @@ const VISUAL_PANEL = `<div class="fb-panel" data-panel="visual" role="tabpanel" 
           <div class="fb-code-head"><label class="fb-label" for="fb-visual-source">APP PROGRAM <span>returns UI JSON</span></label><span class="fb-code-kind">.FRES</span></div>
           <textarea class="fb-source" id="fb-visual-source" data-source="visual" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Fresco Script visual app program"></textarea>
           <div class="fb-runbar">
-            <button type="button" class="fb-run" data-primary="visual"><span class="fb-run-glyph">▶</span> Run app <kbd>Ctrl / ⌘ ↵</kbd></button>
+            <button type="button" class="fb-run" data-primary="visual"><span class="fb-run-glyph">▶︎</span> Run app <kbd>Ctrl / ⌘ ↵</kbd></button>
             <div class="fb-runtime"><i></i><span>Live preview</span></div>
           </div>
           <p class="fb-status-line"><span data-status="visual">Ready</span></p>
@@ -299,7 +299,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
     if (!button) return
     button.innerHTML = running
       ? '<span class="fb-run-glyph">■</span> Stop <kbd>Esc</kbd>'
-      : `<span class="fb-run-glyph">▶</span> ${label} <kbd>Ctrl / ⌘ ↵</kbd>`
+      : `<span class="fb-run-glyph">▶︎</span> ${label} <kbd>Ctrl / ⌘ ↵</kbd>`
   }
 
   function setBusy(modeName, running, label = MODE_INFO[modeName]?.label || 'Run app') {
@@ -381,7 +381,8 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
       tag.textContent = item.tag || 'TEMPLATE'
       const arrow = document.createElement('span')
       arrow.className = 'fb-arrow'
-      arrow.textContent = '↗'
+      arrow.classList.add('lab-diagonal')
+      arrow.setAttribute('aria-hidden', 'true')
       top.append(tag, arrow)
       const strong = document.createElement('strong')
       strong.textContent = item.name

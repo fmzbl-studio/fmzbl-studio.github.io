@@ -319,7 +319,7 @@ def main():
             assert link.count() == 1
             assert link.get_attribute('href') == 'multiverse.html', link.get_attribute('href')
             assert link.get_attribute('target') is None
-            assert link.inner_text().strip() == 'Open full page ↗'
+            assert link.inner_text().strip() == 'Open full page'
             assert page.locator('#host .lc-consent a[target="_blank"]').count() == 2  # external references only
             print('full page link ok:', link.get_attribute('href'), '| same tab')
 
@@ -584,7 +584,7 @@ def main():
             link2 = page.locator('#host .lc-full-link')
             assert link2.get_attribute('href') == 'multiverse.html#how', link2.get_attribute('href')
             assert link2.get_attribute('target') is None
-            assert link2.inner_text().strip() == 'Open full page ↗'
+            assert link2.inner_text().strip() == 'Open full page'
             assert len(external_requests(requests)) == before, 'remount must not make external requests'
             assert_no_overflow(page, 700, 'remounted consent @ 700')
             page.evaluate("() => window.__lc.destroy()")

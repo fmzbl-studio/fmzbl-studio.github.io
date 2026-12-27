@@ -69,7 +69,7 @@
       event.stopPropagation()
       paused = !paused
       figure.classList.toggle('paused', paused)
-      control.textContent = paused ? '▶' : 'Ⅱ'
+      control.textContent = paused ? '▶︎' : 'Ⅱ'
       control.setAttribute('aria-pressed', String(paused))
       control.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation')
       sync()

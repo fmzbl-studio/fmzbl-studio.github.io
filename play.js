@@ -107,7 +107,7 @@
     clearTimeout(timer)
     worker?.terminate()
     worker = null
-    run.textContent = '▶ Run'
+    run.textContent = '▶︎ Run'
     status.textContent = label
     result.textContent = text
   }

@@ -147,13 +147,13 @@ export function mountLocalChat(host, options = {}) {
         h('a', {
           href: 'https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF',
           target: '_blank', rel: 'noopener',
-          text: 'LiquidAI/LFM2.5-350M-GGUF ↗'
+          class: 'lc-external', text: 'LiquidAI/LFM2.5-350M-GGUF'
         }),
         ' · ',
         h('a', {
           href: 'https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/blob/main/LICENSE',
           target: '_blank', rel: 'noopener',
-          text: 'LFM Open License 1.0 ↗'
+          class: 'lc-external', text: 'LFM Open License 1.0'
         })
       )
     ),
@@ -183,7 +183,7 @@ export function mountLocalChat(host, options = {}) {
     ' LFM2.5-350M is a small model: useful for short plans, risks and checks, and fallible. It has no file, tool or network access. Expect roughly 10–30 seconds per role on CPU-only devices.'
   );
 
-  const fullPageLink = h('a', { class: 'lc-full-link', href: fullPageHref, text: 'Open full page ↗' });
+  const fullPageLink = h('a', { class: 'lc-full-link lc-external', href: fullPageHref, text: 'Open full page' });
 
   const consent = h('section', { class: 'lc-consent', 'aria-labelledby': consentTitle.id },
     h('div', { class: 'lc-consent-head' },

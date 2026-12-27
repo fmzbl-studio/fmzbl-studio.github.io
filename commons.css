@@ -117,3 +117,11 @@ html{scroll-padding-top:88px}
 .wiki .bar .edit-live,.wiki .repl .run{background:#ff765f;color:#191918}
 .wiki .repl output{display:block;border-top:1px solid #ffffff40;padding-top:12px}
 .wiki .sample .repl textarea{height:auto;min-height:9em;max-height:48vh}
+
+/* Draw the arrow in the link color, independent of the device emoji font. */
+.lab-diagonal,.lab-external::after,.lc-external::after{
+  content:"";display:inline-block;width:.8em;height:.8em;vertical-align:-.015em;
+  flex:none;background:currentColor;
+  clip-path:polygon(20% 5%,95% 5%,95% 80%,84% 80%,84% 24%,10% 98%,2% 90%,76% 16%,20% 16%);
+}
+.lc-external::after{margin-left:.3em}

@@ -250,8 +250,8 @@ function renderModelOptions() {
     const meta = document.createElement('small'); meta.textContent = `${item.sizeMB} MB · ${item.license} · ${item.contextSize} ctx`
     const note = document.createElement('em'); note.textContent = item.note
     const links = document.createElement('small')
-    const a1 = document.createElement('a'); a1.href = item.modelUrl; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = 'Model ↗'
-    const a2 = document.createElement('a'); a2.href = item.licenseUrl; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = 'License ↗'
+    const a1 = document.createElement('a'); a1.href = item.modelUrl; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = 'Model '; a1.classList.add('lab-external')
+    const a2 = document.createElement('a'); a2.href = item.licenseUrl; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = 'License '; a2.classList.add('lab-external')
     links.append(a1, ' · ', a2)
     body.append(title, meta, note, links)
     label.append(input, body)
