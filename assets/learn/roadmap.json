@@ -411,6 +411,36 @@
           "expected": "Assign a reviewer and identify a test"
         }
       ]
+    },
+    {
+      "id": 9,
+      "title": "AI workflow gate",
+      "act": "Act III · AI workflows",
+      "concepts": [
+        "std/ai",
+        "ai-typecheck-ok?",
+        "ai-run",
+        "typed workflow"
+      ],
+      "story": "Validate a two-branch review workflow before a model is attached, then run a deterministic local workflow through ai-run.",
+      "goal": "Return workflow=valid total=<result> when the review workflow typechecks and ai-run adds two to the first argument.",
+      "starter": "(import (std ai))\n\n(define review '([p\"Compare the two reviews and list unresolved risks.\"]\n  (-> p\"Inspect the change for missing tests.\"\n      p\"Propose the smallest regression test.\")))\n(define adjustment \"(= x (&) |(+ x 1)|)\")\n(if (ai-typecheck-ok? review)\n    (string-append \"workflow=valid total=\" (ai-run adjustment (car args)))\n    \"workflow=invalid\")",
+      "solution": "; Validate a two-branch AI review workflow offline, then run a deterministic\n; local workflow. No model is called; ai-run evaluates only its local body.\n(import (std ai))\n\n(define review\n  '([p\"Compare the two reviews and list unresolved risks.\"]\n    (-> p\"Inspect the change for missing tests.\"\n        p\"Propose the smallest regression test.\")\n    (-> p\"Inspect the change for compatibility risks.\"\n        p\"Identify which callers could break.\")))\n\n(define adjustment \"(= x (&) |(+ x 2)|)\")\n\n(if (ai-typecheck-ok? review)\n    (string-append \"workflow=valid total=\" (ai-run adjustment (car args)))\n    \"workflow=invalid\")",
+      "hint": "Add the second branch for compatibility risks and change + 1 to + 2 in the deterministic adjustment.",
+      "cases": [
+        {
+          "args": [
+            "40"
+          ],
+          "expected": "workflow=valid total=42"
+        },
+        {
+          "args": [
+            "8"
+          ],
+          "expected": "workflow=valid total=10"
+        }
+      ]
     }
   ]
 }

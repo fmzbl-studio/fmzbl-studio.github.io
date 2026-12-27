@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build a Fresco plugin · FMZBL Lab</title>
-<meta name="description" content="Turn meeting notes into a Markdown checklist. Write a Fresco Script hook, try it locally, filter a stream of notes and update your Fresco plugin.">
+<title>Build a commit title guard plugin · FMZBL Lab</title>
+<meta name="description" content="Build a reusable commit title guard as a Fresco plugin. Write the hook, test it, install it, pipe Git history and tune settings for a project.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="lab.css">
 <script defer src="guide.js"></script>
@@ -18,104 +18,122 @@
 <main>
 <div class="hero">
 <div><p class="eyebrow">Workshop / Fresco + Fresco Script</p>
-<h1>Build a Fresco plugin</h1>
-<p>Give Fresco a page of messy meeting notes. Get back a Markdown checklist you can paste into a pull request.</p></div>
+<h1>Build a commit title guard</h1>
+<p>Turn a team convention into a reusable Fresco plugin: enforce a commit title prefix and length limit in Fresco, from the terminal and across Git history.</p></div>
 <img src="assets/fresco.svg" alt="">
 </div>
 <div class="layout">
 <aside><p>In this workshop</p>
 <nav aria-label="Chapters">
-<a href="#design"><span>01</span>Pick a rule</a>
-<a href="#hook"><span>02</span>Write the hook</a>
-<a href="#test"><span>03</span>Test one line</a>
-<a href="#pipe"><span>04</span>Filter a meeting</a>
-<a href="#update"><span>05</span>Change the rule</a>
+<a href="#design"><span>01</span>Define the rule</a>
+<a href="#hook"><span>02</span>Write the plugin</a>
+<a href="#test"><span>03</span>Test locally</a>
+<a href="#pipe"><span>04</span>Install and run</a>
+<a href="#update"><span>05</span>Tune the rule</a>
 <a href="#cleanup"><span>06</span>Keep or remove</a>
 </nav></aside>
 <article>
 <section id="design">
 <p class="eyebrow">01 / Input and output</p>
-<h2>Pick a rule</h2>
-<p>The team puts <code>TODO</code> at the start of each action item. That leaves you with a small, precise job. Keep any line beginning with uppercase <code>TODO</code> followed by a space and at least one more character. Replace that prefix with a Markdown checkbox.</p>
-<table><thead><tr><th>Meeting note</th><th>Checklist</th></tr></thead>
-<tbody><tr><td><code>TODO Test login</code></td><td><code>- [ ] Test login</code></td></tr>
-<tr><td><code>OK</code></td><td>Skip</td></tr>
-<tr><td><code>TODO</code></td><td>Skip</td></tr>
-<tr><td><code>TODO Review copy</code></td><td><code>- [ ] Review copy</code></td></tr></tbody></table>
-<p>You'll need the <a href="fresco-start.html#install">Fresco command line</a> and a plain text editor. Fresco includes the plugin runtime. This project works offline without a model or account.</p>
+<h2>Define the rule</h2>
+<p>Our team requires commit titles to start with <code>APP-</code> and fit within 20 characters. The plugin receives one title and returns <code>OK</code> or a concrete correction. These are the exact results to build.</p>
+<table>
+<thead><tr><th>Title</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>APP-42 Fix login</code></td><td><code>OK</code></td></tr>
+<tr><td><code>Fix login</code></td><td><code>Start with APP-</code></td></tr>
+<tr><td><code>APP-42 Round seats up</code></td><td><code>Over limit by 1</code></td></tr>
+</tbody>
+</table>
+<p>The result is text, so the same hook works in a form, a CLI command, a Scheduler tool and a Git hook. No model or network access is needed.</p>
 </section>
 <section id="hook">
 <p class="eyebrow">02 / Workshop files</p>
-<h2>Write the hook</h2>
-<p>Open a terminal in an empty folder. Create a plugin called <code>handoff</code>.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin new handoff</code></pre></div>
-<p>Open the new file, replace its contents with the code below and save it. A hook is a function that Fresco can call by name. This hook is called <code>run</code> and receives one line of text.</p>
-<div class="sample"><div class="bar">handoff.fres</div><pre><code>(plugin "handoff"
-  (version "0.1.0")
-  (hook run (line)
-    (let ((n (string-length line)))
-      (if (and (&gt; n 5)
-               (string=? (substring line 0 5) "TODO "))
-          (string-append "- [ ] " (substring line 5 n))
-          #f))))</code></pre></div>
-<h3>Why count first?</h3>
-<p>The prefix takes up five characters, including the space. A short note like <code>OK</code> only has two. The first test in <code>and</code> stops there, so the next test can safely read five characters. It also skips a bare prefix with no task after it.</p>
-<p>For a match, <code>substring</code> takes everything from position five to the end. Positions start at zero. For any other line the hook returns <code>#f</code>, the Fresco Script value for false.</p>
+<h2>Write the plugin</h2>
+<p>Open a terminal in an empty folder and create a plugin named <code>title-guard</code>. Then replace the starter file with the source below.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin new title-guard</code></pre></div>
+<p>The manifest declares two settings, a page, a tool and one <code>check</code> hook. Settings are read at call time, so users can tune the rule without editing code.</p>
+<div class="sample"><div class="bar">title-guard.fres</div><pre><code>(plugin &quot;title-guard&quot;
+  (version &quot;0.1.0&quot;)
+  (setting prefix &quot;APP-&quot;)
+  (setting limit &quot;20&quot;)
+  (page &quot;Check a commit title&quot; check)
+  (tool check &quot;Check one Git title against the project rules. Returns OK or a reason.&quot;)
+  (hook check (title)
+    (define (contains? ch i)
+      (and (&lt; i (string-length title))
+           (or (string=? (substring title i (+ i 1)) ch)
+               (contains? ch (+ i 1)))))
+    (let ((prefix (fresco/setting &quot;prefix&quot;))
+          (limit (string-&gt;number (fresco/setting &quot;limit&quot;)))
+          (size (string-length title)))
+      (cond
+        ((not (and (integer? limit) (&gt; limit 0))) &quot;Set a positive integer limit&quot;)
+        ((&gt;= (string-length prefix) limit) &quot;Shorten the prefix or raise the limit&quot;)
+        ((= size 0) &quot;Write a title&quot;)
+        ((or (contains? &quot;\n&quot; 0) (contains? &quot;\r&quot; 0) (contains? &quot;\t&quot; 0))
+         &quot;Use one line without tabs&quot;)
+        ((or (string=? (substring title 0 1) &quot; &quot;)
+             (string=? (substring title (- size 1) size) &quot; &quot;))
+         &quot;Remove spaces at the edges&quot;)
+        ((&gt; size limit)
+         (string-append &quot;Over limit by &quot; (number-&gt;string (- size limit))))
+        ((or (&lt; size (string-length prefix))
+             (not (string=? (substring title 0 (string-length prefix)) prefix)))
+         (string-append &quot;Start with &quot; prefix))
+        ((string=? title prefix) &quot;Add a summary after the prefix&quot;)
+        (else &quot;OK&quot;)))))</code></pre></div>
+<p>The hook checks the limit before the prefix, then returns one message. Every rejection names the exact problem so a developer can fix it without guessing.</p>
 </section>
 <section id="test">
 <p class="eyebrow">03 / Local preview</p>
-<h2>Test one line</h2>
-<p>Check the file, then try the hook twice. Quotes keep a multiword note together as one argument. These commands leave your plugin registry untouched.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check handoff.fres
-fresco plugin try handoff.fres run "TODO Test login"
-fresco plugin try handoff.fres run OK</code></pre></div>
-<p>Look for three lines in order.</p>
-<pre><code>handoff ok
-- [ ] Test login
-#f</code></pre>
-<details><summary>What if the output looks wrong?</summary>
-<p>If the command prints the original line unchanged, check that you saved over the starter template. If you see <code>#f</code> for a task, look for leading spaces and check capitalization. Keep the space inside the quotes in <code>"TODO "</code>.</p></details>
+<h2>Test locally</h2>
+<p>Check the manifest, then run the hook on valid and invalid titles. These commands leave the project registry unchanged.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check title-guard.fres
+fresco plugin try title-guard.fres check "APP-42 Fix login"
+fresco plugin try title-guard.fres check "Fix login"
+fresco plugin try title-guard.fres check "APP-42 Round seats up"</code></pre></div>
+<p>Expect <code>title-guard ok</code> followed by <code>OK</code>, <code>Start with APP-</code> and <code>Over limit by 1</code>. If you see the original text unchanged, confirm you saved over the starter file.</p>
+<details><summary>Check the boundary</summary>
+<p>Try a title of exactly 20 characters and one of 21. The exact limit passes; the longer title reports <code>Over limit by 1</code>. Change the limit setting to <code>72</code> to see the same hook accept longer titles.</p></details>
 </section>
 <section id="pipe">
 <p class="eyebrow">04 / Project installation</p>
-<h2>Filter a meeting</h2>
-<p>Install the file in the current Fresco project. If a plugin named <code>handoff</code> already exists, stop here and choose another project so you won't change an existing installation. A successful install can be quiet. Confirm it by calling the installed name.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin install handoff.fres
-fresco plugin run handoff run "TODO Review copy"</code></pre></div>
-<p>Expect <code>- [ ] Review copy</code>. The first <code>run</code> tells Fresco to call an installed plugin. The second selects its hook.</p>
-<h3>Send several notes at once</h3>
-<p>The vertical bar feeds the lines on the left into Fresco. Choose the command for your shell.</p>
-<div class="sample"><div class="bar">Bash or Zsh</div><pre><code>printf '%s\n' 'TODO Test login' 'OK' 'TODO ' 'TODO Review copy' | fresco plugin pipe handoff run</code></pre></div>
-<div class="sample"><div class="bar">PowerShell</div><pre><code>'TODO Test login', 'OK', 'TODO ', 'TODO Review copy' | fresco plugin pipe handoff run</code></pre></div>
-<p>The <code>pipe</code> command calls the hook once per line. It drops each <code>#f</code> result. Two tasks survive.</p>
-<pre><code>- [ ] Test login
-- [ ] Review copy</code></pre>
-<p>To process your own notes, save them as <code>meeting.txt</code> in the same folder.</p>
-<div class="sample"><div class="bar">Bash or Zsh</div><pre><code>fresco plugin pipe handoff run &lt; meeting.txt</code></pre></div>
-<div class="sample"><div class="bar">PowerShell</div><pre><code>Get-Content meeting.txt | fresco plugin pipe handoff run</code></pre></div>
+<h2>Install and run</h2>
+<p>Install the plugin in the current project. If <code>title-guard</code> already exists there, use a new practice project so you do not overwrite it. Then call the installed plugin by name.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin install title-guard.fres
+fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
+<p>Expect <code>OK</code>. The hook is now available in the project UI and as a Scheduler tool.</p>
+<h3>Run against Git history</h3>
+<p>The <code>pipe</code> command calls the hook once per input line. Feed it recent commit subjects to audit a branch before opening a pull request.</p>
+<div class="sample"><div class="bar">Bash or Zsh</div><pre><code>git log --format=%s -5 | fresco plugin pipe title-guard check</code></pre></div>
+<div class="sample"><div class="bar">PowerShell</div><pre><code>git log --format=%s -5 | fresco plugin pipe title-guard check</code></pre></div>
+<p>Review every non-<code>OK</code> result and rewrite invalid subjects before merge. This command checks the output; it does not block Git commits unless you install a Git hook adapter. The catalog plugin <a href="wiki-example-commit-check.html">Commit Check</a> includes that optional adapter.</p>
 </section>
 <section id="update">
-<p class="eyebrow">05 / Second version</p>
-<h2>Change the rule</h2>
-<p>Your next team uses <code>NEXT</code>. In <code>handoff.fres</code>, replace <code>"TODO "</code> with <code>"NEXT "</code> and change the version to <code>"0.2.0"</code>. Both prefixes are five characters long. Save the file and compare the two calls.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin try handoff.fres run "NEXT Fix tabs"
-fresco plugin run handoff run "NEXT Fix tabs"</code></pre></div>
-<p>The file returns <code>- [ ] Fix tabs</code>. The installed copy still returns <code>#f</code>. This gives you room to test an edit before updating the project.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin update handoff.fres
-fresco plugin run handoff run "NEXT Fix tabs"</code></pre></div>
-<p>Look for version <code>0.2.0</code> in the update message and <code>- [ ] Fix tabs</code> on the next line.</p>
-<details><summary>Challenge · Accept a shorter prefix</summary>
-<p>Try <code>"DO "</code>. Change all three occurrences of <code>5</code> in the hook to <code>3</code>. Test <code>"DO Fix tabs"</code> and <code>"DO "</code> with <code>try</code>. Only the first should produce a checkbox.</p></details>
+<p class="eyebrow">05 / Configuration</p>
+<h2>Tune the rule per project</h2>
+<p>Project settings override the manifest defaults. Change the prefix and limit for a different repository, then rerun the same hook.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin set title-guard prefix REL-
+fresco plugin set title-guard limit 30
+fresco plugin run title-guard check "REL-7 Prepare release"
+fresco plugin reset title-guard</code></pre></div>
+<p>The first run returns <code>OK</code>; <code>reset</code> restores the manifest defaults.</p>
+<h3>Update the source</h3>
+<p>When the team rule changes, edit <code>title-guard.fres</code>, bump <code>(version "0.1.0")</code> to <code>"0.2.0"</code>, check the file and update the installed copy. The installed version keeps running until you update it, so you can test changes safely.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check title-guard.fres
+fresco plugin update title-guard.fres
+fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
 </section>
 <section id="cleanup">
 <p class="eyebrow">06 / Project maintenance</p>
 <h2>Keep or remove</h2>
-<p>Keep the plugin installed for your next meeting, or pause it with the first command below. The second brings it back.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin disable handoff
-fresco plugin enable handoff</code></pre></div>
-<p>To finish with a clean project, remove only the installation you created for this workshop. Your original <code>handoff.fres</code> remains in your working folder.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin remove handoff</code></pre></div>
-<p>Next, <a href="signal.html">classify a lunar signal</a> with both tools, browse the <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">plugin library</a> or keep the <a href="handbook.html">command handbook</a> nearby.</p>
+<p>Disable the plugin temporarily or bring it back without reinstalling.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin disable title-guard
+fresco plugin enable title-guard</code></pre></div>
+<p>To remove only the installation created for this workshop, uninstall it from the project. The source file stays in your working folder.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin remove title-guard</code></pre></div>
+<p>Next: read the <a href="wiki-plugin-api.html">plugin API</a>, browse <a href="wiki-catalog.html">30 working plugins</a>, use <a href="recipes.html">production recipes</a>, or keep the <a href="handbook.html">command handbook</a> nearby.</p>
 </section>
 </article></div>
 </main>

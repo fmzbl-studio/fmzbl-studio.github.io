@@ -48,14 +48,14 @@
   <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
   <p class="kicker">Recipes &amp; plugins</p>
   <h1>Worked examples and plugins.</h1>
-  <p class="lede">Two Fresco Script programs and two plugins. Copy the source, run the commands, change the rules. Each links to the full page.</p>
+  <p class="lede">Three Fresco Script programs, an AI workflow gate and two plugins. Copy the source, run the commands, change the rules. Each links to the full page.</p>
   <div class="hero-actions"><a class="action" href="#kit">Open the field kit ↓</a><a class="action action-quiet" href="plugins.html">Plugin workshop →</a></div>
 </section>
 <section id="kit" class="section section-wash">
   <div class="section-head">
     <p class="kicker">Worked examples</p>
-    <h2>Four usable examples.</h2>
-    <p class="lede">Two scripts and two plugins. Copy the source, run the commands, change the rules, then open the reference for the details.</p>
+    <h2>Five usable examples.</h2>
+    <p class="lede">Three scripts, two plugins and an AI workflow gate. Copy the source, run the commands, change the rules, then open the reference for the details.</p>
   </div>
   <div class="kit-grid">
     <details class="recipe" open>
@@ -174,6 +174,32 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
         <div class="recipe-links"><a href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html">Read the full rule →</a></div>
       </div>
     </details>
+    <details class="recipe">
+      <summary><span><small>AI workflow · offline gate</small><strong>Validate an AI review workflow before a model call</strong></span><em>+</em></summary>
+      <div class="recipe-body">
+        <p>Typecheck a two-branch review workflow without calling a model, then run a deterministic local workflow through <code>ai-run</code>. Use the result as a release gate before attaching a model host.</p>
+        <div class="mini-code">fres --safe --typecheck release-ai-gate.fres
+fres --safe release-ai-gate.fres 40</div>
+        <pre><code>; Validate a two-branch AI review workflow offline, then run a deterministic
+; local workflow. No model is called; ai-run evaluates only its local body.
+(import (std ai))
+
+(define review
+  &#x27;([p&quot;Compare the two reviews and list unresolved risks.&quot;]
+    (-&gt; p&quot;Inspect the change for missing tests.&quot;
+        p&quot;Propose the smallest regression test.&quot;)
+    (-&gt; p&quot;Inspect the change for compatibility risks.&quot;
+        p&quot;Identify which callers could break.&quot;)))
+
+(define adjustment &quot;(= x (&amp;) |(+ x 2)|)&quot;)
+
+(if (ai-typecheck-ok? review)
+    (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
+    &quot;workflow=invalid&quot;)</code></pre>
+        <div class="recipe-links"><a href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres ↓</a><a href="wiki-workflows.html">Typed workflows reference →</a><a href="fresco-script.html#workflow">Workflow lesson →</a></div>
+      </div>
+    </details>
+    
   </div>
 </section>
 <section id="try" class="section">

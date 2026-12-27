@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco workshop · The missing seat · FMZBL Lab</title>
-<meta name="description" content="Reproduce a seating bug, check the fix in Fresco, give Scheduler a review task and hand off your work. Start with a browser exercise or download the practice files.">
+<title>Fresco workshop · Release readiness · FMZBL Lab</title>
+<meta name="description" content="Prepare a release in Fresco: enforce commit title rules, generate release notes, review the change with Scheduler, track tasks, log time and hand off evidence.">
 <link rel="canonical" href="https://fmzbl.com/fresco-start.html">
 <link rel="icon" href="assets/fresco.svg">
 <link rel="stylesheet" href="lab.css">
@@ -20,114 +20,111 @@
 <div class="hero">
 <div>
 <p class="eyebrow">Fresco / Desktop workshop</p>
-<h1>The missing seat</h1>
-<p>A booking tool puts 25 people at four tables of six. Find out who gets left standing, fix the calculation and give a teammate enough evidence to check your work.</p>
+<h1>Release readiness in Fresco</h1>
+<p>Take a release from a commit-title convention to verified release notes and a handoff record. Configure reusable plugins, review changes with Scheduler and keep the release evidence in one project.</p>
 </div>
 <img src="assets/fresco.svg" width="128" height="128" alt="">
 </div>
 <div class="layout">
 <aside aria-label="Workshop chapters">
-<a href="#no-code">01 · Name the change</a>
+<a href="#no-code">01 · Define the rule</a>
 <a href="#install">02 · Install Fresco</a>
-<a href="#workspace">03 · Open a project</a>
-<a href="#plugins">04 · Save the rule</a>
-<a href="#first-script">05 · Fix the count</a>
-<a href="#first-task">06 · Ask Scheduler</a>
-<a href="#scheduler">07 · Review the fix</a>
+<a href="#workspace">03 · Create a project</a>
+<a href="#plugins">04 · Install the rule</a>
+<a href="#first-script">05 · Generate release notes</a>
+<a href="#first-task">06 · Configure a model</a>
+<a href="#scheduler">07 · Review the change</a>
 <a href="#orchestrator">08 · Delegate an edit</a>
 <a href="#inbox">09 · Resolve a decision</a>
-<a href="#first-panel">10 · Build a panel</a>
-<a href="#tasks">11 · Track the work</a>
+<a href="#first-panel">10 · Keep the decision visible</a>
+<a href="#tasks">11 · Track release tasks</a>
 <a href="#ledger">12 · Log time</a>
-<a href="#handoff">13 · Hand off</a>
+<a href="#handoff">13 · Hand off evidence</a>
 <a href="#help">Troubleshooting</a>
 </aside>
 <article>
 <section id="no-code">
 <p class="eyebrow">01 / Browser</p>
-<h2>Give the fix a title</h2>
-<p>Our team calls this bug <strong>APP-42</strong>. Every change title starts with <code>APP-</code> and fits in 20 characters. Try the rule here. This preview runs in the page and leaves your files alone.</p>
+<h2>Enforce a commit title rule</h2>
+<p>Our team names work items <code>APP-42</code>. Every commit title starts with <code>APP-</code> and fits within 20 characters. Try the rule here; the preview runs in the page and leaves your files alone.</p>
 <div id="trial" hidden>
-<label for="title-input">Change title</label>
-<input id="title-input" type="text" value="Fix seating" autocomplete="off" spellcheck="false">
+<label for="title-input">Commit title</label>
+<input id="title-input" type="text" value="APP-42 Fix login" autocomplete="off" spellcheck="false">
 <output for="title-input" aria-live="polite"></output>
 <button type="button">Reset example</button>
 </div>
 <ol>
-<li>Enter <code>APP-42 Round seats up</code>. The last letter takes the title one character over the limit.</li>
-<li>Shorten it to <code>APP-42 Round up</code>. The result is <strong>OK</strong>.</li>
-<li>Try <code>APP-99 Round up</code>. It also passes. The rule checks the prefix and length. A reviewer still has to check the ticket.</li>
+<li>Enter <code>APP-42 Fix login flow</code>. At 21 characters the title is one character over the limit.</li>
+<li>Shorten it to <code>APP-42 Fix login</code>. The result is <strong>OK</strong>.</li>
+<li>Enter <code>Fix login</code>. The rule rejects it with <strong>Start with APP-</strong>.</li>
 </ol>
-<p><strong>Choose your route.</strong> The <a href="#plugins">plugin</a> and <a href="#first-script">debugging exercise</a> work offline after setup. The <a href="#first-task">review chapters</a> use a model. The <a href="#first-panel">desktop applications</a> at the end work independently. Staying in your browser? <a href="fresco-script.html#play">Open the script playground</a> and paste the example from chapter 05.</p>
+<p>The same rule becomes a reusable <a href="plugins.html">Fresco plugin</a> in chapter 04 and runs across the project from the terminal, UI and Scheduler tools.</p>
 </section>
 
 <section id="install">
 <p class="eyebrow">02 / Setup</p>
-<h2>Get the desktop build</h2>
-<p>Fresco brings scripts, plugins and coding agents into one workspace. The installer builds that workspace and a second command, <code>fres</code>, for running programs on their own. The terminal release of Fresco 0.1.0 lacks the desktop interface used here.</p>
+<h2>Install Fresco and fres</h2>
+<p>Fresco is the desktop workspace that hosts scripts, plugins and agents. The installer also adds <code>fres</code>, the standalone runner for Fresco Script programs.</p>
 <h3>Prepare your system</h3>
 <details><summary>Linux</summary>
-<p>On Debian or Ubuntu, open Terminal and install the build tools and graphics libraries. Other distributions use different package names.</p>
+<p>On Debian or Ubuntu, install the build tools and graphics libraries. Other distributions use different package names.</p>
 <div class="sample"><div class="bar">Terminal</div><pre><code>sudo apt update
 sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libgl1-mesa-dri</code></pre></div>
 </details>
 <details><summary>macOS</summary>
-<p>Open Terminal and run <code>xcode-select --install</code>. Finish the Command Line Tools installation if prompted.</p>
+<p>Install the Xcode Command Line Tools and confirm the installation when prompted.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>xcode-select --install</code></pre></div>
 </details>
 <details><summary>Windows x64</summary>
-<p>Install <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> and the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener">C++ Build Tools</a>. Include the Desktop development with C++ workload and a Windows SDK. Open a fresh PowerShell window.</p>
+<p>Install <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> and the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener">C++ Build Tools</a> with Desktop development with C++ and a Windows SDK. Open a fresh PowerShell window.</p>
 </details>
 <h3>Download, inspect and run</h3>
-<p>Choose one installer. It downloads Rust if needed, compiles current source from GitHub, replaces previous Cargo installations of both commands and adds a desktop launcher. Keep the internet connection open through the build.</p>
+<p>The installer builds current source, installs both commands and adds a desktop launcher. Review the script before running it.</p>
 <div class="sample"><div class="bar">Linux or macOS</div><pre><code>curl -fsSLo install-fresco.sh https://fmzbl.com/install/fresco.sh
-cat install-fresco.sh</code></pre></div>
-<p>Review the <a href="install/fresco.sh">shell script</a>. When ready, run <code>sh install-fresco.sh</code>.</p>
+cat install-fresco.sh
+sh install-fresco.sh</code></pre></div>
 <div class="sample"><div class="bar">Windows PowerShell</div><pre><code>Invoke-WebRequest https://fmzbl.com/install/fresco.ps1 -OutFile install-fresco.ps1
-Get-Content .\install-fresco.ps1</code></pre></div>
-<p>Review the <a href="install/fresco.ps1">PowerShell script</a>. Run <code>.\install-fresco.ps1</code> if your system allows local scripts.</p>
-<h3>Check both tools</h3>
-<p>Open another terminal after the build finishes. Each command should print a version. Look for <code>visual</code> on Fresco’s features line. These exercises use version 0.1.0.</p>
+Get-Content .\install-fresco.ps1
+.\install-fresco.ps1</code></pre></div>
+<h3>Verify both commands</h3>
 <div class="sample"><div class="bar">Terminal</div><pre><code>fresco --version
 fres --version</code></pre></div>
+<p>Look for <code>visual</code> in Fresco’s feature line. These exercises use version 0.1.0.</p>
 </section>
 
 <section id="workspace">
 <p class="eyebrow">03 / Project</p>
-<h2>Make a practice folder</h2>
-<p>Pick a new directory for the booking tool so that your settings and edits stay separate from other projects. If <code>fresco-seating</code> already exists, choose a fresh name for both commands.</p>
+<h2>Create a release project</h2>
+<p>Create a dedicated folder for the release workflow so its plugins and settings stay separate from other work.</p>
 <div class="sample"><div class="bar">Terminal</div><pre><code>cd ~
-mkdir fresco-seating
-cd fresco-seating
+mkdir fresco-release
+cd fresco-release
 fresco bundle init</code></pre></div>
-<p>Look for <strong>BUNDLE</strong> and the folder path. Fresco created a hidden <code>.bundle</code> directory for this project. This step matters when saving plugin settings. Plain folders can share a store.</p>
+<p>Look for <strong>BUNDLE</strong> and the project path. Fresco creates a <code>.bundle</code> directory for project-local settings.</p>
 <div class="sample"><div class="bar">Launch from the same folder</div><pre><code>fresco visual</code></pre></div>
-<figure><a href="assets/guides/home.png"><img id="home-tip" src="assets/guides/home.png" alt="Fresco Home with the folder and model controls along the top and the Scheduler input at the bottom" loading="lazy"></a><figcaption>Home in a sample project. Check that your project selector shows fresco-seating. Leave the launch terminal open.</figcaption></figure>
-<p>Use <strong>Scripts</strong> to edit a program, <strong>Activity → Plugins</strong> to add a tool, and <strong>Home</strong> to ask Scheduler for help. You can take the first two paths without connecting a model.</p>
+<figure><a href="assets/guides/home.png" target="_blank" rel="noopener"><img id="home-tip" src="assets/guides/home.png" alt="Fresco Home with project and model controls" loading="lazy"></a><figcaption>Home in a sample project. Confirm the project selector shows <code>fresco-release</code> and leave the launch terminal open.</figcaption></figure>
+<p>Use <strong>Scripts</strong> for programs, <strong>Activity → Plugins</strong> for tools and <strong>Home</strong> for Scheduler. The plugin and script chapters work without a model.</p>
 </section>
 
 <section id="plugins">
-<p class="eyebrow">04 / Local plugin</p>
-<h2>Save the rule in your project</h2>
-<p>The browser exercise used a fixed rule. In Fresco, the <strong>Commit Check</strong> plugin reads two project settings. Its <code>check</code> hook is the function that takes a title and returns a verdict.</p>
+<p class="eyebrow">04 / Reusable rule</p>
+<h2>Install and configure Commit Check</h2>
+<p>Commit Check turns the title rule into a project plugin with settings and a hook. Open <strong>Activity → Plugins → Project → Simple</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</p>
 <ol>
-<li>Open <strong>Activity → Plugins</strong>. Choose <strong>Project</strong> and <strong>Simple</strong>. Under <strong>Install a plugin</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</li>
-<li>Check the ID <code>commit-check</code> and empty capability list. Open <strong>Review source</strong> to see how it checks text. Choose <strong>Install</strong>.</li>
-<li>Select <strong>commit-check</strong> under <strong>Installed</strong>. Switch to <strong>Advanced → Try a hook</strong>. In <strong>Check a commit title</strong>, enter <code>Fix seating</code> and select <strong>Run</strong>. The default prefix is empty and the limit is 72, so it passes.</li>
-<li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Choose <strong>Save settings</strong>. Repeat the check. This time it should say <strong>Start with APP-</strong>.</li>
+<li>Check the ID <code>commit-check</code> and empty capability list. Open <strong>Review source</strong> to inspect the rule, then choose <strong>Install</strong>.</li>
+<li>Select <strong>commit-check</strong> under <strong>Installed</strong>, open <strong>Advanced → Try a hook</strong> and run <code>Fix login</code>. Defaults allow any prefix and 72 characters, so it passes.</li>
+<li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Save settings and test <code>Fix login</code> again. It should return <strong>Start with APP-</strong>.</li>
 </ol>
-<figure><a href="assets/guides/plugins.png"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and the installed list"></a><figcaption>Project installs follow this workspace. A Session install disappears on exit. Global installs are shared.</figcaption></figure>
-<h3>Check the saved rule from a terminal</h3>
-<p>Open a second terminal in the same project. The first command below assumes you used the suggested folder name.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>cd ~/fresco-seating
-fresco plugin settings commit-check
-fresco plugin run commit-check check "APP-42 Round seats up"
-fresco plugin run commit-check check "APP-42 Round up"</code></pre></div>
-<p>Expect <code>Over limit by 1</code> and then <code>OK</code>. You called the same hook from two interfaces. The plugin only checks titles you supply. It does not intercept Git commits.</p>
-<details><summary>Install from Git instead of the desktop example</summary>
-<p>Use this path once in a fresh initialized project. First inspect the file in the <a href="https://github.com/fmzbl-studio/fresco-plugins/blob/v0.1.0/commit-check/manifest.fres" target="_blank" rel="noopener">plugin catalog</a>. The trial returns <code>OK</code> before any settings change.</p>
+<figure><a href="assets/guides/plugins.png" target="_blank" rel="noopener"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and installed plugins"></a><figcaption>Project installs follow this workspace. Session installs disappear on exit; global installs are shared.</figcaption></figure>
+<h3>Check the rule from the terminal</h3>
+<div class="sample"><div class="bar">Terminal in fresco-release</div><pre><code>fresco plugin settings commit-check
+fresco plugin run commit-check check "APP-42 Fix login flow"
+fresco plugin run commit-check check "APP-42 Fix login"</code></pre></div>
+<p>Expect <strong>Over limit by 1</strong> and then <strong>OK</strong>. The same hook is now available in the UI, terminal and Scheduler tools.</p>
+<details><summary>Install from the plugin catalog</summary>
+<p>In a fresh project, install from the catalog checkout and apply the same settings:</p>
 <div class="sample"><div class="bar">Terminal</div><pre><code>git clone --depth 1 --branch v0.1.0 https://github.com/fmzbl-studio/fresco-plugins.git
 fresco plugin check fresco-plugins/commit-check/manifest.fres
-fresco plugin try fresco-plugins/commit-check/manifest.fres check "Fix seating"
 fresco plugin install fresco-plugins/commit-check/manifest.fres
 fresco plugin set commit-check prefix APP-
 fresco plugin set commit-check limit 20</code></pre></div>
@@ -136,169 +133,169 @@ fresco plugin set commit-check limit 20</code></pre></div>
 
 <section id="first-script">
 <p class="eyebrow">05 / Local script</p>
-<h2>Find the missing seat</h2>
-<p>Now for the actual bug. The first argument counts guests, the second seats per table. Our first attempt assumes two positive whole numbers. Run just the two examples below with it.</p>
-<div class="sample"><div class="bar"><a href="assets/guides/estimate.fres" download>Download estimate.fres ↓</a></div><pre><code>(define guests (string-&gt;number (car args)))
-(define seats (string-&gt;number (cadr args)))
-(quotient guests seats)</code></pre></div>
-<ol>
-<li>Save the download in <code>fresco-seating</code>. Choose <strong>Scripts → Open .fres…</strong> and open it. Select <strong>Check</strong>. Fresco can read all three expressions.</li>
-<li>Enter <code>24 6</code> in <strong>Optional run arguments</strong> and choose <strong>Run</strong>. Four tables seat 24 people exactly.</li>
-<li>Change the arguments to <code>25 6</code>. The result stays at four. <code>quotient</code> counts complete groups and drops the remainder. The extra guest is the remainder.</li>
-</ol>
-<h3>Repair the last line</h3>
-<p>Replace only the final expression with the line below. Use <strong>Save as…</strong> to keep this version as <code>round.fres</code>. Run both cases again.</p>
-<div class="sample"><div class="bar">Fresco Script</div><pre><code>(quotient (+ guests (- seats 1)) seats)</code></pre></div>
-<p>With six seats per table we add five before dividing. The adjusted counts are 29 and 30. Only the second crosses into a fifth table. A successful syntax check alone could never have caught the original error.</p>
-<h3>Handle incomplete bookings</h3>
-<p>The expression still assumes valid input. Download <a href="assets/guides/tables.fres" download>tables.fres</a> into the same folder. It counts arguments and checks that guests are whole and nonnegative and that seats are whole and positive. Compare the three versions yourself.</p>
-<div class="sample"><div class="bar">Terminal in fresco-seating</div><pre><code>fresco script run estimate.fres 25 6
-fresco script run round.fres 25 6
-fresco script check tables.fres
-fresco script run tables.fres 24 6
-fresco script run tables.fres 25 6
-fresco script run tables.fres 0 6
-fresco script run tables.fres 25 0
-fresco script run tables.fres 25</code></pre></div>
-<p>The first two results are <code>4</code> and <code>5</code>. After the check, expect <code>4</code>, <code>5</code> and <code>0</code>, then a message asking for a positive seat count and another asking for both arguments. Keep those results for the review.</p>
-<details><summary>Extra practice · check the invoice</summary>
-<p>Save <a href="assets/guides/total.fres" download>total.fres</a> beside the booking program. A deposit of 120 cents and a balance of 80 cents should add up to 200. Replace one amount with text and confirm the program rejects the whole invoice.</p>
-<div class="sample"><div class="bar">Terminal</div><pre><code>fresco script run total.fres 120 80
-fresco script run total.fres 120 typo</code></pre></div>
+<h2>Generate release notes from Git history</h2>
+<p>Release notes begin with the commit subjects. Download <a href="assets/guides/release-notes.fres" download>release-notes.fres ↓</a> into <code>fresco-release</code>. The script reads one subject per line and groups breaking changes, fixes, features, performance, documentation, engineering and manual review items.</p>
+<div class="sample"><div class="bar">Terminal in fresco-release</div><pre><code>fres --safe --check release-notes.fres
+printf '%s\n' 'fix(api): handle empty payload' 'feat(ui)!: rename status field' 'docs: update upgrade steps' 'Update release checklist' |
+  fres --allow terminal release-notes.fres v1.4.1</code></pre></div>
+<p>The script returns a Markdown draft. The breaking change moves to the top even though the fix arrived first, and groups with no matches disappear.</p>
+<div class="sample"><div class="bar">Output</div><pre><code># v1.4.1
+
+## Breaking changes
+
+- feat(ui)!: rename status field
+
+## Fixes
+
+- fix(api): handle empty payload
+
+## Documentation
+
+- docs: update upgrade steps
+
+## Review manually
+
+- Update release checklist</code></pre></div>
+<p>The script reads plain text from standard input and never runs commands from the history. Replace the sample subjects with <code>git log --format=%s v1.3.0..HEAD</code> to draft a real release.</p>
+<details><summary>Check the script locally</summary>
+<p>Run the same input with the standalone WebAssembly-compatible command <code>fres</code>. The check mode compiles the source without executing the entry expression; <code>--allow terminal</code> exposes standard input for this run only.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>printf '%s\n' 'feat(api)!: rename endpoint' | fres --allow terminal release-notes.fres v1.4.1</code></pre></div>
 </details>
+
+<h3>Validate an AI review workflow offline</h3>
+<p>AI workflows can be typechecked and inspected before any model is connected. Download <a href="assets/guides/review.fres" download>review.fres ↓</a> and <a href="assets/guides/release-ai-gate.fres" download>release-ai-gate.fres ↓</a>, then inspect the prompt tree and run the offline gate.</p>
+<div class="sample"><div class="bar">Terminal in fresco-release</div><pre><code>fres --safe --typecheck review.fres
+fres --safe --ai-tree review.fres
+fres --safe --typecheck release-ai-gate.fres
+fres --safe release-ai-gate.fres 40</code></pre></div>
+<p>The tree lists one mediator prompt and two branches, each with two prompts. The gate returns <code>workflow=valid total=42</code> without calling a model. See <a href="wiki-workflows.html">Typed workflows</a> and <a href="recipes.html">Recipes</a> for the full reference.</p>
 </section>
 
 <section id="first-task">
 <p class="eyebrow">06 / Optional model setup</p>
-<h2>Ask for a second opinion</h2>
-<p>Scheduler is the assistant on Home. Give it the same evidence you would give a reviewer. These four chapters need a model. To stay offline without one, go straight to <a href="#first-panel">building a panel</a>.</p>
+<h2>Configure Scheduler for review</h2>
+<p>Scheduler is the assistant on Home. A local or hosted model can review release notes and inspect changes against the repository. These chapters are optional; the plugin and release-board chapters work offline.</p>
 <h3>Choose where the request goes</h3>
 <ul>
-<li><strong>Local.</strong> If you already run Ollama, use <code>ollama list</code> to find the installed name. Keep the service running. Choose <code>ollama:</code> followed by that name in the model selector.</li>
-<li><strong>Hosted.</strong> In <strong>Settings → API keys</strong>, enter the matching provider key and select <strong>Save key</strong>. Pick a model available to your account. A provider can receive the prompt and project context and may charge for requests. Keep credentials out of messages.</li>
+<li><strong>Local.</strong> If Ollama is installed, run <code>ollama list</code> to find the model name and choose <code>ollama:&lt;name&gt;</code> in the model selector.</li>
+<li><strong>Hosted.</strong> In <strong>Settings → API keys</strong>, save the provider key and select a model available to your account. The provider receives the prompt and project context and may charge for requests. Keep credentials out of messages.</li>
 </ul>
-<figure><a href="assets/guides/settings.png"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider-specific key fields and Save key buttons"></a><figcaption>Check the selected model on Home too. The sim entry is a simulator.</figcaption></figure>
-<h3>Set a boundary before asking</h3>
-<p>On Home, turn off <strong>Auto-accept</strong>. Beside <strong>Ask</strong>, choose <strong>Access → Answer only</strong>. Scheduler can use the conversation and supplied context. Its tools are disabled. Paste this into the message field and choose <strong>Ask</strong>.</p>
-<div class="sample"><div class="bar">Scheduler</div><pre><code>APP-42. The booking tool uses (quotient guests seats).
-For 24 guests at six per table it returns 4.
-For 25 guests at six per table it still returns 4.
-Explain the failure to a venue manager in two sentences.
-Include the number of seats we need to add.</code></pre></div>
-<p>One guest lacks a seat, but the venue books whole tables. A complete response should explain why booking a fifth table adds six seats and leaves five spare.</p>
+<figure><a href="assets/guides/settings.png" target="_blank" rel="noopener"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider key fields"></a><figcaption>Confirm the selected model on Home. The simulator entry is for offline testing.</figcaption></figure>
+<h3>Start with read-only context</h3>
+<p>Turn off <strong>Auto-accept</strong>. Next to <strong>Ask</strong>, choose <strong>Access → Answer only</strong> so Scheduler can use the conversation and supplied context without changing files.</p>
 </section>
 
 <section id="scheduler">
 <p class="eyebrow">07 / Review</p>
-<h2>Ask for a test you missed</h2>
-<p>Keep <strong>Answer only</strong>. Open <code>tables.fres</code> in Scripts, copy the source and paste it after this request.</p>
-<div class="sample"><div class="bar">Scheduler</div><pre><code>Review this booking program. Predict the result for 24 6,
-25 6, 0 6, 25 0 and a missing second argument.
-Quote the expression behind each prediction.
-Suggest one boundary case outside this list.
-Label all outputs as predictions.</code></pre></div>
-<p>Compare the predictions with your <a href="#first-script">terminal results</a>. Test a case yourself. For example, <code>25 1</code> should require 25 tables because each table seats just one person. If you disagree with the review, supply the exact arguments and observed output.</p>
+<h2>Review the release notes draft</h2>
+<p>Keep <strong>Answer only</strong>. Paste the draft and the original commit subjects and ask Scheduler to check the classification, missing breaking changes and migration notes.</p>
+<div class="sample"><div class="bar">Scheduler</div><pre><code>Review this release notes draft for v1.4.1 against the commit subjects.
+Identify missing migration notes, incorrect groups and wording that
+would confuse an operator upgrading from v1.3.0.
+Commit subjects:
+fix(api): handle empty payload
+feat(ui)!: rename status field
+docs: update upgrade steps
+Update release checklist</code></pre></div>
+<p>Compare each suggestion with the original subjects. For example, the <code>rename status field</code> commit needs a migration note only if callers depend on the old field name; confirm the API contract before accepting the change.</p>
 </section>
 
 <section id="orchestrator">
 <p class="eyebrow">08 / Optional file access</p>
-<h2>Delegate one edit</h2>
-<p>You already have a working solution. Try delegating the same task independently to compare two approaches. Check the project folder before granting access.</p>
-<p><strong>Access → Read and change files</strong> permits edits anywhere in each worker’s working directory. The button reads <strong>Directory only</strong>. This setting also affects Portfolio workers and persists across sessions. Leave Auto-accept off. The exercise needs no shell access.</p>
-<div class="sample"><div class="bar">Scheduler</div><pre><code>Read estimate.fres. Create a new file called candidate.fres.
+<h2>Delegate a release-note edit</h2>
+<p>To compare two approaches, delegate a small edit in a copy of the script and inspect the diff. Check the project folder before granting access.</p>
+<p><strong>Access → Read and change files</strong> permits edits inside the project working directory. Leave <strong>Auto-accept</strong> off and keep shell access disabled.</p>
+<div class="sample"><div class="bar">Scheduler</div><pre><code>Read release-notes.fres. Create candidate-release-notes.fres.
 Stop if the destination exists. Leave existing files alone.
-Calculate the fewest whole tables for all guests.
-Allow zero guests. Reject negative or fractional counts,
-zero seats and missing arguments with a helpful message.
+Add a Security group for 'sec' commits and keep the existing groups.
 Report the path and list your assumptions.</code></pre></div>
-<p>Restore <strong>Answer only</strong> after the edit. A change applies at the next tool call. Open the reported path yourself. Look for the input checks, rounding rule and any unexpected operations before running code. Run the same cases from chapter 05 with <code>candidate.fres</code> in place of <code>tables.fres</code>.</p>
-<details><summary>Why leave command access off?</summary>
-<p><strong>Run commands too</strong> grants access beyond the project and can allow passwordless administrator commands where available. <strong>Use Settings defaults</strong> can also allow commands. A prompt asking an agent to stay in one folder sets a task expectation. The Access menu controls its available tools.</p>
+<p>Restore <strong>Answer only</strong> after the edit. Open the reported file and review the changes before running the script on the same sample subjects.</p>
+<details><summary>Why keep shell access disabled?</summary>
+<p><strong>Run commands too</strong> grants broader access than file editing. The Access menu controls the available tools; keep it limited to the task.</p>
 </details>
 </section>
 
 <section id="inbox">
 <p class="eyebrow">09 / Decisions</p>
-<h2>Separate a question from a failure</h2>
-<p>Open <strong>Portfolio</strong> to locate active workers. Inspect <strong>Runs</strong> for recorded output. A simple chat can finish without a separate run. If a worker needs your input, select the request in <strong>Scheduler Inbox</strong>.</p>
-<figure><a href="assets/guides/inbox.png"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a sample request awaiting a decision"></a><figcaption>This training workspace has an open request. An empty inbox is normal for the booking exercise.</figcaption></figure>
-<p>Suppose a worker asks whether guests can share tables across bookings. Reply with a rule and a test. For example, “Each booking gets its own tables. Two bookings of three guests need two tables even when six seats are available.” Choose <strong>Send reply</strong>. Use <strong>Mark done</strong> once the decision is resolved.</p>
-<h3 id="meeting-notes">Turn the discussion into a checklist</h3>
-<p>In Answer only mode, try this prompt. Check that the owner of the venue call remains open and that the tentative date stays tentative.</p>
+<h2>Resolve an open release decision</h2>
+<p>Open <strong>Portfolio</strong> to find active workers and <strong>Runs</strong> for recorded output. When a worker needs input, open the request in <strong>Scheduler Inbox</strong>.</p>
+<figure><a href="assets/guides/inbox.png" target="_blank" rel="noopener"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
+<p>A worker may ask whether the renamed status field requires a migration note. Reply with the rule and the test that proves it, for example: “Document the old and new field names and add a test that parses a v1.3 response.” Then choose <strong>Send reply</strong> and <strong>Mark done</strong> once resolved.</p>
+<h3 id="meeting-notes">Turn discussion into a checklist</h3>
 <div class="sample"><div class="bar">Scheduler</div><pre><code>Make a checklist with owners and dates. Flag missing facts.
-Rae will rerun the booking tests on Tuesday.
-Someone needs to call the venue before Thursday.
+Rae will verify the migration note on Tuesday.
+Someone needs to update the upgrade guide before Thursday.
 We discussed Friday for the release and made no decision.</code></pre></div>
 </section>
 
 <section id="first-panel">
 <p class="eyebrow">10 / Offline desktop</p>
-<h2>Keep a question beside your code</h2>
-<p>Build a one-note panel to keep the venue call in sight. This uses Fresco’s built-in starter and works without a model.</p>
+<h2>Keep the release decision visible</h2>
+<p>Build a one-note panel for the open release question. The built-in starter works without a model.</p>
 <ol>
-<li>Open <strong>Activity → Plugins → Project → Advanced</strong>. Under <strong>Author a plugin</strong>, select <strong>Create plugin</strong>. If a previous draft opens, save it before selecting <strong>New single file</strong>.</li>
-<li>Verify the draft starts with <code>(plugin "my-panel"</code>. Choose <strong>Save as .fres…</strong>, save the source in your project, then select <strong>Check and review</strong>. The <code>state</code> capability lets the plugin store its note. Choose <strong>Install</strong>.</li>
-<li>Under <strong>Installed</strong>, select <strong>my-panel</strong>. Change the <code>title</code> setting to <code>Venue question</code> and choose <strong>Save settings</strong>.</li>
-<li>Open <strong>My panel</strong> in the top strip, enter <code>Who will call before Thursday?</code> and select <strong>Save</strong>. Close and reopen the panel. The question should still be there.</li>
+<li>Open <strong>Activity → Plugins → Project → Advanced</strong>. Under <strong>Author a plugin</strong>, select <strong>Create plugin</strong>; choose <strong>New single file</strong> if a previous draft opens.</li>
+<li>Confirm the draft starts with <code>(plugin "my-panel"</code>. Choose <strong>Save as .fres…</strong>, save it in the project and select <strong>Check and review</strong>. Install with <code>state</code> access.</li>
+<li>Select <strong>my-panel</strong> under Installed, set <code>title</code> to <code>Release decision</code> and save settings.</li>
+<li>Open <strong>My panel</strong>, enter <code>Has the migration note been verified?</code>, select <strong>Save</strong>, close and reopen the panel. The note persists.</li>
 </ol>
-<p>Saving a new note replaces the old one. To keep several tasks, install the board below.</p>
 <h3>Install a downloaded panel</h3>
-<p>For each of the next three downloads, open <strong>Activity → Plugins → Project → Choose .fres file…</strong>. Check the ID, permissions and <strong>Review source</strong> before choosing <strong>Install</strong>. Open the named page in the top strip. These files need the desktop host to draw their controls. Keep sensitive information out of local plugin storage.</p>
+<p>For each download in the next chapters, open <strong>Activity → Plugins → Project → Choose .fres file…</strong>. Review the ID, permissions and source before installing, then open the named page. Keep credentials and customer data out of local plugin storage.</p>
 </section>
 
 <section id="tasks">
 <p class="eyebrow">11 / Desktop plugin</p>
-<h2>Turn the checklist into a board</h2>
-<p><a href="assets/guides/tasks.fres" download>Download tasks.fres ↓</a> · <a href="#first-panel">Install</a> as <code>task-board</code> with <code>state</code> access. Open <strong>Task Board</strong>.</p>
+<h2>Track release tasks</h2>
+<p><a href="assets/guides/tasks.fres" download>Download tasks.fres ↓</a> · install as <code>task-board</code> with <code>state</code> access. Open <strong>Task Board</strong>.</p>
 <ol>
-<li>Enter <code>Test 25 guests</code> and select <strong>Add task</strong>. Add <code>Call the venue</code> as a second task.</li>
-<li>Choose <strong>Start</strong> on the first card. After checking the five-table result, choose <strong>Done</strong>. Look for <strong>1 of 2 complete</strong>.</li>
-<li>Use <strong>Copy checklist</strong> and paste into a blank document. The venue call should have an empty checkbox. The test should have a tick.</li>
+<li>Add <code>Run regression suite</code> and <code>Verify release notes</code>.</li>
+<li>Start the regression task, mark it done after the run passes and confirm <strong>1 of 2 complete</strong>.</li>
+<li>Use <strong>Copy checklist</strong> and paste the result into the release record.</li>
 </ol>
-<figure><a href="assets/guides/tasks.png"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot. Undo last change reverses one edit.</figcaption></figure>
+<figure><a href="assets/guides/tasks.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot; undo reverses the last edit.</figcaption></figure>
 </section>
 
 <section id="ledger">
 <p class="eyebrow">12 / Desktop plugin</p>
-<h2>Record time spent on the fix</h2>
-<p><a href="assets/guides/ledger.fres" download>Download ledger.fres ↓</a> · <a href="#first-panel">Install</a> as <code>ledger</code> with <code>state</code> access. Select <strong>Back to Fresco</strong> if the board is still open. Choose <strong>Time ledger</strong>.</p>
-<p>Enter <code>APP-42</code> and choose <strong>Open or create sheet</strong>. On an empty sheet, log <code>15 Reproduce</code> and then <code>50 Test</code>, pressing <strong>Log time</strong> each time. Choose <strong>Copy report</strong>. The report should read in chronological order.</p>
-<pre><code>APP-42 / 1 h 5 min
+<h2>Record time spent on the release</h2>
+<p><a href="assets/guides/ledger.fres" download>Download ledger.fres ↓</a> · install as <code>ledger</code> with <code>state</code> access. Open <strong>Time ledger</strong>.</p>
+<p>Enter <code>v1.4.1</code> and choose <strong>Open or create sheet</strong>. Log <code>20 Prepare</code> and <code>45 Verify</code>. Copy the report; entries are listed chronologically.</p>
+<pre><code>v1.4.1 / 1 h 5 min
 Minutes | Work
-15 | Reproduce
-50 | Test</code></pre>
-<figure><a href="assets/guides/ledger.png"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger showing a sample sheet, a total and entries in reverse chronological order"></a><figcaption>The display lists newest entries first. The copied report starts with the oldest.</figcaption></figure>
-<p>Try <strong>Remove newest</strong>, then <strong>Restore last removal</strong>. The total should fall to 15 minutes and return to 65. Logging another entry before restoring clears the recovery copy. A sheet holds 60 entries.</p>
+20 | Prepare
+45 | Verify</code></pre>
+<figure><a href="assets/guides/ledger.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger with a sample sheet and entries"></a><figcaption>The display lists newest entries first; the copied report starts with the oldest.</figcaption></figure>
+<p>Try <strong>Remove newest</strong> and <strong>Restore last removal</strong>. The total falls to 20 minutes and returns to 65.</p>
 </section>
 
 <section id="handoff">
 <p class="eyebrow">13 / Desktop plugin</p>
-<h2>Leave evidence for the next person</h2>
-<p><a href="assets/guides/handoff.fres" download>Download handoff.fres ↓</a> · <a href="#first-panel">Install</a> as <code>handoff</code> with <code>observe</code> access. This exposes a window snapshot. The panel reads active runs, active actions and the confirmation flag.</p>
-<figure><a href="assets/guides/handoff.png"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. One run can involve an action, so keep the counts separate.</figcaption></figure>
-<p>Select <strong>Handoff → Copy status</strong>. Add the time and what you actually tested. Zero active runs says nothing about earlier failures. Check <strong>Runs</strong> for the outcome and <strong>Scheduler Inbox</strong> for outstanding questions.</p>
-<div class="sample"><div class="bar">Example handoff</div><pre><code>APP-42 Round up
-Checked tables.fres with six seats per table.
-24 guests → 4 tables. 25 guests → 5 tables.
-Zero seats now produces a validation message.
-Open question · Who will confirm the venue before Thursday?</code></pre></div>
-<p>Ready to make the booking tool visual? <a href="fresco-script.html#seating">Build a seating planner in Fresco Script</a>. For another local project, <a href="signal.html">build a signal receiver</a>.</p>
+<h2>Hand off release evidence</h2>
+<p><a href="assets/guides/handoff.fres" download>Download handoff.fres ↓</a> · install as <code>handoff</code> with <code>observe</code> access. The panel reads active runs, active actions and the confirmation flag from the window.</p>
+<figure><a href="assets/guides/handoff.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
+<p>Choose <strong>Handoff → Copy status</strong> and append the checks you actually ran. Zero active runs does not record earlier results; check <strong>Runs</strong> for outcomes and <strong>Scheduler Inbox</strong> for open questions.</p>
+<div class="sample"><div class="bar">Example handoff</div><pre><code>Release v1.4.1
+Commit rule: commit-check prefix APP-, limit 20 — passed.
+Release notes: generated from 4 subjects and reviewed.
+Tasks: regression suite complete; release notes verified.
+Time: 1 h 5 min.
+Open question: migration note owner for the renamed status field.</code></pre></div>
+<p>Continue with the <a href="wiki-release-desk.html">Release Desk plugin guide</a>, <a href="wiki-release-notes.html">release notes reference</a> or <a href="recipes.html">production recipes</a>.</p>
 </section>
 
 <section id="help">
 <p class="eyebrow">Reference</p>
-<h2>Find the stalled step</h2>
-<details><summary>One of the commands is missing</summary>
-<p>Open a new terminal. Use <code>command -v fresco</code> on Linux or macOS, or <code>Get-Command fresco</code> on Windows. Repeat with <code>fres</code>. Make sure Cargo’s bin directory is on PATH. The default is <code>~/.cargo/bin</code> or <code>%USERPROFILE%\.cargo\bin</code>.</p></details>
+<h2>Troubleshooting</h2>
+<details><summary>A command is missing</summary>
+<p>Open a new terminal and use <code>command -v fresco</code> on Linux or macOS, or <code>Get-Command fresco</code> on Windows. Repeat with <code>fres</code>. Ensure Cargo’s bin directory (<code>~/.cargo/bin</code>) is on PATH.</p></details>
 <details><summary>Fresco opens only in the terminal</summary>
-<p>Inspect <code>fresco --version</code>. If the features omit visual, use the <a href="#install">desktop installer</a>. An earlier executable on PATH can hide the new build. On Linux also check that you are in a graphical session.</p></details>
-<details><summary>The check succeeds but the answer is wrong</summary>
-<p>Check reads program structure. Run evaluates it with the current arguments. Save edits, verify the selected path and run the examples on either side of the boundary, <code>24 6</code> and <code>25 6</code>.</p></details>
-<details><summary>A plugin, form or saved setting is missing</summary>
-<p>Confirm the folder and Project scope. Run <code>fresco plugin list</code> there. An open script still needs installation to provide a page. Check that the plugin is enabled. For hook forms select <strong>Advanced → Try a hook</strong>. Save configuration changes before retesting.</p></details>
+<p>Inspect <code>fresco --version</code>. If the features omit <code>visual</code>, run the <a href="#install">desktop installer</a>. Check that no older executable earlier on PATH shadows the new build.</p></details>
+<details><summary>The script check succeeds but the result is wrong</summary>
+<p><code>--check</code> reads program structure; running the script evaluates it with the current input. Confirm the input lines and compare the grouped output with the source subjects.</p></details>
+<details><summary>A plugin, form or setting is missing</summary>
+<p>Confirm the project folder and Project scope. Run <code>fresco plugin list</code> there. For hook forms select <strong>Advanced → Try a hook</strong>. Save configuration changes before retesting.</p></details>
 <details><summary>Scheduler cannot read a file</summary>
-<p>In Answer only mode, paste the source into your message. If directory access is enabled, check the folder and file extension. If the model itself fails to reply, check the provider and the model selected for this conversation.</p></details>
-<p><a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGIN_WORKSHOP.md" target="_blank" rel="noopener">Plugin workshop ↗</a> · <a href="https://github.com/fmzbl-studio/fresco/tree/main/docs" target="_blank" rel="noopener">All Fresco documentation ↗</a></p>
+<p>In Answer only mode, paste the source into the message. With directory access enabled, check the folder and file extension. If the model fails, verify the provider and selected model.</p></details>
+<p><a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGIN_WORKSHOP.md" target="_blank" rel="noopener">Plugin workshop ↗</a> · <a href="https://github.com/fmzbl-studio/fresco/tree/main/docs" target="_blank" rel="noopener">Fresco documentation ↗</a></p>
 </section>
 </article>
 </div>
