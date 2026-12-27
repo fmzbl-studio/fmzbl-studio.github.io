@@ -8,6 +8,7 @@ and 320px containers, and verifies:
 
   * strict opt-in: zero external requests before "Set up local model"
   * Not now / reopen, Cancel setup, empty prompt handling
+  * setup failure alert with a working Retry setup button
   * cached setup via wllama 4.1.0 + LFM2.5-350M Q4_K_M (allow 420 s if uncached)
   * one full Planner -> Reviewer -> Tester turn (allow 180 s on CPU)
   * Stop on a second prompt leaves every card Stopped/Done and re-enables composer
@@ -185,6 +186,32 @@ OVERFLOW_JS = """() => {
 }"""
 
 
+PREP_JS = """async () => {
+    const cssHref = new URL('/assets/play/local-chat.css', location.href).href;
+    let link = [...document.querySelectorAll('link[rel="stylesheet"]')].find(l => l.href === cssHref);
+    if (!link) {
+        link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/assets/play/local-chat.css';
+        document.head.append(link);
+    }
+    if (!link.sheet) {
+        await new Promise((resolve, reject) => {
+            link.addEventListener('load', resolve, { once: true });
+            link.addEventListener('error', () => reject(new Error('local-chat.css failed to load')), { once: true });
+        });
+    }
+    document.documentElement.style.cssText = 'margin:0;padding:0;background:#f8f9f8;overflow-x:visible';
+    const s = document.body.style;
+    s.cssText = 'margin:0;padding:16px;box-sizing:border-box;background:#f8f9f8;display:block;width:auto;max-width:none;min-height:0;overflow-x:visible';
+    const host = document.createElement('div');
+    host.id = 'host';
+    host.style.cssText = 'width:700px;max-width:100%;margin:0 auto';
+    document.body.replaceChildren(host);
+    return true;
+}"""
+
+
 def main():
     opts = parse_args(sys.argv[1:])
     profile = opts['profile']
@@ -264,32 +291,7 @@ def main():
             page.wait_for_timeout(250)
 
             # Prepare a clean host container on the same origin and load the CSS via <link>.
-            page.evaluate(
-                """async () => {
-                    const cssHref = new URL('/assets/play/local-chat.css', location.href).href;
-                    let link = [...document.querySelectorAll('link[rel="stylesheet"]')].find(l => l.href === cssHref);
-                    if (!link) {
-                        link = document.createElement('link');
-                        link.rel = 'stylesheet';
-                        link.href = '/assets/play/local-chat.css';
-                        document.head.append(link);
-                    }
-                    if (!link.sheet) {
-                        await new Promise((resolve, reject) => {
-                            link.addEventListener('load', resolve, { once: true });
-                            link.addEventListener('error', () => reject(new Error('local-chat.css failed to load')), { once: true });
-                        });
-                    }
-                    document.documentElement.style.cssText = 'margin:0;padding:0;background:#f8f9f8;overflow-x:visible';
-                    const s = document.body.style;
-                    s.cssText = 'margin:0;padding:16px;box-sizing:border-box;background:#f8f9f8;display:block;width:auto;max-width:none;min-height:0;overflow-x:visible';
-                    const host = document.createElement('div');
-                    host.id = 'host';
-                    host.style.cssText = 'width:700px;max-width:100%;margin:0 auto';
-                    document.body.replaceChildren(host);
-                    return true;
-                }"""
-            )
+            page.evaluate(PREP_JS)
             page.wait_for_timeout(150)
             assert not external_requests(requests), ('external request during page setup', external_requests(requests))
 
@@ -589,6 +591,66 @@ def main():
             assert page.locator('#host .lc-root').count() == 0
             page.wait_for_timeout(150)
             print('destroy + fullPageHref option ok')
+
+            # ---- Setup failure alert + retry (fresh page so the first CDN import can fail) ----
+            errpage = ctx.new_page()
+            errpage.set_default_timeout(30000)
+            errpage_errors = []
+            errpage.on('pageerror', lambda error: errpage_errors.append('pageerror: ' + str(error)))
+            errpage.on('console', lambda message: errpage_errors.append('console: ' + message.text) if message.type == 'error' else None)
+            block = {'on': True}
+
+            def fail_cdn(route):
+                if block['on'] and 'cdn.jsdelivr.net' in route.request.url:
+                    route.abort()
+                else:
+                    route.continue_()
+
+            errpage.route('**/*', fail_cdn)
+            errpage.goto(base + page_path, wait_until='load')
+            errpage.evaluate(PREP_JS)
+            errpage.evaluate(
+                """async () => {
+                    const mod = await import('/assets/play/local-chat.js');
+                    window.__lc = mod.mountLocalChat(document.getElementById('host'));
+                }"""
+            )
+            errpage.wait_for_timeout(250)
+            errpage.get_by_role('button', name='Set up local model').click()
+            errpage.wait_for_selector('#host .lc-setup-error:not([hidden])', timeout=15000)
+            err = errpage.evaluate(
+                """() => {
+                    const root = document.querySelector('#host .lc-root');
+                    return {
+                        text: root.querySelector('.lc-error-text').textContent.trim(),
+                        role: root.querySelector('.lc-setup-error').getAttribute('role'),
+                        actions: !root.querySelector('.lc-setup-actions').hidden,
+                        note: root.querySelector('.lc-setup-note').textContent.trim(),
+                        startDisabled: root.querySelector('.lc-setup-start').disabled,
+                        retry: root.querySelector('.lc-error-retry').textContent.trim(),
+                    };
+                }"""
+            )
+            assert err['role'] == 'alert' and err['text'].startswith('Setup failed:'), err
+            assert err['actions'] and not err['startDisabled'] and err['retry'] == 'Retry setup', err
+            # The browser logs the intentionally aborted request; nothing else may be reported.
+            unexpected = [e for e in errpage_errors if 'jsdelivr' not in e and 'ERR_FAILED' not in e and 'module script' not in e.lower()]
+            assert not unexpected, unexpected
+            errpage_errors.clear()
+            block['on'] = False
+            errpage.get_by_role('button', name='Retry setup').click()
+            for _ in range(240):
+                retry_state = errpage.evaluate(ROOT_STATE_JS)
+                if retry_state['chat']:
+                    break
+                if retry_state['error']:
+                    raise SystemExit('retry setup failed: ' + retry_state['errorText'])
+                errpage.wait_for_timeout(500)
+            else:
+                raise SystemExit('retry setup did not finish within 120 s')
+            assert not errpage_errors, errpage_errors
+            print('setup error alert + retry ok')
+            errpage.close()
 
             assert not errors, errors
             elapsed = time.time() - started_all
