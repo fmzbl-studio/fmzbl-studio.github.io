@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMZBL STUDIO — Fresco &amp; Fresco Script</title>
+<meta name="description" content="Run coding agents in Fresco, build workflows in Fresco Script and try a real Scheme program in your browser.">
+<link rel="canonical" href="https://fmzbl.com/"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css">
+</head><body>
+<header><a class="studio" href="./"><img width="36" height="36" src="assets/mark-white.svg" alt="">FMZBL STUDIO</a>
+<nav><a href="#tools">Tools</a><a href="#learn">Learn</a><a href="https://github.com/fmzbl-studio">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Developer tools &nbsp; / &nbsp; 01 + 02</small>
+<h1>Fresco<span> &amp;</span><br>Fresco Script</h1>
+<p>Direct a team of coding agents in Fresco. Turn the steps worth repeating into programs with Fresco Script.</p>
+<div class="links"><a class="action" href="fresco-start.html#install">Get Fresco ↓</a><a href="fresco-script.html#play">Run a script →</a></div></div>
+<figure><canvas aria-label="Threads travelling through a three-dimensional knot"></canvas><figcaption>Fig. 01 &nbsp; / &nbsp; Parallel paths</figcaption><button type="button" aria-label="Pause animation">Ⅱ</button></figure>
+</section>
+<section id="tools">
+<article><img src="assets/fresco.svg" width="88" alt=""><small>01 &nbsp; / &nbsp; Workspace</small><h2>Fresco</h2>
+<p>Give an agent a bug to investigate. Follow its commands, inspect the changes and review the tests from your desktop or terminal.</p>
+<div class="links"><a href="fresco-start.html">Start with Fresco →</a><a href="https://github.com/fmzbl-studio/fresco">Source ↗</a></div></article>
+<article><img src="assets/fresco-script.svg" width="88" alt=""><small>02 &nbsp; / &nbsp; Language</small><h2>Fresco Script</h2>
+<p>Write small Scheme expressions to filter data, connect tools and build plugins. Run them in the browser, on the command line or inside Fresco.</p>
+<div class="links"><a href="fresco-script.html">Explore the language →</a><a href="https://github.com/fmzbl-studio/fresco-script">Source ↗</a></div></article>
+</section>
+<section id="learn"><small>Field exercises</small><h2>Try it yourself</h2>
+<a href="fresco-start.html#no-code"><small>01 / Browser</small>Check a commit title without code <span>↗</span></a>
+<a href="fresco-script.html?example=restock#play"><small>02 / Playground</small>Write a restock report <span>↗</span></a>
+<a href="signal.html"><small>03 / Terminal</small>Catch a deep-space signal <span>↗</span></a>
+<a href="fresco-script.html#seating"><small>04 / Interface</small>Build an interactive seating plan <span>↗</span></a>
+<a href="https://github.com/fmzbl-studio/fresco-plugins"><small>05 / Library</small>Browse the plugin collection <span>↗</span></a>
+</section></main>
+<footer id="licensing"><div><strong>FMZBL STUDIO</strong><p>A software studio by BUSYCAPY SAS, Uruguay.</p></div>
+<div>Fresco, Fresco Script and Fresco Plugins are available under <a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/LICENSING.md">AGPL-3.0-only</a> or a separate written commercial agreement with BUSYCAPY SAS.<p><a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a> · <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io">Site source ↗</a></p></div></footer>
+<script type="module">
+import {mount} from './art.js'
+const canvas=document.querySelector('canvas'), button=document.querySelector('button')
+const start=()=>mount(canvas,{colors:['#b53851','#ef7c7c','#fff0df']})
+let stop=start()
+button.onclick=()=>{
+ if(stop){stop();stop=null}else stop=start()
+ button.textContent=stop?'Ⅱ':'▶'
+ button.setAttribute('aria-label',stop?'Pause animation':'Play animation')
+}
+</script></body></html>

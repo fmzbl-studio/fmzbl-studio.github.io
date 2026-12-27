@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en" id="quickstart"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresco Script quick start · fmzbl</title>
+<meta name="description" content="Practical Fresco Script examples for inventory, registrations, scheduling and shipping. Run and edit each program in the browser."><link rel="canonical" href="https://fmzbl.com/fresco-script.html">
+<link rel="icon" href="assets/fresco-script.svg"><link rel="stylesheet" href="portfolio.css?v=22"><link rel="stylesheet" href="guide.css">
+<script defer src="theme.js"></script><script defer src="guide.js"></script><script defer src="play.js"></script></head>
+<body><header><a href="/">← FMZBL STUDIO</a><nav><a href="fresco-start.html">Fresco guide</a><button class="theme" type="button"><span class="dark">Dark mode</span><span class="light">Light mode</span></button></nav></header>
+<main><div class="hero"><div><p class="eyebrow">Quick start &nbsp; / &nbsp; 0.1.0</p><h1>Fresco Script</h1><p>Plan a purchase, clean a registration list or check a shipment. Run the examples in your browser, then build a visual app for your workspace.</p></div><img src="assets/fresco-script.svg" alt=""></div>
+<div class="layout"><aside aria-label="Chapters"><p class="eyebrow">In this guide</p><a href="#play"><span>▶</span> Playground</a>
+<a href="#restock"><span>A</span> Reorder stock</a>
+<a href="#clean"><span>B</span> Clean sign-ups</a>
+<a href="#agenda"><span>C</span> Plan a workshop</a>
+<a href="#dispatch"><span>D</span> Check shipments</a>
+<a href="#seating"><span>E</span> Build a visual app</a>
+<a href="#snapshot"><span>F</span> Read the window</a>
+<a href="#try"><span>00</span> Try a forecast</a>
+<a href="#install"><span>01</span> Install</a>
+<a href="#first"><span>02</span> First program</a>
+<a href="#amounts"><span>03</span> Lists & validation</a>
+<a href="#functions"><span>04</span> Functions</a>
+<a href="#workflow"><span>05</span> Workflows</a>
+<a href="#agents"><span>06</span> Agent planning</a>
+<a href="#forecast"><span>07</span> Reliability lab</a>
+<a href="#next"><span>08</span> Debug & extend</a>
+</aside>
+<article><section id="play">
+<p class="eyebrow">Playground / WebAssembly</p>
+<h2>Run Fresco Script here</h2>
+<p>Choose a task, edit the values in <strong>Arguments</strong> and press <strong>Run</strong>. Use the sample inputs first. Then change a quantity or select another case to see how the decision changes.</p>
+<p>For a reusable desktop tool, <a href="#seating">build a seating planner</a> or install a <a href="fresco-start.html#tasks">task board</a>. Those apps use Fresco’s native controls and run in the desktop app.</p>
+<p>Have a task in mind? <a href="fresco-start.html#orchestrator">Ask Scheduler to write the script in Fresco</a>. Describe the inputs, give one example of the result and ask for a complete <code>.fsct</code> file. You can test the draft here by opening <strong>Edit</strong> and replacing the example code.</p>
+<div class="desk">
+<div class="tools"><label>Example <select id="example"></select></label><input type="file" id="local-file" accept=".fsct" hidden><button id="open-code">Open .fsct</button><button id="reset-code">Reset</button><button id="save-code">Download .fsct</button></div>
+<details id="editor-panel" open><summary id="edit-label">Edit script</summary>
+<textarea id="source" rows="6" aria-label="Fresco Script source" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea></details>
+<p class="caption" id="hint"></p>
+<div class="tools" id="cases" hidden></div>
+<div class="tools"><label class="arguments">Arguments <input id="arguments" spellcheck="false" autocomplete="off" placeholder="Separate with spaces"></label><button id="run" disabled>▶ Run</button></div>
+<div class="readout"><span id="status">Ready</span><pre id="result" role="status" tabindex="0">The final value appears here.</pre></div>
+</div>
+<noscript>Enable JavaScript to run the playground. You can also download the examples below.</noscript>
+<p><a id="lesson" href="#restock">Read the walkthrough ↓</a></p>
+<p>To keep working on your computer, choose <strong>Download .fsct</strong>. In <a href="fresco-start.html#install">Fresco</a>, open <strong>Scripts → Open .fsct…</strong> and select the downloaded file. Enter the same arguments when you run it.</p>
+<p class="caption">Use Ctrl or ⌘ + Enter to run. Your edits stay in this tab until you reload. Download a copy to keep them.</p>
+<details><summary>What runs in the browser?</summary><p>The first run downloads the <a href="https://github.com/fmzbl-studio/fresco-script/tree/main/browser">Fresco Script runtime</a>. Each run starts fresh and returns the last value. Spaces separate arguments. Use double quotes around a value containing spaces, such as <code>"A5 notebooks"</code>. For example, <code>120 80</code> supplies two values.</p>
+<p>Use built-in modules and local calculations. Only the text you open appears in the editor. Direct filesystem access, network requests and live models are unavailable. The review example shows the structure of a workflow without sending prompts. Runs stop after five seconds of execution.</p></details>
+<p>For a visual example with sliders, <a href="#try">try the interactive forecast</a>.</p>
+</section>
+<section id="restock">
+<p class="eyebrow">A / Inventory</p>
+<h2>How many packs should you order?</h2>
+<p>A stationery shop has 17 A5 notebooks on the shelf. The shop wants at least 40 for the weekend. The supplier sells them in packs of six. Three packs would leave the shop with 35 notebooks. A fourth brings the total to 41.</p>
+<p>Use that calculation to check the script before trying your own figures. It gives a recommendation locally. It never contacts a supplier or changes your inventory.</p>
+<p><a data-example="restock" href="?example=restock#play">Open restock.fsct in the playground ↑</a></p><p>Press <strong>Run</strong> with the sample values, then try changing the stock on hand. If you prefer to work offline, use the same example in a terminal.</p><details><summary>Run from a terminal</summary>
+<ol>
+<li><a href="assets/guides/restock.fsct" download>Download restock.fsct</a> and move it into <code>fresco-lab</code>.</li>
+<li>Open a terminal in that folder. The <a href="#install">installation chapter</a> explains how to set up the runner.</li>
+<li>Copy the following command, paste it into the terminal and press Enter. Keep the quotation marks around the product name so it travels as one value.</li>
+</ol>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe restock.fsct "A5 notebooks" 17 40 6</code></pre></div>
+</details><p>Expected result</p>
+<pre><code>A5 notebooks: order 4 packs for a total of 41 units.</code></pre>
+<p>The four inputs, in order, are the <strong>item name</strong>, <strong>units on hand</strong>, <strong>target stock</strong> and <strong>units per pack</strong>. The target is the minimum you want on the shelf after delivery. Enter all three numbers in individual units.</p>
+<h3>Check the boundaries</h3>
+<p>In the playground, paste only the arguments after <code>restock.fsct</code>. Omit the command and filename. These three runs test an exact fit, a full shelf and an impossible pack size.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe restock.fsct "A5 notebooks" 34 40 6
+fresco-script --safe restock.fsct "A5 notebooks" 40 40 6
+fresco-script --safe restock.fsct "A5 notebooks" 17 40 0</code></pre></div>
+<ul>
+<li>With 34 in stock, one pack brings the total to exactly 40.</li>
+<li>With 40 in stock, the script reports <code>no order needed</code>. The same applies above the target.</li>
+<li>A pack size of zero produces a validation message. Check the supplier’s pack size before trying again.</li>
+</ul>
+<p class="note"><strong>Before placing an order.</strong> The calculation assumes the stock count stays fixed until delivery. Account for reservations, expected sales and incoming shipments separately. Check storage space if buying whole packs takes you above the target.</p>
+<h3>Read the calculation</h3>
+<p>The browser and the download use the same program. Start at the last three lines to see how the command reaches the calculation.</p>
+<div class="sample"><div class="bar">restock.fsct<a href="assets/guides/restock.fsct" download>Download</a></div><pre><code>(define (count? n)
+  (and (exact-integer? n) (&gt;= n 0)))
+
+(define (restock item stock target pack)
+  (cond
+    ((or (string=? item &quot;&quot;)
+         (not (count? stock))
+         (not (count? target))
+         (not (count? pack))
+         (= pack 0))
+     &quot;Enter an item, two whole counts of zero or more, and a positive pack size.&quot;)
+    ((&gt;= stock target)
+     (string-append item &quot;: no order needed.&quot;))
+    (else
+     (let* ((gap (- target stock))
+            (packs (quotient (+ gap (- pack 1)) pack))
+            (after (+ stock (* packs pack))))
+       (string-append item &quot;: order &quot;
+                      (number-&gt;string packs)
+                      (if (= packs 1) &quot; pack&quot; &quot; packs&quot;)
+                      &quot; for a total of &quot;
+                      (number-&gt;string after)
+                      (if (= after 1) &quot; unit.&quot; &quot; units.&quot;))))))
+
+(if (= (length args) 4)
+    (apply restock (car args) (map string-&gt;number (cdr args)))
+    &quot;Usage: restock.fsct ITEM STOCK TARGET PACK&quot;)</code></pre></div>
+<ol>
+<li><strong>Read the inputs.</strong> The terminal passes every argument as text. <code>car</code> keeps the first value as the product name. <code>cdr</code> takes the remaining values, <code>map</code> converts each to a number and <code>apply</code> passes the values to <code>restock</code>.</li>
+<li><strong>Choose a result.</strong> <code>cond</code> takes the first matching branch. Invalid counts produce a message. Sufficient stock ends the calculation immediately. Only a shortage reaches <code>else</code>.</li>
+<li><strong>Round up to whole packs.</strong> The shortage is 23. Dividing by six gives three with five left over. <code>quotient</code> discards the remainder, so the script first adds one less than a pack. Dividing 28 by six now gives four whole packs. For an exact shortage of six, the same rule gives 11 divided by six, still one pack.</li>
+</ol>
+<p>If you automate this step, remember that the validation message is text returned by the script. A successful process exit alone does not mean the inputs were valid.</p>
+</section>
+
+<section id="clean"><p class="eyebrow">B / Registration</p><h2>Clean a workshop sign-up list</h2>
+<p>Six rows came in from two sign-up forms. One is blank. Two people registered twice. Your workshop treats upper- and lowercase addresses as equivalent and gives places in registration order. Who gets the first three seats?</p>
+<p>Leave <strong>Arguments</strong> empty and press <strong>Run</strong> to use the six fictional entries. The program prints a new list locally and leaves the original entries intact.</p>
+<p><a data-example="clean" href="?example=clean#play">Open clean.fsct in the playground ↑</a></p><div class="sample"><div class="bar">clean.fsct<a href="assets/guides/clean.fsct" download>Download</a></div><pre><code>(import "std/list")
+
+(define sample
+  '(" Mia@example.org " "lee@example.org" "   "
+    "mia@example.org" "Sam@example.org" " LEE@example.org"))
+
+(define (normalize address)
+  (string-downcase (trim address)))
+
+(define rows (if (null? args) sample args))
+(define cleaned (map normalize rows))
+(define nonempty (filter (lambda (s) (not (string=? s ""))) cleaned))
+(define contacts (unique nonempty))
+
+(if (null? contacts)
+    "No addresses left"
+    (string-join contacts "\n"))</code></pre></div>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe clean.fsct</code></pre></div>
+<div class="sample"><div class="bar">Result</div><pre><code>mia@example.org
+lee@example.org
+sam@example.org</code></pre></div>
+<h3>Why the order matters</h3>
+<ol><li><code>map</code> applies <code>normalize</code> to each row. Removing spaces at the edges and converting to lowercase makes both entries for Mia identical. Six rows remain.</li>
+<li><code>filter</code> keeps rows that still contain text. The row of spaces is now empty, leaving five.</li>
+<li><code>unique</code> keeps the first occurrence of each address. Mia and Lee retain their original places. Sam gets the third seat.</li></ol>
+<p>Try a second list. Each quoted value is one input row. Supplying arguments replaces the entire sample, so you can repeat the exercise without editing the file.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe clean.fsct " Lee@example.org " "lee@example.org" "  " "lee+team@example.org"</code></pre></div>
+<p>Two entries remain. The script preserves <code>+team</code> because different addresses may have different purposes. It checks text equality under the workshop’s rules. It cannot tell whether an address works or who owns it. Use fictional addresses in the terminal because your shell may save command history.</p></section>
+
+<section id="agenda"><p class="eyebrow">C / Meetings</p><h2>Fit a workshop into 45 minutes</h2>
+<p>You have five items on the agenda. Allow five minutes for introductions, 15 for a demonstration, 20 for practice, ten for questions and five to agree on next steps. Where will you run out of time?</p>
+<p><a data-example="agenda" href="?example=agenda#play">Open agenda.fsct in the playground ↑</a></p>
+<p>Enter <code>45 5 15 20 10 5</code> in <strong>Arguments</strong>. The first number is the time available. Each remaining number is the duration of one item, in order.</p>
+<p>The result <code>(first-overrun 4 minutes-short 10)</code> answers two different questions. Item four, the Q&amp;A, is the first one that won’t fit. The full agenda needs ten more minutes. Cutting just five minutes from questions would still leave no time for next steps.</p>
+<h3>Compare two revisions</h3>
+<ul><li><strong>Keep the original slot.</strong> Use <code>45 5 10 15 10 5</code> to shorten the demonstration and practice by five minutes each. The result is <code>(minutes-left 0)</code>. There is no buffer for a late start.</li>
+<li><strong>Keep the full exercise.</strong> Try <code>60 5 15 20 10 5</code>. You now have five minutes to spare. Include a break or setup time as its own item if it consumes part of the session.</li></ul>
+<div class="sample"><div class="bar">agenda.fsct<a href="assets/guides/agenda.fsct" download>Download</a></div><pre><code>(define (minutes? n)
+  (and (integer? n) (exact? n) (&gt; n 0)))
+
+(define times (map string-&gt;number args))
+
+(define (fit available topics position)
+  (cond
+    ((null? topics) (list &#x27;minutes-left available))
+    ((&gt; (car topics) available)
+     (list &#x27;first-overrun position
+           &#x27;minutes-short (- (fold-left + 0 topics) available)))
+    (else (fit (- available (car topics))
+               (cdr topics)
+               (+ position 1)))))
+
+(if (and (&gt;= (length times) 2)
+         (= (length times) (length (filter minutes? times))))
+    (fit (car times) (cdr times) 1)
+    &quot;Enter a duration and at least one topic in positive whole minutes&quot;)</code></pre></div>
+<h3>How the script finds the first conflict</h3>
+<p>After the first three items, <code>available</code> is five and <code>topics</code> contains <code>(10 5)</code>. The next ten-minute item crosses the limit. The script adds the remaining durations and subtracts those five available minutes to find the total shortage.</p>
+<p>Each call to <code>fit</code> removes one topic with <code>cdr</code> and advances its position. This is recursion. The calculation stops as soon as it finds a conflict or reaches the end of the agenda. Try a duration of zero to check how the script handles a missing estimate.</p>
+</section>
+<section id="dispatch"><p class="eyebrow">D / Fulfilment</p><h2>Reconcile a packing list before dispatch</h2>
+<p>A packing slip lists three boxes. The scanner recorded three scans. The counts agree, yet two boxes may still be missing. Compare the identifiers before closing the shipment.</p>
+<p><a data-example="dispatch" href="?example=dispatch#play">Open dispatch.fsct in the playground ↑</a></p>
+<p>Use <code>A17 B03 C21 / A17 A17 D09</code>. Put expected IDs on the left and scans on the right. Leave a space on each side of the slash. IDs are case sensitive, and leading zeros matter.</p>
+<ul><li><strong>Missing</strong> lists B03 and C21. Locate those boxes and check their labels.</li>
+<li><strong>Unexpected</strong> lists D09. Verify which shipment it belongs to.</li>
+<li><strong>Repeat scans</strong> counts one extra scan of A17. Check the physical boxes before deciding whether to remove a duplicate entry.</li></ul>
+<p>After checking the labels, try <code>A17 B03 C21 / C21 A17 B03</code>. The result <code>((missing) (unexpected) (repeat-scans 0))</code> confirms the same IDs appeared once each, regardless of scan order.</p>
+<div class="sample"><div class="bar">dispatch.fsct<a href="assets/guides/dispatch.fsct" download>Download</a></div><pre><code>(import &quot;std/list&quot;)
+
+(define (compare-orders expected scanned)
+  (define (missing-from other)
+    (lambda (id) (not (member id other))))
+  (list (cons &#x27;missing (filter (missing-from scanned) expected))
+        (cons &#x27;unexpected (filter (missing-from expected) scanned))
+        (list &#x27;repeat-scans (- (length scanned)
+                               (length (unique scanned))))))
+
+(define (split rows expected)
+  (cond
+    ((null? rows) &quot;Separate the expected IDs and scans with /&quot;)
+    ((string=? (car rows) &quot;/&quot;)
+     (cond
+       ((null? expected) &quot;Enter at least one expected ID&quot;)
+       ((member &quot;/&quot; (cdr rows)) &quot;Use only one / separator&quot;)
+       ((not (= (length expected) (length (unique expected))))
+        &quot;Check the expected list for duplicate IDs&quot;)
+       (else (compare-orders (reverse expected) (cdr rows)))))
+    (else (split (cdr rows) (cons (car rows) expected)))))
+
+(split args &#x27;())</code></pre></div>
+<h3>Why compare both ways?</h3>
+<p><code>missing-from</code> builds a test for membership in a particular list. Applying that test to the expected boxes finds omissions. Swapping the lists finds unexpected scans. Counting repeats separately catches a duplicate even if every expected box appears.</p>
+<p>This check assumes one ID per box. A product code shared by ten boxes would violate that assumption. Use unique parcel labels, or compare quantities by product instead. The same approach works for reconciling equipment tags after a loan.</p></section>
+<section id="seating"><p class="eyebrow">E / Visual API</p><h2>Build a seating planner that stays beside your work</h2>
+<p>You’re taking registrations for a workshop. Each new guest can change the number of tables you need. Give the organizer one field for attendance, a configurable table size and a button to copy the plan.</p>
+<p><a href="assets/guides/seating.fsct" download>Download seating.fsct</a> · This is a desktop plugin. It uses Fresco’s visual API and runs offline without a model.</p>
+<figure><a class="shot" href="assets/guides/seating.png"><img loading="lazy" width="1160" height="630" style="height:auto" src="assets/guides/seating.png" alt="Seating panel displaying five tables and five spare seats for 25 guests, with Task Board still visible."></a><figcaption>The planner docks to the right of Task Board. With 25 guests and six seats per table, five tables provide 30 seats.</figcaption></figure>
+<h3>Use the finished app</h3>
+<ol><li>In <a href="fresco-start.html#workspace">your Fresco project</a>, open <strong>Activity → Plugins</strong>. Choose <strong>Project → Choose .fsct file…</strong> and select the downloaded file.</li>
+<li>Review the identifier <code>seating</code>. The app requires no additional capabilities. Select <strong>Install</strong>, then choose <strong>Seating</strong> in the strip above your tabs.</li>
+<li>Enter <code>25</code> and select <strong>Calculate</strong>. Look for <code>Guests: 25 / Tables: 5 / Spare seats: 5</code>. Select <strong>Copy plan</strong> to paste the result into a venue brief.</li>
+<li>For a different room, select <strong>Plugins → Installed → seating</strong>. Under <strong>Configuration</strong>, change <code>seats</code> to <code>8</code>, choose <strong>Save settings</strong> and refresh the panel. Calculate again. Four tables now leave seven seats free.</li></ol>
+<p>The calculation assumes identical tables and flexible seating. It ignores room layout, group reservations and accessible seating requirements. Confirm those separately with the venue.</p>
+<h3>Build the first working version</h3>
+<p>Open <strong>Scripts → New .fsct</strong> in Fresco. Replace the template with the code below and save it as <code>guest-count.fsct</code>. Install it from Plugins using the steps above. Its separate ID lets you keep the finished planner open for comparison.</p>
+<div class="sample"><div class="bar">guest-count.fsct</div><pre><code>(plugin "guest-count"
+  (version "0.1.0")
+  (page "Guest count" ui)
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Room setup")
+      (list "input" "calculate" "Guest count" "Calculate")
+      (list "label"
+        (if (string=? event "calculate")
+            (string-append "Guests: " value)
+            "Enter the expected attendance.")))))</code></pre></div>
+<p>Open <strong>Guest count</strong>. Enter <code>25</code> and select <strong>Calculate</strong>. The label should read <code>Guests: 25</code>. At this stage, the field only echoes what you type. Even a word appears unchanged.</p>
+<h3>Follow a click through the visual API</h3>
+<ol><li><code>page</code> connects the strip title to a function named <code>ui</code>. Fresco calls that hook with <code>open</code> and an empty value when the panel first appears.</li>
+<li>The outer list begins with <code>right</code>, which places the panel beside the active workspace. Each following list describes one native control.</li>
+<li>The input sends <code>calculate</code> as the event and the entered text as the value. The hook returns a fresh set of controls. Fresco validates that structure and draws the updated panel.</li></ol>
+<h3>Turn the field into a calculator</h3>
+<p>Expand the full source. In the finished version, <code>setting</code> gives the room a default capacity of six seats per table. <code>fresco/setting</code> reads the current setting as text. Both the setting and the guest count pass through <code>string-&gt;number</code> before the script checks their range.</p>
+<details><summary>Complete application · seating.fsct</summary><div class="sample"><div class="bar">seating.fsct<a href="assets/guides/seating.fsct" download>Download</a></div><pre><code>(plugin &quot;seating&quot;
+  (version &quot;0.1.0&quot;)
+  (setting seats &quot;6&quot;)
+  (page &quot;Seating&quot; ui)
+  (hook ui (event value)
+    (define size (string-&gt;number (fresco/setting &quot;seats&quot;)))
+    (define guests (string-&gt;number (trim value)))
+    (define (plan n k)
+      (let ((tables (quotient (+ n (- k 1)) k)))
+        (string-append &quot;Guests: &quot; (number-&gt;string n)
+                       &quot; / Tables: &quot; (number-&gt;string tables)
+                       &quot; / Spare seats: &quot; (number-&gt;string (- (* tables k) n)))))
+    (define (result)
+      (cond
+        ((not (and (exact-integer? size) (&gt; size 0)))
+         (list &quot;label&quot; &quot;Set seats to a positive whole number in Plugins.&quot;))
+        ((not (string=? event &quot;calculate&quot;))
+         (list &quot;label&quot; &quot;Enter the number of guests to plan the room.&quot;))
+        ((not (and (exact-integer? guests) (&gt;= guests 0)))
+         (list &quot;label&quot; &quot;Enter a whole number of guests, zero or more.&quot;))
+        (else
+          (let ((text (plan guests size)))
+            (list &quot;card&quot; (list &quot;strong&quot; text)
+                         (list &quot;copy&quot; &quot;Copy plan&quot; text))))))
+    (list &quot;right&quot;
+      (list &quot;heading&quot; &quot;Room setup&quot;)
+      (list &quot;label&quot; (string-append &quot;Seats per table: &quot; (fresco/setting &quot;seats&quot;)))
+      (list &quot;input&quot; &quot;calculate&quot; &quot;Guest count&quot; &quot;Calculate&quot;)
+      (result))))</code></pre></div></details>
+<p>To build this version yourself, copy the full source into a new file. If you already installed Seating, give your copy a distinct plugin ID and page title before installation. For example, use <code>venue-seating</code> and <code>Venue seating</code>.</p>
+<p>The <code>plan</code> function uses integer division. Adding five before dividing by six rounds up only when a partial table is needed. With 24 guests the calculation is 29 divided by six, giving four whole tables. With 25 guests it becomes 30 divided by six, giving five. The card and <strong>Copy plan</strong> share the same result string.</p>
+<p><strong>Test the boundaries.</strong> Restore six seats per table. Try <code>0</code>, <code>24</code>, <code>25</code> and <code>unknown</code>. Expect zero, four and five tables, followed by a validation message. The planner stores no guest records. To keep a history, study how the <a href="fresco-start.html#ledger">time ledger</a> saves entries.</p>
+</section>
+<section id="snapshot"><p class="eyebrow">F / Application state</p><h2>Read the live window</h2>
+<p>When a teammate takes over, they need to know whether work is still running and whether a decision is pending. The <a href="fresco-start.html#handoff">Handoff app</a> uses the same visual API as Seating. Its input comes from Fresco itself.</p>
+<details><summary>Complete application · handoff.fsct</summary><div class="sample"><div class="bar">handoff.fsct<a href="assets/guides/handoff.fsct" download>Download</a></div><pre><code>; Read a small set of window counters. No transcript or task content is copied.
+(plugin &quot;handoff&quot;
+  (version &quot;0.1.0&quot;)
+  (capability observe)
+  (page &quot;Handoff&quot; ui)
+  (hook ui (event value)
+    (define (read-count key)
+      (or (fresco/read (string-append &quot;/state/&quot; key)) &quot;unknown&quot;))
+    (define runs (read-count &quot;runs_active&quot;))
+    (define actions (read-count &quot;actions_active&quot;))
+    (define pending (read-count &quot;confirmation_pending&quot;))
+    (define decision
+      (cond ((string=? pending &quot;true&quot;) &quot;Review the open decision&quot;)
+            ((string=? pending &quot;false&quot;) &quot;No confirmation open&quot;)
+            (else &quot;Window status unavailable&quot;)))
+    (define summary
+      (string-append &quot;Active runs: &quot; runs
+                     &quot;\nActive actions: &quot; actions &quot;\n&quot; decision))
+    (list &quot;right&quot;
+      (list &quot;refresh&quot; 5000)
+      (list &quot;heading&quot; &quot;Workspace handoff&quot;)
+      (list &quot;badge&quot; (if (string=? pending &quot;false&quot;) &quot;neutral&quot; &quot;warning&quot;) decision)
+      (list &quot;label&quot; (string-append &quot;Active runs: &quot; runs))
+      (list &quot;label&quot; (string-append &quot;Active actions: &quot; actions))
+      (list &quot;rule&quot;)
+      (list &quot;copy&quot; &quot;Copy status&quot; summary)
+      (list &quot;label&quot; &quot;Add the next owner and deadline before sharing.&quot;))))</code></pre></div></details>
+<h3>Read only the fields you need</h3>
+<p>The <code>observe</code> capability lets the hook read a snapshot of the window. Each call to <code>fresco/read</code> selects a field by path. The panel reads <code>/state/runs_active</code>, <code>/state/actions_active</code> and <code>/state/confirmation_pending</code>. It leaves messages, commands and project contents out of the copied text.</p>
+<p>A missing path returns <code>#f</code>. A present boolean arrives as the text <code>"true"</code> or <code>"false"</code>. Both strings count as true in a conditional, so compare them explicitly. The fallback <code>unknown</code> prevents missing data from looking like an idle workspace.</p>
+<h3>Change the refresh interval</h3>
+<p>In a copy of the file, replace <code>(list "refresh" 5000)</code> with <code>(list "refresh" 15000)</code>. Keep this directive first inside the panel. Save and review the update in Plugins. Fresco now sends a <code>tick</code> event after 15 seconds while the panel is open. Each response requests the next tick. Closing the panel ends the cycle.</p>
+<p>Use this pattern for a live display. For work that must continue after the window closes, <a href="fresco-start.html#orchestrator">schedule a follow-up</a>. The <a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGIN_FRAMEWORK.md">plugin framework reference</a> covers event subscriptions and operations that require approval.</p>
+</section>
+<section id="try"><p class="eyebrow">00 / No code</p><h2>How many services will be offline?</h2>
+<p>Imagine 1,000 online services. Each starts healthy. Every hour a healthy service has a 3% chance of slowing down. A slow service has a 10% chance of going offline in the next hour. Once offline, it has a chance to recover each hour.</p>
+<p>Use the controls below to explore the forecast. Everything runs in your browser. You can try it before installing Fresco Script.</p>
+<form id="lab" hidden>
+<p class="eyebrow">Reliability lab · interactive</p>
+<label>Hours ahead <select name="hours">
+<option>0</option><option selected>1</option><option>2</option><option>6</option><option>24</option><option>168</option><option>1000000</option>
+</select></label>
+<label>Hourly recovery from offline <output id="rate">50%</output>
+<input name="recovery" type="range" min="0" max="100" step="5" value="50"></label>
+<p><code id="matrix"></code></p>
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+<output id="distribution" aria-live="polite"></output>
+<button type="reset">Reset experiment ↺</button>
+</form>
+<ol><li>Set <strong>Hours ahead</strong> to <strong>1</strong>. About 30 of the 1,000 services have slowed down. None can be offline yet.</li>
+<li>Choose <strong>2</strong>. Of those 30, about three go offline. That’s the <strong>0.30%</strong> in the last column.</li>
+<li>Choose <strong>24</strong>. Move recovery from 50% to 75% and watch the offline share fall. The chance of slowing down hasn’t changed. Services spend less time offline.</li></ol>
+<p>These are estimates for an imaginary system. The <a href="#forecast">forecast script</a> uses the same rules. To learn how to read it, start with <a href="#first">a single expression</a>.</p></section>
+<section id="install"><p class="eyebrow">01 / Install</p><h2>Choose a runner</h2>
+<p>Fresco Script is a Scheme language with a second notation for typed workflows. Both live in <code>.fsct</code> files. You can run every example here locally, including the analysis of a workflow that would normally call a model.</p>
+<p>If you used the <a href="fresco-start.html#install">Fresco desktop installer</a>, you already have the runner. Open Terminal on macOS or Linux, or PowerShell on Windows, and try <code>fresco-script --version</code>. If it prints a version, <a href="#first">start writing</a>.</p>
+<h3>Download the ready-to-run program</h3>
+<p>Open <a href="https://github.com/fmzbl-studio/fresco-script/releases/tag/v0.1.0">Fresco Script 0.1.0 releases</a>. Under Assets, skip the source code archives. Download the program for your system and the file with the same name ending in <code>.sha256</code>. Keep both files in Downloads.</p>
+<ul><li><strong>macOS.</strong> Choose <code>aarch64-apple-darwin</code> for Apple Silicon or <code>x86_64-apple-darwin</code> for Intel. About This Mac shows the chip.</li>
+<li><strong>Linux.</strong> Check <code>uname -m</code>. For x86_64 use <code>x86_64-unknown-linux-musl</code> for a portable build, or the GNU build on a compatible glibc system. ARM64 uses <code>aarch64-unknown-linux-gnu</code>.</li>
+<li><strong>Windows.</strong> On a 64-bit Intel or AMD PC choose <code>x86_64-pc-windows-msvc.exe</code>.</li></ul>
+<details open><summary>macOS and Linux · verify and install</summary>
+<p>Set <code>file</code> to the exact downloaded filename. The example uses Apple Silicon. Run the first block in Terminal. If your browser saved the files elsewhere, open that directory instead.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>cd ~/Downloads
+file=fresco-script-0.1.0-aarch64-apple-darwin
+shasum -a 256 -c &quot;$file.sha256&quot;</code></pre></div>
+<p>On Linux use <code>sha256sum -c "$file.sha256"</code> if shasum is unavailable. Continue only when the result says <code>OK</code>. This places the program in your personal bin directory.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>mkdir -p &quot;$HOME/.local/bin&quot;
+install -m 755 &quot;$file&quot; &quot;$HOME/.local/bin/fresco-script&quot;
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+fresco-script --version</code></pre></div>
+<p>The export lasts for this shell. To keep it, add that export line to <code>~/.zshrc</code> for zsh or <code>~/.bashrc</code> for Bash. If macOS blocks the downloaded program, you can build from source below.</p></details>
+<details><summary>Windows · verify and install</summary>
+<p>Run this in PowerShell. It compares the published checksum before copying the command into a personal folder. A mismatch stops the copy.</p>
+<div class="sample"><div class="bar">PowerShell</div><pre><code>cd &quot;$HOME\Downloads&quot;
+$file = &quot;fresco-script-0.1.0-x86_64-pc-windows-msvc.exe&quot;
+$expected = ((Get-Content &quot;$file.sha256&quot;) -split &#x27;\s+&#x27;)[0]
+if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) {
+  throw &quot;Checksum mismatch&quot;
+}
+$bin = &quot;$HOME\bin&quot;
+New-Item -ItemType Directory -Force $bin | Out-Null
+Copy-Item $file &quot;$bin\fresco-script.exe&quot;
+$env:Path = &quot;$bin;$env:Path&quot;
+fresco-script --version</code></pre></div>
+<p>To use it in future terminals, open Edit environment variables for your account, select Path → Edit → New and enter the folder printed by <code>echo $bin</code>. Reopen PowerShell.</p></details>
+<details><summary>Build from source instead</summary>
+<p>On macOS, install the command-line tools with <code>xcode-select --install</code>. On Debian or Ubuntu install <code>build-essential</code>, <code>git</code> and <code>curl</code>. Read the <a href="install/fresco-script.sh">installer</a>, then run the following command. It installs Rust if needed and builds the latest source.</p>
+<div class="sample"><div class="bar">Linux / macOS</div><pre><code>curl -fsSL https://fmzbl.com/install/fresco-script.sh | sh</code></pre></div>
+<p>On Windows, install Git, <a href="https://rustup.rs/">stable Rust</a> and the Windows C++ build tools. Open a fresh PowerShell and run the following command.</p><div class="sample"><div class="bar">PowerShell</div><pre><code>cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fresco-script</code></pre></div></details>
+<p>With the 0.1.0 binary renamed, <code>fresco-script --version</code> prints <code>fresco-script 0.1.0</code>. Return to your home directory with <code>cd ~</code>.</p>
+</section>
+<section id="first"><p class="eyebrow">02 / First program</p><h2>From an expression to a file</h2>
+<p>Begin with an expression. The shell passes the text inside the single quotes to the runner. The <code>--safe</code> option restricts OS capabilities. All exercises here work with that restriction.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe --eval &#x27;(+ 120 80)&#x27;</code></pre></div>
+<p>The result is <code>200</code>. A call starts with the operation and then its arguments. With <code>(+ 120 (* 2 40))</code>, the multiplication produces 80 before addition. The parentheses tell you exactly which inputs belong to which operation.</p>
+<p>Keep this terminal open so it retains the installation path. Run <code>cd ~</code> to return to your home folder, then make a working directory. If you already have <code>fresco-lab</code>, just run the second command.</p><div class="sample"><div class="bar">Terminal</div><pre><code>mkdir fresco-lab
+cd fresco-lab</code></pre></div>
+<h3>Give the calculation a name</h3>
+<p>Save the two lines below as <code>double.fsct</code>. The first defines a function. The second converts the first command-line argument from text to a number and calls the function.</p>
+<div class="sample"><div class="bar">double.fsct<a href="assets/guides/double.fsct" download>Download</a></div><pre><code>(define (double n) (* 2 n))
+(double (string-&gt;number (car args)))</code></pre></div>
+<p>We recommend <strong>Fresco</strong> for editing <code>.fsct</code> files. Open <strong>Scripts</strong> in the desktop app to write, check and run a program in one place.</p><ol><li>Choose <strong>New .fsct</strong> and replace the template with the code above. If you downloaded the example, use <strong>Open .fsct…</strong> instead.</li>
+<li>Choose <strong>Save as…</strong> and save <code>double.fsct</code> in <code>fresco-lab</code>. If the file is already there, choose <strong>Save</strong>.</li>
+<li>Select <strong>Check</strong>. Once the check passes, enter <code>21</code> in <strong>Optional run arguments</strong> and select <strong>Run</strong>. Look for <code>42</code> in the output panel.</li></ol>
+<p>Run <code>ls</code> in Terminal or <code>dir</code> in PowerShell to see the files in your current folder. Keep this terminal open for the exercises.</p>
+<p><strong>Standalone runner.</strong> You can also download <code>double.fsct</code> into <code>fresco-lab</code> and use these commands without installing the desktop app.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe --check double.fsct
+fresco-script --safe double.fsct 21</code></pre></div>
+<p>The check succeeds quietly. The run prints <code>42</code>, the value of the final expression. Change the argument to <code>7</code> and run again. The source stays the same and the result becomes <code>14</code>. This first version assumes a numeric argument. We’ll handle invalid input next.</p>
+</section>
+<section id="amounts"><p class="eyebrow">03 / Lists & validation</p><h2>An invoice should never lose a line</h2>
+<p>Suppose an import contains <code>120</code>, <code>bad</code> and <code>80</code>. Dropping the middle value would still yield a convincing total. A trustworthy calculation should tell you that the import failed.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe --eval &#x27;(map string-&gt;number args)&#x27; 120 bad 80</code></pre></div>
+<p>Look for <code>(120 #f 80)</code>. The runner supplies <code>args</code> as a list of strings. <code>map</code> applies a function to each one and preserves the order. A conversion failure becomes <code>#f</code>, the false value. Save the following as <code>total.fsct</code>.</p>
+<div class="sample"><div class="bar">total.fsct<a href="assets/guides/total.fsct" download>Download</a></div><pre><code>(define (cents? n)
+  (and (integer? n) (&gt;= n 0)))
+
+(define amounts (map string-&gt;number args))
+(define valid (filter cents? amounts))
+
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></div>
+<ol><li><code>cents?</code> is a predicate, a function that answers a yes-or-no question. The question mark is a naming convention. <code>and</code> stops at the first false answer, so the numeric comparison never receives <code>#f</code>.</li>
+<li><code>filter</code> builds a list of acceptable amounts. Compare its length with the original length to catch every rejection.</li>
+<li><code>pair?</code> excludes an empty invoice. That distinction lets a real zero survive validation.</li>
+<li><code>if</code> evaluates only the chosen branch. In the successful branch, <code>fold-left</code> starts at zero and adds each amount to a running total.</li></ol>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe total.fsct 120 80
+fresco-script --safe total.fsct 0
+fresco-script --safe total.fsct 120 bad 80
+fresco-script --safe total.fsct</code></pre></div>
+<p>The results are <code>200</code>, <code>0</code> and two validation messages. The message is a returned string. A shell script that needs a failing exit status must handle that explicitly.</p>
+<p class="note"><strong>Try a change.</strong> Replace <code>(&gt;= n 0)</code> with <code>(&gt; n 0)</code>. Predict which case changes, rerun all four, then restore the original rule.</p>
+</section>
+<section id="functions"><p class="eyebrow">04 / Functions</p><h2>Write a function that returns a function</h2>
+<p>A fixed adjustment can be built once and applied to every line. Start the interactive runner with <code>fresco-script --safe --repl</code>. Paste these expressions one at a time.</p>
+<div class="sample"><div class="bar">Fresco Script · REPL</div><pre><code>(define (adder n) (lambda (x) (+ x n)))
+(define add-fee (adder 2))
+(map add-fee (list 10 20 30))</code></pre></div>
+<p>The result is <code>(12 22 32)</code>. <code>lambda</code> creates a function. When <code>adder</code> returns it, the function retains the original value of <code>n</code>. This is a closure. Create <code>(define rebate (adder -1))</code> and apply it to the same list. The two functions share code and retain different values.</p>
+<p>Try <code>(+ 1/3 1/6)</code>. The result is the exact fraction <code>1/2</code>. For approximate measurements, decimal inputs are useful. We’ll use them in the reliability model below. Return to your shell with Ctrl+D on Unix or Ctrl+Z then Enter on Windows.</p>
+</section>
+<section id="workflow"><p class="eyebrow">05 / Workflows</p><h2>Separate the program from its input</h2>
+<p>Fresco Script can run a workflow inside a Scheme function. Save <code>workflow.fsct</code>. The module provides <code>ai-run</code>. Its first argument is a fixed program and the second carries data.</p>
+<div class="sample"><div class="bar">workflow.fsct<a href="assets/guides/workflow.fsct" download>Download</a></div><pre><code>(import &quot;std/ai&quot;)
+(define adjustment &quot;(= x (&amp;) |(+ x 2)|)&quot;)
+(string-append &quot;total=&quot; (ai-run adjustment (car args)))</code></pre></div>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe workflow.fsct 40</code></pre></div>
+<p>You should see <code>total=42</code>. Inside the workflow, <code>(&amp;)</code> reads the inlet, <code>=</code> binds it to <code>x</code>, and the bars enclose a local expression. The input stays separate from the program text. This calculation uses no model.</p>
+<h3>Inspect a review before spending anything</h3>
+<p>Save this second file as <code>review.fsct</code>. In workflow notation <code>p"…"</code> requests a model response and <code>s"…"</code> supplies literal text. Each arrow describes an ordered sequence. The square brings two branches together under a final reviewer.</p>
+<div class="sample"><div class="bar">review.fsct<a href="assets/guides/review.fsct" download>Download</a></div><pre><code>([p&quot;Compare the two reviews and list unresolved risks.&quot;]
+ (-&gt; p&quot;Inspect the change for missing tests.&quot;
+     p&quot;Propose the smallest regression test.&quot;)
+ (-&gt; p&quot;Inspect the change for compatibility risks.&quot;
+     p&quot;Identify which callers could break.&quot;))</code></pre></div>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe --typecheck review.fsct
+fresco-script --safe --ai-tree review.fsct</code></pre></div>
+<p>The checker reports <strong>at least five model calls</strong>. Count two requests in each branch and one synthesis. The tree makes the two independent lines of inquiry visible. A call count is a lower bound, not a dollar estimate. Input lengths, outputs, retries and model prices all affect cost.</p>
+<p>These commands inspect this program without sending the prompts. Review unfamiliar modules first because their initialization code can run during type checking. To perform a real review, a model-enabled host must supply the change and execute the requests. The standalone runner handles local workflow forms. It will report a model-host error if you try to run this prompt graph directly.</p>
+</section>
+<section id="agents"><p class="eyebrow">06 / Agent planning</p><h2>Rehearse a team before connecting a model</h2>
+<p>Think of a release review as a dependency graph. The tests and API can be reviewed independently. A report depends on both. You can exercise that ordering with local functions before paying for a single model call.</p>
+<div class="sample"><div class="bar">plan.fsct<a href="assets/guides/plan.fsct" download>Download</a></div><pre><code>(import &quot;std/agent&quot;)
+(import &quot;std/model&quot;)
+
+(define registry
+  (list (model-spec &quot;reader&quot; &#x27;local 4000 10 5 &#x27;(chat))
+        (model-spec &quot;builder&quot; &#x27;local 8000 20 8 &#x27;(chat tools))))
+(define chosen
+  (model-route-required registry &#x27;((capability . tools))))
+
+(define plan
+  (agent-plan
+   (list (agent-task &#x27;tests &quot;Review the tests&quot;)
+         (agent-task &#x27;api &quot;Review the public API&quot;)
+         (agent-task &#x27;report &quot;Combine findings&quot;
+                     &#x27;((deps . (tests api)))))))
+
+(define result
+  (agent-run-plan plan
+    (lambda (task) (symbol-&gt;string (agent-task-id task)))))
+
+(list (model-spec-id chosen)
+      (length (agent-plan-ready plan))
+      (cdr (assq &#x27;status result)))</code></pre></div>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe plan.fsct</code></pre></div>
+<p>Expect <code>("builder" 2 complete)</code>. Of the two model descriptions, only builder advertises tools. The planner finds two initially ready tasks. The callback returns each task’s name, so <code>complete</code> describes a successful rehearsal. No actual tests or API review took place.</p>
+<p>A leading apostrophe keeps a list as data. In <code>'((deps . (tests api)))</code>, the key <code>deps</code> points to a list of prerequisite IDs. Add a third task for documentation and put its ID alongside <code>tests</code> and <code>api</code>. The ready count should rise to three.</p>
+<p>For a larger experiment, study the <a href="https://github.com/fmzbl-studio/fresco-script/blob/v0.1.0/examples/agent_workflow.fsct">memory and prompt example</a>. It selects context under a token budget, builds a conversation and rehearses the plan offline. That lets you inspect exactly what a future model would receive.</p>
+</section>
+<section id="forecast"><p class="eyebrow">07 / Reliability lab</p><h2>Forecast a million hours with a small matrix</h2>
+<p>A service can be healthy, degraded or offline. Every hour a healthy service has a 3% chance of degrading. A degraded service can recover, remain degraded or go offline. Half of offline services recover in the next hour. What fraction of a large fleet would you expect to be offline in the long run?</p>
+<p>Represent each state by a row of probabilities in the order healthy, degraded, offline. The entry at row two, column three is <code>0.10</code>. Each row sums to one. Start with the whole fleet healthy, represented by <code>(1 0 0)</code>.</p>
+<div class="sample"><div class="bar">forecast.fsct<a href="assets/guides/forecast.fsct" download>Download</a></div><pre><code>; Rows represent the current state. Columns represent the next state.
+; State order is healthy, degraded, offline.
+(define transition
+  &#x27;((0.97 0.03 0.00)
+    (0.20 0.70 0.10)
+    (0.50 0.00 0.50)))
+
+(define (dot xs ys)
+  (fold-left + 0 (map * xs ys)))
+
+(define (advance row matrix)
+  (map (lambda (column) (dot row column))
+       (apply map list matrix)))
+
+(define (square matrix)
+  (map (lambda (row) (advance row matrix)) matrix))
+
+(define (forecast row matrix n)
+  (cond ((zero? n) row)
+        ((even? n) (forecast row (square matrix) (quotient n 2)))
+        (else (forecast (advance row matrix) matrix (- n 1)))))
+
+(define steps (string-&gt;number (car args)))
+(if (and (integer? steps) (&gt;= steps 0))
+    (forecast &#x27;(1 0 0) transition steps)
+    &quot;Use a nonnegative whole number of steps&quot;)</code></pre></div>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe forecast.fsct 0
+fresco-script --safe forecast.fsct 1
+fresco-script --safe forecast.fsct 1000000</code></pre></div>
+<p>At zero hours the starting vector is unchanged. At one hour it is <code>(0.97 0.03 0.0)</code>. At a million hours the result is approximately <code>(0.892857 0.089286 0.017857)</code>. That last number means about 18 offline services per thousand at that instant.</p>
+<p><a href="#try">Return to the interactive forecast</a> and set Hours ahead to 1000000 to compare your result.</p>
+<p>The lab uses the same transition rules in your browser. Pick two hours and check the offline fraction. A service first has to degrade, then go offline. Multiplying 0.03 by 0.10 gives 0.003, or 0.3%.</p>
+<h3>How the shortcut works</h3>
+<p><code>dot</code> multiplies corresponding entries and sums the products. <code>(apply map list matrix)</code> turns rows into columns. Multiplying the current row by those columns advances the distribution by one hour.</p>
+<p>Now square the transition matrix. The result advances two hours at a time. Square it again for four hours, then eight. For an even horizon, halve the remaining count and square the matrix. For an odd horizon, take one step first. A million hours requires just 19 matrix squarings and seven row advances.</p>
+<p class="note"><strong>Experiment.</strong> Change the final row to <code>(0.75 0.00 0.25)</code>. Rerun the long horizon. Faster recovery reduces the offline fraction. These probabilities are illustrative and assume the same transition rates every hour.</p>
+</section>
+<section id="next"><p class="eyebrow">08 / Debug & extend</p><h2>Make the result reproducible</h2>
+<p>Before sharing a script, keep the file, the exact arguments, the expected output and a fingerprint of the program together.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco-script --safe --check total.fsct
+fresco-script --safe --fingerprint total.fsct</code></pre></div>
+<p>The fingerprint output identifies the language version, runtime and source. Compare it when two machines disagree. Record inputs separately. A matching program can produce different answers for different data.</p>
+<details><summary>File missing or unexpected extension</summary><p>Run <code>pwd</code> and <code>ls</code> or <code>dir</code>. Check the filename, including hidden extensions. Put quotes around a path containing spaces.</p></details>
+<details><summary>Unbound name or unmatched parentheses</summary><p>Start with the first diagnostic. Check spelling, definition order and imports. Indent each nested expression, then run <code>--check</code> again. Reduce a confusing expression to its innermost call and test it with <code>--eval</code>.</p></details>
+<details><summary>Missing capability or model host</summary><p>The standalone CLI normally provides OS access. Keep <code>--safe</code> for the examples here. If another program needs filesystem or network access, inspect its source and review <code>fresco-script --help</code> before granting permissions. A model prompt also needs a host that can run it.</p></details>
+<h3>Take the next step</h3>
+<p>Start with <a href="fresco-start.html#first-panel">a panel that remembers one task</a>. For a larger example, trace how the <a href="fresco-start.html#tasks">task board</a> updates progress, restores a previous state and copies a checklist.</p>
+<p>Build a <a href="https://github.com/fmzbl-studio/fresco-script/blob/v0.1.0/examples/http_server.fsct">small HTTP router</a>, study the <a href="https://github.com/fmzbl-studio/fresco-script/blob/v0.1.0/examples/parser_calc.fsct">expression parser</a> or <a href="https://github.com/fmzbl-studio/fresco-script/blob/v0.1.0/examples/embed_host.rs">embed the runtime in Rust</a>. For a project with a graphical front end, follow the <a href="fresco-start.html#plugins">Fresco plugin walkthrough</a>. The <a href="https://github.com/fmzbl-studio/fresco-script/blob/v0.1.0/docs/REFERENCE.md">language reference</a> covers the full interface.</p>
+</section>
+</article></div></main>
+<footer><a href="#quickstart">Back to top ↑</a><a href="https://github.com/fmzbl-studio/fresco-script">Source on GitHub</a><a href="fresco-start.html">Fresco guide →</a></footer></body></html>

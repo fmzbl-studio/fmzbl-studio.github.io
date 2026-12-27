@@ -1,0 +1,23 @@
+(import "std/list")
+
+(define (compare-orders expected scanned)
+  (define (missing-from other)
+    (lambda (id) (not (member id other))))
+  (list (cons 'missing (filter (missing-from scanned) expected))
+        (cons 'unexpected (filter (missing-from expected) scanned))
+        (list 'repeat-scans (- (length scanned)
+                               (length (unique scanned))))))
+
+(define (split rows expected)
+  (cond
+    ((null? rows) "Separate the expected IDs and scans with /")
+    ((string=? (car rows) "/")
+     (cond
+       ((null? expected) "Enter at least one expected ID")
+       ((member "/" (cdr rows)) "Use only one / separator")
+       ((not (= (length expected) (length (unique expected))))
+        "Check the expected list for duplicate IDs")
+       (else (compare-orders (reverse expected) (cdr rows)))))
+    (else (split (cdr rows) (cons (car rows) expected)))))
+
+(split args '())

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" id="quickstart"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresco quick start · fmzbl</title>
+<meta name="description" content="Draft a payment reminder without writing code. Then check invoice totals, review a script with Scheduler and install a plugin."><link rel="canonical" href="https://fmzbl.com/fresco-start.html">
+<link rel="icon" href="assets/fresco.svg"><link rel="stylesheet" href="portfolio.css?v=22"><link rel="stylesheet" href="guide.css">
+<script defer src="theme.js"></script><script defer src="guide.js"></script></head>
+<body><header><a href="/">← FMZBL STUDIO</a><nav><a href="fresco-script.html">Fresco Script guide</a><button class="theme" type="button"><span class="dark">Dark mode</span><span class="light">Light mode</span></button></nav></header>
+<main><div class="hero"><div><p class="eyebrow">Quick start &nbsp; / &nbsp; 0.1.0</p><h1>Fresco</h1><p>Turn meeting notes into a task board, track time and prepare a handoff. Start with a browser exercise or install a working app in Fresco.</p></div><img src="assets/fresco.svg" alt=""></div>
+<div class="layout"><aside aria-label="Chapters"><p class="eyebrow">In this guide</p><a href="#no-code"><span>00</span> Try a rule</a>
+<a href="#install"><span>01</span> Install</a>
+<a href="#workspace"><span>02</span> Workspace</a>
+<a href="#first-task"><span>03</span> First draft</a>
+<a href="#first-script"><span>04</span> First script</a>
+<a href="#orchestrator"><span>05</span> Delegate work</a>
+<a href="#scheduler"><span>↳</span> Review a script</a>
+<a href="#inbox"><span>06</span> Inbox</a>
+<a href="#plugins"><span>07</span> Install a plugin</a>
+<a href="#first-panel"><span>↳</span> Create a panel</a>
+<a href="#tasks"><span>08</span> Task Board</a>
+<a href="#ledger"><span>09</span> Time ledger</a>
+<a href="#handoff"><span>10</span> Live handoff</a>
+<a href="#help"><span>11</span> Troubleshooting</a>
+</aside>
+<article><section id="no-code"><p class="eyebrow">00 / No code</p><h2>Check a title before you save it</h2>
+<p>Imagine your team keeps a log of changes. Each entry needs a short title and a reference to the work it belongs to. Instead of checking every title by hand, you can give Fresco a rule.</p>
+<p>Try this browser preview of Commit Check. Start with <code>APP-</code>, add a description and keep the whole title within 20 characters, including spaces. The text stays in this page. You need no account or installation.</p>
+<div id="trial" hidden><label for="title-input">Change title</label><input type="text" id="title-input" value="Fix login" autocomplete="off" spellcheck="false"><output for="title-input" aria-live="polite"></output><button type="button">Reset example ↺</button></div>
+<p>Start with <code>Fix login</code>. The message <strong>Start with APP-</strong> tells you which rule failed. Change the title to <code>APP-42 Fix login</code>. You should see <strong>OK</strong>. Add a few more words to see how far you’re over the limit.</p>
+<p>The check only looks at the text. It can’t confirm that ticket 42 exists or that anyone fixed the login problem. That part still needs a reviewer.</p>
+<h3>Choose a task</h3>
+<p><strong>Already using Fresco?</strong> Start with a <a href="#tasks">task board</a>, a <a href="#ledger">time ledger</a> or a <a href="#handoff">live status panel</a>. Each download is a small application that runs inside Fresco. To build your own, follow the <a href="fresco-script.html#seating">visual API tutorial</a>.</p>
+<ul><li><strong>Work offline.</strong> After <a href="#install">installing Fresco</a> and <a href="#workspace">opening a practice folder</a>, <a href="#plugins">put this rule in Fresco</a> or <a href="#first-panel">create a panel that remembers a task</a>. Both use built-in examples. You can leave the code untouched.</li>
+<li><strong>Write in plain language.</strong> Connect a model to <a href="#first-task">draft an email</a> or <a href="#meeting-notes">summarize meeting notes</a>.</li>
+<li><strong>Stay in the browser.</strong> <a href="fresco-script.html?example=agenda#play">Check whether an agenda fits</a> by changing the minutes for each topic.</li></ul></section>
+<section id="install"><p class="eyebrow">01 / Install</p><h2>Set up the desktop app</h2>
+<p>You can run scripts and use the included plugins offline after installation. For <a href="#first-task">your first conversation</a>, you’ll also need an AI model.</p>
+<p class="note">Installation uses a terminal, a window where you type instructions for your computer. Open the section for your system. Use <strong>Copy</strong>, paste the commands into that window and press Enter. Wait for the prompt to return before moving on.</p>
+<p>Use the desktop installer for this guide. It builds Fresco with the visual interface and installs the separate <code>fresco-script</code> runner. The standard 0.1.0 release binary is for terminal use. Allow time and disk space for a full Rust build.</p>
+<h3>Prepare your machine</h3>
+<details><summary>Linux · Ubuntu or Debian</summary><p>Open Terminal. Install the compiler, Git, curl and the native libraries for the window and graphics system. The package manager may ask for your password.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>sudo apt update
+sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libgl1-mesa-dri</code></pre></div>
+<p>On other distributions use the equivalent development packages. Open a graphical desktop session before launching the app.</p></details>
+<details><summary>macOS · Apple Silicon or Intel</summary><p>Open Terminal from Applications → Utilities. Run the command below and complete the installer if prompted. If the command-line tools are already installed, continue.</p><div class="sample"><div class="bar">Terminal</div><pre><code>xcode-select --install</code></pre></div></details>
+<details><summary>Windows · 64-bit</summary><p>Install <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">the Windows C++ build tools</a> with Desktop development with C++ and a Windows SDK. Install <a href="https://git-scm.com/downloads/win">Git for Windows</a>. Reopen PowerShell after setup.</p></details>
+<h3>Install both commands</h3>
+<p>Choose the command for your system. The installer sets up Rust if needed and replaces previous Cargo installations of these commands. Review the <a href="install/fresco.sh">shell installer</a> or <a href="install/fresco.ps1">PowerShell installer</a> before running it.</p>
+<div class="sample"><div class="bar">Linux / macOS</div><pre><code>curl -fsSL https://fmzbl.com/install/fresco.sh | sh</code></pre></div>
+<div class="sample"><div class="bar">Windows PowerShell</div><pre><code>irm https://fmzbl.com/install/fresco.ps1 | iex</code></pre></div>
+<p>When the installer reports <strong>Installed Fresco and Fresco Script</strong>, open a new terminal and check both commands.</p><div class="sample"><div class="bar">Terminal</div><pre><code>fresco --version
+fresco-script --version</code></pre></div>
+<p>For this edition, look for <code>fresco 0.1.0</code> and <code>fresco-script 0.1.0</code>. The installer follows the current source, so a newer version is possible.</p>
+</section>
+<section id="workspace"><p class="eyebrow">02 / Workspace</p><h2>Start in a clean folder</h2>
+<p>In the same terminal, run these lines. The first takes you to your home folder. The next two create a practice folder and open it. If you already have a practice folder with this name, skip the <code>mkdir</code> line.</p><div class="sample"><div class="bar">Terminal</div><pre><code>cd ~
+mkdir fresco-lab
+cd fresco-lab</code></pre></div>
+<p>Set up this folder as a separate Fresco project. Run the next command once inside <code>fresco-lab</code>. It creates a hidden <code>.bundle</code> folder for project settings and plugins. Look for <strong>BUNDLE</strong> followed by the path to your practice folder. If you already initialized this project, skip this step.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco bundle init</code></pre></div>
+<p>Launch the app from this same folder. Leave the terminal open while you use Fresco.</p><div class="sample"><div class="bar">Terminal</div><pre><code>fresco visual</code></pre></div>
+<figure><a class="shot" href="assets/guides/home.png" aria-label="Open full-size home screenshot"><img loading="lazy" src="assets/guides/home.png" alt="1 Home · 2 Project folder · 3 Model selector · 4 Scheduler input" width="1440" height="1000" style="height:auto"><svg aria-hidden="true" viewBox="0 0 1440 1000"><defs><marker id="home-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#6524c6"/></marker></defs><path d="M178 122 L92 84" stroke="#6524c6" stroke-width="6" marker-end="url(#home-tip)"/><circle cx="178" cy="122" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="178" y="132" fill="white" text-anchor="middle" font-family="monospace" font-size="30">1</text><path d="M1094 117 L1212 37" stroke="#6524c6" stroke-width="6" marker-end="url(#home-tip)"/><circle cx="1094" cy="117" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="1094" y="127" fill="white" text-anchor="middle" font-family="monospace" font-size="30">2</text><path d="M1367 129 L1315 42" stroke="#6524c6" stroke-width="6" marker-end="url(#home-tip)"/><circle cx="1367" cy="129" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="1367" y="139" fill="white" text-anchor="middle" font-family="monospace" font-size="30">3</text><path d="M737 737 L650 827" stroke="#6524c6" stroke-width="6" marker-end="url(#home-tip)"/><circle cx="737" cy="737" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="737" y="747" fill="white" text-anchor="middle" font-family="monospace" font-size="30">4</text></svg></a><figcaption>1 Home · 2 Project folder · 3 Model selector · 4 Scheduler input · <a href="assets/guides/home.png">Full image ↗</a></figcaption></figure>
+<p>The screenshots show a training workspace. Your folder should say <strong>fresco-lab</strong> and your inbox may be empty. Use the sidebar to switch views. To continue without an AI account, go to the <a href="#first-script">invoice calculator</a> or <a href="#plugins">plugin walkthrough</a>.</p>
+</section>
+<section id="first-task"><p class="eyebrow">03 / First draft</p><h2>Draft a payment reminder</h2>
+<p>On <strong>Home</strong>, the message field talks to Scheduler, the assistant that coordinates work in Fresco. Start with a draft you can verify against the figures you gave it.</p>
+<h3>Choose a model</h3>
+<p>The model writes the reply. If the selector shows <code>sim</code>, you’re using a simulator for testing the interface. Choose one of these ways to connect a model.</p>
+<p><strong>With an account.</strong> Get an API key from your model provider’s account page. This private key lets Fresco use the service on your behalf. Open <strong>Settings → API keys</strong>, paste the key into the matching provider’s field and select <strong>Save key</strong>. Choose a model available to your account in the top bar.</p>
+<p class="note">Keep the key out of messages. A hosted service receives your request and may receive project context. Charges may apply. Use the fictional details below.</p>
+<figure><a class="shot" href="assets/guides/settings.png" aria-label="Open full-size settings screenshot"><img loading="lazy" src="assets/guides/settings.png" alt="1 Settings · 2 API keys · 3 Save key for the matching provider" width="1440" height="1000" style="height:auto"><svg aria-hidden="true" viewBox="0 0 1440 1000"><defs><marker id="settings-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#6524c6"/></marker></defs><path d="M187 814 L102 897" stroke="#6524c6" stroke-width="6" marker-end="url(#settings-tip)"/><circle cx="187" cy="814" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="187" y="824" fill="white" text-anchor="middle" font-family="monospace" font-size="30">1</text><path d="M636 373 L442 399" stroke="#6524c6" stroke-width="6" marker-end="url(#settings-tip)"/><circle cx="636" cy="373" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="636" y="383" fill="white" text-anchor="middle" font-family="monospace" font-size="30">2</text><path d="M603 539 L448 523" stroke="#6524c6" stroke-width="6" marker-end="url(#settings-tip)"/><circle cx="603" cy="539" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="603" y="549" fill="white" text-anchor="middle" font-family="monospace" font-size="30">3</text></svg></a><figcaption>1 Settings · 2 API keys · 3 Save key for the matching provider · <a href="assets/guides/settings.png">Full image ↗</a></figcaption></figure>
+<details><summary>Use a model on this computer instead</summary>
+<p>If you use <a href="https://ollama.com/">Ollama</a>, start it and run <code>ollama list</code> in a terminal. If the list is empty, <code>ollama pull qwen3:4b</code> downloads an example model. In Fresco’s top model selector enter <code>ollama:qwen3:4b</code>, or use the exact installed name after <code>ollama:</code>. Select the matching row and keep the service running.</p></details>
+<h3>Set the limits</h3>
+<p>Return to <strong>Home</strong>. Turn off <strong>Auto-accept</strong>. Beside <strong>Ask</strong>, select <strong>Access → Answer only</strong>. Check that the button reads <strong>Access · Answer only</strong>. Scheduler can use the conversation and supplied context, but it cannot open files, run commands or send the message.</p>
+<details><summary>What changes if I select another access level?</summary>
+<p>Scheduler and all Portfolio workers share this setting. It persists across sessions and applies at the next tool call. Commands already running continue. Ordinary chats have separate permissions.</p>
+<p><strong>Read and change files</strong> allows file edits within each worker’s own folder. The button reads <strong>Directory only</strong>. Shell commands and plugins are disabled.</p>
+<p><strong>Run commands too</strong> allows access outside that folder. Commands can install or remove software and use passwordless administrator privileges where your system permits. The optional <a href="#orchestrator">app control exercises</a> explain when this access is useful.</p>
+<p><strong>Use Settings defaults</strong> restores your existing preferences, which may allow commands.</p></details>
+<h3>Write the brief</h3>
+<p>Copy the request into the field at the bottom of Home. If that field has its own model selection, choose the same model as above. Select <strong>Ask</strong>.</p>
+<div class="sample"><div class="bar">Scheduler · draft</div><pre><code>Draft a courteous email to Sam about invoice 1042.
+The original amount was $320. We received $120.
+The remaining balance is due on 18 June.
+Include a subject line and the balance due.
+Keep the body under 60 words. Leave out payment links.</code></pre></div>
+<p><strong>Check the draft.</strong> Subtract the payment from the original amount. The balance should be <strong>$200</strong>. Look for invoice 1042 and 18 June. Check that the draft avoids late fees or payment instructions you never supplied.</p>
+<p>For a revision, ask “Thank Sam for the partial payment in the first sentence. Keep the amount and date unchanged.” Compare both versions before copying the one you prefer into an email. Nothing has been sent.</p>
+<h3 id="meeting-notes">Turn meeting notes into a checklist</h3>
+<p>Keep <strong>Answer only</strong> selected. This time, check whether the reply preserves uncertainty. Use these fictional notes before trying your own.</p>
+<div class="sample"><div class="bar">Scheduler · meeting notes</div><pre><code>Make a checklist from these notes, one line per task.
+Include the person responsible and the deadline.
+Use “unassigned” or “date open” for missing details.
+List undecided items separately under Open questions.
+
+Rae will confirm the venue by Tuesday.
+We need someone to order lunch by Thursday.
+Alex will send invitations once we have a venue.
+We discussed a photographer but made no decision.</code></pre></div>
+<p><strong>Check for three tasks.</strong> Rae has Tuesday’s venue confirmation. Lunch is due Thursday and still needs an owner. Alex’s invitations depend on the venue and have no fixed date. The photographer belongs under open questions, outside the checklist.</p>
+<p>If the draft assigns lunch to Rae, ask “Which line gives Rae responsibility for lunch? Revise any assignment without a source.” Review the corrected list before sharing it.</p>
+<p>Before your next meeting, <a href="fresco-script.html?example=agenda#play">test an agenda in your browser</a>. Enter the time available followed by the minutes you expect each topic to take.</p>
+<p>Keep one decision visible in a <a href="#first-panel">follow-up panel</a>, or add the three tasks to a <a href="#tasks">board</a> and track them through completion.</p>
+</section>
+<section id="first-script"><p class="eyebrow">04 / First script</p><h2>Add a column of invoice amounts</h2>
+
+<p>An invoice has two items worth $1.20 and $0.80. Enter them in cents as <code>120 80</code>. The space separates the two amounts. The calculator should return <code>200</code>, or $2.00.</p>
+<p><a href="fresco-script.html?example=total#play">Try the calculator in your browser</a> or use <strong>Scripts</strong> in Fresco to save it for the next invoice. The desktop version works offline.</p>
+<ol><li>Choose <strong>Download</strong> below and move <code>total.fsct</code> to <code>fresco-lab</code>. In Fresco, choose <strong>Scripts → Open .fsct…</strong> and select that file.</li>
+<li>Choose <strong>Check</strong> to verify that Fresco can read the program. Enter <code>120 80</code> in <strong>Optional run arguments</strong>, then choose <strong>Run</strong>. Look for <code>200</code> in the output.</li>
+<li>Change the inputs to <code>120 typo</code>. Run again. The calculator should flag the invalid amount. Ignoring it would leave a plausible but incorrect total of $1.20.</li></ol>
+<div class="sample"><div class="bar">total.fsct<a href="assets/guides/total.fsct" download>Download</a><a href="fresco-script.html?example=total#play">Try it</a></div><pre><code>(define (cents? n)
+  (and (integer? n) (&gt;= n 0)))
+
+(define amounts (map string-&gt;number args))
+(define valid (filter cents? amounts))
+
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></div>
+<p>The program converts each entry to a number. It adds the amounts only when the list contains at least one item and every amount is a whole number of cents, zero or greater.</p>
+<details><summary>Repeat the checks in a terminal</summary><p>Open a second terminal, run <code>cd ~/fresco-lab</code> and enter these commands.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco script check total.fsct
+fresco script run total.fsct 120 80
+fresco script run total.fsct 120 typo</code></pre></div>
+<p>The check reports four forms. The first run prints <code>200</code>. The second prints <code>Enter one or more nonnegative amounts in cents</code>. Change <code>80</code> to <code>81</code> and verify the total changes to <code>201</code>.</p></details>
+<p>Keep the file in your practice folder for the <a href="#scheduler">review exercise</a>. The <a href="fresco-script.html#amounts">language guide</a> walks through each expression.</p>
+</section>
+<section id="orchestrator"><p class="eyebrow">05 / Scheduler</p><h2>Ask Scheduler to build a script for you</h2>
+<p>A calculation you repeat every week is a good candidate for a script. Ask Scheduler to write it once, then run it with new figures in <strong>Scripts</strong>. Subsequent runs of this example work offline.</p>
+<p>If this is your first conversation, <a href="#first-task">connect a model</a> and select your practice folder. You can start here without completing the invoice exercise.</p>
+<h3>Describe a result you can verify</h3>
+<p>A workshop organizer needs to know how many tables to reserve. Each table seats six people. With 25 guests, four tables seat only 24, so the organizer needs five. Use this as a test before relying on a new script.</p>
+<p>Choose <strong>Access → Answer only</strong>, paste the request below into Home and select <strong>Ask</strong>. This gives you a draft in the conversation without granting file access.</p>
+<div class="sample"><div class="bar">Scheduler · draft a script</div><pre><code>Write a standalone Fresco Script file called tables.fsct.
+Read two arguments, the guest count and the seats per table.
+Return the smallest number of tables that seats everyone.
+Allow zero guests. Reject negative counts, fractional counts,
+missing inputs and a table size of zero with a clear message.
+Use only local calculations. Show the complete file and explain
+how I can check the result with 25 guests and 6 seats.</code></pre></div>
+<h3>Choose how to test the draft</h3>
+<p><strong>Preview in your browser.</strong> Open the <a href="fresco-script.html?example=double#play">playground</a>. Replace the example program with the draft, leaving out any explanation and formatting marks. Enter <code>25 6</code> in <strong>Arguments</strong> and select <strong>Run</strong>. Expect <code>5</code>.</p>
+<p><strong>Save it yourself.</strong> In <strong>Scripts → New .fsct</strong>, replace the template with the code. Choose <strong>Save as…</strong> and save <code>tables.fsct</code> in <code>fresco-lab</code>. This keeps Scheduler in <strong>Answer only</strong>.</p>
+<details><summary>Let Scheduler save it instead</summary>
+<p>Choose <strong>Access → Read and change files</strong>. This permits edits throughout each worker’s folder. Make sure you are in <strong>fresco-lab</strong> before sending the request.</p>
+<div class="sample"><div class="bar">Scheduler · save the draft</div><pre><code>Save the program we just discussed as tables.fsct in this folder.
+If that name is already in use, stop and ask me before changing it.
+Leave every other file untouched. Tell me the path you saved.</code></pre></div>
+<p>Open that path with <strong>Scripts → Open .fsct…</strong>. Compare the saved file with the draft, then restore <strong>Access → Answer only</strong>.</p></details>
+<h3>Check the seating rule</h3>
+<p>Review generated code before running it locally. If you are unsure what it does, use the browser preview. In Fresco, choose <strong>Check</strong>, enter each pair in <strong>Optional run arguments</strong> and select <strong>Run</strong> for each test.</p>
+<ul><li><code>24 6</code> should return <code>4</code>. An exact fit needs no extra table.</li>
+<li><code>25 6</code> should return <code>5</code>. One additional guest changes the booking.</li>
+<li><code>0 6</code> should return <code>0</code>. An empty event needs no seating.</li>
+<li><code>25 0</code> should produce an explanation. A number here would hide a bad input.</li></ul>
+<p><a href="assets/guides/tables.fsct" download="tables-reference.fsct">Download the tested reference script</a> to compare with your draft. It adds one less than a full table to the guest count before dividing and dropping the remainder. With six seats, 24 becomes 29 and still gives four tables. With 25 guests, the adjusted count reaches 30 and gives five.</p>
+<p>If the second test returns four, give Scheduler the actual result and ask it to correct the rounding rule. Repeat all four checks after the change.</p>
+<h3>Ask Scheduler to operate Fresco</h3>
+<p>In the desktop app, Scheduler can open views in the window where you asked, inspect the work queue and locate workers waiting for a decision. Make each request specific about what should change and where to stop.</p>
+<p class="note"><strong>Check access first.</strong> App controls and command execution are unavailable in Answer only and directory-only modes. The explicit <strong>Run commands too</strong> setting also grants access outside the project and permits passwordless administrator commands where available. It applies to Scheduler and Portfolio workers across projects. Keep Auto-accept off. If you only want a script, either method above is sufficient.</p>
+<div class="sample"><div class="bar">Scheduler · navigate</div><pre><code>Open Scripts in this Fresco window so I can inspect tables.fsct.
+Leave the file selection and execution to me.</code></pre></div>
+<div class="sample"><div class="bar">Scheduler · verify the saved file</div><pre><code>Check tables.fsct in this folder. If the check passes, run it
+with 24 6, 25 6, 0 6 and 25 0. Report the actual output for
+each pair beside the expected result. Do not edit the file.
+If a test cannot run, tell me which step failed.</code></pre></div>
+<div class="sample"><div class="bar">Scheduler · find blocked work</div><pre><code>Inspect the current Portfolio. Show me the first worker waiting
+for my decision, summarize the blocker and list my options.
+If nobody is waiting, say so. Leave approvals and retries to me.</code></pre></div>
+<p>Navigation can happen immediately. If Fresco displays a confirmation, review the proposed action in the window. A request to stop is an instruction to the model. The <strong>Access</strong> menu sets the actual tool permissions. Restore your preferred level when finished. Changes apply to the next tool call and leave commands already running in progress.</p>
+<h3>Delegate a follow-up</h3>
+<p>Scheduling needs tool access. If you restored <strong>Answer only</strong>, you can read the example and skip sending it. For a one-time check, specify the delay, the task and when to stop. A scheduled turn can run after the window closes and may incur model charges.</p>
+<div class="sample"><div class="bar">Scheduler · one-time review</div><pre><code>In 30 minutes, check the status of the current project once.
+Summarize unfinished tasks and questions that need my decision.
+Do not start new work or repeat the check. Confirm the saved
+schedule ID and due time now.</code></pre></div>
+<p>Look for a saved schedule ID before relying on the follow-up. If the reply is unclear, ask Scheduler to list existing schedules before creating another. Keep the computer and the background host available, with the permissions needed for the check.</p>
+</section>
+<section id="scheduler"><p class="eyebrow">05 / File review</p><h2>Ask for a review you can verify</h2>
+<p>This exercise uses <a href="#first-script">total.fsct</a>, the invoice calculator. Save it in <strong>fresco-lab</strong> and <a href="#first-task">connect a model</a> before starting.</p>
+<h3>Inspect before editing</h3>
+<p>On Home, check that the folder is <strong>fresco-lab</strong>. Leave <strong>Auto-accept</strong> off. To let Scheduler inspect the file, choose <strong>Access → Read and change files</strong>. This also permits edits. To keep <strong>Answer only</strong>, paste the script itself into your message and replace the opening sentence with “Review the script pasted below.” Select <strong>Ask</strong>.</p>
+<div class="sample"><div class="bar">Scheduler · first request</div><pre><code>Read total.fsct in this folder. Explain what happens with inputs 120 80, 120 typo, and no arguments. Cite the expression responsible for each result. Do not modify files or run commands.</code></pre></div>
+<p>Compare the reply with the results above. With no arguments the list is empty, so <code>pair?</code> fails. If the response invents a filename, check the folder and ask for the exact line it read.</p>
+<div class="sample"><div class="bar">Scheduler · follow-up</div><pre><code>Propose a small test plan for total.fsct. Include zero, a negative amount and an empty invoice. Show the commands and expected results. Wait for my approval before making changes.</code></pre></div>
+<p>Return to <strong>Access → Answer only</strong> after the review. Check each suggested command against the examples above before running it in your second terminal. Zero is valid. A negative value or empty invoice should produce the validation message. Ask for the observed output whenever Scheduler claims a test passed.</p>
+</section>
+<section id="inbox"><p class="eyebrow">06 / Review</p><h2>Follow a task through to a decision</h2>
+<p>Open <strong>Runs</strong> to inspect recorded work and its output. A conversation may finish without creating a separate run. When a worker needs a decision, open <strong>Scheduler Inbox</strong> and select the request. Here the training project is waiting for a release target.</p>
+<figure><a class="shot" href="assets/guides/inbox.png" aria-label="Open full-size inbox screenshot"><img loading="lazy" src="assets/guides/inbox.png" alt="1 Scheduler Inbox · 2 Select a request · 3 Reply to Scheduler" width="1440" height="1000" style="height:auto"><svg aria-hidden="true" viewBox="0 0 1440 1000"><defs><marker id="inbox-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#6524c6"/></marker></defs><path d="M346 315 L191 354" stroke="#6524c6" stroke-width="6" marker-end="url(#inbox-tip)"/><circle cx="346" cy="315" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="346" y="325" fill="white" text-anchor="middle" font-family="monospace" font-size="30">1</text><path d="M508 452 L443 407" stroke="#6524c6" stroke-width="6" marker-end="url(#inbox-tip)"/><circle cx="508" cy="452" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="508" y="462" fill="white" text-anchor="middle" font-family="monospace" font-size="30">2</text><path d="M1049 785 L910 878" stroke="#6524c6" stroke-width="6" marker-end="url(#inbox-tip)"/><circle cx="1049" cy="785" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="1049" y="795" fill="white" text-anchor="middle" font-family="monospace" font-size="30">3</text></svg></a><figcaption>1 Scheduler Inbox · 2 Select a request · 3 Reply to Scheduler · <a href="assets/guides/inbox.png">Full image ↗</a></figcaption></figure>
+<p>Read the evidence, then reply with a specific instruction such as “Keep the change local. Run the three validation cases and report the actual output.” Choose <strong>Send reply</strong>. Use <strong>Mark done</strong> when the decision is resolved. A quiet inbox is normal for the review above.</p>
+<p>For a larger project, open <strong>Portfolio</strong> to see which workers are active. Ask Scheduler which task is blocked, what evidence is missing and who can provide it.</p>
+</section>
+<section id="plugins"><p class="eyebrow">07 / Plugins</p><h2>Install a rule for commit titles</h2>
+<p>A plugin adds a tool to Fresco. Commit Check reviews a short title for a saved change in Git, a system for tracking revisions. You can test it entirely in the app with a sample title. No account, model or existing Git project is required.</p>
+<figure><a class="shot" href="assets/guides/plugins.png" aria-label="Open full-size plugins screenshot"><img loading="lazy" src="assets/guides/plugins.png" alt="1 Plugins · 2 Project scope · 3 Explore examples" width="1440" height="1000" style="height:auto"><svg aria-hidden="true" viewBox="0 0 1440 1000"><defs><marker id="plugins-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#6524c6"/></marker></defs><path d="M242 671 L117 612" stroke="#6524c6" stroke-width="6" marker-end="url(#plugins-tip)"/><circle cx="242" cy="671" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="242" y="681" fill="white" text-anchor="middle" font-family="monospace" font-size="30">1</text><path d="M606 128 L534 181" stroke="#6524c6" stroke-width="6" marker-end="url(#plugins-tip)"/><circle cx="606" cy="128" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="606" y="138" fill="white" text-anchor="middle" font-family="monospace" font-size="30">2</text><path d="M654 500 L507 462" stroke="#6524c6" stroke-width="6" marker-end="url(#plugins-tip)"/><circle cx="654" cy="500" r="26" fill="#6524c6" stroke="white" stroke-width="3"/><text x="654" y="510" fill="white" text-anchor="middle" font-family="monospace" font-size="30">3</text></svg></a><figcaption>1 Plugins · 2 Project scope · 3 Explore examples · <a href="assets/guides/plugins.png">Full image ↗</a></figcaption></figure>
+<ol><li>Open <strong>Activity → Plugins</strong>. Wait for the plugin list to load. Choose <strong>Project</strong> and <strong>Simple</strong>. Session lasts for the current run. Global makes a plugin available across projects.</li>
+<li>Under <strong>Install a plugin</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</li>
+<li>On the review screen, confirm the ID is <code>commit-check</code>, the capability list is empty and the default limit is 72. Open <strong>Review source</strong> to inspect the rule. Choose <strong>Install</strong>.</li>
+<li>Under <strong>Installed</strong>, select <strong>commit-check</strong>. Switch to <strong>Advanced</strong>. Under <strong>Try a hook</strong>, find <strong>Check a commit title</strong>, enter <code>Fix login</code> in the title field and choose <strong>Run</strong>. Expect <code>OK</code>.</li></ol>
+<h3>Make it a project convention</h3>
+<p>In Configuration set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Choose <strong>Save settings</strong>. Run the form again. Now <code>Fix login</code> returns <code>Start with APP-</code>, while <code>APP-42 Fix login</code> passes.</p>
+<details><summary>Repeat the check in a terminal</summary><p>In a second terminal, run <code>cd ~/fresco-lab</code>. The commands below list installed plugins and check both titles using your saved settings.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin list
+fresco plugin run commit-check check &quot;Fix login&quot;
+fresco plugin run commit-check check &quot;APP-42 Fix login&quot;</code></pre></div></details>
+<p>Commit Check only evaluates the titles you submit. To reset the rule, select <strong>Use defaults</strong> and <strong>Save settings</strong>. To remove the plugin, select <strong>Remove → Confirm removal</strong>.</p>
+<details><summary>Install from the catalog with Git instead</summary><p>Start in fresco-lab. These commands clone the catalog into a subfolder, inspect the manifest and try the hook before installing in the current project.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>git clone --depth 1 --branch v0.1.0 https://github.com/fmzbl-studio/fresco-plugins.git
+fresco plugin check fresco-plugins/commit-check/manifest.fsct
+fresco plugin try fresco-plugins/commit-check/manifest.fsct check &quot;Fix login&quot;
+fresco plugin install fresco-plugins/commit-check/manifest.fsct</code></pre></div>
+<p>Expect <code>commit-check ok</code> and <code>OK</code> before installation.</p></details>
+<h3 id="first-panel">Create a panel for your next task</h3>
+<p>Keep one commitment in view while you work. The starter panel remembers the last task you saved, even after you close it. This exercise uses a built-in template. You can leave its code as written.</p>
+<ol><li>In <strong>Activity → Plugins</strong>, select <strong>Project</strong> and <strong>Advanced</strong>. Under <strong>Author a plugin</strong>, choose <strong>Create plugin</strong>. If you see <strong>Resume draft</strong>, save any existing work before choosing <strong>New single file</strong>.</li>
+<li>Check that the first line names <code>my-panel</code>. Choose <strong>Save as .fsct…</strong> to keep a copy in <code>fresco-lab</code>, then select <strong>Check and review</strong>. The <code>state</code> permission lets the plugin remember your entry. Choose <strong>Install</strong>. If this plugin is already installed, open the existing copy.</li>
+<li>Under <strong>Installed</strong>, select <strong>my-panel</strong>. In <strong>Configuration</strong>, change <code>title</code> from <code>Next task</code> to <code>Venue follow-up</code>. Choose <strong>Save settings</strong>.</li>
+<li>Select <strong>My panel</strong> in the strip at the top of Fresco. Look for <strong>Venue follow-up</strong> on the right. Enter <code>Rae to confirm the venue by Tuesday</code> and choose <strong>Save</strong>.</li>
+<li>Click <strong>My panel</strong> to close it, then open it again. Your entry should still be there. Saving a second task replaces the first. This panel displays a note and sends no reminders.</li></ol>
+<p><strong>Make it your own.</strong> In your draft, change <code>(page "My panel" ui)</code> to <code>(page "Follow-up" ui)</code>. Save the file, choose <strong>Check and review</strong> and select <strong>Update installed plugin</strong>. The strip now reads <strong>Follow-up</strong>. The heading and the saved task stay in place because the plugin ID is still <code>my-panel</code>.</p>
+<p>For a form with a calculation, <a href="fresco-script.html#seating">build a seating planner</a>. To keep several commitments in view, continue with Task Board.</p>
+</section>
+<section id="tasks"><p class="eyebrow">08 / Desktop application</p><h2>Keep a task board in Fresco</h2>
+<p>Take two actions from a meeting, track them through the week and copy a progress update for your team. Task Board saves up to 12 tasks in Fresco. It works offline without a model or an account.</p>
+<p><a href="assets/guides/tasks.fsct" download>Download Task Board · tasks.fsct ↓</a></p>
+<figure><a class="shot" href="assets/guides/tasks.png"><img loading="lazy" width="1160" height="630" style="height:auto" src="assets/guides/tasks.png" alt="Task Board showing three tasks to do, one in progress and one complete."></a><figcaption>A workshop board after the first planning meeting. Each card has its own controls. Select the image for a larger view.</figcaption></figure>
+<p class="note">For a separate board per project, <a href="#workspace">initialize the project folder</a> first. Plain folders may share the same home installation. Choose <strong>Plugins</strong> to review these files. The browser playground and the ordinary script runner cannot display plugin pages.</p>
+<h3>Install the board</h3>
+<ol>
+<li>Open <strong>Activity → Plugins</strong>. Choose <strong>Project</strong> and check the storage path shown in Plugins. You’ll return to this location to find your board. A <strong>Session</strong> installation disappears when you exit.</li>
+<li>Under <strong>Install a plugin</strong>, select <strong>Choose .fsct file…</strong> and open the downloaded file. Check the name <code>task-board</code> and the single permission <code>state</code>. This lets the plugin save its own data. You can inspect the file under <strong>Review source</strong>.</li>
+<li>Choose <strong>Install</strong>. After a few seconds, select <strong>Task Board</strong> in the strip at the top of the window. An empty board shows <strong>0 of 0 complete</strong>.</li>
+</ol>
+<h3>Prepare a handoff</h3>
+<ol>
+<li>Enter <strong>Confirm the venue</strong> and choose <strong>Add task</strong>. Repeat with <strong>Send invitations</strong>. Both appear under <strong>To do</strong>.</li>
+<li>Select <strong>Start</strong> on the first card. It moves to <strong>In progress</strong>. Once the venue is confirmed, choose <strong>Done</strong>. The progress bar should read <strong>1 of 2 complete</strong>.</li>
+<li>Choose <strong>Back to Fresco</strong>, then open <strong>Task Board</strong> again. Check that the two cards are still in place. Only submitted tasks are saved.</li>
+<li>Choose <strong>Copy checklist</strong> and paste it into your meeting notes. It should look like this.</li>
+</ol>
+<pre><code>- [ ] Send invitations
+- [x] Confirm the venue</code></pre>
+<p>This copies text to your clipboard. You decide where to share it. The board stays local and does not assign tasks or send reminders.</p>
+<h3>Correct a mistake</h3>
+<p><strong>Pause</strong> returns a task to <strong>To do</strong>. <strong>Reopen</strong> does the same for a completed task. To free a place on a full board, copy the checklist first and select <strong>Remove</strong> on a completed card. <strong>Undo last change</strong> restores the most recent edit, including a removal. Each new edit replaces the previous undo point.</p>
+<p>If the board disappears, check that the same installation is enabled in Plugins. If the view looks stale, select <strong>Refresh</strong> in the strip. Prefer <strong>Disable</strong> to removing the plugin when you want to keep its data.</p>
+<details><summary>How the board works in Fresco Script</summary>
+<p><code>(page "Task Board" ui)</code> gives the board its place in the strip. Fresco calls <code>(hook ui (event value) …)</code> when you open it or use a control. The hook returns a <code>workspace</code> containing a progress bar, an input and three columns. Fresco draws the controls.</p>
+<p>Follow the first card through the <a href="assets/guides/tasks.fsct">source file</a>. The input sends <code>add</code> with your text. The hook stores <code>TConfirm the venue</code> in slot <code>01</code> using <code>fresco/put</code>. Selecting Start sends <code>start-01</code>. The hook changes the first letter to <code>W</code> for work in progress. A later <code>open</code> reads the slots with <code>fresco/get</code> and rebuilds the board.</p>
+<p>To adjust the capacity, edit the list named <code>slots</code> in a copy of the file. Keep the existing slot names, append a unique name such as <code>"13"</code> and change the full-board message to match. Test changes on a separate installation before updating a board you use.</p>
+</details>
+<details><summary>Complete application · tasks.fsct</summary><div class="sample"><div class="bar">tasks.fsct<a href="assets/guides/tasks.fsct" download>Download</a></div><pre><code>; A small board for the current installation. Each slot holds one status
+; character (T, W or D) followed by its title. An empty slot is available.
+(plugin &quot;task-board&quot;
+  (version &quot;0.1.0&quot;)
+  (capability state)
+  (page &quot;Task Board&quot; ui)
+  (hook ui (event value)
+    (define slots &#x27;(&quot;01&quot; &quot;02&quot; &quot;03&quot; &quot;04&quot; &quot;05&quot; &quot;06&quot; &quot;07&quot; &quot;08&quot; &quot;09&quot; &quot;10&quot; &quot;11&quot; &quot;12&quot;))
+    (define (get k) (fresco/get k &quot;&quot;))
+    (define (empty? s) (string=? s &quot;&quot;))
+    (define (status s) (if (empty? s) &quot;&quot; (substring s 0 1)))
+    (define (title s) (if (empty? s) &quot;&quot; (substring s 1 (string-length s))))
+    (define (valid? text)
+      (define (scan i content)
+        (if (= i (string-length text)) content
+            (let ((c (substring text i (+ i 1))))
+              (and (not (member c &#x27;(&quot;\n&quot; &quot;\r&quot; &quot;\t&quot;)))
+                   (scan (+ i 1) (or content (not (string=? c &quot; &quot;))))))))
+      (and (&lt;= (string-length text) 100) (scan 0 #f)))
+    ; One previous record is enough to reverse any single change.
+    (define (save k record)
+      (fresco/put &quot;previous&quot; (get k))
+      (fresco/put &quot;last&quot; k)
+      (fresco/put k record)
+      &quot;Saved.&quot;)
+    (define (undo)
+      (let ((k (get &quot;last&quot;)))
+        (if (member k slots)
+            (begin (fresco/put k (get &quot;previous&quot;))
+                   (fresco/put &quot;last&quot; &quot;&quot;)
+                   (fresco/put &quot;previous&quot; &quot;&quot;)
+                   &quot;Last change undone.&quot;)
+            &quot;No change to undo.&quot;)))
+    (define (matching code)
+      (filter (lambda (k) (string=? code (status (get k)))) slots))
+    (define (add)
+      (let ((free (matching &quot;&quot;)))
+        (cond ((not (valid? value)) &quot;Enter one line of text, up to 100 characters.&quot;)
+              ((member value (map (lambda (k) (title (get k))) slots))
+               &quot;That task is already on the board.&quot;)
+              ((null? free) &quot;Board full. Remove a completed task to make room.&quot;)
+              (else (save (car free) (string-append &quot;T&quot; value))))))
+    (define (move k)
+      (let ((s (get k)))
+        (define (clicked? action) (string=? event (string-append action k)))
+        (define (set-status code) (save k (string-append code (title s))))
+        (cond ((empty? s) &quot;Refresh the board.&quot;)
+              ((clicked? &quot;start-&quot;) (set-status &quot;W&quot;))
+              ((clicked? &quot;done-&quot;) (set-status &quot;D&quot;))
+              ((clicked? &quot;back-&quot;) (set-status &quot;T&quot;))
+              ((and (clicked? &quot;remove-&quot;) (string=? (status s) &quot;D&quot;)) (save k &quot;&quot;))
+              (else &quot;Refresh the board.&quot;))))
+    (define (change)
+      (cond ((string=? event &quot;open&quot;) &quot;Changes are saved in this installation.&quot;)
+            ((string=? event &quot;add&quot;) (add))
+            ((string=? event &quot;undo&quot;) (undo))
+            (else
+              (let ((found (filter
+                     (lambda (k)
+                       (member event (map (lambda (a) (string-append a k))
+                                          &#x27;(&quot;start-&quot; &quot;done-&quot; &quot;back-&quot; &quot;remove-&quot;))))
+                     slots)))
+                (if (pair? found) (move (car found)) &quot;Unknown action.&quot;)))))
+    (define (card k)
+      (let ((s (get k)))
+        (define (button action label) (list &quot;button&quot; (string-append action k) label))
+        (list &quot;card&quot; (list &quot;strong&quot; (title s))
+          (cond ((string=? (status s) &quot;D&quot;)
+                 (list &quot;row&quot; (button &quot;back-&quot; &quot;Reopen&quot;) (button &quot;remove-&quot; &quot;Remove&quot;)))
+                ((string=? (status s) &quot;W&quot;)
+                 (list &quot;row&quot; (button &quot;done-&quot; &quot;Done&quot;) (button &quot;back-&quot; &quot;Pause&quot;)))
+                (else (list &quot;row&quot; (button &quot;start-&quot; &quot;Start&quot;) (button &quot;done-&quot; &quot;Done&quot;)))))))
+    (define (column label keys)
+      (append (list &quot;group&quot; (list &quot;strong&quot; (string-append label &quot; · &quot; (number-&gt;string (length keys)))))
+              (if (null? keys) (list (list &quot;small&quot; &quot;No tasks&quot;)) (map card keys))))
+    (define (lines keys marker)
+      (if (null? keys) &quot;&quot;
+          (string-append marker (title (get (car keys))) &quot;\n&quot; (lines (cdr keys) marker))))
+    (define (render message)
+      (let* ((todo (matching &quot;T&quot;)) (working (matching &quot;W&quot;)) (done (matching &quot;D&quot;))
+             (n (+ (length todo) (length working) (length done)))
+             (count (length done)))
+        (list &quot;workspace&quot;
+          (list &quot;heading&quot; &quot;Task Board&quot;)
+          (list &quot;progress&quot; (if (= n 0) 0 (quotient (* 100 count) n))
+                (string-append (number-&gt;string count) &quot; of &quot; (number-&gt;string n) &quot; complete&quot;))
+          (list &quot;row&quot;
+            (if (empty? (get &quot;last&quot;)) (list &quot;small&quot; &quot;No changes to undo&quot;)
+                (list &quot;button&quot; &quot;undo&quot; &quot;Undo last change&quot;))
+            (if (= n 0) (list &quot;small&quot; &quot;Add your first task below.&quot;)
+                (list &quot;copy&quot; &quot;Copy checklist&quot;
+                  (string-append (lines working &quot;- [ ] In progress · &quot;)
+                                 (lines todo &quot;- [ ] &quot;) (lines done &quot;- [x] &quot;)))))
+          (list &quot;label&quot; message)
+          (if (= n (length slots))
+              (list &quot;label&quot; &quot;All 12 places are in use. Remove a completed task to make room.&quot;)
+              (list &quot;input&quot; &quot;add&quot; &quot;One task, up to 100 characters&quot; &quot;Add task&quot;))
+          (list &quot;rule&quot;)
+          (list &quot;columns&quot; (column &quot;To do&quot; todo) (column &quot;In progress&quot; working)
+                          (column &quot;Done&quot; done)))))
+    (render (change))))</code></pre></div></details>
+</section>
+<section id="ledger">
+<p class="eyebrow">09 / Desktop application</p>
+<h2>Keep a time ledger for each project</h2>
+<p>At the end of a client call, record the minutes and a short description. Add the next session to the same sheet. When you prepare your weekly report, copy the entries in chronological order with the total in hours and minutes.</p>
+<p><a href="assets/guides/ledger.fsct" download>Download ledger.fsct</a> · Requires <a href="#install">Fresco desktop</a>. The desktop app supplies the controls and saves your sheets. You can use the ledger offline without a model.</p>
+<figure><a class="shot" href="assets/guides/ledger.png"><img loading="lazy" width="1160" height="630" style="height:auto" src="assets/guides/ledger.png" alt="Time ledger with a sheet selector, a log field, a copy button and a table of entries."></a><figcaption>A completed workshop sheet. Three entries of 45, 30 and 50 minutes add up to 2 h 5 min. The exercise starts on a separate sheet.</figcaption></figure>
+<h3>Install the application</h3>
+<ol>
+<li>Open Fresco in the project where you want to keep the ledger. Go to <a href="#plugins">Activity → Plugins</a> and choose <strong>Project</strong>. This keeps the sheets available when you return to the same project.</li>
+<li>Select <strong>Choose .fsct file…</strong> and open <code>ledger.fsct</code>. The review should show the name <code>ledger</code> and one capability, <code>state</code>. This lets the plugin save its own data. Choose <strong>Install</strong>.</li>
+<li>After a few seconds, select <strong>Time ledger</strong> in the strip at the top of the window. If it does not appear, check that the plugin is enabled under <strong>Installed</strong>.</li>
+</ol>
+<h3>Record two sessions</h3>
+<ol>
+<li>Enter <code>Atlas June</code> in the first field and choose <strong>Open or create sheet</strong>. Check that the heading shows <code>Atlas June / 0 h 0 min</code>.</li>
+<li>In the field below the total, enter <code>45 Tue 9 - Site review</code> and choose <strong>Log time</strong>. Enter <code>35 Tue 9 - Brief</code> and choose <strong>Log time</strong> again.</li>
+<li>The heading now reads <strong>Atlas June / 1 h 20 min</strong>. The newest entry appears first. Choose <strong>Copy report</strong> and paste into a blank document. The report starts with the earliest entry.</li>
+</ol>
+<div class="sample"><div class="bar">Copied report</div><pre><code>Atlas June / 1 h 20 min
+Minutes | Work
+45 | Tue 9 - Site review
+35 | Tue 9 - Brief</code></pre></div>
+<p>Try <strong>Remove newest</strong>. The total falls to 45 minutes. Choose <strong>Restore last removal</strong> to recover the entry. Only the most recent removal on a sheet can be restored, and logging a new entry on that sheet clears the recovery copy.</p>
+<p>Create another sheet for a different project. Use the <strong>Sheet</strong> menu to return to Atlas June, then select <strong>Back to Fresco</strong> and reopen the ledger. The original two entries and total should still be there.</p>
+<p class="note"><strong>Working limits.</strong> Use a separate sheet for each week or billing period. Each installation holds up to 64 sheets of 60 entries. Names are case-sensitive and accept up to 32 characters. Enter 1–1440 whole minutes without leading zeros, a space and up to 60 characters of notes. Include the date yourself. Plugin data is plain text. Leave sensitive details out and save a copy of each report before removing the plugin.</p>
+<h3>Build it from the source</h3>
+<p>The entire application fits in one text file. Expand the source below and open the download in <strong>Fresco → Scripts → Open .fsct…</strong> to follow along. Follow one click through these four parts.</p>
+<ol>
+<li><strong>Declare the page.</strong> <code>(page "Time ledger" ui)</code> puts the title in the strip. Selecting it calls <code>ui</code> with the event <code>open</code> and an empty value.</li>
+<li><strong>Connect an input.</strong> Near the bottom, <code>(list "input" "add" "45 Tue 9 - Site review" "Log time")</code> creates the field and button. Pressing the button sends <code>add</code> as the event and your typed line as the value.</li>
+<li><strong>Save a valid entry.</strong> The <code>change</code> function routes that event to <code>add</code>. It splits the line at the first space and validates the minutes and note. <code>fresco/put</code> stores the updated list under a key such as <code>rows/Atlas June</code>. Each sheet has its own key.</li>
+<li><strong>Recalculate the display.</strong> <code>render</code> reads the current sheet with <code>fresco/get</code>. The expression below adds the first value of each row as an integer. Recomputing the sum after every change keeps removals and restorations consistent.</li>
+</ol>
+<div class="sample"><div class="bar">Inside render · duration in whole minutes</div><pre><code>(define total (fold-left + 0 (map (lambda (r) (string-&gt;number (car r))) rows)))</code></pre></div>
+<p>For the sample report the sum is 80. Dividing by 60 gives a <code>quotient</code> of 1 and a <code>remainder</code> of 20. The display uses those values directly, so individual sessions never need rounding.</p>
+<details><summary>Complete application · ledger.fsct</summary>
+<div class="sample"><div class="bar">ledger.fsct<a href="assets/guides/ledger.fsct" download>Download</a></div><pre><code>; Time ledger. One sheet per project or billing period.
+(plugin &quot;ledger&quot;
+  (version &quot;0.1.0&quot;)
+  (capability state)
+  (page &quot;Time ledger&quot; ui)
+  (hook ui (event value)
+    (define (get key) (fresco/get key &quot;&quot;))
+    (define (active) (get &quot;active&quot;))
+    (define (sheets) (string-lines (get &quot;sheets&quot;)))
+    (define (key prefix) (string-append prefix (active)))
+    (define (entries) (string-lines (get (key &quot;rows/&quot;))))
+    (define (line? text limit)
+      (and (&gt; (string-length text) 0)
+           (&lt;= (string-length text) limit)
+           (not (string-index text &quot;\n&quot;))
+           (not (string-index text &quot;\r&quot;))
+           (not (string-index text &quot;\t&quot;))))
+    ; A row is a canonical integer, one space, then the description.
+    (define (parts line)
+      (let ((pos (string-index line &quot; &quot;)))
+        (if pos
+            (list (substring line 0 pos)
+                  (trim (substring line (+ pos 1) (string-length line))))
+            (list &quot;&quot; &quot;&quot;))))
+    (define (save rows)
+      (fresco/put (key &quot;rows/&quot;) (string-join rows &quot;\n&quot;)))
+    (define (open-sheet name)
+      (cond ((not (line? name 32)) &quot;Enter a sheet name of 1 to 32 characters.&quot;)
+            ((member name (sheets)) (fresco/put &quot;active&quot; name) &quot;Opened existing sheet.&quot;)
+            ((&gt;= (length (sheets)) 64) &quot;All 64 sheets are in use.&quot;)
+            (else
+              (fresco/put &quot;sheets&quot; (string-join (cons name (sheets)) &quot;\n&quot;))
+              (fresco/put &quot;active&quot; name)
+              &quot;Sheet created.&quot;)))
+    (define (add line rows)
+      (let* ((fields (parts line))
+             (digits (car fields))
+             (minutes (string-&gt;number digits))
+             (note (cadr fields)))
+        (cond ((&gt;= (length rows) 60) &quot;Sheet full. Copy it and open a new sheet.&quot;)
+              ((not (and (exact-integer? minutes) (&lt;= 1 minutes) (&lt;= minutes 1440)
+                         (string=? digits (number-&gt;string minutes))
+                         (line? note 60)))
+               &quot;Use 1 to 1440 whole minutes, a space and a note of 1 to 60 characters.&quot;)
+              (else
+                (save (cons (string-append digits &quot; &quot; note) rows))
+                (fresco/put (key &quot;removed/&quot;) &quot;&quot;)
+                &quot;Entry saved.&quot;))))
+    (define (change)
+      (cond
+        ((member event &#x27;(&quot;sheet&quot; &quot;switch&quot;)) (open-sheet (trim value)))
+        ((string=? (active) &quot;&quot;) &quot;Create a sheet to start tracking time.&quot;)
+        ((string=? event &quot;add&quot;) (add (trim value) (entries)))
+        ((string=? event &quot;remove&quot;)
+         (let ((rows (entries)))
+           (if (null? rows) &quot;No entries to remove.&quot;
+               (begin
+                 (fresco/put (key &quot;removed/&quot;) (car rows))
+                 (save (cdr rows))
+                 &quot;Removed the newest entry. Restore it before adding another.&quot;))))
+        ((string=? event &quot;restore&quot;)
+         (let ((last (get (key &quot;removed/&quot;))))
+           (if (string=? last &quot;&quot;) &quot;No entry to restore.&quot;
+               (begin
+                 (save (cons last (entries)))
+                 (fresco/put (key &quot;removed/&quot;) &quot;&quot;)
+                 &quot;Entry restored.&quot;))))
+        (else &quot;&quot;)))
+    (define (render message)
+      (define rows (map parts (entries)))
+      (define total (fold-left + 0 (map (lambda (r) (string-&gt;number (car r))) rows)))
+      (define duration
+        (string-append (number-&gt;string (quotient total 60)) &quot; h &quot;
+                       (number-&gt;string (remainder total 60)) &quot; min&quot;))
+      (define report
+        (string-append (active) &quot; / &quot; duration &quot;\nMinutes | Work\n&quot;
+          (string-join (map (lambda (r) (string-append (car r) &quot; | &quot; (cadr r)))
+                            (reverse rows)) &quot;\n&quot;)))
+      (list &quot;workspace&quot;
+        (list &quot;heading&quot; &quot;Time ledger&quot;)
+        (list &quot;input&quot; &quot;sheet&quot; &quot;Project and period, e.g. Atlas June&quot; &quot;Open or create sheet&quot;)
+        (list &quot;label&quot; message)
+        (if (null? (sheets))
+            (list &quot;label&quot; &quot;Each sheet keeps its own entries and total.&quot;)
+            (list &quot;card&quot;
+              (append (list &quot;select&quot; &quot;switch&quot; &quot;Sheet&quot; (active)) (sheets))
+              (list &quot;heading&quot; (string-append (active) &quot; / &quot; duration))
+              (list &quot;small&quot; (string-append (number-&gt;string (length rows)) &quot; of 60 entries&quot;))
+              (list &quot;label&quot; &quot;Whole minutes followed by a date or work note&quot;)
+              (list &quot;input&quot; &quot;add&quot; &quot;45 Tue 9 - Site review&quot; &quot;Log time&quot;)
+              (list &quot;row&quot; (list &quot;copy&quot; &quot;Copy report&quot; report)
+                (if (null? rows) (list &quot;label&quot; &quot;&quot;)
+                    (list &quot;button&quot; &quot;remove&quot; &quot;Remove newest&quot;))
+                (if (string=? (get (key &quot;removed/&quot;)) &quot;&quot;) (list &quot;label&quot; &quot;&quot;)
+                    (list &quot;button&quot; &quot;restore&quot; &quot;Restore last removal&quot;)))
+              (append (list &quot;table&quot; (list &quot;Min&quot; &quot;Work, newest first&quot;)) rows)))))
+    (render (change))))</code></pre></div>
+</details>
+<details><summary>Make and check your own version</summary>
+<p>For a separate practice copy, change <code>(plugin "ledger"</code> to <code>(plugin "studio-hours"</code>, change the page title to <code>Studio hours</code> and save as <code>studio-hours.fsct</code>. Give the input a hint that matches your work, such as <code>30 Wed 10 - Photo selection</code>. Keep the event name <code>add</code> so the button still calls the same function.</p>
+<p>In a terminal open the folder containing your new file. Check the plugin and preview the initial screen as a list of controls.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check studio-hours.fsct
+fresco plugin try studio-hours.fsct ui open preview</code></pre></div>
+<p>Expect <code>studio-hours ok</code> followed by a list beginning with <code>("workspace"</code>. Install this copy through Plugins and select <strong>Studio hours</strong>. Its records start empty because the new plugin has a separate identity. Log 30 minutes and then try <code>2.5 Photo selection</code>. The second line should produce a validation message while the total stays at 30 minutes.</p>
+</details>
+</section>
+<section id="handoff"><p class="eyebrow">10 / Desktop application</p>
+<h2>Check the workspace before a handoff</h2>
+<p>Before leaving a project for the day, check whether Fresco is still running work or waiting for a decision. Handoff shows the current window’s activity beside your usual workspace. You can keep the ledger open while you prepare a status message.</p>
+<p><a href="assets/guides/handoff.fsct" download>Download handoff.fsct</a> · Requires Fresco desktop.</p>
+<figure><a class="shot" href="assets/guides/handoff.png"><img loading="lazy" width="1160" height="630" style="height:auto" src="assets/guides/handoff.png" alt="The Handoff panel beside Time ledger showing one active run, one action and no open confirmation."></a><figcaption>The figures are independent counters. One run can involve an action, so adding the two can overstate the amount of work.</figcaption></figure>
+<ol><li>Open <strong>Activity → Plugins</strong>, select <strong>Project</strong> and choose <strong>Choose .fsct file…</strong>. Select the download and review <code>handoff</code>.</li>
+<li>Check the requested <code>observe</code> permission. It exposes a snapshot of the window to the plugin. This file reads only the two counts and the confirmation flag. It has no storage or app control capability.</li>
+<li>Select <strong>Install</strong>, then <strong>Handoff</strong> in the top strip. Compare the panel with <strong>Runs</strong> and <strong>Actions</strong>. Leave it open for five seconds to see it refresh.</li>
+<li>Choose <strong>Copy status</strong>. Paste the three lines into your handoff note and add the time, who takes over and what they should check. Review the note before sharing.</li></ol>
+<h3>Read the status accurately</h3>
+<p><strong>No confirmation open</strong> means this window has no pending confirmation dialog. Review the <a href="#inbox">Scheduler Inbox</a> separately for unanswered requests. Zero active runs does not establish that the last job succeeded. Open the run to check its outcome.</p>
+<p><strong>Window status unavailable</strong> means the hook could not read the snapshot. A terminal preview has no attached visual panel. In Fresco, try <strong>Refresh</strong> and check that the plugin is enabled.</p>
+<details><summary>Complete application · handoff.fsct</summary><div class="sample"><div class="bar">handoff.fsct<a href="assets/guides/handoff.fsct" download>Download</a></div><pre><code>; Read a small set of window counters. No transcript or task content is copied.
+(plugin &quot;handoff&quot;
+  (version &quot;0.1.0&quot;)
+  (capability observe)
+  (page &quot;Handoff&quot; ui)
+  (hook ui (event value)
+    (define (read-count key)
+      (or (fresco/read (string-append &quot;/state/&quot; key)) &quot;unknown&quot;))
+    (define runs (read-count &quot;runs_active&quot;))
+    (define actions (read-count &quot;actions_active&quot;))
+    (define pending (read-count &quot;confirmation_pending&quot;))
+    (define decision
+      (cond ((string=? pending &quot;true&quot;) &quot;Review the open decision&quot;)
+            ((string=? pending &quot;false&quot;) &quot;No confirmation open&quot;)
+            (else &quot;Window status unavailable&quot;)))
+    (define summary
+      (string-append &quot;Active runs: &quot; runs
+                     &quot;\nActive actions: &quot; actions &quot;\n&quot; decision))
+    (list &quot;right&quot;
+      (list &quot;refresh&quot; 5000)
+      (list &quot;heading&quot; &quot;Workspace handoff&quot;)
+      (list &quot;badge&quot; (if (string=? pending &quot;false&quot;) &quot;neutral&quot; &quot;warning&quot;) decision)
+      (list &quot;label&quot; (string-append &quot;Active runs: &quot; runs))
+      (list &quot;label&quot; (string-append &quot;Active actions: &quot; actions))
+      (list &quot;rule&quot;)
+      (list &quot;copy&quot; &quot;Copy status&quot; summary)
+      (list &quot;label&quot; &quot;Add the next owner and deadline before sharing.&quot;))))</code></pre></div></details>
+<p>To change the refresh rate or include another field, follow <a href="fresco-script.html#snapshot">Read the live window</a>. The panel refreshes only while displayed. Use <a href="#orchestrator">Scheduler</a> for a later check.</p></section>
+<section id="help"><p class="eyebrow">11 / Troubleshooting</p><h2>When a step goes wrong</h2>
+<h3>The app does not appear in the top strip</h3><p>Open <strong>Plugins → Installed</strong> and check the project path, plugin ID and enabled status. A file saved in Scripts still needs to be installed as a plugin. If another workspace app is open, select <strong>Back to Fresco</strong> and choose the page title in the strip. A side panel can stay open alongside a workspace app.</p>
+<h3>Command not found</h3><p>Restart the terminal. Check <code>command -v fresco</code> on macOS or Linux, or <code>Get-Command fresco</code> in PowerShell. The default Cargo folder is <code>~/.cargo/bin</code> or <code>%USERPROFILE%&#92;.cargo&#92;bin</code>. Add that directory to PATH if it is missing.</p>
+<h3>The desktop command is unavailable</h3><p>Check which binary your terminal found. A terminal-only build can shadow the desktop install. Run the installer above, then try <code>~/.cargo/bin/fresco visual</code> or <code>&amp; "$HOME&#92;.cargo&#92;bin&#92;fresco.exe" visual</code> in PowerShell.</p>
+<h3>The Access button is missing</h3><p>Check that you’re on <strong>Home</strong> beside <strong>Ask</strong>. The screenshot above shows an earlier layout. If you installed an older build, close Fresco, repeat the <a href="#install">desktop installation</a> and reopen your practice folder. Confirm the access level before continuing.</p>
+<h3>The model is unavailable</h3><p>For a local model, compare the selector with <code>ollama list</code>. For a hosted one check the provider, key and account access. Use refresh in the model menu. An explicit model in the conversation can override the global selection.</p>
+<h3>Scheduler cannot open the invoice calculator</h3><p>In <strong>Answer only</strong> mode, paste the calculator text into your request. If file access is enabled, check the folder in the top bar and look for an extra <code>.txt</code> extension on the filename.</p>
+<h3>The plugin or script disappeared</h3><p>Check your working directory with <code>pwd</code>. Look for <code>total.fsct</code> and run <code>fresco plugin list</code>. Without an initialized project, Fresco can use a shared store. Return to the <a href="#workspace">workspace setup</a> and confirm that you initialized <code>fresco-lab</code>. A session install expires when the session ends.</p>
+<p>Continue with <a href="fresco-script.html#amounts">the language behind the invoice checker</a> or the <a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGIN_WORKSHOP.md">plugin authoring workshop</a>.</p>
+</section>
+</article></div></main>
+<footer><a href="#quickstart">Back to top ↑</a><a href="https://github.com/fmzbl-studio/fresco">Source on GitHub</a><a href="fresco-script.html">Fresco Script guide →</a></footer></body></html>

@@ -1,0 +1,26 @@
+; Rows represent the current state. Columns represent the next state.
+; State order is healthy, degraded, offline.
+(define transition
+  '((0.97 0.03 0.00)
+    (0.20 0.70 0.10)
+    (0.50 0.00 0.50)))
+
+(define (dot xs ys)
+  (fold-left + 0 (map * xs ys)))
+
+(define (advance row matrix)
+  (map (lambda (column) (dot row column))
+       (apply map list matrix)))
+
+(define (square matrix)
+  (map (lambda (row) (advance row matrix)) matrix))
+
+(define (forecast row matrix n)
+  (cond ((zero? n) row)
+        ((even? n) (forecast row (square matrix) (quotient n 2)))
+        (else (forecast (advance row matrix) matrix (- n 1)))))
+
+(define steps (string->number (car args)))
+(if (and (integer? steps) (>= steps 0))
+    (forecast '(1 0 0) transition steps)
+    "Use a nonnegative whole number of steps")

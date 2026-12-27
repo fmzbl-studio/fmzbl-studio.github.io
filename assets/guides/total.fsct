@@ -1,0 +1,10 @@
+(define (cents? n)
+  (and (integer? n) (>= n 0)))
+
+(define amounts (map string->number args))
+(define valid (filter cents? amounts))
+
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    "Enter one or more nonnegative amounts in cents")
