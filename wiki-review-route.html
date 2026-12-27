@@ -58,7 +58,9 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="turn-a-diff-into-a-review-plan">Turn a diff into a review plan</h1>
-<p class="lead">Fresco can apply a hook to every line of input. Feed it a list of changed paths and it prepares a review checklist for your pull request.</p>
+<p class="lead">A review starts with a question nobody likes answering: which changed files actually need a human look? A Fresco plugin answers it in one line. Feed it the output of <code>git diff --cached --name-only</code> and every path comes back with a task. A hook in Fresco Script prepares the checklist, and the same hook runs from the terminal, the UI and Scheduler tools.</p>
+<p>The rule below is short enough to read in a minute. It is a pattern worth copying: change paths in, tasks out, with the policy kept next to the project instead of in someone's head.</p>
+<p>The steps go in order. First try the rule on one path, then read the code that produced the task, then feed it a real staged change. Each section adds one idea and ends with a command whose output you can check.</p>
 <section><h2 id="make-it-yours">Make it yours</h2>
 <p>Give the rule a folder and a task. The browser runs the matching expression in Fresco Script on the paths below. No repository access is needed. The exported file adds a Fresco hook around the same rule. It works independently of the longer example later on this page.</p>
 <div id="route-builder"></div>
@@ -73,6 +75,7 @@ fresco plugin try review-route.fres run release/invoice-batch.fres</code></pre><
 <p>Expect the following output.</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>review-route ok
 - [ ] Verify the release checklist and rollback plan — release/invoice-batch.fres</code></pre></div>
+<p>The separator in the task line is an em dash typed by the plugin itself. That punctuation appears on a few pages where the output is quoted literally; the prose around it avoids the character.</p>
 </section><section><h2 id="read-the-rule">Read the rule</h2>
 <p><a download="" href="assets/guides/review-route.fres">Download review-route.fres</a></p>
 <div class="sample"><div class="bar">review-route.fres<button type="button">Copy</button></div><pre class="review-route.fres" tabindex="0"><code>(plugin "review-route"
@@ -96,7 +99,7 @@ fresco plugin try review-route.fres run release/invoice-batch.fres</code></pre><
 <p>Check the project registry with <code>fresco plugin list</code>. If another plugin already uses this name, try this in a fresh project. Install from the repository root where you want to run the command.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install review-route.fres
 printf '%s\n' release/invoice-batch.fres docs/release-notes.md check-invoice.sh | fresco plugin pipe review-route run</code></pre></div>
-<p>The preview should give you three tasks. Now run it on the actual staged change from <a href="wiki-first-fix.html">the invoice validation exercise</a>.</p>
+<p>The preview should give you three tasks. Now run it on the actual staged change from <a href="wiki-first-fix.html">the invoice validation exercise</a>, in the same repository.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git diff --cached --name-only | fresco plugin pipe review-route run</code></pre></div>
 <p>Copy the output into your review description. If it’s empty, run <code>git status --short</code>. The command only sees staged changes. To review the last commit instead, use <code>git diff --name-only HEAD~1 HEAD</code> on a branch with at least two commits.</p>
 <p>This is a line-based review aid. Git may quote unusual paths. A rename, generated file or path containing a newline deserves a look at the full diff. No task is executed automatically.</p>

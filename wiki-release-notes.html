@@ -58,7 +58,8 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="draft-release-notes-from-git-history">Draft release notes from Git history</h1>
-<p class="lead">A release candidate is ready to ship. Before tagging the release, find the changes that need a migration note, collect the fixes and catch any commits that slipped past your naming convention. This Fresco Script command turns Git subjects into a Markdown draft for review.</p>
+<p class="lead">A release candidate is ready to ship. Before tagging it, someone has to find the changes that need a migration note, collect the fixes and catch commits that slipped past the naming convention. This script does that reading for you.</p>
+<p>The whole program is one .fres file of about 45 lines that reads commit subjects from standard input. It groups each subject under a heading, moves breaking changes to the top, drops empty sections and prints Markdown. It needs the terminal capability and nothing else: no network, no dependencies, no model. Git runs in the shell and hands the script plain lines; nothing in a commit message is ever executed.</p>
 <section><h2 id="try-a-four-commit-release">Try a four-commit release</h2>
 <p>Save the complete program below as <code>release-notes.fres</code>. Open Bash or zsh in that folder. You need Git and the standalone <code>fres</code> command. The browser playground cannot read a shell pipeline.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix(api): validate invoice batches' 'docs: document retry limits' 'feat(api)!: rename invoice status' 'Review the rollout plan' |
@@ -81,7 +82,7 @@
 ## Review manually
 
 - Review the rollout plan</code></pre></div>
-<p>The script only needs the terminal capability to read standard input. Git runs in the shell. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.</p>
+<p>The script needs the terminal capability only to read standard input. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.</p>
 </section><section><h2 id="select-what-actually-ships">Select what actually ships</h2>
 <p>Run these commands in your project. Start with the last deployed tag, which might differ from the most recent tag. Replace <code>v1.4.0</code> with that tag and update the new release title. Adjust the path to the script if you saved it elsewhere.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git tag --list
@@ -167,6 +168,7 @@ git log --no-merges --format='%s (%h)' "$base..HEAD" |
 <p>The classifier recognizes a breaking marker in a subject like <code>feat(api)!:</code>. It cannot see a <code>BREAKING CHANGE:</code> footer in the commit body. Inspect those separately before publishing.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log --format='%h %s%n%b' --grep='BREAKING[ -]CHANGE:' "$base..HEAD"</code></pre></div>
 <p>Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the validation change, a useful release note is “An invoice batch containing an invalid line is now rejected as a whole instead of returning a partial total.” For the API change, show callers exactly which field to rename and when the old one stops working.</p>
+<p>The grouped draft is the raw material; the reader-facing edit is the release. The <a href="wiki-script-reference-complete.html">complete reference</a> lists <code>std/string</code> and <code>std/regex</code>, the two modules that do the classification, and the <a href="fresco-script.html">language guide</a> has the full playground.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-release-desk.html"><small>Previous</small>03 · Build a release panel</a><a href="wiki-workspace.html"><small>Next</small>Working in Fresco</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

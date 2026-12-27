@@ -2,30 +2,30 @@
 
 <div class="home-intro">
 <p class="eyebrow">Documentation</p>
-<p class="lead">Guides for the workspace, language and plugin system.</p>
-<p>New to the products? Start with a project below. For syntax, APIs and runtime details, open the documentation index.</p>
+<p class="lead">One studio, one language, one runtime. This wiki documents them.</p>
+<p>Fresco is the desktop workspace where you direct agents and the evidence stays beside the code. Fresco Script is the language beneath it: a Scheme with a symbolic engine that solves backward through Orbit, a type and cost checker for AI workflows, and one runtime that runs the same source in the terminal, on the desktop and in a browser tab. The plugin system extends Fresco in that same language. The commands, modules, APIs and limits are documented here, each page tied to the source it describes.</p>
 <div class="home-actions"><a class="action" href="wiki-library.html">Documentation index <span aria-hidden="true"><i class="lab-diagonal" aria-hidden="true"></i></span></a><a href="wiki-script-spec.html">Language specification <span aria-hidden="true"><i class="lab-diagonal" aria-hidden="true"></i></span></a></div>
 </div>
 
 ## Start with a project
 
-Choose a route through the documentation. Each path links the product guide to the language or extension reference you need next.
+Three routes, ordered by how much you want the stack to do for you. Each one starts with a live example in the browser and ends at the reference you need next.
 
 <div class="cards path-cards">
-<a class="card" href="fresco-start.html"><small>01 / WORKSPACE</small><h3>Build and review in Fresco</h3><p>Set up a project, run agents, inspect changes, and keep review decisions together.</p><span class="card-link">Open the workspace guide <i class="lab-diagonal" aria-hidden="true"></i></span></a>
-<a class="card" href="fresco-script.html#play"><small>02 / LANGUAGE</small><h3>Make a tool with Fresco Script</h3><p>Learn the language, test a first program, then shape it into a useful local command.</p><span class="card-link">Open the language guide <i class="lab-diagonal" aria-hidden="true"></i></span></a>
-<a class="card" href="plugins.html"><small>03 / EXTENSIONS</small><h3>Extend the workflow</h3><p>Explore plugins, hooks, panels, and examples built around real project tasks.</p><span class="card-link">Open the plugin workshop <i class="lab-diagonal" aria-hidden="true"></i></span></a>
+<a class="card" href="fresco-script.html#play"><small>01 / LANGUAGE</small><h3>Write your first Fresco Script</h3><p>Solve for an unknown with Orbit, then run a real program in the page. No install.</p><span class="card-link">Open the language guide <i class="lab-diagonal" aria-hidden="true"></i></span></a>
+<a class="card" href="fresco-start.html"><small>02 / WORKSPACE</small><h3>Ship a release in Fresco</h3><p>Thirteen steps from a commit rule to a hand-off record, with the desktop chapters where each check lives.</p><span class="card-link">Open the workspace guide <i class="lab-diagonal" aria-hidden="true"></i></span></a>
+<a class="card" href="plugins.html"><small>03 / EXTENSIONS</small><h3>Teach Fresco your rules</h3><p>A hook, a native panel and a typed workflow, each written in the same language and testable from the terminal.</p><span class="card-link">Open the plugin workshop <i class="lab-diagonal" aria-hidden="true"></i></span></a>
 </div>
 
 ## Follow one fix
 
-Take a regression from a failing check to release notes. The chapters use one project so each decision has context.
+The skills compound: one failing calculation becomes a test, the test becomes a reviewed diff, the diff becomes a release record. These four chapters share one project so each decision has context.
 
 <ol class="steps" type="1">
-<li><strong><a href="wiki-first-fix.html">Validate the invoice batch.</a></strong> Compare the broken program with a corrected version and keep a repeatable check.</li>
-<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan.</a></strong> Assign a verification step to every changed file.</li>
-<li><strong><a href="wiki-release-desk.html">Build a release panel.</a></strong> Record test evidence, track blockers, and decide what needs attention.</li>
-<li><strong><a href="wiki-release-notes.html">Draft release notes from Git.</a></strong> Group commits into a Markdown draft a reviewer can edit.</li>
+<li><strong><a href="wiki-first-fix.html">Validate the invoice batch.</a></strong> Watch the broken program drop a bad line, then replace it with a check a build can enforce.</li>
+<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan.</a></strong> Every changed path gets a task, including the ones the rule does not recognise.</li>
+<li><strong><a href="wiki-release-desk.html">Build a release panel.</a></strong> Evidence, blockers and a hand-off you can paste into a ticket.</li>
+<li><strong><a href="wiki-release-notes.html">Draft release notes from Git.</a></strong> Subjects in, grouped Markdown out, offline.</li>
 </ol>
 
 ## Browse the reference

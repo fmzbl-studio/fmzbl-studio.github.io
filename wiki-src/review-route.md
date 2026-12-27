@@ -1,6 +1,10 @@
 # Turn a diff into a review plan
 
-Fresco can apply a hook to every line of input. Feed it a list of changed paths and it prepares a review checklist for your pull request.
+A review starts with a question nobody likes answering: which changed files actually need a human look? A Fresco plugin answers it in one line. Feed it the output of `git diff --cached --name-only` and every path comes back with a task. A hook in Fresco Script prepares the checklist, and the same hook runs from the terminal, the UI and Scheduler tools.
+
+The rule below is short enough to read in a minute. It is a pattern worth copying: change paths in, tasks out, with the policy kept next to the project instead of in someone's head.
+
+The steps go in order. First try the rule on one path, then read the code that produced the task, then feed it a real staged change. Each section adds one idea and ends with a command whose output you can check.
 
 ## Make it yours
 
@@ -33,6 +37,8 @@ review-route ok
 - [ ] Verify the release checklist and rollback plan — release/invoice-batch.fres
 ```
 
+The separator in the task line is an em dash typed by the plugin itself. That punctuation appears on a few pages where the output is quoted literally; the prose around it avoids the character.
+
 ## Read the rule
 
 {{source:review-route.fres}}
@@ -48,7 +54,7 @@ fresco plugin install review-route.fres
 printf '%s\n' release/invoice-batch.fres docs/release-notes.md check-invoice.sh | fresco plugin pipe review-route run
 ```
 
-The preview should give you three tasks. Now run it on the actual staged change from [the invoice validation exercise](wiki-first-fix.html).
+The preview should give you three tasks. Now run it on the actual staged change from [the invoice validation exercise](wiki-first-fix.html), in the same repository.
 
 ```sh
 git diff --cached --name-only | fresco plugin pipe review-route run

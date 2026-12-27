@@ -1,6 +1,8 @@
 # Validate the invoice batch
 
-An import produces a malformed amount and the current total silently sums only the entries it could parse. Your first job is to make the failure reproducible and replace it with an all-or-nothing check.
+An import produces a malformed amount and the current total silently sums only the entries it could parse. A Fresco Script program turns the rule you want ("one bad line rejects the whole batch") into code any machine can enforce, with no account and no model.
+
+This chapter walks from the broken calculation to a tested fix and leaves the change staged for review.
 
 ## Compare the broken and corrected calculations
 
@@ -13,11 +15,11 @@ fres --safe invoice-check.fres 1250 300 pending
 fres --safe invoice-check.fres 1250 300 75
 ```
 
-The first command prints a partial total; the second prints the valid total. A correct implementation must accept the valid batch and reject the malformed one.
+The first command prints a partial total; the second prints the valid total. The program never complains; it reports a number in both cases. That silence is why the bug survived. A correct implementation accepts the valid batch and rejects the malformed one, and the difference has to be visible to a script.
 
 {{source:invoice-batch.fres}}
 
-The corrected program validates every parsed amount before summing. A failed validation returns a message instead of a number. Save [check-invoice.sh](assets/guides/check-invoice.sh) beside the scripts and run the regression check.
+The corrected program validates every parsed amount before summing. A failed validation returns a message instead of a number, so the caller can tell the two outcomes apart. Save [check-invoice.sh](assets/guides/check-invoice.sh) beside the scripts and run the regression check.
 
 ```sh
 bash check-invoice.sh invoice-check.fres
@@ -47,4 +49,6 @@ git add release/invoice-batch.fres check-invoice.sh
 git diff --cached
 ```
 
-Leave the change staged for [the review plugin](wiki-review-route.html). For a second opinion, [ask Scheduler to review the validation boundary](fresco-start.html#scheduler) and compare its reasoning with the test output. The model step is optional.
+Leave the change staged for [the review plugin](wiki-review-route.html), which reads exactly that list of changed paths. For a second opinion, [ask Scheduler to review the validation boundary](fresco-start.html#scheduler) and compare its reasoning with the test output. The model step is optional.
+
+Reference: the [language specification](wiki-script-spec.html) and [complete reference](wiki-script-reference-complete.html) document every form and standard module used above.

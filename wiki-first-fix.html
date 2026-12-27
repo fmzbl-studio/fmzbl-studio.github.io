@@ -58,7 +58,8 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="validate-the-invoice-batch">Validate the invoice batch</h1>
-<p class="lead">An import produces a malformed amount and the current total silently sums only the entries it could parse. Your first job is to make the failure reproducible and replace it with an all-or-nothing check.</p>
+<p class="lead">An import produces a malformed amount and the current total silently sums only the entries it could parse. A Fresco Script program turns the rule you want ("one bad line rejects the whole batch") into code any machine can enforce, with no account and no model.</p>
+<p>This chapter walks from the broken calculation to a tested fix and leaves the change staged for review.</p>
 <section><h2 id="compare-the-broken-and-corrected-calculations">Compare the broken and corrected calculations</h2>
 <p>Select <strong>Edit and run</strong> below and use <code>1250 300 pending</code>. The first program drops the invalid line and returns a total that looks final. The corrected program rejects the batch instead of returning a partial total. For the terminal steps, install <a href="fresco-script.html#install">the current Fresco Script build</a> and Git. Save <a download="" href="assets/guides/invoice-check.fres">invoice-check.fres</a> and <a download="" href="assets/guides/invoice-batch.fres">invoice-batch.fres</a> in an empty practice folder.</p>
 <p><a download="" href="assets/guides/invoice-check.fres">Download invoice-check.fres</a></p>
@@ -73,7 +74,7 @@
     0)</code></pre></div>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres --safe invoice-check.fres 1250 300 pending
 fres --safe invoice-check.fres 1250 300 75</code></pre></div>
-<p>The first command prints a partial total; the second prints the valid total. A correct implementation must accept the valid batch and reject the malformed one.</p>
+<p>The first command prints a partial total; the second prints the valid total. The program never complains; it reports a number in both cases. That silence is why the bug survived. A correct implementation accepts the valid batch and rejects the malformed one, and the difference has to be visible to a script.</p>
 <p><a download="" href="assets/guides/invoice-batch.fres">Download invoice-batch.fres</a></p>
 <div class="sample"><div class="bar">invoice-batch.fres<button type="button">Copy</button></div><pre class="invoice-batch.fres" tabindex="0"><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
@@ -85,7 +86,7 @@ fres --safe invoice-check.fres 1250 300 75</code></pre></div>
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     "Enter one or more nonnegative amounts in cents")</code></pre></div>
-<p>The corrected program validates every parsed amount before summing. A failed validation returns a message instead of a number. Save <a download="" href="assets/guides/check-invoice.sh">check-invoice.sh</a> beside the scripts and run the regression check.</p>
+<p>The corrected program validates every parsed amount before summing. A failed validation returns a message instead of a number, so the caller can tell the two outcomes apart. Save <a download="" href="assets/guides/check-invoice.sh">check-invoice.sh</a> beside the scripts and run the regression check.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>bash check-invoice.sh invoice-check.fres</code></pre></div>
 <p>Expect a failure on the malformed batch. The script exits with status 1 so a build can catch the regression. Run it against the replacement.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>bash check-invoice.sh invoice-batch.fres</code></pre></div>
@@ -101,7 +102,8 @@ cp invoice-batch.fres release/invoice-batch.fres
 bash check-invoice.sh release/invoice-batch.fres
 git add release/invoice-batch.fres check-invoice.sh
 git diff --cached</code></pre></div>
-<p>Leave the change staged for <a href="wiki-review-route.html">the review plugin</a>. For a second opinion, <a href="fresco-start.html#scheduler">ask Scheduler to review the validation boundary</a> and compare its reasoning with the test output. The model step is optional.</p>
+<p>Leave the change staged for <a href="wiki-review-route.html">the review plugin</a>, which reads exactly that list of changed paths. For a second opinion, <a href="fresco-start.html#scheduler">ask Scheduler to review the validation boundary</a> and compare its reasoning with the test output. The model step is optional.</p>
+<p>Reference: the <a href="wiki-script-spec.html">language specification</a> and <a href="wiki-script-reference-complete.html">complete reference</a> document every form and standard module used above.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-recipes.html"><small>Previous</small>Code examples</a><a href="wiki-review-route.html"><small>Next</small>02 · Route the review</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

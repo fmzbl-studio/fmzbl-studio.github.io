@@ -58,9 +58,10 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="short-references">Short references</h1>
-<p class="lead">Four concise references: two Fresco Script files and two Fresco plugin files. These are static examples. Copy a file and run the commands locally, or open <a href="agent.html">Fresco Lite</a> to work on files with a local agent.</p>
+<p class="lead">Four small files, one per section, each a complete Fresco Script program: two for the standalone <code>fres</code> runner and two plugins for the Fresco desktop workspace. Between them they cover a typed AI workflow, a document that draws an interface, a commit hook and a native page.</p>
+<p>Copy a file, run the command under it and compare the output. Then change one thing: a prompt, a branch, a prefix. All four run offline, with no account, key or model. To edit them with a local agent instead, open <a href="agent.html">Fresco Lite</a>.</p>
 <section><h2 id="fresco-script--typed-ai-workflow">Fresco Script · Typed AI workflow</h2>
-<p>Define a typed review workflow with <code>p"..."</code> prompts and <code>-&gt;</code> branches, check it offline, then run a deterministic local gate.</p>
+<p>A review workflow of typed branches. Check it offline, then run a deterministic gate that needs no model.</p>
 <p><a download="" href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres</a></p>
 <div class="sample"><div class="bar">release-ai-gate.fres<button type="button">Copy</button></div><pre class="release-ai-gate.fres" tabindex="0"><code>; Validate a two-branch AI review workflow offline, then run a deterministic
 ; local workflow. No model is called; ai-run evaluates only its local body.
@@ -78,9 +79,9 @@
 (if (ai-typecheck-ok? review)
     (string-append "workflow=valid total=" (ai-run adjustment (car args)))
     "workflow=invalid")</code></pre></div>
-<p>Run <code>fres --safe release-ai-gate.fres 40</code> to get <code>workflow=valid total=42</code>.</p>
+<p>Run <code>fres --safe release-ai-gate.fres 40</code> to get <code>workflow=valid total=42</code>. On a workflow file, <code>fres --safe --typecheck</code> reports how many model calls the program will fire before any of them run; this gate is a plain program with a deterministic answer. See <a href="wiki-workflows.html">Typed workflows</a>.</p>
 </section><section><h2 id="fresco-script--visual-app-document">Fresco Script · Visual app document</h2>
-<p>Use <code>(std json)</code> to return a visual interface document. Fresco Lite renders it as metrics, panels and actions.</p>
+<p>One program describes a whole interface as JSON: metrics, panels and actions. Fresco Lite renders it, and every action comes back to the program as data.</p>
 <p><a download="" href="assets/guides/visual-app.fres">Download visual-app.fres</a></p>
 <div class="sample"><div class="bar">visual-app.fres<button type="button">Copy</button></div><pre class="visual-app.fres" tabindex="0"><code>(import (std json))
 
@@ -96,7 +97,7 @@
 (json-encode report)</code></pre></div>
 <p>Run <code>fres --safe visual-app.fres</code> to print the JSON document. Open <a href="agent.html">Fresco Lite</a> to preview and edit it as an app.</p>
 </section><section><h2 id="fresco--commit-title-hook">Fresco · Commit title hook</h2>
-<p>A plugin hook with one setting: titles start with <code>APP-</code> and stay within the configured limit.</p>
+<p>One setting and one hook. Titles must start with <code>APP-</code> and stay within the limit, checked from the terminal, the UI or Scheduler.</p>
 <p><a download="" href="assets/guides/commit-hook.fres">Download commit-hook.fres</a></p>
 <div class="sample"><div class="bar">commit-hook.fres<button type="button">Copy</button></div><pre class="commit-hook.fres" tabindex="0"><code>(plugin "commit-hook"
   (version "0.1.0")
@@ -110,7 +111,7 @@
         (else "OK")))))</code></pre></div>
 <p>Run <code>fresco plugin check commit-hook.fres</code>, then <code>fresco plugin try commit-hook.fres check "APP-42 Fix login"</code> to get <code>OK</code>.</p>
 </section><section><h2 id="fresco--panel-hook">Fresco · Panel hook</h2>
-<p>A native page with one input and a verdict card. Save as <code>panel-hook.fres</code>, check it, then try the event locally.</p>
+<p>A native Fresco page: one input, one verdict card, events typed as data. Save as <code>panel-hook.fres</code>, check it, then try the event locally.</p>
 <p><a download="" href="assets/guides/panel-hook.fres">Download panel-hook.fres</a></p>
 <div class="sample"><div class="bar">panel-hook.fres<button type="button">Copy</button></div><pre class="panel-hook.fres" tabindex="0"><code>(plugin "panel-check"
   (version "0.1.0")
@@ -126,7 +127,7 @@
               "OK"
               "Start with APP-"))))))</code></pre></div>
 <p>Run <code>fresco plugin check panel-hook.fres</code> and <code>fresco plugin try panel-hook.fres ui check "APP-42 Fix login"</code>.</p>
-<p>Browse the <a href="wiki-catalog.html">plugin catalog</a> or open the <a href="handbook.html">handbook</a> for command details.</p>
+<p>Browse the <a href="wiki-catalog.html">plugin catalog</a> for thirty more examples, the <a href="wiki-script-spec.html">language specification</a> for the grammar, or open the <a href="handbook.html">handbook</a> for command details.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-library.html"><small>Previous</small>Full documentation index</a><a href="wiki-first-fix.html"><small>Next</small>01 · Validate the invoice</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

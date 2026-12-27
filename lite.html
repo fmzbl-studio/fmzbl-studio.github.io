@@ -2,17 +2,100 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fresco Lite · FMZBL Lab</title>
-<meta name="description" content="Fresco Lite is a browser workspace for Fresco Script. Keep several files together, run a script and see its interface beside the code. An optional AI assistant runs on your device.">
-<meta property="og:title" content="Fresco Lite · FMZBL Lab"><meta property="og:description" content="Fresco Lite is a browser workspace for Fresco Script. Keep several files together, run a script and see its interface beside the code. An optional AI assistant runs on your device.">
+<meta name="description" content="Fresco Lite is the Fresco Script workspace in a browser tab: several files, a project on disk or in tab storage, live runs, visual previews and an optional local model. Nothing to install.">
+<meta property="og:title" content="Fresco Lite · FMZBL Lab"><meta property="og:description" content="Fresco Lite is the Fresco Script workspace in a browser tab: several files, a project on disk or in tab storage, live runs, visual previews and an optional local model. Nothing to install.">
 <link rel="canonical" href="https://fmzbl.com/lite.html">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
 <link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
 <script defer src="commons.js"></script>
+<style>
+.lite-bites{margin:clamp(48px,6vw,96px) 0 clamp(56px,7vw,104px)}
+.lite-bites .bite-body{max-width:860px}
+.lite-bites .bite-body>p{max-width:62ch;margin-bottom:22px;color:#494944;letter-spacing:-.01em}
+.lite-bites .sample{max-width:760px;background:#1c1c1b;color:var(--paper);border-radius:10px;margin:22px 0;overflow:hidden;padding:0}
+.lite-bites .sample figcaption{font:11px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ff907e;padding:16px 22px 0}
+.lite-bites .sample pre{padding:18px 22px 22px;margin:0;white-space:pre;overflow-x:auto;font:clamp(12px,1.05vw,14.5px)/1.65 var(--mono)}
+.lite-bites .sample code{font:inherit;background:none;padding:0;color:inherit}
+.lite-bites .lite-try{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:4px 0 26px}
+.lite-bites .lite-models{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);max-width:760px}
+.lite-bites .lite-models li{padding:18px 18px 20px 0}
+.lite-bites .lite-models li+li{border-left:1px solid var(--rule);padding-left:18px}
+.lite-bites .lite-models strong{display:block;font-size:clamp(21px,1.8vw,27px);line-height:1.1;letter-spacing:-.03em}
+.lite-bites .lite-models span{display:block;margin-top:5px;font:11px/1.5 var(--mono);color:#62625c}
+.lite-bites .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:8px 0 0}
+.lite-bites .directory a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;align-items:start;padding:22px 0 24px;color:inherit;text-decoration:none}
+.lite-bites .directory a:hover h3{color:var(--action)}
+.lite-bites .directory .glyph{grid-row:1 / span 2;width:22px;height:22px;margin-top:6px;border-radius:50%;border:2px solid var(--ink);position:relative}
+.lite-bites .directory .glyph::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink)}
+.lite-bites .directory .g1{border-radius:0 50% 50% 50%;border-color:var(--coral)}
+.lite-bites .directory .g1::after{background:var(--coral);inset:6px}
+.lite-bites .directory .g2{border-radius:50% 0 0 0;border-color:var(--ink)}
+.lite-bites .directory .g2::after{border-radius:50% 0 0 0;inset:5px}
+.lite-bites .directory .g3{border-radius:0 0 50% 50%;border-color:var(--ink)}
+.lite-bites .directory .g3::after{border-radius:0 50% 50% 50%;background:var(--coral);inset:5px}
+.lite-bites .directory h3{font-size:clamp(22px,2vw,29px);line-height:1.05}
+.lite-bites .directory p{font-size:15px;line-height:1.5;color:#494944;margin:5px 0 0}
+.lite-bites .directory .arrow{grid-column:3;grid-row:1 / span 2;align-self:center;font:20px/1 Arial}
+@media(max-width:760px){
+.lite-bites .lite-models,.lite-bites .directory{grid-template-columns:1fr}
+.lite-bites .lite-models li+li{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+.lite-bites .directory a{grid-template-columns:26px minmax(0,1fr) auto}
+}
+</style>
 </head><body class="lab-home lite">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
-<main id="main"><section class="mast"><div><p class="overline">Browser workspace</p><h1><img src="assets/fresco.svg" width="70" height="70" alt="">Fresco Lite</h1><p class="intro">Fresco Lite is a browser workspace for Fresco Script. Keep several files together, run a script and see its interface beside the code. An optional AI assistant runs on your device.</p><div class="actions"><a class="solid" href="agent.html#workspace">Open Fresco Lite <span aria-hidden="true">→</span></a><a class="under" href="playgrounds.html">Compare playgrounds</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 0) rotate(90 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(240 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(0 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 120) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(240 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g></svg></section><section class="detail band"><div><p class="overline">Browser workspace</p><h2>What happens in the tab?</h2></div><div class="story-steps"><div><h3>A project you can edit</h3><p>The sample project includes an app and a workflow. Edit the source, run a file or inspect the workflow tree. You can use the editor without a model.</p></div><div><h3>Files you control</h3><p>Your project stays in browser storage. Export a copy before clearing site data. On supported browsers, you can grant access to a folder on your computer.</p></div><div><h3>An optional local assistant</h3><p>Choose whether to download a model. The three options range from 229 MB to 986 MB. After setup, the model runs locally and can help review or repair the project.</p></div></div></section><section class="band"><h2>Explore Fresco Lite</h2><div class="directory"><a href="agent.html"><span class="glyph g0" aria-hidden="true"></span><h3>Browser workspace</h3><p>Open the editor with a sample project or return to your saved files.</p><span class="arrow" aria-hidden="true">→</span></a><a href="multiverse.html"><span class="glyph g1" aria-hidden="true"></span><h3>Local model chat</h3><p>See how different roles approach one question.</p><span class="arrow" aria-hidden="true">→</span></a><a href="fresco.html"><span class="glyph g2" aria-hidden="true"></span><h3>Fresco for desktop</h3><p>Work with your repository and installed coding agents.</p><span class="arrow" aria-hidden="true">→</span></a></div></section></main>
+<main id="main"><section class="mast"><div><p class="overline">Browser workspace</p><h1><img src="assets/fresco.svg" width="70" height="70" alt="">Fresco Lite</h1><p class="intro">Fresco Lite is the whole Fresco Script workspace in one browser tab. Keep several files in a project, run any of them with the same WebAssembly runtime as the playground, preview the interface a script describes and inspect an AI workflow before it ships. An optional assistant downloads once and runs on your device; the editor itself needs no model and no install.</p><div class="actions"><a class="solid" href="agent.html#workspace">Open Fresco Lite <span aria-hidden="true">→</span></a><a class="under" href="playgrounds.html">Compare playgrounds</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 0) rotate(90 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(240 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(0 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 120) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(240 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g></svg></section>
+
+<nav class="bites lite-bites" aria-label="Start here">
+<ol>
+<li><details class="bite" id="project" open>
+<summary><span class="num">01</span><span class="bite-title">A project in a tab.</span><span class="bite-note">Files and runs</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>The sample project opens with an app and a workflow already in it. Edit the source, run any file, and read the result beside the code. The editor runs the same Fresco Script runtime as the <a href="fresco-script.html#play">playground</a>, compiled to WebAssembly, so a file that runs here runs in the terminal too.</p>
+<div class="lite-try"><a class="solid" href="agent.html#workspace">Open the workspace <span aria-hidden="true">→</span></a><a class="under" href="wiki-learn.html">Start with your first program</a></div>
+<p>Your project lives in this browser's storage. On a supported browser you can grant access to a real folder on your computer, and Fresco Lite reads and writes the files there. Export a copy before clearing site data. Without the editor, the <a href="index.html#bench">workbench</a> still runs single scripts, workflows and visual apps in the page.</p>
+<p class="bite-more"><span>Reference</span><a class="under" href="agent.html">Browser workspace</a><a class="under" href="index.html#workbench">Workbench</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="see">
+<summary><span class="num">02</span><span class="bite-title">See what the program draws.</span><span class="bite-note">Visual previews</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>A Fresco Script file can return an interface: metrics, panels, actions and charts as JSON with <code>std/json</code>. Fresco Lite renders it next to the source and sends every click or form value back to the program as data. Change a line, preview again.</p>
+<div class="sample"><figcaption>visual-app.fres, rendered</figcaption><pre><code>(import "std/json")
+(json-encode
+  (json-parse "{"title":"Release checks",
+    "metrics":[{"label":"Tests","value":"42 / 42"}],
+    "actions":[{"id":"rerun","label":"Run checks"}]}"))</code></pre></div>
+<p>It is the same idea as a Fresco desktop page: plain data out of a program, drawn natively by the host. The JSON document runs anywhere; only the host that draws it changes.</p>
+<p class="bite-more"><span>More to read</span><a class="under" href="wiki-recipes.html">Visual app recipe</a><a class="under" href="fresco.html">Fresco for desktop</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="assistant">
+<summary><span class="num">03</span><span class="bite-title">An assistant, only if you ask.</span><span class="bite-note">Local model</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>The editor works without a model. If you want help reading or repairing a project, choose one of three models to download. Nothing is fetched until you pick one, and after setup the model runs on your device; prompts and output do not leave the tab.</p>
+<ul class="lite-models">
+<li><strong>Lite</strong> <span>LFM2.5-350M · 229 MB</span></li>
+<li><strong>Balanced</strong> <span>Qwen2.5-0.5B · 398 MB</span></li>
+<li><strong>Full</strong> <span>Qwen2.5-1.5B · 986 MB</span></li>
+</ul>
+<p>The workspace adds review and repair modes, a workflow tree preview and a run ledger that records each local run at $0.00. During the download you can keep editing; the model loads into the page when it is ready.</p>
+<p class="bite-more"><span>Compare</span><a class="under" href="multiverse.html">Local model chat</a><a class="under" href="agent.html">Fresco Lite</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="explore">
+<summary><span class="num">04</span><span class="bite-title">Explore Fresco Lite.</span><span class="bite-note">Where to go</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<div class="directory"><a href="agent.html"><span class="glyph g0" aria-hidden="true"></span><h3>Browser workspace</h3><p>Open the editor with the sample project or your saved files.</p><span class="arrow" aria-hidden="true">→</span></a><a href="multiverse.html"><span class="glyph g1" aria-hidden="true"></span><h3>Local model chat</h3><p>One question, three roles, one device.</p><span class="arrow" aria-hidden="true">→</span></a><a href="fresco.html"><span class="glyph g2" aria-hidden="true"></span><h3>Fresco for desktop</h3><p>Projects, plugins and agents in the full workspace.</p><span class="arrow" aria-hidden="true">→</span></a><a href="fresco-script.html#play"><span class="glyph g3" aria-hidden="true"></span><h3>Playground</h3><p>Run one script without creating a project.</p><span class="arrow" aria-hidden="true">→</span></a></div>
+</div>
+</details></li>
+</ol>
+</nav></main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
 </body></html>

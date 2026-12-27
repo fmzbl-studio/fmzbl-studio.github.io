@@ -1,6 +1,8 @@
 # Draft release notes from Git history
 
-A release candidate is ready to ship. Before tagging the release, find the changes that need a migration note, collect the fixes and catch any commits that slipped past your naming convention. This Fresco Script command turns Git subjects into a Markdown draft for review.
+A release candidate is ready to ship. Before tagging it, someone has to find the changes that need a migration note, collect the fixes and catch commits that slipped past the naming convention. This script does that reading for you.
+
+The whole program is one .fres file of about 45 lines that reads commit subjects from standard input. It groups each subject under a heading, moves breaking changes to the top, drops empty sections and prints Markdown. It needs the terminal capability and nothing else: no network, no dependencies, no model. Git runs in the shell and hands the script plain lines; nothing in a commit message is ever executed.
 
 ## Try a four-commit release
 
@@ -33,7 +35,7 @@ The title comes from the command arguments. The breaking change moves to the top
 - Review the rollout plan
 ```
 
-The script only needs the terminal capability to read standard input. Git runs in the shell. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.
+The script needs the terminal capability only to read standard input. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.
 
 ## Select what actually ships
 
@@ -108,3 +110,5 @@ git log --format='%h %s%n%b' --grep='BREAKING[ -]CHANGE:' "$base..HEAD"
 ```
 
 Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the validation change, a useful release note is “An invoice batch containing an invalid line is now rejected as a whole instead of returning a partial total.” For the API change, show callers exactly which field to rename and when the old one stops working.
+
+The grouped draft is the raw material; the reader-facing edit is the release. The [complete reference](wiki-script-reference-complete.html) lists `std/string` and `std/regex`, the two modules that do the classification, and the [language guide](fresco-script.html) has the full playground.

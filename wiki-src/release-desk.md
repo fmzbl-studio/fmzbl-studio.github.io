@@ -1,10 +1,12 @@
 # Build a release review panel
 
-The invoice validation fix passes its tests. The release still needs a reviewed migration note before anyone decides to ship. Give your team a record of both facts.
+The invoice validation fix passes its tests. The release still needs a reviewed migration note before anyone decides to ship. The question is no longer whether the code works, it is what the team can show for it.
+
+This chapter builds that record. Fix review is a Fresco plugin written in Fresco Script: a native desktop page with storage, typed events and one rule for every candidate build. It keeps six candidates in one project, expects evidence for four checks per candidate, reports **Blocked** while a blocker is open, and renders the whole page as a hand-off you can paste. It has one capability, `state`: no network, no shared server.
 
 ## Install Fix review
 
-This desktop plugin stores up to six candidate builds in one project. Each has its own checklist and four places for blockers. A completed checklist means someone recorded evidence. The reviewer decides whether it is convincing and whether to release.
+Each candidate gets its own checklist and four places for blockers. A completed checklist means someone recorded evidence. The reviewer decides whether it is convincing and whether to release.
 
 Use the [Fresco desktop build](fresco-start.html#install). Save [release-desk.fres](assets/guides/release-desk.fres) in your practice project. If you have a new empty folder, run `fresco bundle init` there first. Keep using that folder for the commands below.
 
@@ -47,6 +49,8 @@ The old program prints a partial total of 1550. The regression suite should prin
 
 The reviewer and version above are fictional. On a real build leave the field empty until you can point to the evidence. Each note accepts one line of up to 160 characters. **Replace evidence** overwrites the note. **Reopen** clears it and reduces the progress count.
 
+The four checks are deliberately different kinds of claim. Reproduce is about the input, Retest about the build, Peer review about another person, Rollback about the person who can undo the release. A checklist becomes useful the day a reviewer can read it without having attended the work.
+
 ## Keep a blocker visible
 
 Add `Rae to confirm the migration note` under **Open blockers**. Even with four completed checks, the status reads **Blocked**. Select **Copy handoff**. Paste the result into a blank document.
@@ -70,6 +74,8 @@ After confirming the migration note, select **Resolve** beside the blocker. The 
 ## Trace a click through the program
 
 The page sends an event and a value to the `ui` hook. The first candidate gets slot `a`. Saving Retest sends `a-tests` and the typed line. The hook validates the input and stores the note under `a/tests`. It then renders the entire page from the saved facts.
+
+This is the reusable shape of a Fresco page: state stays in the project, the hook turns state and event into the next state and the next page, and the same hook answers from a terminal.
 
 Try this in a second terminal in the same project, with the first practice build selected and before clearing any records. These commands read the page, replace the Retest note and read it again.
 
@@ -117,6 +123,6 @@ To remove only the extra practice installation, run `fresco plugin remove releas
 
 ## Complete source
 
-[Download release-desk.fres](assets/guides/release-desk.fres) or save the code below under that filename. The [CLI checks](tools/check-fix-review.sh) use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset.
+[Download release-desk.fres](assets/guides/release-desk.fres) or save the code below under that filename. The [CLI checks](tools/check-fix-review.sh) use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the [plugin API](wiki-plugin-api.html) and [UI reference](wiki-plugin-ui-reference.html).
 
 {{source:release-desk.fres}}
