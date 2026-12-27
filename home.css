@@ -189,3 +189,8 @@ body>footer.has-decor{padding-bottom:96px}
   .sd-wb1,.sd-b1,.sd-s1,.sd-in1{left:-1px}
   .sd-wb3,.sd-in3{right:2%}
 }
+
+.stage svg{cursor:pointer;touch-action:manipulation}
+.stage svg:focus-visible{outline:2px solid var(--action);outline-offset:6px;border-radius:12px}
+.stage.paused svg{cursor:pointer}
+figcaption{min-height:28px}
