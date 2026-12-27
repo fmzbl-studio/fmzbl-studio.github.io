@@ -1,4 +1,6 @@
 import {program,allocate,receipt} from './pantry.mjs'
+import {scenario,compare} from './pantry-history.mjs'
+let records
 const el=id=>document.getElementById(id)
 const form=el('delivery'), sites=el('sites')
 function add(name='',daily='',stock=''){
@@ -13,9 +15,7 @@ function add(name='',daily='',stock=''){
   sites.append(row)
   return inputs[0]
 }
-add('North',40,24)
-add('Market',32,36)
-add('Harbor',36,12)
+
 el('add').onclick=()=>{add().focus();update()}
 el('print').onclick=()=>window.print()
 form.onsubmit=e=>e.preventDefault()
@@ -26,6 +26,8 @@ function update(){
   clearTimeout(timer)
   el('print').disabled=true
   el('save').disabled=true
+  el('comparison').replaceChildren()
+  el('observations').replaceChildren()
   el('plan').replaceChildren()
   el('next').textContent=''
   el('source').textContent=el('answer').textContent=''
@@ -59,11 +61,12 @@ function update(){
     if(data.error)return
     try {
       const {required,rows}=allocate(input,data.value)
+      if(records)showComparison(rows,input)
       el('answer').textContent=data.value
       const gap=required-input.boxes
       const count=n=>n+' box'+(n===1?'':'es')
       summary.textContent=gap>0?`Short by ${count(gap)}. ${required} needed in total.`:
-        `Target met. ${count(-gap)} in reserve.`
+        `Estimate covered. ${count(-gap)} in reserve.`
       if(gap>0){
         const extra=allocate({...input,boxes:input.boxes+1},data.value)
         const i=extra.rows.findIndex((s,i)=>s.send>rows[i].send)
@@ -77,7 +80,7 @@ function update(){
         row.querySelector('b').textContent='Send '+count(s.send)
         row.querySelector('i').style.width=Math.min(100,100*s.units/(s.daily*input.days))+'%'
         row.querySelector('p').textContent=`${s.units} units after delivery · ${Math.floor(100*s.units/s.daily)/100} days · `+
-          (s.need>s.send?count(s.need-s.send)+' short':'Target met')
+          (s.need>s.send?count(s.need-s.send)+' short':'Estimate covered')
         el('plan').append(row)
       }
       el('print').disabled=false
@@ -93,7 +96,53 @@ function update(){
   }
   job.postMessage({source,module,args:[]})
 }
-update()
+function showComparison(rows,input){
+  const result=compare(records,rows,input)
+  const number=n=>n.toLocaleString('en-US')
+  const heading=document.createElement('h2')
+  heading.textContent=`The plan falls short at ${result.short} of ${records.length} sites`
+  const text=document.createElement('p')
+  text.textContent=`The sites served ${number(result.july)} lunches in July. The simulated plan leaves ${number(result.gap)} uncovered. An equal split of the same ${number(result.boxes)} shipped boxes leaves ${number(result.evenGap)} uncovered. With July counts known in advance, covering every site would require ${number(result.needed)} boxes.`
+  el('comparison').append(heading,text)
+  for(const e of result.entries){
+    const row=el('observations').insertRow()
+    for(const value of [e.id,e.total,e.daysOpen,e.july,e.planned,e.gap,e.evenGap])
+      row.insertCell().textContent=value
+  }
+}
+
+async function start(){
+  if(new URLSearchParams(location.search).get('case')==='texas'){
+    el('history-link').hidden=el('start').hidden=el('add').hidden=true
+    el('history').hidden=false
+    el('summary').textContent='Loading historical records…'
+    try{
+      const response=await fetch('pantry-history.json')
+      if(!response.ok)throw Error()
+      records=await response.json()
+      const input=scenario(records)
+      for(const key of ['days','size','boxes'])el(key).value=input[key]
+      function populate(){
+        sites.replaceChildren()
+        const adjusted=scenario(records,Number(el('buffer').value))
+        for(const s of adjusted.sites)add(s.name,s.daily,s.stock)
+        for(const field of form.querySelectorAll('input:not(#boxes)'))field.readOnly=true
+        for(const button of sites.querySelectorAll('button'))button.hidden=true
+      }
+      populate()
+      el('buffer').onchange=()=>{populate();update()}
+    }catch{
+      el('summary').textContent='Could not load the public records. Reload to retry.'
+      return
+    }
+  }else{
+    add('North',40,24)
+    add('Market',32,36)
+    add('Harbor',36,12)
+  }
+  update()
+}
+start()
 
 import {review} from './pantry-review.mjs'
 const upload=el('review-file'), report=el('report')

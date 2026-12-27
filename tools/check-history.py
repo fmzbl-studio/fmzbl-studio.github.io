@@ -1,0 +1,42 @@
+"""Run with python3 tools/check-history.py http://localhost:8754"""
+import sys
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    page=browser.new_page(viewport={'width':320,'height':840})
+    page.goto(sys.argv[1].rstrip('/')+'/pantry.html')
+    page.click('#history-link a')
+    page.wait_for_selector('#comparison h2')
+    page.click('#history summary')
+    assert page.locator('#observations tr').count()==28
+    assert page.locator('#sites input:read-only').count()==84
+    for width in [320,390,1280]:
+        page.set_viewport_size({'width':width,'height':840})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.input_value('#boxes')=='1928'
+    for supply,expected in [('1928','6,062'),('0','28,216'),('2363','6,062'),('900',None)]:
+        page.fill('#boxes',supply)
+        page.wait_for_selector('#comparison h2')
+        rows=page.locator('#observations tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>Number(c.textContent)))')
+        sent=min(int(supply),1928)
+        assert sum(row[4] for row in rows)==sent
+        for i,(_,total,days,july,boxes,gap,equal_gap) in enumerate(rows):
+            assert gap==max(0,july-12*boxes)
+            assert equal_gap==max(0,july-12*(sent//28+(i<sent%28)))
+            if sent==1928:
+                assert boxes==(((total+days-1)//days)*22+11)//12
+        report=page.inner_text('#comparison')
+        if expected:
+            assert 'leaves '+expected+' uncovered' in report
+        if sent==1928:
+            assert '21 of 28' in report and '8,541' in report and '2,363' in report
+        print(supply,report.splitlines()[0])
+    page.fill('#boxes','2363')
+    page.select_option('#buffer','25')
+    page.wait_for_selector('#comparison h2')
+    assert page.input_value('#boxes')=='2363'
+    rows=page.locator('#observations tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>Number(c.textContent)))')
+    assert sum(r[4] for r in rows)==2363
+    print(page.inner_text('#comparison'))
+    browser.close()

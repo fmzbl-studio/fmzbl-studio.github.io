@@ -27,3 +27,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 @media print{header,#main button,details,.lead,.lead+p,.skip{display:none!important}#main{margin:auto}article,#sites>div{break-inside:avoid}}
 @media print{.lab-shell,.lab-end,body>footer{display:none!important}}
 #review-file{max-width:100%;font-size:16px!important}#report{overflow-wrap:anywhere}#report h3{margin-top:20px}
+#history-link,#history>p{margin:18px 0}
+#history-link a,#history a{text-decoration:underline}
+#history .scroll{overflow:auto;max-height:50vh;margin-bottom:14px}
+#history table{width:100%;font-size:16px;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
+#history td,#history th{padding:8px;border-bottom:1px solid var(--rule)}
+#history th{position:sticky;top:0;background:var(--paper)}
+#delivery input[readonly]{background:transparent}
+@media print{#history-link{display:none}}
+#buffer{font:inherit;font-size:17px;background:var(--paper);color:inherit;border:1px solid var(--rule);padding:8px}
