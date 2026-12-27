@@ -17,6 +17,13 @@
 <label>Available boxes
 <select id="supply"><option value="75">75% of estimate</option><option value="100">100% of estimate</option></select></label>
 <div id="results" aria-live="polite">Loading comparisons…</div>
+<details id="replay"><summary>Recalculate the study with Cedron</summary>
+<p>The program starts with the public lunch counts. It uses Orbit to work backward from estimated demand, assigns whole boxes under three rules and calculates the range of possible outcomes.</p>
+<button type="button" id="run-replay" disabled>Run both supply levels</button>
+<p id="replay-status" role="status"></p>
+<p><a href="pantry-texas.cedr" download>Download all 229 groups</a> or <a href="pantry-replay.cedr" download>try the editable 28-site example</a>. Both files include their inputs. In the Cedron Lab terminal, run <code>cedr --safe pantry-texas.cedr</code> to calculate the totals offline.</p>
+<p>The first output row is for 75% supply and the second is for 100%. Read each row in the order of the <a href="pantry-results.csv" download>results spreadsheet</a> starting with the boxes column. The first four numbers are boxes, lunches served, Pantry’s gap and sites short.</p>
+</details>
 <p>In our <a href="pantry.html?case=texas">28-site example</a>, proportional distribution did slightly better with the original supply. It left 6,050 lunches uncovered against Pantry’s 6,062. Equal distribution left 8,541 uncovered but fell short at just 16 sites versus 21 for each of the other rules.</p>
 <details><summary>How the limits are calculated</summary>
 <p>At a site with two possible shipments, compare how many requests each shipment covers. The smallest and largest differences occur at the recorded lunch count or once requests reach the larger shipment. We add the lowest differences across sites, then the highest. These limits allow each site to have a different number of unrecorded requests.</p>

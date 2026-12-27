@@ -1,0 +1,101 @@
+; Compare three allocation policies using a common budget and zero initial stock.
+; Each case is (service-days units-per-box ((prior-units prior-days observed) ...)).
+; Rows break ties in input order. Replace the example at the bottom to replay a case.
+(define (total xs) (apply + xs))
+(define (indexes n)
+  (let loop ((i n) (out '()))
+    (if (= i 0) out (loop (- i 1) (cons (- i 1) out)))))
+
+; Dynamic equivalent of o[(-> boxes (* 12))]o[(<- 75)]o for any box size.
+(define (boxes-needed size target)
+  (ceiling (orbit-run (list (list (list '-> 'boxes (list '* size)))
+                           (list (list '<- target))))))
+
+; A site with daily use d asks for boxes at coverage levels 0, 1/d, 2/d ...
+; Find the last affordable threshold on the busiest site's grid. Between
+; adjacent grid points each site asks at most once, so only one sort remains.
+(define (coverage-plan rates needs budget)
+  (define fastest (apply max rates))
+  (define (prefix k)
+    (map (lambda (rate) (quotient (+ (* k rate) (- fastest 1)) fastest)) rates))
+  (define (search left right)
+    (if (= (+ left 1) right)
+        (prefix left)
+        (let ((mid (quotient (+ left right) 2)))
+          (if (> (total (prefix mid)) budget)
+              (search left mid)
+              (search mid right)))))
+  (if (= budget (total needs)) needs
+      (let* ((base (search 0 (+ 1 (apply max needs))))
+             (ids (indexes (length rates)))
+             (before
+               (lambda (i j)
+                 (let* ((di (list-ref rates i)) (dj (list-ref rates j))
+                        (a (* (list-ref base i) dj)) (b (* (list-ref base j) di)))
+                   (or (< a b) (and (= a b) (or (< di dj) (and (= di dj) (< i j))))))))
+             (ranked (sort ids before)))
+        (top-up base ranked (- budget (total base))))))
+
+(define (top-up base order left)
+  (let loop ((xs base) (i 0) (out '()))
+    (if (null? xs) (reverse out)
+        (loop (cdr xs) (+ i 1)
+              (cons (+ (car xs) (if (member i (take order left)) 1 0)) out)))))
+
+(define (share-plan rates budget)
+  (let* ((sum (total rates))
+         (shares (map (lambda (r) (/ (* r budget) sum)) rates))
+         (base (map floor shares))
+         (parts (map - shares base))
+         (before (lambda (i j)
+                   (let ((a (list-ref parts i)) (b (list-ref parts j)))
+                     (or (> a b) (and (= a b) (< i j)))))))
+    (top-up base (sort (indexes (length rates)) before) (- budget (total base)))))
+
+(define (score observed size counts)
+  (let ((gaps (map (lambda (n boxes) (max 0 (- n (* boxes size)))) observed counts)))
+    (list (total gaps) (length (filter positive? gaps)))))
+
+; Compare coverage at the recorded minimum and just beyond each supply.
+(define (limits observed size plan other)
+  (define (at-site n a b)
+    (define x (* size a))
+    (define y (* size b))
+    (define (difference r) (- (min x r) (min y r)))
+    (define (short r) (- (if (> r y) 1 0) (if (> r x) 1 0)))
+    (define both (max n (+ 1 (max x y))))
+    (define between (max n (+ 1 (min x y))))
+    (list (min (difference n) (difference both))
+          (max (difference n) (difference both))
+          (min 0 (short between)) (max 0 (short between))))
+  (let loop ((ns observed) (xs plan) (ys other) (result '(0 0 0 0)))
+    (if (null? ns) result
+        (loop (cdr ns) (cdr xs) (cdr ys)
+              (map + result (at-site (car ns) (car xs) (car ys)))))))
+
+(define (replay days size observations)
+  (define rates (map (lambda (r) (/ (car r) (list-ref r 1))) observations))
+  (define daily (map ceiling rates))
+  (define needs (map (lambda (d) (boxes-needed size (* days d))) daily))
+  (define observed (map (lambda (r) (list-ref r 2)) observations))
+  (define n (length rates))
+  (define (compare-budget budget)
+    (let ((plans (list (coverage-plan daily needs budget)
+                       (top-up (map (lambda (r) (quotient budget n)) rates)
+                               (indexes n) (remainder budget n))
+                       (share-plan rates budget))))
+      (define (evaluate-plan counts)
+        (if (= budget (total counts)) (score observed size counts)
+            (error "Allocation did not conserve boxes")))
+      (define (baseline counts)
+        (append (evaluate-plan counts) (limits observed size (car plans) counts)))
+      (append (list budget (total observed)) (evaluate-plan (car plans))
+              (baseline (list-ref plans 1)) (baseline (list-ref plans 2)))))
+  (list (compare-budget (quotient (* 3 (total needs)) 4)) (compare-budget (total needs))))
+
+; Output at 75% then 100% supply. Each row follows pantry-results.csv
+; starting at boxes, with the two baseline ranges after their gap and site totals.
+; Positive range values mean more units covered or fewer sites short with Pantry.
+; Example data from Texas TDA 2024 summer lunch claims, sponsor 01530, July 22 service days.
+; Source and assumptions at https://fmzbl.com/pantry-study.html
+(apply replay '(22 12 ((104 19 113) (326 19 410) (585 14 1559) (741 14 1668) (832 14 1733) (494 14 1268) (710 14 1644) (676 14 1320) (734 14 1259) (259 14 368) (741 14 1779) (487 14 806) (591 14 1045) (286 9 800) (280 19 353) (315 14 473) (403 14 749) (131 13 574) (455 14 1127) (443 9 947) (660 14 1708) (96 14 300) (34 1 1130) (764 20 794) (384 14 895) (532 19 723) (616 9 1293) (721 9 1378))))

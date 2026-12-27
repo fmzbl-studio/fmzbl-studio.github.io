@@ -47,3 +47,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 #scoring label{display:block;margin-top:16px}
 #scoring input{max-width:100%;font-size:16px}
 #preview,#outcome{overflow-wrap:anywhere}
+#replay code{overflow-wrap:anywhere}
+#main #run-replay{padding:10px 16px;background:var(--ink);color:white;text-decoration:none}
+#main #run-replay:disabled{opacity:.6}

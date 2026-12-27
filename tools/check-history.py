@@ -46,6 +46,10 @@ with sync_playwright() as p:
     page=browser.new_page()
     page.goto(sys.argv[1].rstrip('/')+'/pantry-study.html')
     page.wait_for_selector('#results table')
+    page.click('#replay summary')
+    page.click('#run-replay')
+    page.wait_for_selector('#run-replay:enabled',timeout=35000)
+    assert '32 totals match' in page.inner_text('#replay-status'),page.inner_text('#replay-status')
     for width in [320,390,1280]:
         page.set_viewport_size({'width':width,'height':840})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -52,8 +52,50 @@ try{
   const keys=header.split(',')
   const data=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[keys[i],Number(v)])))
   if(data.length!==458||!keys.includes('proportional_high'))throw Error()
+  const button=document.querySelector('#run-replay')
+  button.disabled=false
+  button.onclick=()=>verifyTotals(button,data,keys.slice(5))
   supply.onchange=()=>render(data)
   render(data)
 }catch{
   results.textContent='Could not load the results. Reload this page or download the group results below.'
+}
+
+// The worker receives only the standalone program with raw public counts.
+// Compare its output with the published figures after it finishes.
+async function verifyTotals(button,data,columns){
+  const status=document.querySelector('#replay-status')
+  button.disabled=true
+  status.textContent='Recalculating 458 scenarios…'
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),30000)
+  let worker
+  try{
+    const response=await fetch('pantry-texas.cedr',{signal:controller.signal})
+    if(!response.ok)throw Error()
+    const source=await response.text()
+    controller.signal.throwIfAborted()
+    const output=await new Promise((resolve,reject)=>{
+      worker=new Worker('assets/play/worker.js',{type:'module'})
+      controller.signal.onabort=()=>reject(Error())
+      worker.onerror=()=>reject(Error())
+      worker.onmessage=({data})=>{
+        if(!data.ready)data.error?reject(Error()):resolve(data.value)
+      }
+      worker.postMessage({source,args:[]})
+    })
+    const expected=[75,100].map(percent=>{
+      const group=data.filter(r=>r.supply===percent)
+      return '('+columns.map(k=>group.reduce((n,r)=>n+r[k],0)).join(' ')+')'
+    })
+    status.textContent=output==='('+expected.join(' ')+')'
+      ? 'All 32 totals match the published results across both supply levels.'
+      : 'The recalculated totals differ from the spreadsheet. Check the downloaded files before using these figures.'
+  }catch{
+    status.textContent='Could not finish the calculation. Try again or run the download in Cedron Lab.'
+  }finally{
+    clearTimeout(timer)
+    worker?.terminate()
+    button.disabled=false
+  }
 }
