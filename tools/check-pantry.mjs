@@ -28,21 +28,26 @@ assert.throws(()=>allocate(base,'(8 4 8)'))
 for(let i=0;i<60;i++){
   verify({...base,boxes:i,size:i+1,days:i%8+1})
 }
-verify({boxes:100000,days:365,size:1,sites:Array.from({length:50},(_,i)=>site(String(i),100000,0))})
+const large={boxes:100000,days:365,size:1,sites:Array.from({length:50},(_,i)=>site(String(i),100000,0))}
+verify(large)
+assert.equal(run(receipt(large,allocate(large,run(program(large),[])).rows),[]),'#t')
 
 const audit=receipt(base,allocate(base,run(program(base),[])).rows)
 assert.equal(run(audit,[]),'#t')
-assert.equal(run(audit.replace('needed0 8','needed0 7'),[]),'#f')
-assert.equal(run(audit.replace(/sent0 [0-9]+/, 'sent0 0'),[]),'#f')
+assert.equal(run(audit.replace('24 40 8 7','24 40 7 7'),[]),'#f')
+assert.equal(run(audit.replace('24 40 8 7', '24 40 8 0'),[]),'#f')
 // Keep totals and bounds valid while diverting one shipment.
-assert.equal(run(audit.replace('sent0 7','sent0 6').replace('sent1 4','sent1 5'),[]),'#f')
+assert.equal(run(audit.replace('24 40 8 7','24 40 8 6').replace('36 32 5 4','36 32 5 5'),[]),'#f')
 for(const boxes of [0,1,2,3,100]){
   const input={...base,boxes,sites:[site('A',4,0),site('B',2,0),site('C',2,0)]}
   const proof=receipt(input,allocate(input,run(program(input),[])).rows)
   assert.equal(run(proof,[]),'#t')
   if(boxes===1){
-    for(const row of [0,2]){
-      assert.equal(run(proof.replace('sent1 1','sent1 0').replace('sent'+row+' 0','sent'+row+' 1'),[]),'#f')
+    for(const index of [0,2]){
+      const moved=allocate(input,run(program(input),[])).rows
+      moved[1].send=0
+      moved[index].send=1
+      assert.equal(run(receipt(input,moved),[]),'#f')
     }
   }
 }

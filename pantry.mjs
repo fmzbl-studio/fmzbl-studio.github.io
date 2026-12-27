@@ -56,11 +56,8 @@ export function receipt(input,rows){
     const diff=pivot && units*pivot.daily-pivot.units*daily
     if (!pivot || diff>0 || (diff===0 && daily>=pivot.daily)) pivot={units,daily,i}
   })
-  const checks=rows.map(({stock,daily,need,send},i)=>
-    `  ; Row ${i+1}: stock ${stock}, daily use ${daily}
-  (define needed${i} ${need})
-  (define sent${i} ${send})
-  (define valid${i} (check o[(-> x (* ${size}) (+ ${stock}))]o[(<- ${daily*days}) ]o needed${i} sent${i} ${stock} ${daily} ${i}))`)
+  const records=rows.map(({stock,daily,need,send})=>
+    `  (${stock} ${daily} ${need} ${send})`)
   return `; Pantry | ${days} days | ${size} units per box | ${boxes} available
 ; Verify the stated priority rule and quantities. Check input counts separately.
 ; Compare pre-delivery days by cross multiplication, then daily use and row.
@@ -72,14 +69,24 @@ export function receipt(input,rows){
              (or (< daily ${pivot?.daily ?? 1})
                  (and (= daily ${pivot?.daily ?? 1}) (<= row ${pivot?.i ?? 0})))))))
 ; The last shipped box must qualify and the next eligible box must not.
-(define (check exact needed sent stock daily row)
-  (and (integer? sent) (integer? needed) (>= needed 0) (>= needed exact)
-       (or (= needed 0) (< (- needed 1) exact))
+(define (check gap needed sent stock daily row)
+  (and (integer? sent) (integer? needed) (>= needed 0) (>= (* needed ${size}) gap)
+       (or (= needed 0) (< (* (- needed 1) ${size}) gap))
        (>= sent 0) (<= sent needed)
        (or (= sent 0) (selected (+ stock (* ${size} (- sent 1))) daily row))
        (or (= sent needed) (not (selected (+ stock (* ${size} sent)) daily row)))))
-${checks.join('\n')}
-(and ${rows.map((_,i)=>"valid"+i).join(" ")}
-  (= (+ ${rows.map((_,i)=>"sent"+i).join(' ')}) (min ${boxes} (+ ${rows.map((_,i)=>"needed"+i).join(' ')}))))
+; Recheck Orbit's inverse by evaluating the original supply inequality.
+; Columns in delivery order: stock, daily use, needed, sent.
+(define deliveries '(
+${records.join('\n')}))
+(define (audit pending row required shipped)
+  (if (null? pending)
+      (= shipped (min ${boxes} required))
+      (let* ((entry (car pending))
+             (stock (list-ref entry 0)) (daily (list-ref entry 1))
+             (needed (list-ref entry 2)) (sent (list-ref entry 3)))
+        (and (check (- (* daily ${days}) stock) needed sent stock daily row)
+             (audit (cdr pending) (+ row 1) (+ required needed) (+ shipped sent))))))
+(audit deliveries 0 0 0)
 `
 }
