@@ -114,6 +114,7 @@
   const top = [
     ...products.map(([href,label,note])=>[href,label,note]),
     ['playgrounds.html','Playgrounds','Run scripts, inspect workflows or preview an app'],
+    ['pantry.html','Pantry','Split a delivery across food pantries with Orbit'],
     ['wiki.html','Wiki','Guides, language specification and API reference'],
     ['wiki-script-spec.html','Language specification','Grammar, symbolic state and evaluation'],
     ['wiki-script-reference-complete.html','Complete language reference','Fresco Script syntax, modules and APIs'],

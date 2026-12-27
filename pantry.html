@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry · FMZBL Lab</title>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="pantry.css">
+<script defer src="commons.js"></script><script type="module" src="pantry-ui.mjs"></script>
+</head><body class="lab-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+
+<h1>Pantry</h1>
+<p class="lead">How many boxes would keep every pantry stocked?</p>
+<p>Start with the sample delivery or enter your own counts. Use one kind of supply and the same box size for every location. Your entries stay in this tab.</p>
+<form id="delivery">
+<div class="settings">
+<label>Boxes available<input id="boxes" type="number" min="0" max="100000" value="18" required></label>
+<label>Units per box<input id="size" type="number" min="1" max="100000" value="12" required></label>
+<label>Days to cover<input id="days" type="number" min="1" max="365" value="3" required></label>
+</div>
+<div id="sites"></div>
+<button type="button" id="add">+ Add pantry</button>
+</form>
+<section aria-live="polite"><h2 id="summary"></h2><p id="next"></p><div id="plan"></div></section>
+<button id="print" disabled>Print loading list</button>
+<button id="save" disabled>Download calculation (.cedr)</button>
+<p>Run <code>cedr --safe pantry.cedr</code> in the Cedron Lab terminal. A result of <code>#t</code> confirms the whole-box requirements, shipment bounds and total. The file uses row numbers to keep names private.</p>
+<details><summary>How the boxes are shared</summary>
+<p>Orbit works backward from daily use × days. It subtracts stock and divides by box size. Round up to whole boxes, with zero as the minimum. Stock stays where it is.</p>
+<p>Each next box goes to the pantry with the fewest days left until all reach the target or the delivery runs out. Ties favor the larger gain in days, then the first row. Extra boxes stay in reserve. Coverage assumes steady use and immediate delivery. Check local priorities, storage and travel before dispatch.</p>
+<p>Run this calculation in the <a href="fresco-script.html#play">script editor</a>. Each answer is the box count before rounding, in pantry order. A negative answer means surplus.</p>
+<pre id="source"></pre><pre id="answer"></pre></details>
+</main></body></html>
