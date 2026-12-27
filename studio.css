@@ -372,3 +372,8 @@ h2{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:cla
 .back-link{margin:0 0 22px;font:11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .back-link a{color:#55585a;text-decoration:underline;text-underline-offset:4px}
 .back-link a:hover{color:var(--action)}
+
+/* Pure mark stage: controls sit below the mark, never on it. */
+.mark-stage{padding-bottom:52px}
+.mark-stage button{top:auto;right:0;bottom:0}
+.mark-stage .mark-link{display:block;color:inherit}

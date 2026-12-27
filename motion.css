@@ -1,27 +1,14 @@
-/* The FMZBL Lab mark never moves, scales or distorts.
-   The ambient orbit is a small geometric mechanism around it:
-   - rest by default for most of each cycle;
-   - one slow quarter-arc sweep, then back to rest;
-   - hover nudges the arc and satellite with a softer glow;
-   - click sends the satellite and arc on one full, controlled lap.
-   Motion lives in JS so all states share one timeline and pause cleanly. */
-.mark-stage svg .motion-arc,
-.mark-stage svg .motion-satellite {
-  transform-box: view-box;
-  transform-origin: 145px 94px;
+/* The landing shows the pure FMZBL Lab mark. Only its own disc and dot move,
+   while the mark keeps its exact geometry and proportions at every moment.
+   The mark rests for most of each cycle, then runs one short eclipse and
+   returns to the exact brand lockup. Hover and click each add one gesture. */
+.mark-stage svg .logo-disc,
+.mark-stage svg .logo-dot {
+  will-change: transform;
 }
-.mark-stage svg .motion-arc,
-.mark-stage svg .motion-satellite,
-.mark-stage svg .motion-halo,
-.mark-stage svg .motion-orbit {
-  pointer-events: none;
-}
-.mark-stage.motion-ready svg { cursor: pointer; }
-
+.mark-stage svg { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .mark-stage svg { cursor: default; }
-  .mark-stage svg .motion-arc,
-  .mark-stage svg .motion-satellite,
-  .mark-stage svg .motion-halo,
-  .mark-stage svg .motion-orbit { display: none; }
+  .mark-stage svg .logo-disc,
+  .mark-stage svg .logo-dot { will-change: auto; }
 }
