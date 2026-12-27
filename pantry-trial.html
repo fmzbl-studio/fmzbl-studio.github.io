@@ -13,7 +13,7 @@
 <div id="history">
 <h1>Compare a delivery</h1>
 <p class="lead">Would a different split have covered more requests?</p>
-<p>Keep your usual delivery in place. Save a second plan with <a href="pantry.html">Pantry</a> before the period starts. Compare both afterward using requests recorded even when supplies ran out.</p>
+<p>Keep your usual delivery in place. Save a second plan with <a href="pantry.html">Pantry</a> before the period starts. Compare both afterward using exact counts or the minimum you know was requested.</p>
 <p><a href="#later">Already saved both plans? Check the results</a></p>
 <h2>Before delivery</h2>
 <p>Use one product and identical boxes. Paste spreadsheet rows with the header below. Use anonymous site codes, daily units, starting stock in units and your usual shipment in boxes. Both plans have the same box budget. The three prefilled rows are fictional.</p>
@@ -37,14 +37,19 @@ C,36,12,6</textarea></label>
 <p>The optional .cedr file checks the Pantry shipments in row order. Run your own export with <code>cedr --safe pantry.cedr</code>.</p>
 </div>
 <h2 id="later">After delivery</h2>
-<p>Use the same period and product. Fill only the requested column with total units requested per site, including unfilled requests. Keep the delivery IDs so both files match. Wait until all site totals are known. A blank is never treated as zero.</p>
+<p>Use the same period and product. Fill only the requested column with total units requested per site, including unfilled requests. Keep the delivery IDs so both files match. If a site ran out after filling 96 requests and stopped counting, enter <b>96+</b> to mean at least 96 units. Use <b>0+</b> for a completely unknown count. A blank is never treated as zero.</p>
 <form id="scoring">
 <label>Saved plans (.csv)<input type="file" required id="saved" accept=".csv"></label>
 <label>Completed request sheet (.csv)<input type="file" required id="requests" accept=".csv"></label>
 <button type="submit">Check both plans</button>
 </form>
 <div id="outcome" role="status"></div>
+<details><summary>What if a site stopped counting?</summary>
+<p>Suppose your usual plan supplies 96 units and Pantry supplies 108. With 96 or more requested, Pantry could cover anywhere from zero to 12 extra units. Once requests reach 108, both plans fall short by the same amount for every additional request.</p>
+<p>The comparison checks the full range of possible counts at each site independently. It reports a winner only when the difference keeps the same sign throughout. The ranges for units and sites are separate. Their extremes can occur at different request counts.</p>
+<p>Run <code>cedr --safe outcome.cedr</code> on your own export. A result of <code>#t</code> confirms the arithmetic for the supplied counts and ranges. The file omits site names and cannot verify the original observations.</p></details>
 <button id="export-result" hidden>Save site results</button>
+<button id="bounds" hidden>Save Cedron result check</button>
 <p>Each gap counts requested units above starting stock plus the proposed shipment. This assumes immediate delivery, no other supply and no transfers. Requests can depend on availability, so this comparison cannot establish what people would have received.</p>
 <p>Files stay on this device. No entries are saved automatically. <a href="pantry-study.html">See the historical comparison</a>.</p>
 </div></main></body></html>

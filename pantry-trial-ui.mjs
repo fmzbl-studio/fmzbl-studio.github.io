@@ -1,4 +1,4 @@
-import {prepare,snapshot,restore,score} from './pantry-trial.mjs'
+import {prepare,snapshot,restore,score,boundsProof} from './pantry-trial.mjs'
 
 import {save,table} from './pantry-files.mjs'
 const el=id=>document.getElementById(id)
@@ -48,7 +48,7 @@ let revision=0
 function clearScore(){
   revision++
   el('outcome').replaceChildren()
-  el('export-result').hidden=true
+  el('export-result').hidden=el('bounds').hidden=true
 }
 el('scoring').onchange=clearScore
 el('scoring').onsubmit=async event=>{
@@ -64,11 +64,27 @@ el('scoring').onsubmit=async event=>{
     const input=restore(plans)
     const result=score(input,requests)
     output.textContent=`Over ${input.days} days with ${input.boxes} boxes of ${input.size} units, Pantry would keep ${result.reserve} boxes in reserve.`
-    table('outcome',['Plan','Units uncovered','Sites short'],[
-      ['Usual',result.usualGap,result.usualShort],['Pantry',result.planGap,result.planShort]])
-    table('outcome',['Site','Requested','Usual gap','Pantry gap'],
-      result.rows.map(r=>[r.name,r.requested,r.usualGap,r.planGap]))
+    if(result.partial){
+      const {low,high,siteLow,siteHigh}=result
+      const verdict=document.createElement('h2')
+      verdict.textContent=low>0?'Pantry covers more units across the full range':
+        high<0?'The usual plan covers more units across the full range':
+        low===high?'Both plans cover the same number of units':'The counts do not establish a winner'
+      const key=document.createElement('p')
+      key.textContent='Positive values favor Pantry. Negative values favor the usual plan. Zero means a tie.'
+      output.append(verdict,key)
+      table('outcome',['Pantry advantage','Lowest','Highest'],[
+        ['Extra units covered',low,high],['Fewer sites short',siteLow,siteHigh]])
+      table('outcome',['Site','Requested','Low (units)','High (units)'],
+        result.rows.map(r=>[r.name,String(r.requested)+(r.minimum?'+':''),r.low,r.high]))
+    }else{
+      table('outcome',['Plan','Units uncovered','Sites short'],[
+        ['Usual',result.usualGap,result.usualShort],['Pantry',result.planGap,result.planShort]])
+      table('outcome',['Site','Requested','Usual gap','Pantry gap'],
+        result.rows.map(r=>[r.name,r.requested,r.usualGap,r.planGap]))
+    }
     save('export-result','comparison.csv',result.csv)
-    el('export-result').hidden=false
+    save('bounds','outcome.cedr',boundsProof(input,result))
+    el('export-result').hidden=el('bounds').hidden=false
   }catch(e){if(current===revision)output.textContent=e.message}
 }

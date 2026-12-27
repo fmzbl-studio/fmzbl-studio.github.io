@@ -50,6 +50,16 @@ with sync_playwright() as p:
     assert b'A,108,6,7,12,0' in download.value.path().read_bytes()
     assess(sheet(b'A,96\nB,108\nC,84'),'Sites short')
     assert page.locator('#outcome table').first.locator('td').all_text_contents()==['Usual','0','0','Pantry','24','1']
+    assess(sheet(b'A,96+\nB,84+\nC,84+'),'do not establish')
+    assert page.locator('#outcome table').first.locator('td').all_text_contents()==['Extra units covered','-24','24','Fewer sites short','-1','2']
+    with page.expect_download() as proof:
+        page.click('#bounds')
+    if len(sys.argv)>2:
+        proof.value.save_as(sys.argv[2])
+    assess(sheet(b'A,108+\nB,84\nC,96'),'Pantry covers more')
+    assess(sheet(b'A,96\nB,108+\nC,84'),'usual plan covers more')
+    assess(sheet(b'A,96++\nB,108+\nC,84'),'whole counts')
+    assert not page.is_visible('#bounds')
     load('saved',files['plans'].replace(b'6,7,3',b'6,6,3'))
     assess(requests,'fail the allocation')
     assert not page.is_visible('#export-result')
