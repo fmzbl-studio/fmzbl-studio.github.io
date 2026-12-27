@@ -381,27 +381,85 @@ export function visualDocToFrescoScript(doc) {
 
 // ---------------------------------------------------------------- model adapter
 
+export const LOCAL_MODELS = [
+  {
+    id: 'lite',
+    short: 'LFM2.5-350M',
+    label: 'LFM2.5-350M Q4_K_M',
+    repo: 'LiquidAI/LFM2.5-350M-GGUF',
+    file: 'LFM2.5-350M-Q4_K_M.gguf',
+    sizeMB: 229,
+    contextSize: 2048,
+    license: 'LFM Open License 1.0',
+    licenseUrl: 'https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/blob/main/LICENSE',
+    modelUrl: 'https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF',
+    note: 'Fastest setup and lowest memory. Best for short plans, edits and checks.'
+  },
+  {
+    id: 'balanced',
+    short: 'Qwen2.5-0.5B',
+    label: 'Qwen2.5-0.5B Instruct Q4_K_M',
+    repo: 'bartowski/Qwen2.5-0.5B-Instruct-GGUF',
+    file: 'Qwen2.5-0.5B-Instruct-Q4_K_M.gguf',
+    sizeMB: 398,
+    contextSize: 3072,
+    license: 'Apache-2.0',
+    licenseUrl: 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE',
+    modelUrl: 'https://huggingface.co/bartowski/Qwen2.5-0.5B-Instruct-GGUF',
+    note: 'Better instruction following and code shape. Slower than Lite on CPU.'
+  },
+  {
+    id: 'full',
+    short: 'Qwen2.5-1.5B',
+    label: 'Qwen2.5-1.5B Instruct Q4_K_M',
+    repo: 'bartowski/Qwen2.5-1.5B-Instruct-GGUF',
+    file: 'Qwen2.5-1.5B-Instruct-Q4_K_M.gguf',
+    sizeMB: 986,
+    contextSize: 4096,
+    license: 'Apache-2.0',
+    licenseUrl: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE',
+    modelUrl: 'https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF',
+    note: 'Largest model in Fresco Lite. Strongest results, but slow on CPU and needs ~2 GB memory; GPU acceleration recommended.'
+  }
+]
+
+export function modelById(id) {
+  return LOCAL_MODELS.find(model => model.id === id) || LOCAL_MODELS[0]
+}
+
 export async function createWllamaModel({
-  repo = 'LiquidAI/LFM2.5-350M-GGUF',
-  file = 'LFM2.5-350M-Q4_K_M.gguf',
+  model = 'lite',
+  repo,
+  file,
+  contextSize,
   runtimeUrl = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js',
   wasmUrl = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm',
-  contextSize = 2048,
   signal,
   onProgress
 } = {}) {
+  const spec = typeof model === 'object' && model ? model : modelById(model)
+  const selectedRepo = repo || spec.repo
+  const selectedFile = file || spec.file
+  const selectedContext = contextSize || spec.contextSize || 2048
   const module = await import(runtimeUrl)
   const wllama = new module.Wllama(
     { default: wasmUrl },
     { logger: module.LoggerWithoutDebug, allowOffline: true, parallelDownloads: 3 }
   )
+  const stats = { calls: 0, promptTokens: 0, completionTokens: 0, totalTokens: 0, elapsedMs: 0, lastTokensPerSecond: null }
   await wllama.loadModelFromHF(
-    { repo, file },
-    { n_ctx: contextSize, signal, progressCallback: onProgress }
+    { repo: selectedRepo, file: selectedFile },
+    { n_ctx: selectedContext, signal, progressCallback: onProgress }
   )
   return {
+    spec,
+    contextSize: selectedContext,
+    stats: () => ({ ...stats }),
     async chat(messages, { signal: chatSignal, maxTokens = 360, temperature = 0.2, seed = 11, onToken } = {}) {
       let text = ''
+      let usage = null
+      let timings = null
+      const started = performance.now()
       await wllama.createChatCompletion({
         messages,
         stream: true,
@@ -415,12 +473,23 @@ export async function createWllamaModel({
         cache_prompt: true,
         abortSignal: chatSignal || signal,
         onData: chunk => {
+          if (chunk?.usage) usage = chunk.usage
+          if (chunk?.timings) timings = chunk.timings
           const delta = chunk?.choices?.[0]?.delta?.content ?? ''
           if (!delta) return
           text += delta
           if (onToken) onToken(delta)
         }
       })
+      const promptText = messages.map(message => String(message.content || '')).join('')
+      const promptTokens = Math.round(timings?.prompt_n ?? usage?.prompt_tokens ?? Math.max(1, promptText.length / 4))
+      const completionTokens = Math.round(timings?.predicted_n ?? usage?.completion_tokens ?? Math.max(1, text.length / 4))
+      stats.calls += 1
+      stats.promptTokens += promptTokens
+      stats.completionTokens += completionTokens
+      stats.totalTokens += promptTokens + completionTokens
+      stats.elapsedMs += Math.round(performance.now() - started)
+      stats.lastTokensPerSecond = timings?.predicted_per_second ? Math.round(timings.predicted_per_second * 10) / 10 : null
       return text
     },
     async unload() {

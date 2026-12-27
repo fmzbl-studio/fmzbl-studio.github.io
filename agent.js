@@ -3,11 +3,16 @@ import {
   createAgentSession,
   createBrowserRuntime,
   createWllamaModel,
-  visualDocToFrescoScript
+  visualDocToFrescoScript,
+  LOCAL_MODELS,
+  modelById
 } from './assets/play/fresco-lite.js'
 import { renderVisual } from './assets/play/visual-preview.js'
 
 const STORAGE_KEY = 'fmzbl.fresco-lite.v1'
+const MODEL_KEY = 'fmzbl.fresco-lite.model.v1'
+const FULL_KEY = 'fmzbl.fresco-lite.full.v1'
+const LEDGER_KEY = 'fmzbl.fresco-lite.ledger.v1'
 const BASE = document.baseURI
 
 const starterDoc = {
@@ -67,6 +72,22 @@ const starterWorkflow = `; Typed AI review workflow with a deterministic local g
     "workflow=invalid")
 `
 
+
+const starterPlugin = `(plugin "panel-check"
+  (version "0.1.0")
+  (page "Commit guard" ui)
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Commit guard")
+      (list "input" "check" "Commit title" "Check")
+      (list "card"
+        (list "strong"
+          (if (and (string=? event "check")
+                   (string-prefix? (trim value) "APP-"))
+              "OK"
+              "Start with APP-"))))))
+`
+
 const starterReadme = `# FMZBL Lab project
 
 FMZBL Lab is a software studio in Montevideo. We build our own stack:
@@ -110,6 +131,14 @@ const openFolderBtn = $('open-folder'), saveBtn = $('save-file'), downloadBtn = 
 const fileList = $('file-list'), fileCount = $('file-count'), newFileForm = $('new-file-form'), newFileName = $('new-file-name'), folderNote = $('folder-note')
 const activeFileEl = $('active-file'), editor = $('editor'), runBtn = $('run-file'), inspectBtn = $('inspect-file'), runStatus = $('run-status'), runOutput = $('run-output')
 const preview = $('preview'), previewName = $('preview-name')
+const toggleFullBtn = $('toggle-full'), heroFullBtn = $('hero-full'), enableFullBtn = $('enable-full')
+const uploadBtn = $('upload-files'), fileUpload = $('file-upload'), exportBtn = $('export-project'), deleteBtn = $('delete-file')
+const templateSelect = $('template-select')
+const modelPick = $('model-pick'), modelIntro = $('model-intro'), modelSpecs = $('model-specs'), modelHonest = $('model-honest')
+const viewSwitch = document.querySelector('.fl-view-switch'), deleteFileBtn = $('delete-file'), fileStats = $('file-stats')
+const usageMeter = $('usage-meter'), usageRun = $('usage-run'), usageTotal = $('usage-total'), usageCost = $('usage-cost'), usageSpeed = $('usage-speed')
+const modelLineLabel = $('model-line-label'), changeModelBtn = $('agent-change-model')
+const ledgerPanel = $('ledger-panel'), ledgerSummary = $('ledger-summary'), ledgerList = $('ledger-list'), exportLedgerBtn = $('export-ledger'), clearLedgerBtn = $('clear-ledger')
 const pill = $('agent-pill'), consent = $('agent-consent'), chat = $('agent-chat')
 const agentActions = $('agent-actions'), setupBtn = $('agent-setup'), skipBtn = $('agent-skip'), reopenBtn = $('agent-reopen'), declined = $('agent-declined')
 const note = $('agent-note'), progress = $('agent-progress'), progressBar = $('agent-progress-bar'), progressValue = $('agent-progress-value'), progressLabel = $('agent-progress-label'), progressDetail = $('agent-progress-detail'), cancelBtn = $('agent-cancel')
@@ -129,6 +158,14 @@ let folderHandles = new Map()
 let dirtyPaths = new Set()
 let session = null
 let runtimeBusy = false
+let selectedModelId = 'lite'
+let fullMode = false
+let ledger = []
+let lastRunStats = null
+let editorView = 'split'
+try { const savedModel = localStorage.getItem(MODEL_KEY); if (savedModel && LOCAL_MODELS.some(m => m.id === savedModel)) selectedModelId = savedModel } catch { /* optional */ }
+try { const savedFull = localStorage.getItem(FULL_KEY); fullMode = savedFull === '1' } catch { /* optional */ }
+try { const savedLedger = JSON.parse(localStorage.getItem(LEDGER_KEY) || '[]'); if (Array.isArray(savedLedger)) ledger = savedLedger.slice(0, 30) } catch { ledger = [] }
 
 function decodeResult(value) {
   let out = String(value ?? '')
@@ -184,6 +221,109 @@ function renderFileList() {
   }
 }
 
+
+function currentModel() { return modelById(selectedModelId) }
+
+function updateFileStats() {
+  if (!fileStats) return
+  const content = workspace.has(activePath) ? workspace.read(activePath) : ''
+  const lines = content ? content.split('\n').length : 0
+  fileStats.textContent = `${lines} lines · ${content.length} chars`
+}
+
+function renderModelOptions() {
+  if (!modelPick) return
+  modelPick.replaceChildren()
+  const spec = currentModel()
+  for (const item of LOCAL_MODELS) {
+    const label = document.createElement('label')
+    label.className = 'fl-model-option' + (item.id === selectedModelId ? ' is-selected' : '')
+    const input = document.createElement('input')
+    input.type = 'radio'; input.name = 'local-model'; input.value = item.id
+    input.checked = item.id === selectedModelId
+    input.disabled = !!setupController
+    input.addEventListener('change', () => {
+      if (input.checked) { selectedModelId = item.id; try { localStorage.setItem(MODEL_KEY, item.id) } catch { /* ignore */ } renderModelOptions() }
+    })
+    const body = document.createElement('span')
+    const title = document.createElement('strong'); title.textContent = item.label
+    const meta = document.createElement('small'); meta.textContent = `${item.sizeMB} MB · ${item.license} · ${item.contextSize} ctx`
+    const note = document.createElement('em'); note.textContent = item.note
+    const links = document.createElement('small')
+    const a1 = document.createElement('a'); a1.href = item.modelUrl; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = 'Model ↗'
+    const a2 = document.createElement('a'); a2.href = item.licenseUrl; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = 'License ↗'
+    links.append(a1, ' · ', a2)
+    body.append(title, meta, note, links)
+    label.append(input, body)
+    modelPick.append(label)
+  }
+  modelIntro.textContent = `Fresco Lite runs ${spec.label} in this tab through WebAssembly. Setup downloads ${spec.sizeMB} MB and the wllama 4.1.0 runtime once, then caches the model in this browser.`
+  modelSpecs.replaceChildren()
+  const rows = [
+    ['Model', `${spec.label} · ${spec.sizeMB} MB · ${spec.license}`],
+    ['Runtime', 'wllama 4.1.0 (MIT) · jsDelivr · WebAssembly · ' + spec.contextSize + ' token context'],
+    ['Scope', spec.id === 'full' ? '~2 GB memory · slow on CPU · GPU recommended · fallible' : spec.id === 'balanced' ? '~1 GB memory · slower on CPU · fallible' : '~1 GB memory · 10–30 s per role · fallible']
+  ]
+  for (const [k, v] of rows) {
+    const div = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v
+    div.append(dt, dd); modelSpecs.append(div)
+  }
+  if (modelHonest) modelHonest.textContent = `Model scope. ${spec.label} handles short generation and review tasks; it is fallible and has no shell or network access. Local inference is billed by your device, not an API: $0.00. Files are read and written only in this workspace or the folder you connect.`
+  setupBtn.textContent = `Set up local model (${spec.sizeMB} MB)`
+}
+
+function renderLedger() {
+  if (!ledgerList) return
+  ledgerList.replaceChildren()
+  let tokens = 0
+  for (const entry of ledger) {
+    tokens += (entry.promptTokens || 0) + (entry.completionTokens || 0)
+    const li = document.createElement('li')
+    const top = document.createElement('div'); top.className = 'ledger-top'
+    const mode = document.createElement('span'); mode.textContent = `${entry.mode || 'task'} · ${entry.model || 'local'}`
+    const right = document.createElement('span'); right.textContent = `${entry.promptTokens || 0} in / ${entry.completionTokens || 0} out · ${(entry.ms / 1000).toFixed(1)} s · $0.00`
+    top.append(mode, right)
+    const req = document.createElement('div'); req.className = 'ledger-req'; req.textContent = entry.request || ''
+    li.append(top, req); ledgerList.append(li)
+  }
+  if (ledgerSummary) ledgerSummary.textContent = `${ledger.length} ${ledger.length === 1 ? 'run' : 'runs'} · ${tokens} tokens · $0.00 local`
+}
+
+function renderUsage(runDelta = lastRunStats) {
+  const stats = model && typeof model.stats === 'function' ? model.stats() : { promptTokens: 0, completionTokens: 0, totalTokens: 0, lastTokensPerSecond: null }
+  if (usageRun) usageRun.textContent = runDelta ? `${runDelta.promptTokens} in · ${runDelta.completionTokens} out` : '0 in · 0 out'
+  if (usageTotal) usageTotal.textContent = `${stats.totalTokens || 0} tokens`
+  if (usageCost) usageCost.textContent = '$0.00 local'
+  if (usageSpeed) usageSpeed.textContent = stats.lastTokensPerSecond ? `${stats.lastTokensPerSecond} tok/s` : '—'
+}
+
+function applyFullMode(enabled, { scroll = false } = {}) {
+  fullMode = !!enabled
+  try { localStorage.setItem(FULL_KEY, fullMode ? '1' : '0') } catch { /* optional */ }
+  document.body.classList.toggle('is-full', fullMode)
+  for (const el of document.querySelectorAll('[data-full]')) el.hidden = !fullMode
+  if (toggleFullBtn) { toggleFullBtn.setAttribute('aria-pressed', String(fullMode)); toggleFullBtn.textContent = fullMode ? 'Full sandbox on' : 'Full sandbox' }
+  if (heroFullBtn) { heroFullBtn.setAttribute('aria-pressed', String(fullMode)); heroFullBtn.textContent = fullMode ? 'Full sandbox enabled' : 'Full sandbox' }
+  if (enableFullBtn) enableFullBtn.textContent = fullMode ? 'Full sandbox enabled' : 'Enable Full sandbox'
+  renderLedger(); renderUsage(); updateFileStats()
+  if (fullMode && scroll) document.getElementById('workspace')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+}
+
+function logLedger(entry) {
+  ledger = [entry, ...ledger].slice(0, 30)
+  try { localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger)) } catch { /* optional */ }
+  renderLedger()
+}
+
+function showTreePreview(treeText) {
+  if (!fullMode) { showPreviewMessage('Typed AI workflow checked. Open the file to edit it or ask for a visual app.'); return }
+  preview.replaceChildren()
+  const wrap = document.createElement('div')
+  const head = document.createElement('p'); head.className = 'fl-model-line'; head.textContent = 'WORKFLOW TREE'
+  const pre = document.createElement('pre'); pre.className = 'fl-tree'; pre.textContent = treeText
+  wrap.append(head, pre); preview.append(wrap)
+}
+
 async function selectFile(path, { run = true } = {}) {
   if (!workspace.has(path)) return
   activePath = path
@@ -194,6 +334,7 @@ async function selectFile(path, { run = true } = {}) {
   persist()
   runStatus.textContent = 'Ready'
   runOutput.textContent = 'Run the file to see its result.'
+  updateFileStats()
   if (run) await runActiveFile()
   else if (!/\.fres$/i.test(path)) showPreviewMessage('Switch to a Fresco Script app file or ask Fresco Lite to build one.')
 }
@@ -247,7 +388,7 @@ async function runWorkflowInspect(source) {
     const inspected = await runtime.inspect(source)
     runStatus.textContent = 'Workflow inspected'
     runOutput.textContent = String(inspected.value)
-    showPreviewMessage('Typed AI workflows run through the Inspect and Run controls or through the agent.')
+    showTreePreview(String(inspected.value))
   } catch (error) {
     runStatus.textContent = 'Inspect error'
     runOutput.textContent = error.message || String(error)
@@ -332,6 +473,7 @@ async function flushAgentWrites() {
 
 editor.addEventListener('input', () => {
   workspace.write(activePath, editor.value)
+  updateFileStats()
 })
 newFileForm.addEventListener('submit', event => {
   event.preventDefault()
@@ -508,6 +650,7 @@ async function setupModel() {
   setPill('Preparing model')
   try {
     const loaded = await createWllamaModel({
+      model: selectedModelId,
       signal: controller.signal,
       onProgress: p => {
         if (controller.signal.aborted || !p || !p.total) return
@@ -528,6 +671,10 @@ async function setupModel() {
     setupController = null
     progress.hidden = true
     setPill('Model loaded')
+    if (modelLineLabel) modelLineLabel.textContent = `${loaded.spec.label} · running locally · $0.00 local`
+    lastRunStats = null
+    renderUsage()
+    renderModelOptions()
     showChat()
     agentSend.disabled = false
     agentStatus.textContent = 'Ready.'
@@ -539,6 +686,7 @@ async function setupModel() {
     note.hidden = false
     setupBtn.disabled = false
     skipBtn.disabled = false
+    renderModelOptions()
     setPill('Model off')
     if (aborted) {
       note.textContent = 'Setup cancelled.'
@@ -560,6 +708,7 @@ function cancelSetup() {
   note.hidden = false
   setupBtn.disabled = false
   skipBtn.disabled = false
+  renderModelOptions()
   setPill('Model off')
   note.textContent = 'Setup cancelled.'
 }
@@ -579,6 +728,24 @@ reopenBtn.addEventListener('click', () => {
   note.hidden = false
   note.textContent = 'Model not loaded.'
 })
+changeModelBtn.addEventListener('click', async () => {
+  if (running) return
+  const current = model
+  model = null
+  if (current) { try { await current.unload() } catch { /* ignore */ } }
+  agentSend.disabled = true
+  setPill('Model off')
+  if (modelLineLabel) modelLineLabel.textContent = 'Local model · $0.00 local'
+  showConsent()
+  agentActions.hidden = false
+  note.hidden = false
+  note.textContent = 'Choose a model and set it up.'
+  errorBox.hidden = true
+  declined.hidden = true
+  progress.hidden = true
+  renderModelOptions()
+})
+
 unloadBtn.addEventListener('click', async () => {
   if (taskController) taskController.abort()
   const current = model
@@ -613,10 +780,26 @@ async function runAgentTask() {
   agentStatus.textContent = 'Planning task…'
   taskController = new AbortController()
   const started = performance.now()
+  const baseStats = model && typeof model.stats === 'function' ? model.stats() : { promptTokens: 0, completionTokens: 0, totalTokens: 0 }
   try {
     const activeContent = workspace.has(activePath) ? workspace.read(activePath) : ''
-    const result = await session.runTask(request, {
-      mode: taskMode,
+    let libMode = taskMode
+    let taskRequest = request
+    if (taskMode === 'fix') {
+      const errorContext = runOutput.textContent.slice(0, 1400)
+      if (activePath === 'app.fres') {
+        libMode = 'app'
+        taskRequest = `Fix and regenerate this visual application. The current app failed or needs repair. Latest runtime output:\n${errorContext}\n\nRequest: ${request}`
+      } else {
+        libMode = 'script'
+        taskRequest = `Fix the Fresco Script file ${activePath}. Latest runtime output or error:\n${errorContext}\n\nRequest: ${request}`
+      }
+    } else if (taskMode === 'review') {
+      libMode = 'explain'
+      taskRequest = `Review the active file ${activePath}. List what works, concrete risks and the highest-impact improvements.\n${request}`
+    }
+    const result = await session.runTask(taskRequest, {
+      mode: libMode,
       activePath,
       activeContent,
       signal: taskController.signal
@@ -636,7 +819,7 @@ async function runAgentTask() {
       await selectFile(result.path, { run: false })
       runStatus.textContent = 'Workflow inspected'
       runOutput.textContent = `${result.tree}\n\n${result.output}`
-      showPreviewMessage('Typed AI workflow checked by Fresco Lite. Open the file to edit it or ask for a visual app.')
+      showTreePreview(result.tree)
       appendMessage('assistant', result.summary)
     } else if (result.kind === 'script') {
       await selectFile(result.path, { run: false })
@@ -654,6 +837,25 @@ async function runAgentTask() {
       appendMessage('assistant', result.text || result.summary || 'Done.')
     }
     if (result.kind !== 'explore') await flushAgentWrites()
+    const afterStats = model && typeof model.stats === 'function' ? model.stats() : baseStats
+    lastRunStats = {
+      promptTokens: Math.max(0, afterStats.promptTokens - baseStats.promptTokens),
+      completionTokens: Math.max(0, afterStats.completionTokens - baseStats.completionTokens),
+      totalTokens: Math.max(0, afterStats.totalTokens - baseStats.totalTokens)
+    }
+    renderUsage(lastRunStats)
+    logLedger({
+      time: new Date().toISOString(),
+      mode: result.kind || taskMode,
+      model: model?.spec?.short || currentModel().short,
+      request: request.slice(0, 160),
+      ok: true,
+      ms: Math.round(performance.now() - started),
+      promptTokens: lastRunStats.promptTokens,
+      completionTokens: lastRunStats.completionTokens,
+      cost: '$0.00 local',
+      files: result.path ? [result.path] : []
+    })
     agentStatus.textContent = `Done in ${elapsed} s.`
   } catch (error) {
     const aborted = taskController && taskController.signal.aborted
@@ -664,6 +866,10 @@ async function runAgentTask() {
       const message = error && error.message ? error.message : String(error)
       agentStatus.textContent = 'Task failed.'
       appendMessage('error', message)
+      const afterErr = model && typeof model.stats === 'function' ? model.stats() : baseStats
+      lastRunStats = { promptTokens: Math.max(0, afterErr.promptTokens - baseStats.promptTokens), completionTokens: Math.max(0, afterErr.completionTokens - baseStats.completionTokens), totalTokens: Math.max(0, afterErr.totalTokens - baseStats.totalTokens) }
+      renderUsage(lastRunStats)
+      logLedger({ time: new Date().toISOString(), mode: taskMode, model: model?.spec?.short || currentModel().short, request: request.slice(0, 160), ok: false, ms: Math.round(performance.now() - started), promptTokens: lastRunStats.promptTokens, completionTokens: lastRunStats.completionTokens, cost: '$0.00 local', files: [] })
       if (folderHandle) await flushAgentWrites()
     }
   } finally {
@@ -683,12 +889,94 @@ agentStop.addEventListener('click', () => {
 })
 addEventListener('pagehide', () => { try { model?.unload() } catch { /* ignore */ } })
 
+// ---------------------------------------------------------------- full sandbox actions
+
+const TEMPLATES = {
+  app: () => ({ name: 'app.fres', content: visualDocToFrescoScript(starterDoc) }),
+  workflow: () => ({ name: 'workflow.fres', content: starterWorkflow }),
+  plugin: () => ({ name: 'panel-hook.fres', content: starterPlugin })
+}
+
+for (const button of document.querySelectorAll('.fl-template-btn')) {
+  button.addEventListener('click', async () => {
+    const kind = button.dataset.template
+    if (!TEMPLATES[kind]) return
+    const tpl = TEMPLATES[kind]()
+    workspace.write(tpl.name, tpl.content)
+    await selectFile(tpl.name)
+    projectMeta.textContent = `Added template ${tpl.name}`
+  })
+}
+
+uploadBtn.addEventListener('click', () => fileUpload.click())
+fileUpload.addEventListener('change', async () => {
+  const files = [...fileUpload.files].slice(0, 30)
+  let loaded = 0
+  for (const file of files) {
+    if (file.size > 262144) continue
+    const name = file.name.replace(/[^a-z0-9._-]+/gi, '-')
+    if (!name) continue
+    workspace.write(name, await file.text())
+    loaded += 1
+  }
+  fileUpload.value = ''
+  if (loaded) { renderFileList(); projectMeta.textContent = `Imported ${loaded} ${loaded === 1 ? 'file' : 'files'}`; addActivity('computer.import_files', 'ok', `${loaded} files`) }
+})
+
+exportBtn.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ format: 'fresco-lite-project/1', exportedAt: new Date().toISOString(), files: workspace.snapshot() }, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a'); link.href = url; link.download = 'fresco-lite-project.json'; link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  projectMeta.textContent = 'Exported project JSON'
+})
+
+deleteFileBtn.addEventListener('click', () => {
+  if (folderHandle) { projectMeta.textContent = 'Disconnect the folder before deleting workspace files.'; return }
+  if (workspace.list().length <= 1) { projectMeta.textContent = 'Keep at least one file in the project.'; return }
+  const removed = activePath
+  workspace.remove(removed)
+  const next = workspace.list()[0]
+  if (next) selectFile(next)
+  projectMeta.textContent = `Removed ${removed}`
+})
+
+for (const button of viewSwitch.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    editorView = button.dataset.view
+    const center = document.querySelector('.fl-center')
+    center.classList.remove('view-code', 'view-preview')
+    if (editorView === 'code') center.classList.add('view-code')
+    if (editorView === 'preview') center.classList.add('view-preview')
+    for (const item of viewSwitch.querySelectorAll('button')) item.classList.toggle('is-active', item.dataset.view === editorView)
+  })
+}
+
+toggleFullBtn.addEventListener('click', () => applyFullMode(!fullMode))
+if (heroFullBtn) heroFullBtn.addEventListener('click', () => { applyFullMode(true, { scroll: true }) })
+if (enableFullBtn) enableFullBtn.addEventListener('click', () => applyFullMode(!fullMode, { scroll: fullMode }))
+
+exportLedgerBtn.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ format: 'fresco-lite-ledger/1', currency: 'USD', localCost: 0, runs: ledger }, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a'); link.href = url; link.download = 'fresco-lite-ledger.json'; link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+})
+clearLedgerBtn.addEventListener('click', () => { ledger = []; try { localStorage.removeItem(LEDGER_KEY) } catch { /* optional */ } renderLedger() })
+document.getElementById('lite-app').addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') { event.preventDefault(); saveBtn.click() }
+})
+
 // ---------------------------------------------------------------- boot
 
 if ('showDirectoryPicker' in window) openFolderBtn.hidden = false
 openFolderBtn.addEventListener('click', openLocalFolder)
+renderModelOptions()
+applyFullMode(fullMode)
 renderFileList()
 projectMeta.textContent = `Browser workspace · ${workspace.list().length} files`
 setTaskMode('explore')
 resetHint()
 selectFile(activePath)
+renderLedger()
+renderUsage()

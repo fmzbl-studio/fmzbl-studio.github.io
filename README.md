@@ -11,7 +11,7 @@
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
 - [Workbench](index.html#workbench) typechecks AI workflows, renders visual apps from Fresco JSON and mounts an opt-in local model chat.
-- [Fresco Lite](agent.html) is the full browser agent workspace: project files, local folder access, WebAssembly runs, visual previews, workflow inspection, project review and repair loops. Its reusable module lives in `~/code/fresco/fresco-lite`.
+- [Fresco Lite](agent.html) is the full browser agent workspace: project files, local folder access, WebAssembly runs, visual previews, workflow inspection, project review and repair loops. It offers Lite LFM2.5-350M (229 MB), Balanced Qwen2.5-0.5B (398 MB) and Full Qwen2.5-1.5B (986 MB) local model downloads. Full sandbox adds import/export, templates, view controls, workflow tree previews, Fix/Review modes, token usage and a persistent $0.00 local run ledger. Its reusable module lives in `~/code/fresco/fresco-lite`.
 - [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
 - [Local multiverse](multiverse.html) is an optional small-model chat: after an explicit opt-in download it runs LFM2.5-350M locally through WebAssembly with visible Planner, Reviewer and Tester roles.
 

@@ -90,6 +90,14 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert page.locator('#file-list li').count() == 3
     assert page.locator('#agent-consent').is_visible() and page.locator('#agent-chat').is_hidden()
     assert page.locator('#preview').inner_text().find('Release readiness') >= 0
+    assert page.locator('.fl-model-option').count() == 3
+    assert '229 MB' in page.inner_text('#agent-setup')
+    page.locator('.fl-model-option input[value="full"]').check()
+    assert '986 MB' in page.inner_text('#agent-setup')
+    page.locator('.fl-model-option input[value="lite"]').check()
+    page.click('#toggle-full')
+    assert page.get_attribute('#toggle-full', 'aria-pressed') == 'true'
+    assert page.locator('#delete-file').is_visible() and page.locator('#export-project').is_visible()
     assert not external, ('external requests on agent page before opt-in', external)
     page.locator('#file-list button', has_text='workflow.fres').click()
     page.wait_for_timeout(500)
@@ -97,6 +105,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     page.wait_for_function("document.querySelector('#run-status').textContent === 'Workflow inspected'", timeout=15000)
     page.wait_for_timeout(150)
     assert 'Compare the two reviews' in page.inner_text('#run-output') or 'Summarize the change' in page.inner_text('#run-output')
+    assert page.locator('.fl-tree').count() == 1
     page.click('#run-file')
     page.wait_for_function("document.querySelector('#run-status').textContent.startsWith('Complete')", timeout=15000)
     assert 'workflow=valid score=42' in page.inner_text('#run-output')
