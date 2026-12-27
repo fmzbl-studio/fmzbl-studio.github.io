@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -65,7 +69,9 @@ fresco plugin emit on-health api ok
 fresco plugin actions incident-desk</code></pre></div>
 <p>By default the third failure opens an incident. Further failures stay quiet until recovery. The first healthy check closes the incident and queues a recovery linked to the first alert. Scheduler can inspect status and draft an investigation. Each investigation request creates a separate run proposal.</p>
 <p>Review requests in Plugins. The on-call connector uses FRESCO_CONNECTOR_ON_CALL for approved HTTPS messages. A reviewed investigation uses the Fresco app and can incur model costs. An incident records local checks independently of message delivery. Check whether the alert is still current before sending. This example needs an external health-check producer.</p>
-<section><h2 id="plugin-source">Plugin source</h2>
+<section><h2 id="license">License</h2>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/incident-desk">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/incident-desk/manifest.fres">Open incident-desk/manifest.fres</a></p>
 <div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; One alert per incident, one recovery. Failures are counted per service.
 (plugin "incident-desk"
@@ -117,4 +123,4 @@ fresco plugin actions incident-desk</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-workflow-lint.html"><small>Previous</small>Workflow Lint</a><a href="wiki-example-log-alerts.html"><small>Next</small>log-alerts</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/incident-desk/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

@@ -40,11 +40,53 @@
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),1000)
   }
-  const samples={
-    'invoice-check.fres':'1250 300 pending','invoice-batch.fres':'1250 300 pending',
-    'total.fres':'1250 300 75','csv_summary.fres':'','release-ai-gate.fres':'40',
-    'commit-title.fres':'APP-142 add invoice','dispatch.fres':'A17 B03 C21 / A17 A17 D09',
-    'forecast.fres':'2'
+  // Only the Orbit guide consists entirely of self-contained, local programs.
+  if (page === 'wiki-orbit.html') {
+    for (const sample of document.querySelectorAll('article .sample')) {
+      const code = sample.querySelector('pre.scheme code')
+      if (!code) continue
+      const toggle = document.createElement('button')
+      toggle.type = 'button'
+      toggle.className = 'edit-live'
+      toggle.textContent = 'Edit and run'
+      toggle.setAttribute('aria-expanded', 'false')
+      sample.querySelector('.bar').append(toggle)
+      const panel = document.createElement('div')
+      panel.className = 'repl'
+      panel.hidden = true
+      panel.innerHTML = `<label>Fresco Script<textarea spellcheck="false"></textarea></label>
+        <button type="button" class="run">Run</button><button type="button" class="reset">Reset</button>
+        <output aria-live="polite">Run to see the final expression’s result.</output>`
+      sample.append(panel)
+      const editor = panel.querySelector('textarea')
+      const output = panel.querySelector('output')
+      const run = panel.querySelector('.run')
+      editor.value = code.textContent
+      editor.rows = Math.min(18,editor.value.split('\n').length+1)
+      let stop
+      function cancel() { if (stop) stop() }
+      run.onclick = () => {
+        if (stop) return cancel()
+        run.textContent = 'Stop'
+        stop = launch(editor.value, [], output, () => {
+          stop = null
+          run.textContent = 'Run'
+        })
+      }
+      editor.oninput = () => { cancel(); output.textContent = 'Source changed. Run to check the result.' }
+      panel.querySelector('.reset').onclick = () => {
+        cancel()
+        editor.value = code.textContent
+        output.textContent = 'Original source restored.'
+      }
+      toggle.onclick = () => {
+        panel.hidden = !panel.hidden
+        toggle.textContent = panel.hidden ? 'Edit and run' : 'Show original'
+        toggle.setAttribute('aria-expanded',String(!panel.hidden))
+        if (panel.hidden) cancel()
+        else editor.focus()
+      }
+    }
   }
   const host=document.getElementById('route-builder')
   if(!host) return

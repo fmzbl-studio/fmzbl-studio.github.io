@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Script architecture and vision · FMZBL Lab wiki</title>
+<meta name="description" content="Fresco Script architecture and vision — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-fresco-script-guide.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script integration</div>
+<article><h1 id="fresco-script-architecture-and-vision">Fresco Script architecture and vision</h1>
+<p class="lead">Fresco Script is Fresco's scripting language, based on a Scheme runtime. It combines the <code>fresco-script</code> implementation with the typed AI workflow and orchestration engine (<code>fresco-script-ai</code>, the workspace crate at <code>fresco-script/engine</code>), plus a capability-checked host layer in <code>fresco-project</code> (<code>script_host</code>) with concrete entry points for configuration (<code>config_script</code>), plugins (<code>fresco-plugin</code>), the CLI (<code>fresco script</code> and <code>fresco ai</code>) and automation. The bigger vision is that <code>.fres</code> files can reach all of Fresco — settings, the Bundle/portfolio, plugins, app/UI surfaces and Scheduler — through explicit, documented host bindings rather than one-off embedded languages or ambient authority.</p>
+<p>This page describes the engine as built today, the boundaries that stay stable as new bindings are added, and which parts of the vision are wired now versus extension points.</p>
+<section><h2 id="symbolic-programs">Symbolic programs</h2>
+<p>Current source builds support <a href="wiki-orbit.html">Orbit</a>. The expression <code>o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o</code> returns 5. The same interpreter runs in the standalone command, browser and embedded workspace. Import <code>std/orbit</code> to fit lines, differentiate expressions, match structures and discover operators from examples. See the <a href="wiki-script-spec.html">language specification</a> and <a href="wiki-plugin-design.html">plugin contract</a> for the evaluation boundary.</p>
+</section><section><h2 id="layers">Layers</h2>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code> .fres source
+   │  fres: read_all / Runtime / HostDispatch (Fresco Script data model)
+   ▼
+ script_host (fresco-project)
+   │  Capabilities + Host bindings + diagnostics + line markers
+   ├── config_script:  $FRESCO_HOME/fresco.fres, project config.fres
+   ├── fresco script:    check / run / eval with --cap flags
+   ├── plugin bridge:  plugin hooks call the same core (fresco-plugin)
+   └── automation/app: future hosts reuse the same Host + Capabilities</code></pre></div>
+<ul>
+<li><strong><code>fresco-script</code> (engine)</strong> — an embeddable Fresco Script runtime that includes the complete Fresco Script AI workflow and orchestration engine and typechecker from the bundled <code>fresco-script-ai</code> crate. The runtime is a full Fresco Script implementation: complete numeric tower, characters, bytevectors, in-memory ports, continuations, exceptions, macros (syntax-rules/syntax-case/local syntax), records, libraries, mutable vectors/bytevectors, promises, streams, transducers, hash tables and sets. It parses data (<code>read_all</code>), exposes a rich public <code>Value</code> model, and separates execution from the host with <code>HostDispatch</code> (effects) and <code>Engine</code> (execution). The Steel backend loads the full safe Steel Scheme prelude and removes ambient filesystem, network, process, clock, random, environment, dynamic-eval, FFI and thread authority; effects use explicit <code>os/*</code> bindings. Calls have a cooperative two-second watchdog. The standalone <code>fres</code> binary registers an explicit OS host with <code>--safe</code>/<code>--allow</code> controls, a multi-line REPL, provenance fingerprints, <code>.fres</code> Fresco Script and typed AI workflow typechecking and the full embedded stdlib; its sources are split across cohesive <code>cli/</code> and <code>os_host/</code> modules with <code>ai_regions</code> for embedded Fresco Script AI type checking.</li>
+<li><strong><code>script_host</code> (host boundary)</strong> — the reusable Fresco side. <code>Capabilities</code> is an explicit grant set (<code>config-read</code>, <code>config-runtime</code>, <code>config-write</code>, <code>paths</code>, <code>notify</code>, <code>ai</code>, <code>app</code>, <code>plugins</code>, <code>plugins-write</code>). <code>Host</code> implements the stable <code>fresco/*</code> bindings plus the pure <code>ai/typecheck</code> binding, validates every argument, checks settings against <code>fresco_core::config</code>, records effects and capability denials in an audit trail, and returns <code>Diagnostic { path, line, message }</code> on failure. Embedded <code>std/*</code> imports resolve from the engine without filesystem authority, including the bundled pure <code>std/fresco/*</code> system library. A <code>ConfigBackend</code> trait lets tests and embedders swap the configuration surface without touching process state.</li>
+<li><strong><code>std/fresco/*</code> (bundled system library)</strong>: a coherent embedded library for Fresco policy scripts: <code>std/fresco/text</code> (normalization, tokens, phrase/word matching, bounded text), <code>std/fresco/policy</code> (typed override parsing, ranges, booleans, closed choices), <code>std/fresco/routing</code> (voting, consensus, rule tables, classification), <code>std/fresco/validate</code> (closed sets, ranges, alist and row validation), <code>std/fresco/prompt</code> (template, section, bullet and numbered prompt composition), <code>std/fresco/orchestrate</code> (doubling/Fibonacci backoff, interval clamps, retry and expansion helpers) and <code>std/fresco/core</code> plus <code>std/fresco/plugins</code> (Core Script API and session plugin lifecycle wrappers). <code>(import (std fresco))</code> imports all eight; individual modules work with an empty host and grant no authority.</li>
+<li><strong><code>std/graphics</code> and <code>graphics/*</code> (graphics core)</strong> — the embedded pure Fresco Script graphics prelude over the capability-checked <code>graphics/*</code> bindings supplied by <code>fresco-graphics-script</code> and the <code>fresco-graphics</code> core crate. Paths, shapes, paints/gradients, strokes, filters, clips, text, inline images, groups and scenes can be built, validated, queried, hit-tested and rendered to SVG/HTML/PNG without ambient authority; only <code>graphics/snapshot</code> file writes require the host <code>graphics-write</code> capability. The host layer registers <code>fresco_graphics_script::BINDINGS</code> in <code>script_host</code> and the plugin host; pure calls need no capability and <code>graphics/snapshot</code> requires <code>graphics-write</code>. See <a href="wiki-graphics.html">GRAPHICS.md</a>.</li>
+<li><strong><code>config_script</code> (entry points)</strong> — discovers <code>fresco.fres</code> and <code>config.fres</code>, decides precedence, suppresses automatic loading under <code>FRESCO_TEST_SANDBOX</code>, and returns notices/errors instead of aborting startup.</li>
+<li><strong><code>portfolio_script</code> (bundled Portfolio policy)</strong> — hosts the compiled-in <code>portfolio.fres</code> program through the same <code>Host</code>, cached as one compiled program per thread with isolated per-run host effects, and exposes a process-local policy override store (<code>fresco/policy-get</code>/<code>fresco/policy-set</code>) that <code>config.fres</code> customizes.</li>
+<li><strong>Plugins (<code>fresco-plugin</code>)</strong> — the implemented manifest surface: a <code>.fres</code> file declares <code>(plugin "name" ...)</code> with hooks, settings, pages, tools, events and capability clauses. Plugin hooks use the same engine, capability-checked host procedures, record bridge and UI declarations.</li>
+<li><strong><code>fresco script</code> (CLI)</strong> — runs any <code>.fres</code> file or expression with the same host bindings and explicit <code>--cap</code> grants, outside a plugin manifest.</li>
+</ul>
+</section><section><h2 id="what-is-wired-today">What is wired today</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standalone runner <code>fres</code></td>
+<td>Wired. The <code>fres</code> binary with explicit OS host (<code>--safe</code>/<code>--allow</code>), REPL, provenance, <code>--typecheck</code> auto-detection for <code>.fres</code> Fresco Script and typed AI workflows (including embedded Fresco Script AI regions), and the full embedded stdlib (82 module entries: 53 portable modules, the eight-module <code>std/fresco</code> system library, the twelve-module <code>std/ui</code> library, <code>std/ai</code>, <code>std/graphics</code> and seven host-backed modules).</td>
+</tr>
+<tr>
+<td>Fresco system library</td>
+<td>Wired in <code>fresco-script/src/std/fresco/*</code>: pure, embedded <code>std/fresco/text</code>, <code>std/fresco/policy</code>, <code>std/fresco/routing</code>, <code>std/fresco/validate</code>, <code>std/fresco/prompt</code>, <code>std/fresco/orchestrate</code>, <code>std/fresco/core</code> and <code>std/fresco/plugins</code>, available to <code>fresco.fres</code>, <code>config.fres</code>, plugins, <code>fresco script</code>, agent policies and Scheduler policies through the same module loader.</td>
+</tr>
+<tr>
+<td>Graphics core</td>
+<td>Wired. Core library <code>fresco-graphics</code>, bindings/prelude crate <code>fresco-graphics-script</code>, embedded <code>std/graphics</code> module, <code>script_host</code> registration with <code>graphics-write</code>, plugin-host bindings, and the live plugin widget <code>(list "graphics" W H EVENT SCENE)</code>. Pure scene construction, queries and SVG/HTML/PNG rendering need no authority; <code>graphics/snapshot</code> requires explicit <code>graphics-write</code>. See <a href="wiki-graphics.html">GRAPHICS.md</a> and <a href="wiki-fresco-ui-reference.html">UI.md</a>.</td>
+</tr>
+<tr>
+<td>Core Script API</td>
+<td>Wired. <code>fresco/api</code> catalog introspection and <code>fresco/core</code> execute 67 typed, capability-checked operations across system/config, portfolio/project, sessions/memory, runs/processes, workspace/plugins/storage/browser/Telegram/updates and app snapshots, with a <code>CoreBackend</code> seam, audit trail and <code>std/fresco/core</code> and <code>std/fresco/plugins</code> wrappers. See <a href="wiki-core.html">CORE_SCRIPT_API.md</a>.</td>
+</tr>
+<tr>
+<td><code>fresco.fres</code> / <code>config.fres</code></td>
+<td>Wired. Loaded globally then per project at startup; full host bindings listed in <a href="wiki-config-script.html">CONFIG_SCRIPT.md</a>; non-fatal diagnostics; test-sandbox suppression.</td>
+</tr>
+<tr>
+<td><code>fresco script check/run/eval</code></td>
+<td>Wired. Safe read-only defaults; additive <code>--cap</code>; same bindings and diagnostics. <code>fresco script check FILE.fres</code> also compiles the Fresco Script source and statically typechecks embedded Fresco Script AI regions. Embedded <code>(import (std ...))</code> modules resolve without filesystem authority.</td>
+</tr>
+<tr>
+<td>Configuration read/set/save</td>
+<td>Wired (<code>fresco/get</code>, <code>fresco/set</code>, <code>fresco/save</code>), validated against <code>fresco_core::config</code>; persistent writes preserve <code>fresco/config</code> formatting.</td>
+</tr>
+<tr>
+<td>Paths and project context</td>
+<td>Wired (<code>fresco/home</code>, <code>fresco/project</code>, <code>fresco/script-path</code>, <code>fresco/config-path</code>).</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>Wired (<code>fresco/notify</code>): startup writes notices to stderr; <code>fresco script</code> prints them on stderr.</td>
+</tr>
+<tr>
+<td>Fresco Script AI bridge</td>
+<td>Wired (<code>fresco/ai</code>): deterministic, model-free, no imports, 64 KiB limits, input as data. Workflow programs with models remain <code>fresco ai run</code> / <code>config.fres</code>.</td>
+</tr>
+<tr>
+<td>Fresco Script AI typechecker</td>
+<td>Wired (<code>ai/typecheck</code>, arity 1): pure, no capability required, available to scripts, plugins, config scripts and <code>fresco script</code>. Accepts Fresco Script AI source text or a proper list of forms and returns the structured alist <code>((ok . #t/#f) (diagnostics . (...)) (types . (...)) (declared . (...)) (fires . n) (weight . n))</code>. Embedded <code>std/*</code> Fresco Script modules resolve; model calls and external Fresco Script imports are unavailable. <code>(import (std ai))</code> adds <code>(ai-types ...)</code>, <code>(ai-typecheck ...)</code>, <code>(ai-typecheck-ok? ...)</code> and <code>(ai-typecheck-diagnostics ...)</code>; <code>(ai-types ...)</code> also marks a region for static checking.</td>
+</tr>
+<tr>
+<td>App/window control</td>
+<td>Wired behind the <code>app</code> capability (<code>fresco/app</code>): forwards a JSON operation through the existing open-window inbox (<code>fresco app</code>). The window keeps its own approval and permission boundaries. Not enabled for config startup.</td>
+</tr>
+<tr>
+<td>Plugin invocation</td>
+<td>Wired behind the <code>plugins</code> capability (<code>fresco/plugin</code>): calls an installed plugin hook by name with string arguments. Not enabled for config startup.</td>
+</tr>
+<tr>
+<td>Bundled knowledge</td>
+<td>Wired (<code>fresco/knowledge</code>): read-only search/read of compiled-in Fresco documentation with no capability requirement; see <a href="wiki-fresco-knowledge.html">KNOWLEDGE.md</a>.</td>
+</tr>
+<tr>
+<td>Bundled Portfolio policy</td>
+<td>Wired (<code>portfolio_script</code> + <code>portfolio.fres</code>, capability <code>policy</code>, cached program per thread): hooks for <code>turn-ceiling</code>, <code>turn-kind</code>, <code>bash-exempt</code>, <code>narration</code>, <code>provider-sort</code>, <code>retry-backoff</code> and <code>watcher-envelope</code>. Rust validates closed sets and bounds and falls back safely. <code>turn-ceiling</code>, <code>provider-sort</code> and <code>retry-backoff</code> are overridable from <code>fresco.fres</code>/<code>config.fres</code>.</td>
+</tr>
+<tr>
+<td>Plugin manifests, pages, panels, tools, events, schedules</td>
+<td>Wired through <code>fresco-plugin</code> + <code>fresco-visual</code> and documented in <a href="wiki-fresco-plugins-reference.html">PLUGINS.md</a>, <a href="wiki-fresco-plugin-framework.html">PLUGIN_FRAMEWORK.md</a> and <a href="wiki-fresco-ui-reference.html">UI.md</a>.</td>
+</tr>
+<tr>
+<td>Scheduler routing/advice</td>
+<td>Wired: <code>scheduler/route.fres</code> is a Fresco Script policy over chat subscriptions; plugin tools and hooks are dispatched through the plugin registry.</td>
+</tr>
+<tr>
+<td>Test isolation</td>
+<td>Wired: <code>FRESCO_TEST_SANDBOX</code> suppresses automatic config scripts unless <code>FRESCO_CONFIG_SCRIPT_ALLOW_TEST=1</code>; the interpreter itself has no ambient authority.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-host-api-as-it-grows">The host API as it grows</h3>
+<p>New capabilities should follow the existing pattern rather than widen all scripts:</p>
+<ol type="1">
+<li>Add a <code>Capabilities</code> flag and a name in <code>Capabilities::parse</code>.</li>
+<li>Add a binding name + arity to <code>HOST_BINDINGS</code> in <code>script_host</code> and handle it in <code>HostDispatch for Host</code>, checking the capability first.</li>
+<li>Validate every argument and bound sizes/text before any effect.</li>
+<li>Record an audit line for denials and expose effect data in <code>Effects</code>.</li>
+<li>Grant it only to surfaces that need it (configuration startup uses <code>Capabilities::CONFIG</code>; <code>fresco script</code> defaults to <code>READ_ONLY</code>).</li>
+<li>Document it in <a href="wiki-config-script.html">CONFIG_SCRIPT.md</a> and this page.</li>
+</ol>
+<p>That keeps <code>fresco.fres</code>, <code>config.fres</code>, <code>fresco script</code>, plugins and future automation hosts on one capability model instead of separate privilege stories.</p>
+</section><section><h2 id="language-and-host-ladder">Language and host ladder</h2>
+<p>When extending Fresco, choose the highest suitable layer in this order:</p>
+<ol type="1">
+<li><strong>Fresco Script (<code>.fres</code>)</strong> — configuration, policy, orchestration glue, automation, plugin manifests/hooks and UI/extension declarations. If a decision can be expressed declaratively or as a bounded policy hook, it belongs in <code>.fres</code>, not hardcoded in Rust.</li>
+<li><strong>Fresco Script AI (<code>.fres</code>)</strong> — typed workflow and orchestration semantics: planning typed effects, composing agent steps, symbolic dataflow, cost- and type-checked orchestration and the program run configuration (<code>config.fres</code>). It is part of the Fresco Script language and ships in the workspace at <code>fresco-script/engine</code>; <code>.fres</code> scripts reach it through the pure <code>(ai/typecheck ...)</code> and bounded <code>(fresco/ai ...)</code> host bindings, and full model-backed workflows run through <code>fresco ai run</code>.</li>
+<li><strong>Rust underneath</strong> — authoritative engines, state machines and storage, security/authority checks, atomic transactions, scheduling loops, persistence, performance-critical paths and low-level host boundaries.</li>
+</ol>
+<p>A <code>.fres</code> layer asks the Rust host for validated effects through capabilities; Rust never delegates authority or transactional correctness to a script. When a policy default moves to <code>.fres</code>, delete the duplicate Rust policy rather than keeping two sources of truth; Rust keeps only the authoritative pin/precedence check and the safe fallback for script failure.</p>
+</section><section><h2 id="the-fresco-system-library-stdfresco">The Fresco system library (<code>std/fresco/*</code>)</h2>
+<p>Fresco Script ships a pure, embedded system library for policy, routing, validation, prompt composition and orchestration. It is available to every module-aware surface (<code>fresco.fres</code>, project <code>config.fres</code>, plugin manifests, <code>fresco script</code>, the bundled agent policies and Scheduler policies) without a filesystem or host capability:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std/fresco/text</code></td>
+<td><code>fresco-text-normalize</code>, <code>fresco-text-tokens</code>/<code>hyphen-tokens</code>, <code>fresco-text-any-phrase?</code>, <code>fresco-text-any-word?</code>, <code>fresco-text-has-word?</code>, <code>fresco-text-any-contains?</code>, <code>fresco-text-starts-any?</code>/<code>ends-any?</code>, <code>fresco-text-bounded</code> and <code>fresco-text-join</code></td>
+</tr>
+<tr>
+<td><code>std/fresco/policy</code></td>
+<td><code>fresco-policy-string</code>, <code>fresco-policy-int</code>, <code>fresco-policy-positive-int</code>, <code>fresco-policy-int-in</code>, <code>fresco-policy-clamp</code>, <code>fresco-policy-bool</code>, <code>fresco-policy-choice</code> and <code>fresco-policy-csv</code> for decoding override values into typed, bounded choices</td>
+</tr>
+<tr>
+<td><code>std/fresco/routing</code></td>
+<td><code>fresco-routing-vote</code>/<code>consensus</code>, <code>fresco-routing-first-match</code>, <code>fresco-routing-phrase-rule</code>/<code>word-rule</code>, <code>fresco-routing-classify</code> and <code>fresco-routing-allowed?</code></td>
+</tr>
+<tr>
+<td><code>std/fresco/validate</code></td>
+<td><code>fresco-validate-member?</code>/<code>closed</code>, string/list/alist checks, <code>fresco-validate-int-range?</code>, <code>fresco-validate-missing-keys</code> and <code>fresco-validate-row</code></td>
+</tr>
+<tr>
+<td><code>std/fresco/prompt</code></td>
+<td><code>fresco-prompt-render</code> (over <code>std/template</code>), sections, bullet/numbered lists and joins for deterministic prompt fragments</td>
+</tr>
+<tr>
+<td><code>std/fresco/orchestrate</code></td>
+<td><code>fresco-orchestrate-doubling-backoff</code>/<code>fibonacci-backoff</code>, interval clamps, retry checks and expansion ceilings</td>
+</tr>
+<tr>
+<td><code>std/fresco/core</code></td>
+<td><code>fresco-core-*</code> wrappers over the typed Core Script API, result helpers and clear permission errors</td>
+</tr>
+<tr>
+<td><code>std/fresco/plugins</code></td>
+<td><code>plugin-session-load</code>/<code>load-project</code>, <code>plugin-session-list</code>, <code>plugin-session-update</code>/<code>update-project</code>, <code>plugin-session-enable</code>/<code>disable</code>, <code>plugin-session-run</code>, <code>plugin-session-unload</code>, <code>plugin-session-clear</code>, <code>plugin-try</code>/<code>try-project</code> and <code>plugin-run</code> session lifecycle helpers</td>
+</tr>
+</tbody>
+</table>
+<p><code>(import (std fresco))</code> loads the whole library; individual imports like <code>(import (std fresco policy))</code> load only what a script needs. Bundled scripts import the modules instead of duplicating string, routing, validation and prompt helpers. Authority stays in Rust: the library is pure Fresco Script and a script still receives only the capabilities granted by its host.</p>
+</section><section><h2 id="the-portfolio-as-a-fresco-script-program">The Portfolio as a Fresco Script program</h2>
+<p>The Portfolio is treated as a programmable subsystem with a strict split:</p>
+<ul>
+<li><strong>Rust is authoritative</strong>: storage of portfolios, projects, Directors and workers; atomic effects and transactions; authority and security checks; dispatch/scheduling loops, timers, watchers and persistence stay in Rust.</li>
+<li><strong>Fresco Script is policy and orchestration</strong>: the bundled <code>fresco-project/src/portfolio.fres</code> declares safe defaults and receives a narrow host capability set (<code>Capabilities::PORTFOLIO</code>: read-only config, paths, notify, bounded Fresco Script and policy overrides — never persistent writes, app, plugin, file, network or shell authority).</li>
+<li><strong>Project/user config is the customization seam</strong>: <code>fresco.fres</code> and the nearest project <code>config.fres</code> call <code>(fresco/policy-set ...)</code>; project config runs last and wins. Overrides are process-local, so a repository can define its own policy without editing the bundled program or mutating another user's persistent config.</li>
+</ul>
+<p>Wired hooks are a dispatch table <code>(hook arg ...) -&gt; value</code>:</p>
+<ul>
+<li><strong><code>turn-ceiling</code></strong>: <code>crate::turn_ladder::ceiling</code> checks a Director's <code>turn_ceiling_s</code> pin and <code>FRESCO_HOST_CEILING_*</code> settings first, then asks the bundled hook for its default (with the Rust ladder value as fallback) and clamps the result with the soft clock's grace period. Override with <code>(fresco/policy-set "turn-ceiling.build" "3600")</code>.</li>
+<li><strong><code>turn-kind</code></strong>: <code>TurnKind::of</code> classifies a dispatched turn as watcher, routine, review or build from readable phrase tables. Rust enforces the closed set and falls back to build.</li>
+<li><strong><code>bash-exempt</code></strong>: Scheduler command routing decides which app, schedule, health, telegram, plane and rebuild commands stay free of the look budget. Rust still trims, bounds and rejects shell separators before asking, and counts the command against the budget if policy is unavailable.</li>
+<li><strong><code>narration</code></strong>: admission checks whether a prompt only restates stored state and needs no model. On failure it conservatively treats the prompt as real work.</li>
+<li><strong><code>provider-sort</code></strong>: Scheduler picks its default fast OpenRouter sort (<code>latency</code>, <code>throughput</code> or <code>price</code>) unless the person set <code>FRESCO_PROVIDER_SORT</code> or <code>FRESCO_PROVIDER_ONLY</code>. Override the default with <code>(fresco/policy-set "provider-sort.default" "throughput")</code>.</li>
+<li><strong><code>retry-backoff</code></strong>: delivery dispatch computes its doubling retry delay from <code>retry-backoff.base</code> (default 30 seconds) and <code>retry-backoff.max</code> (default 480 seconds); the Rust host clamps the result to one day and uses a safe fallback on failure.</li>
+<li><strong><code>watcher-envelope</code></strong>: <code>Watcher::envelope</code> composes the standing-watch prompt through <code>std/fresco/prompt</code>; a simple fallback still names the charge and firing stamp if the policy is unavailable.</li>
+</ul>
+<p>The bundled program is compiled once per thread and receives fresh isolated host effects and the <code>PORTFOLIO</code> capability set on each call. Malformed policy overrides, invalid values, script errors and timeouts fall back safely and never stop dispatch. Steward selection hints, rule/watcher scheduling defaults, attention policy and startup defaults remain extension points; each needs explicit Rust validation and tests before it is wired, and they are not accepted silently today.</p>
+</section><section><h2 id="the-broader-vision">The broader vision</h2>
+<p>Fresco Script is intended to be the programmable layer for all of Fresco, the way an <code>.emacs</code> init plus Emacs Lisp is for Emacs:</p>
+<ul>
+<li><strong>Configuration</strong> — reshape settings, environment/runtime values, project and portfolio defaults from <code>fresco.fres</code> and <code>config.fres</code>, with project scripts overriding global init.</li>
+<li><strong>Plugins</strong> — the same runtime, capability-checked host model and declarations power plugin hooks, pages, tools, events, schedules and reviewed rewrites.</li>
+<li><strong>Apps and UI</strong> — scripts can already drive an open window through <code>fresco/app</code> and declare live panels/pages/popups through plugin declarations. A future host can expose a narrower UI-binding capability set (notify, open panel, send a form) on top of the same <code>Host</code> without changing scripts' language or capability checks.</li>
+<li><strong>Automation</strong> — <code>fresco script run</code> runs <code>.fres</code> files from shells, CI, hooks and schedules; capability flags decide whether they may change config or drive a window.</li>
+<li><strong>Fresco Script AI interop</strong> — scripts can evaluate bounded, model-free Fresco Script AI with <code>(fresco/ai source input)</code>. The full Fresco Script AI engine and typechecker are available through <code>fresco_script::ai</code> and the standalone <code>fres --typecheck FILE.fres</code> (also <code>fres --typecheck FILE.fres</code>). Inside Fresco, <code>.fres</code> scripts, plugins and configuration scripts use <code>(ai/typecheck source-or-forms)</code> directly, or <code>(import (std ai))</code> and <code>(ai-types ...)</code> for typed Fresco Script AI regions that run and can be checked statically. <code>fresco script check FILE.fres</code> compiles the script and statically typechecks its embedded Fresco Script AI regions. The <code>fresco/ai</code> host binding remains bounded and model-free, and Fresco Script AI workflows with model calls still use <code>fresco ai run</code> and <code>config.fres</code>. A model-calling bridge from Fresco Script is an extension point, not exposed implicitly.</li>
+<li><strong>Scheduler</strong> — plugin tools, routing policy scripts and Scheduler schedules share the engine; an agent can compose automation facts with the same host operations a person can script.</li>
+<li><strong>Sandbox</strong> — every script receives only the capabilities its host grants. The interpreter has no ambient file, network or shell access; arguments are validated; sources and text are bounded; runtime calls have a cooperative deadline; and <code>FRESCO_TEST_SANDBOX</code> keeps automatic config scripts out of test runs unless a fixture opts in.</li>
+</ul>
+<h3 id="clearly-deferred-or-not-exposed">Clearly deferred or not exposed</h3>
+<ul>
+<li><strong>Direct GUI panel/window creation from raw scripts</strong> is not a raw binding; it goes through plugin UI manifests and the app-control inbox today. A future UI capability can wrap those APIs.</li>
+<li><strong>Model-calling Fresco Script AI from a script</strong> is not exposed; <code>fresco/ai</code> is deliberately model-free and import-free. Use <code>fresco ai run</code> for workflows that need models.</li>
+<li><strong>Arbitrary filesystem, network or shell effects</strong> have no host binding by design. They cannot be reached from <code>.fres</code>; plugin <code>fresco/ai</code> and <code>fresco/app</code>/record capabilities are the reviewed extension points.</li>
+<li><strong>Command aliases / custom slash commands</strong> are not implemented as a script directive yet; <code>fresco/notify</code> is wired, and aliases would be a future declarative host binding with an explicit grant.</li>
+<li><strong><code>fresco bootstrap</code>, <code>fresco telegram</code>, <code>fresco plugin</code>, <code>fresco plane</code></strong> take early startup paths and do not auto-load <code>fresco.fres</code>/<code>config.fres</code> today.</li>
+</ul>
+</section><section><h2 id="extension-preludes-and-resilience">Extension preludes and resilience</h2>
+<p>The desktop and computer pure Fresco Script preludes (<code>std/desktop.fres</code>, <code>std/computer.fres</code>) are evaluated as best-effort extension preludes when a host VM starts. Their failure is recorded in the host audit trail rather than making core Fresco Script unusable; the desktop and computer bindings are still capability-checked when called. A test asserts both preludes load cleanly for the current build. The same boundary applies to the bundled Portfolio policy: a malformed/invalid policy falls back to Rust defaults and never stops dispatch.</p>
+</section><section><h2 id="sandbox-and-trust">Sandbox and trust</h2>
+<p>Scripts in <code>fresco.fres</code> and <code>config.fres</code> are user-trusted local files, but the runtime is still sandboxed: only <code>base.fres</code> and the listed portable procedures are registered, and every host effect validates its arguments and capability. The two-second watchdog is cooperative: it interrupts interpreter safepoints, not a blocked host callback or memory use. Use process isolation for untrusted programs. <code>fresco script check</code> parses and compiles the named file, statically typechecks embedded Fresco Script AI regions, and runs no forms; <code>fresco config scripts</code> shows discovery and parse status for the files startup would load.</p>
+<p>Related pages: <a href="wiki-settings.html">Configuration</a>, <a href="wiki-config-script.html">Fresco Script configuration</a>, <a href="wiki-fresco-plugins-reference.html">Plugins</a>, <a href="wiki-fresco-plugin-framework.html">Plugin framework</a>, <a href="wiki-fresco-ui-reference.html">Native plugin UI</a>, <a href="wiki-fresco-script-ai.html">Fresco Script AI in Fresco</a>, and the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/fresco-script/README.md">fres README</a>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-fresco-director.html"><small>Previous</small>Director hierarchy</a><a href="wiki-fresco-script-ai.html"><small>Next</small>AI workflows</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/FRESCO_SCRIPT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#symbolic-programs">Symbolic programs</a><a href="#layers">Layers</a><a href="#what-is-wired-today">What is wired today</a><a href="#language-and-host-ladder">Language and host ladder</a><a href="#the-fresco-system-library-stdfresco">The Fresco system library ( std/fresco/* )</a><a href="#the-portfolio-as-a-fresco-script-program">The Portfolio as a Fresco Script program</a><a href="#the-broader-vision">The broader vision</a><a href="#extension-preludes-and-resilience">Extension preludes and resilience</a><a href="#sandbox-and-trust">Sandbox and trust</a></aside></div></body></html>

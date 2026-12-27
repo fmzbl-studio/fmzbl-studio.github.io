@@ -4,14 +4,14 @@
 <title>Proof receipts · FMZBL Lab</title>
 <meta name="description" content="Runnable proof receipts for Fresco Script claims: exact source hashes, inputs, outputs, browser WebAssembly execution and CLI verification.">
 <link rel="canonical" href="https://fmzbl.com/proofs.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="proofs.css">
-<script defer src="proofs.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
+<script defer src="proofs.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
 <section class="design-proofs page-hero">
   <p class="kicker">Proof receipts</p>
-  <h1>Claims with runnable receipts.</h1>
+  <h1>Test Fresco Script examples.</h1>
   <p class="lede">Each receipt pairs a real Fresco Script file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>fres</code> command.</p>
   <div class="hero-actions">
     <a class="action" href="recipes.html">Browse recipes →</a>
@@ -22,7 +22,7 @@
 <section class="section">
   <div class="section-head">
     <p class="kicker">Receipts</p>
-    <h2>Run the proof, compare the output.</h2>
+    <h2>Expected and actual results.</h2>
     <p class="lede">Browser runs use the bundled WebAssembly runtime in a disposable worker with a five-second limit. Local verification uses the <code>fres --safe</code> command shown on each receipt.</p>
   </div>
   <div class="proof-grid">
@@ -131,9 +131,24 @@ bo,8
       <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source ↓</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
     </article>
+    <article class="proof-card" data-proof="orbit">
+      <div class="proof-head"><span>Symbolic discovery</span><span class="proof-runtime">Browser and current source build</span></div>
+      <p class="proof-claim">Orbit finds a power that fits three examples and predicts the result for 5.</p>
+      <dl class="proof-meta">
+        <div><dt>Input</dt><dd>Three pairs in the source</dd></div>
+        <div><dt>Expected output</dt><dd><code>25</code></dd></div>
+        <div><dt>Source SHA-256</dt><dd><code class="hash">02e941c0d0e9f2a3406e47a828165d88be48c754a0a3bf194d4b9946455eb431</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/orbit.fres</code></dd></div>
+      </dl>
+      <details class="proof-source"><summary>Show Fresco Script source · orbit.fres</summary><pre><code>(import "std/orbit")
+(orbit-predict '((2 4) (3 9) (4 16)) 5)
+</code></pre></details>
+      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+    </article>
   </div>
   <div class="section-foot">
-    <span class="foot-note">Receipts are evidence, not a security audit. For a plugin, confirm with <code>fresco plugin check</code>.</span>
+    <span class="foot-note">Each result covers the input shown. For a plugin, confirm with <code>fresco plugin check</code>.</span>
     <a class="text-link" href="inspect.html">Inspect a plugin before installing →</a>
   </div>
 </section>
@@ -169,7 +184,7 @@ bo,8
     <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
-    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source ↗</a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>
 </footer>

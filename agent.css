@@ -173,3 +173,12 @@ body.is-full .fl-full-only{display:block}
   .fl-pane-actions{flex-wrap:wrap;justify-content:flex-end}
   .fl-file-stats{display:none}
 }
+
+.fl-body{--paper:#f9f8f3;--ink:#191918;--coral:#ff5135;--action:#b82d16;background:var(--paper)}
+.fl-body .page-hero,.fl-section{width:min(89%,1440px);margin:auto}
+.fl-body .page-hero{padding-block:clamp(34px,4vw,60px)}
+.fl-body .page-hero h1{display:flex;gap:.22em;align-items:center}
+.fl-body .page-hero h1:before{content:"";background:url(assets/fresco.svg) center/contain no-repeat;width:.85em;height:.85em;flex-shrink:0}
+.fl-body .fl-app{box-shadow:none;border-radius:7px}
+.fl-body #workspace{scroll-margin-top:80px}
+.fl-body .fl-about-grid article a{text-decoration:underline}

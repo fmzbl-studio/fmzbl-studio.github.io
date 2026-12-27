@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -55,10 +59,10 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
 <article><h1 id="building-an-interactive-fresco-ui">Building an interactive Fresco UI</h1>
 <p class="lead">A plugin returns a tree of Fresco Script lists. Rust validates the tree and draws native widgets. When a person interacts with the surface, Fresco sends the event and value to the hook. Its result replaces the prior tree. There is no JavaScript bundle, build step, or Fresco Script evaluation on the paint thread.</p>
-<p>Read the <a href="wiki-framework.html">framework guide</a> for installation, permissions, events, the Fresco Script AI bridge and the complete application snapshot contract.</p>
+<p>Read the <a href="wiki-plugin-framework-reference.html">framework guide</a> for installation, permissions, events, the Fresco Script AI bridge and the complete application snapshot contract.</p>
 <section><h2 id="first-panel">First panel</h2>
 <p>Save this complete program as <code>focus.fres</code>. It displays one priority beside the current workspace and remembers it between sessions.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "focus"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "focus"
   (version "0.1.0")
   (capability state)
   (setting title "My priority")
@@ -82,7 +86,7 @@ fresco visual</code></pre></div>
 <p>Update the installed source using the app or <code>fresco plugin update focus.fres</code>. Discovery reopens changed code, discarding unsent form text. A scope change closes the old instance. A disabled or removed installation disappears. A project switch drops the prior window's plugin views. The worker verifies the selected scope and source before invoking a UI hook. If a hook fails, inspect the error displayed above the workspace and use Refresh after fixing it. Changes to plugin state happen during the hook, before the host validates the rendered tree. Design mutations to tolerate retries. When a page has more than one title bound to the <code>ui</code> hook, the first title in sorted order supplies the strip label; keep one such title per installation.</p>
 <p>While a hook invocation is running, controls in that surface are disabled and events are queued rather than started concurrently. A successful response replaces the tree and clears the error; a failed response shows the error and cancels the active refresh timer until the next event or manual refresh.</p>
 </section><section><h2 id="surface-grammar">Surface grammar</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(list "workspace"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list "workspace"
   (list "refresh" 2000)
   (list "heading" "Active jobs")
   (list "label" (or (fresco/read "/state/runs_active") "Unavailable"))
@@ -311,7 +315,7 @@ fresco visual</code></pre></div>
 <p>The Plugins management page shows each plugin's version and source/bundle fingerprint, and action review shows the version/fingerprint provenance of queued and revision requests. The Advanced authoring workspace creates and opens single files or complete directory projects (<code>plugin.fres</code> plus supporting files), lists the project file tree, adds and removes relative paths, edits and saves each file, reloads from disk, checks and reviews the whole bundle, and tries draft hooks in memory. Project templates create <code>blank</code>, Panel app (<code>panel</code>), Canvas app (<code>canvas</code>), Automation (<code>automation</code>) and Multi-module (<code>multi-module</code>) layouts. Paths are validated and symlink escapes are refused when saving. For management and authoring page controls, see <a href="wiki-plugin-api.html#the-plugins-page-in-the-app">The Plugins page in the app</a>.</p>
 </section><section><h2 id="draw-from-primitives">Draw from primitives</h2>
 <p>Save as <code>signal.fres</code>. The canvas uses a logical coordinate system that stays the same when a panel shrinks. Click it or focus it and press an arrow key. The label shows the event payload. Change the drawing in the file, run <code>fresco plugin update signal.fres</code>, and leave the panel open to see the change.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "signal"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "signal"
   (version "0.1.0")
   (page "Signal" ui)
   (hook ui (event value)

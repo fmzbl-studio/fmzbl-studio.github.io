@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -76,12 +80,12 @@
 </ol>
 <p>When the process starts, values read from the file seed missing uppercase environment variables. This lets the terminal, visual editor, child runs, and library crates share one behavior without each parsing the file. <code>theme</code> and <code>vim_mode</code> are lowercase editor preferences and remain file-backed; they are not exported as environment variables.</p>
 <p>Provider credentials are never written to this file. Open <strong>Settings → API keys</strong> in the visual app to add, replace, or remove OpenRouter, OpenAI, Anthropic, Serper, and Tavily keys. Search for a provider or its variable name (for example, <code>OPENROUTER_API_KEY</code>) to go directly to its editable field. Paste the key and choose <strong>Save key</strong>, or use <strong>Save changes</strong> to save it with other edits. Keys are masked, cleared from the form after saving, and stored separately in <code>fresco/credentials</code> with owner-only permissions on Unix. Saved keys apply to new requests immediately and load when the standalone visual app starts. <code>fresco auth</code> and explicit shell exports use the same credentials. Claude and Codex subscription accounts continue to use their own CLI logins.</p>
-<p>The optional Telegram controller has a separate private configuration at <code>$XDG_CONFIG_HOME/fresco/telegram/config.json</code> (otherwise <code>~/.config/fresco/telegram/config.json</code>). Open <code>fresco telegram</code> for its terminal screen or <code>fresco telegram visual</code> for its native window. These configure the bot token, approved numeric user IDs, workspace, model override, concurrent jobs (default 4), and job timeout (default 3600 seconds). The file is owner-only on Unix. <code>FRESCO_TELEGRAM_BOT_TOKEN</code> and comma-separated <code>FRESCO_TELEGRAM_ALLOWED_USERS</code> override saved values. Keep the token out of the ordinary Fresco config. An empty approved-user list starts in setup mode: <code>/start</code> and <code>/id</code> reply with the sender's own numeric ID, while FRESCO controls remain unavailable. Saving a token with no approved users starts this listener in either screen. After adding your ID, save and restart the bot to apply the approval. Existing Telegram chats retain their own <code>/cd</code>, <code>/model</code>, <code>/use</code>, <code>/notify</code> and <code>/follow</code> choices; <code>/model default</code> follows the main Fresco configuration for both Scheduler's turns and the workspace agents. <code>/auto</code> sets the same <code>scheduler.auto-accept</code> flag every window reads. Waiting plans, chats and what the bot has already announced are kept in <code>state-BOTID.json</code> beside the configuration. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/TELEGRAM.md">Scheduler on Telegram</a> for setup and every command.</p>
+<p>The optional Telegram controller has a separate private configuration at <code>$XDG_CONFIG_HOME/fresco/telegram/config.json</code> (otherwise <code>~/.config/fresco/telegram/config.json</code>). Open <code>fresco telegram</code> for its terminal screen or <code>fresco telegram visual</code> for its native window. These configure the bot token, approved numeric user IDs, workspace, model override, concurrent jobs (default 4), and job timeout (default 3600 seconds). The file is owner-only on Unix. <code>FRESCO_TELEGRAM_BOT_TOKEN</code> and comma-separated <code>FRESCO_TELEGRAM_ALLOWED_USERS</code> override saved values. Keep the token out of the ordinary Fresco config. An empty approved-user list starts in setup mode: <code>/start</code> and <code>/id</code> reply with the sender's own numeric ID, while FRESCO controls remain unavailable. Saving a token with no approved users starts this listener in either screen. After adding your ID, save and restart the bot to apply the approval. Existing Telegram chats retain their own <code>/cd</code>, <code>/model</code>, <code>/use</code>, <code>/notify</code> and <code>/follow</code> choices; <code>/model default</code> follows the main Fresco configuration for both Scheduler's turns and the workspace agents. <code>/auto</code> sets the same <code>scheduler.auto-accept</code> flag every window reads. Waiting plans, chats and what the bot has already announced are kept in <code>state-BOTID.json</code> beside the configuration. See <a href="wiki-fresco-telegram.html">Scheduler on Telegram</a> for setup and every command.</p>
 <p>The terminal <code>/config</code> editor preserves comments and ordering when changing one key. <code>:w</code> saves and <code>:q</code> returns. The visual <strong>Settings</strong> tab shows every key below, its type, default, behavior, example, dirty state, and the actual file path. Search opens matching groups directly, including API keys. Settings are grouped into appearance, providers, context and memory, agent behavior, web search, panel, voice, runtime, and diagnostics. <strong>Reset</strong> returns one field to its documented default; <strong>Save changes</strong> keeps the edit. Theme changes save and apply immediately. <strong>Restore defaults</strong> resets non-secret preferences and live runtime switches while preserving stored credentials.</p>
 <p>Saving settings updates values supplied by the config file in the running app and newly launched children, including optional fields that were previously empty. Already-running children retain their inherited environment, except for the shared live concurrency and machine-access switches. Existing source panes keep their editor mode until reopened. Explicit launch environment overrides are identified beside the affected setting; remove the override and relaunch to use the saved preference. API-key saves explicitly replace the key in the current window as well as its store. Removing an exported key clears it from this window, but that shell can supply it again on the next launch.</p>
 <p>The session working directory is editable under <strong>Session only</strong>. Per-run mode, authority, lane, and input remain in <strong>Runs</strong>. The advanced environment reference documents launch roots, optional integrations, test hooks, and private process transport; these are not global preferences.</p>
 </section><section><h2 id="fresco-script-configuration-frescofres-and-configfres">Fresco Script configuration: <code>fresco.fres</code> and <code>config.fres</code></h2>
-<p>Fresco also has a programmable configuration layer written in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/FRESCO_SCRIPT.md">Fresco Script</a>, loaded after <code>fresco/config</code> and credentials and before command dispatch.</p>
+<p>Fresco also has a programmable configuration layer written in <a href="wiki-fresco-script-guide.html">Fresco Script</a>, loaded after <code>fresco/config</code> and credentials and before command dispatch.</p>
 <ul>
 <li><strong>Global init</strong>: <code>$FRESCO_HOME/fresco.fres</code> (default <code>~/.fresco/fresco.fres</code>). Missing is fine.</li>
 <li><strong>Project config</strong>: the nearest <code>config.fres</code> from the working directory upward (stopping at the active Bundle project root), or else that project's <code>.bundle/config.fres</code>. It loads after the global script and overrides it.</li>
@@ -204,7 +208,7 @@ FRESCO_PROGRAM_CONFIG=off fresco ai run main.fres</code></pre></div>
 <td><code>theme</code></td>
 <td><code>dark</code></td>
 <td>choice</td>
-<td>Shared terminal and visual palette; accepts <code>dark</code> or <code>light</code>. Text and structure are achromatic in both; only the danger and success states carry a hue — see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/FRESCO_VISUAL_IDENTITY.md#semantic-colour">semantic colour</a>.</td>
+<td>Shared terminal and visual palette; accepts <code>dark</code> or <code>light</code>. Text and structure are achromatic in both; only the danger and success states carry a hue — see <a href="wiki-fresco-identity.html#semantic-colour">semantic colour</a>.</td>
 </tr>
 <tr>
 <td><code>vim_mode</code></td>
@@ -323,7 +327,7 @@ FRESCO_PROGRAM_CONFIG=off fresco ai run main.fres</code></pre></div>
 <p>Turning snippets off makes a results list several times smaller in the prompt, at the cost of an agent that has to fetch a page to learn what it is about — usually a bad trade, and occasionally the right one when the list is long and the titles are descriptive.</p>
 <h3 id="the-game">The game</h3>
 <h3 id="reading-the-open-web">Reading the open web</h3>
-<p>Present when built with <code>--features browser</code>. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/BROWSER.md"><code>BROWSER.md</code></a>.</p>
+<p>Present when built with <code>--features browser</code>. See <a href="wiki-fresco-browser.html"><code>BROWSER.md</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -435,7 +439,7 @@ FRESCO_PROGRAM_CONFIG=off fresco ai run main.fres</code></pre></div>
 <td><code>FRESCO_SCHEDULER_STEPS</code></td>
 <td>``</td>
 <td>integer</td>
-<td>Starting step budget for a turn Scheduler works itself (default 200; grows while work advances). Scheduler works by default, delegates when asked, when the request is about the Bundle's workers, or when a worker is more accurate, and never delegates when told to do it itself. See <a href="wiki-project.html">PROJECT</a>.</td>
+<td>Starting step budget for a turn Scheduler works itself (default 200; grows while work advances). Scheduler works by default, delegates when asked, when the request is about the Bundle's workers, or when a worker is more accurate, and never delegates when told to do it itself. See <a href="wiki-fresco-project.html">PROJECT</a>.</td>
 </tr>
 <tr>
 <td><code>FRESCO_SCHEDULER_WORK_TIMEOUT_S</code></td>
@@ -744,7 +748,7 @@ FRESCO_MODEL        = role:expert</code></pre></div>
 <td><code>FRESCO_ALLOW_COMPUTER</code></td>
 <td><em>(empty)</em></td>
 <td>text</td>
-<td>Computer-control consent, off by default. <code>1</code>/<code>all</code> grants every category; a comma list of <code>read,input,launch,process,clipboard,draw</code> grants only those. Granular <code>FRESCO_ALLOW_COMPUTER_&lt;CAP&gt;</code> flags OR in. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/COMPUTER.md">COMPUTER</a>.</td>
+<td>Computer-control consent, off by default. <code>1</code>/<code>all</code> grants every category; a comma list of <code>read,input,launch,process,clipboard,draw</code> grants only those. Granular <code>FRESCO_ALLOW_COMPUTER_&lt;CAP&gt;</code> flags OR in. See <a href="wiki-fresco-computer.html">COMPUTER</a>.</td>
 </tr>
 <tr>
 <td><code>FRESCO_LOAD_ROOTS</code></td>
@@ -865,7 +869,7 @@ FRESCO_MODEL        = role:expert</code></pre></div>
 </tbody>
 </table>
 <p>The formula is its own small S-expression language — fresco's composition layer, documented in <code>fresco-agent/src/formula.rs</code> — not Fresco Script and not a hard-coded workflow. Its forms are <code>fire</code>, <code>(ask "role")</code>, <code>(spread N X)</code>, <code>(gather G X)</code>, and <code>(pipe A B …)</code>, where a gate <code>G</code> is <code>vote</code>, <code>first</code>, <code>(check "shell-cmd")</code>, or <code>(mirror P)</code>. The default is a panel: fan out five ways, then vote.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(gather vote (spread 5 fire))</code></pre></div>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(gather vote (spread 5 fire))</code></pre></div>
 <p>With <code>FRESCO_AGENTIC=1</code>, each <code>fire</code> leaf works in an isolated copy of <code>FRESCO_ARENA</code>; the selected result is then checked and returned. Without it, the leaves are ordinary model answers. <code>FRESCO_MAX_CONCURRENCY</code> controls these agentic sessions and is independent of the Fresco Script branch setting described below.</p>
 <h3 id="scheduler-scheduling">Scheduler scheduling</h3>
 <p>Ask Scheduler to check something later or repeat a task. Its <code>timer</code> tool saves a one-time background run with the same model, project, workspace and conversation. For example: “Check the build every 10 minutes for the next two hours, with a three-minute limit per check.” It can configure those limits through its existing shell tool; no extra model runs happen while waiting.</p>
@@ -911,7 +915,7 @@ fresco scheduler resume-schedules</code></pre></div>
 </tbody>
 </table>
 <p>These settings apply to callers of the legacy charge library. ToolAgent and Conductor now share <code>FRESCO_AGENT_CONTEXT_BYTES</code>: they preserve recent exchanges until the window fills, then compacts older exchanges in batches. Both ends of large observations survive, including command headers and final results. Native tool calls and their observations always compact together. User corrections remain whole, and omitted source details can be read again.</p>
-<p>The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/MEMDEX.md">symbolic context guide</a> documents the shared allocation, query retrieval, ASCII dictionaries and archive recovery across chats, Scheduler, agent deliveries and Fresco Script programs. Large runtime-delivered Fresco Script input uses the selected model's chat history ceiling; authored instructions, interpreter values and checkpoint keys retain their original bytes. The history limits are UTF-8 byte ceilings, not exact model-token or total-request limits.</p>
+<p>The <a href="wiki-fresco-memdex.html">symbolic context guide</a> documents the shared allocation, query retrieval, ASCII dictionaries and archive recovery across chats, Scheduler, agent deliveries and Fresco Script programs. Large runtime-delivered Fresco Script input uses the selected model's chat history ceiling; authored instructions, interpreter values and checkpoint keys retain their original bytes. The history limits are UTF-8 byte ceilings, not exact model-token or total-request limits.</p>
 <h3 id="fresco-script-runtime">Fresco Script runtime</h3>
 <table>
 <thead>
@@ -945,7 +949,7 @@ fresco scheduler resume-schedules</code></pre></div>
 <td><code>FRESCO_SCRIPT_AI_MAX_CALLS</code></td>
 <td><code>1024</code></td>
 <td>integer</td>
-<td>Model-backed prompt budget. <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/AGENT_FRESCO_SCRIPT_AI.md">Chat programs</a> share at most three calls per turn. <code>0</code> disables model calls inside those programs.</td>
+<td>Model-backed prompt budget. <a href="wiki-fresco-script-turns.html">Chat programs</a> share at most three calls per turn. <code>0</code> disables model calls inside those programs.</td>
 </tr>
 <tr>
 <td><code>FRESCO_SCRIPT_AI_MAX_CONCURRENCY</code></td>
@@ -1050,7 +1054,7 @@ fresco scheduler resume-schedules</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p>Per-area overrides use the pattern <code>FRESCO_STORAGE_&lt;AREA&gt;_MAX_MB</code>, <code>FRESCO_STORAGE_&lt;AREA&gt;_TTL_DAYS</code>, <code>FRESCO_STORAGE_&lt;AREA&gt;_MAX_ENTRIES</code> or <code>FRESCO_STORAGE_&lt;AREA&gt;_MIN_KEEP</code>, where <code>&lt;AREA&gt;</code> is a canonical storage area id uppercased with <code>-</code> replaced by <code>_</code> (for example <code>SESSIONS</code>, <code>CACHES</code>, <code>VISUAL_MEMORY</code>, <code>INPUT_HISTORY_D</code>). <code>fresco config set</code> and config scripts validate them against the area catalog and their documented ranges; see <a href="wiki-storage.html#configuration">Storage and memory management</a> for the full policy, area catalog and safety guarantees.</p>
+<p>Per-area overrides use the pattern <code>FRESCO_STORAGE_&lt;AREA&gt;_MAX_MB</code>, <code>FRESCO_STORAGE_&lt;AREA&gt;_TTL_DAYS</code>, <code>FRESCO_STORAGE_&lt;AREA&gt;_MAX_ENTRIES</code> or <code>FRESCO_STORAGE_&lt;AREA&gt;_MIN_KEEP</code>, where <code>&lt;AREA&gt;</code> is a canonical storage area id uppercased with <code>-</code> replaced by <code>_</code> (for example <code>SESSIONS</code>, <code>CACHES</code>, <code>VISUAL_MEMORY</code>, <code>INPUT_HISTORY_D</code>). <code>fresco config set</code> and config scripts validate them against the area catalog and their documented ranges; see <a href="wiki-fresco-storage.html#configuration">Storage and memory management</a> for the full policy, area catalog and safety guarantees.</p>
 <h3 id="updates-and-release-channels">Updates and release channels</h3>
 <p>Fresco checks GitHub Releases for a newer binary and <strong>notifies</strong> you; the default is never a silent or automatic install. The interactive startup hook schedules a non-blocking, throttled background check (at most once per interval, cached in <code>$FRESCO_HOME/update-state.json</code>), prints a one-line <code>current -&gt; latest</code> notice once per new version with the <code>fresco update install</code> command, and records the release for <code>fresco update status</code> and Scheduler. Checks are skipped on non-TTY starts, in CI and under <code>FRESCO_TEST_SANDBOX</code>; manual <code>fresco update check|install| rollback</code> commands always remain available. See <a href="wiki-updates.html">Updates</a> for the feed/asset contract, security, checksum/rollback behavior and release process.</p>
 <table>
@@ -1329,11 +1333,11 @@ fresco scheduler resume-schedules</code></pre></div>
 </tr>
 <tr>
 <td><code>FRESCO_MEMDEX_STORES</code></td>
-<td>Set by a host for an agent it spawns, not by hand. A path list (like <code>PATH</code>) of memdex stores via which the agent's <code>recall</code> also resolves keys (<code>m:3f9a1c2b</code>), so a Director agent can fetch the project memory its prompt indexes. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/MEMDEX.md">MEMDEX.md</a>.</td>
+<td>Set by a host for an agent it spawns, not by hand. A path list (like <code>PATH</code>) of memdex stores via which the agent's <code>recall</code> also resolves keys (<code>m:3f9a1c2b</code>), so a Director agent can fetch the project memory its prompt indexes. See <a href="wiki-fresco-memdex.html">MEMDEX.md</a>.</td>
 </tr>
 <tr>
 <td><code>FRESCO_MEMORY_FIRST</code></td>
-<td>Memory first for agent observations (default on): a read-only command or file read whose inputs are unchanged since an identical run is answered from the workspace's memdex instead of running again. <code>0</code> runs everything. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/MEMDEX.md">MEMDEX.md</a>.</td>
+<td>Memory first for agent observations (default on): a read-only command or file read whose inputs are unchanged since an identical run is answered from the workspace's memdex instead of running again. <code>0</code> runs everything. See <a href="wiki-fresco-memdex.html">MEMDEX.md</a>.</td>
 </tr>
 <tr>
 <td><code>FRESCO_SCHEDULER_BACKGROUND</code></td>

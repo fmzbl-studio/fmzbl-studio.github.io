@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog · FMZBL Lab wiki</title>
+<meta name="description" content="Changelog — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-plugin-history.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin reference</div>
+<article><h1 id="changelog">Changelog</h1>
+<p class="lead">This catalog follows <a target="_blank" rel="noopener" href="https://semver.org/">Semantic Versioning</a> for plugin manifests (<code>MAJOR.MINOR.PATCH[-pre]</code>) and for catalog-wide changes.</p>
+<section><h2 id="010---2026-12-23">[0.1.0] - 2026-12-23</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Eight bundled directory-project plugins: <code>patch-review</code> (unified diff review), <code>json-inspect</code> (strict JSON/NDJSON validation, shape reports and required key checks), <code>log-summary</code> (severity counts and normalized issue patterns), <code>template-lab</code> (template rendering, variable checks and saved templates), <code>changelog-draft</code> (conventional commit release notes), <code>csv-report</code> (CSV column profiles and grouping), <code>workflow-lint</code> (Fresco Script AI type and cost checks plus bounded dry-runs) and <code>notes-audit</code> (Markdown link, orphan and tag audit). They ship enabled in a fresh Fresco project with embedded <code>plugin.fres</code> and <code>lib/</code> modules.</li>
+<li>Catalog fixtures and isolated <code>test.sh</code> checks for every new plugin, including error paths, state and deterministic workflow previews.</li>
+</ul>
+<h3 id="added-1">Added</h3>
+<ul>
+<li>Public Fresco plugin catalog with twenty-two Fresco Script (<code>.fres</code>) plugins: bundled <code>log-alerts</code>, <code>task-list</code> and <code>number-lines</code>; opt-in <code>commit-check</code>, <code>change-impact</code>, <code>test-shards</code>, <code>case-reducer</code>, <code>release-desk</code>, <code>agent-map</code>, <code>fast-smart-reply</code>, <code>learn-limit</code>, <code>evolution-lab</code>, <code>credit-budget</code>, <code>route-lab</code>, <code>cell-studio</code>, <code>incident-desk</code>, <code>invoice-review</code>, <code>work-requests</code>, <code>shift-report</code>, <code>guide</code> and <code>desktop-demo</code>; and the directory project <code>demo-project</code>.</li>
+<li>Portable plugin framework, workshop, programming tools and UI guides.</li>
+<li>Reviewed self-rewrite example (<code>learn-limit</code>) demonstrating approval, version progression, source-fingerprint binding, rollback and provenance.</li>
+<li>Multi-file showcase (<code>evolution-lab</code>) with shared project modules, rich widgets, canvas primitives, read-only knowledge/storage reads, consent-gated computer binding and complete-bundle self-evolution using <code>(fresco/files)</code> and <code>(fresco/rewrite-bundle ...)</code> with full rollback.</li>
+<li>Shared project templates (<code>blank</code>, <code>panel</code>, <code>canvas</code>, <code>automation</code>, <code>multi-module</code>) for CLI and visual authoring, plus visual multi-file project editing, file tree operations, reload, draft hook trials and full-bundle previous-version review.</li>
+<li>Richer UI protocol: modal/popup/notification/toast mounts, Markdown and code blocks, sections/collapsible/tabs, tables/lists, badges/icons/inline images, checkbox/toggle/slider/select controls and canvas arc/cubic bezier/rotated text/hit-region commands.</li>
+<li>Catalog test harness (<code>test.sh</code>) with disposable project and session storage.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Fresco Script extension is <code>.fres</code> everywhere; retired legacy extension names and old non-Fresco Script manifests were removed.</li>
+<li>Manifests declare explicit package versions; documentation and fixtures are versioned and licensed under AGPL-3.0-only with a commercial option.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-fresco-plugin-framework.html"><small>Previous</small>Plugin framework in Fresco</a><a href="wiki-script-reference-complete.html"><small>Next</small>Complete language reference</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CHANGELOG.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#010---2026-12-23">[0.1.0] - 2026-12-23</a></aside></div></body></html>

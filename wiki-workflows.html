@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -64,13 +68,13 @@
 <li><p><code>(ai-run source [input])</code> in <code>std/ai</code> calls <code>(ai/run source input)</code>. <code>OsHost</code> supplies this binding under <code>--safe</code>. It accepts a workflow source string and one text input or <code>#f</code> for no input. Each invocation uses a fresh record and the standard engine limits. The result is text. Only embedded modules are available. Named resources, external module files and model access are unavailable. Literal sources are checked by <code>--typecheck</code>. Dynamic source is parsed when invoked.</p></li>
 <li><p><code>(ai/typecheck value)</code> is a pure host binding registered by the standalone CLI/<code>OsHost</code> (no OS capability is required, including with <code>--safe</code>). <code>value</code> is an AI workflow source string or a proper list of forms (serialized with <code>source_from_value</code>). It parses and resolves the AI workflow source, returning an association list: <code>((ok . #t/#f) (diagnostics . ("..." ...)) (types . ("name : In -&gt; Out  ·  N calls" ...)) (declared . ("name" ...)) (fires . n) (weight . n))</code>.</p></li>
 <li><p><code>(import (std ai))</code> provides <code>(ai-typecheck source)</code>, <code>(ai-typecheck-ok? source)</code>, <code>(ai-typecheck-diagnostics source)</code> and the macro <code>(ai-types FORM ...)</code>. A <code>.fres</code> file can write AI types directly:</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std ai))
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(import (std ai))
 (ai-types
   (_ classify Incident Severity)
   (~ classify (x) "review"))</code></pre></div></li>
 <li><p>Fresco Script code in a zero-authority host without <code>ai/typecheck</code> receives the missing host-binding diagnostic; there is no implicit AI workflow authority.</p></li>
 </ul>
-<p><code>OsHost</code> registers both <code>ai/typecheck</code> and <code>ai/run</code>. The standalone CLI can use them without an import. Import <code>std/ai</code> for the Fresco Script helpers. Checking a workflow never executes it. Running one locally permits no model calls. Both bindings resolve embedded AI workflow <code>std/*</code> modules. Rust embedders can provide a <code>ModuleResolver</code> for external imports.</p>
+<p><code>OsHost</code> registers both <code>ai/typecheck</code> and <code>ai/run</code>. The standalone CLI can use them without an import. Import <code>std/ai</code> for the Scheme helpers. Checking a workflow never executes it. Running one locally permits no model calls. Both bindings resolve embedded AI workflow <code>std/*</code> modules. Rust embedders can provide a <code>ModuleResolver</code> for external imports.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-cookbook.html"><small>Previous</small>Cookbook</a><a href="wiki-embedding.html"><small>Next</small>Embed in Rust</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

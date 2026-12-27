@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -62,7 +66,9 @@ fresco plugin try workflow-lint dry-run '(= x (&amp;) |(+ x 2)|)' 40
 fresco plugin install workflow-lint</code></pre></div>
 <p><code>check</code> reports status, diagnostic, type and declared counts, the model-call cost floor (<code>fires</code> and <code>weight</code>), each diagnostic and each inferred or declared signature. It works on pasted text without executing the workflow. Malformed source returns a clear parse error.</p>
 <p><code>dry-run</code> requires <code>(capability ai)</code> and runs one fresh Fresco Script workflow with its inlet <code>(&amp;)</code> set to the supplied data. It allows no model calls, imports or external resources, with 64 KiB limits. It is intended for deterministic arithmetic, routing and transformation checks. The plugin does not edit files or call models. <code>input.txt</code> and <code>expected.txt</code> hold the sample check report. Directory project layout: <code>plugin.fres</code> imports <code>lib/report.fres</code>.</p>
-<section><h2 id="plugin-source">Plugin source</h2>
+<section><h2 id="license">License</h2>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/workflow-lint">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/workflow-lint/plugin.fres">Open workflow-lint/plugin.fres</a></p>
 <div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Type and cost check Fresco Script AI workflows, or dry-run deterministic ones.
 (import "lib/report")
@@ -80,4 +86,4 @@ fresco plugin install workflow-lint</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-case-reducer.html"><small>Previous</small>Case Reducer</a><a href="wiki-example-incident-desk.html"><small>Next</small>Incident Desk</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/workflow-lint/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

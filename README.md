@@ -2,14 +2,25 @@
 
 [FMZBL Lab](https://fmzbl.com/) is based in Montevideo, Uruguay.
 
+## Site structure
+
+[Home](index.html) introduces the studio and the three products. The
+[Fresco](fresco.html), [Fresco Script](script.html) and [Fresco Lite](lite.html)
+pages explain the products before linking to guides and editors.
+[About](about.html) covers the company and contact details. The
+[playground directory](playgrounds.html) routes readers to the appropriate
+editor. Shared navigation, search and footer live in `commons.js` and
+`commons.css`. The original application logos and interactive mosaic are
+local assets.
+
 ## Learning paths
 
 - [Validate an invoice batch](wiki-first-fix.html) follows an all-or-nothing validation fix through review and release.
-- [Live examples](wiki-recipes.html) run inline. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
-- [Learn Fresco Script](fresco-script.html) combines ten editable programs with a local terminal course.
+- [Code examples](wiki-recipes.html) provide downloadable programs. [Orbit](wiki-orbit.html) has seven live examples. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
+- [Learn Fresco Script](fresco-script.html) offers ten editable examples and a source installation guide.
 - [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
-- [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
+- [Wiki](wiki.html) collects the full reference and [language specification](wiki-script-spec.html) alongside the [documentation index](wiki-library.html) and plugin catalog.
 - [Workbench](index.html#workbench) typechecks AI workflows, renders visual apps from Fresco JSON and mounts an opt-in local model chat.
 - [Fresco Lite](agent.html) is the full browser agent workspace: project files, local folder access, WebAssembly runs, visual previews, workflow inspection, project review and repair loops. It offers Lite LFM2.5-350M (229 MB), Balanced Qwen2.5-0.5B (398 MB) and Full Qwen2.5-1.5B (986 MB) local model downloads. Full sandbox adds import/export, templates, view controls, workflow tree previews, Fix/Review modes, token usage and a persistent $0.00 local run ledger. Its reusable module lives in `~/code/fresco/fresco-lite`.
 - [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
@@ -23,12 +34,13 @@ The script reads the local checkouts beside this repository (`../fresco`,
 Pandoc (`bs4`, `pandoc`) on `PATH`. Run it after changing the source
 documentation, the plugin catalog or the guides under `wiki-src/`.
 
-## Learning roadmap and game
+## Orbit
 
-`learn.html` is driven by `assets/learn/roadmap.json` and `learn.js`. Stage progress
-and challenge drafts live in `localStorage` (`fmzbl.learn.v1`) with JSON
-export/import. The browser challenges run real Fresco Script through
-`assets/play/worker.js` and `assets/play/runtime_bg.wasm`.
+The homepage workbench, product demo, wiki examples, Lite editor and
+playground run the same WebAssembly build. Rebuild from the current source
+with `sh browser/build.sh /absolute/path/to/fmzbl-studio/assets/play`
+in the Fresco Script checkout. The runtime includes the symbolic interpreter
+and the `std/orbit` algebra, rules and search modules.
 
 ## Proof receipts and tools
 
@@ -39,8 +51,7 @@ receipts against a local `fres` binary; `.github/workflows/proofs.yml` builds
 receipts through the WASM worker.
 
 `inspect.html` performs local static triage of a plugin file or project folder
-without uploading or executing it. `museum.html` runs six debugging exhibits in
-the browser using the same WASM worker.
+without uploading or executing it. `museum.html` links three debugging cases to their technical guides.
 
 The homepage workbench (`bench.js`) has four modes: Script, AI workflows, Visual
 app and Local chat. Visual apps are Fresco Script programs using `(std json)`
@@ -57,8 +68,8 @@ from Planner, Reviewer and Tester. No prompt or model output leaves the tab.
 ## Motion
 
 The landing uses the animated FMZBL Lab geometry mosaic. `motion.js` drives
-the idle cycle, the Rearrange control and the pause button, and respects
-`prefers-reduced-motion`. Outer-margin geometry is mirrored on both sides.
+the idle cycle, keyboard and pointer interaction, and the pause control. It respects
+`prefers-reduced-motion`.
 
 ## Browser runtime
 
@@ -79,7 +90,7 @@ Commercial licensing: hello@fmzbl.com.
 ## Browser checks
 
 With Python Playwright and Chromium installed, run
-`python3 tools/check-site.py`, `python3 tools/check-lab.py` and `python3 tools/check-local-chat.py` against the local preview. Pass a site
+`python3 tools/check-site.py`, `python3 tools/check-hub.py` and `python3 tools/check-lab.py` against the local preview. Pass a site
 URL as the first argument to check a deployment. `python3 tools/check-multiverse.py`
 is an optional live check for the full-page local chat; `tools/check-visual.py`
 checks the visual templates and renderer; `tools/check-local-chat.py` checks the

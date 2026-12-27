@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Field guide · FMZBL Lab wiki</title>
-<meta name="description" content="Field guide — FMZBL Lab wiki reference.">
+<title>Fresco wiki · FMZBL Lab wiki</title>
+<meta name="description" content="Fresco wiki — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html" aria-current="page">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -53,92 +57,39 @@
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
-<article><h1 id="field-guide">Field guide</h1>
-<p class="lead">Fresco and Fresco Script share a project from the first failing test to the release notes. Follow one change through both tools, or look up a command, hook or library.</p>
-<p><a href="wiki-recipes.html">Run six live examples</a> · <a href="wiki-review-route.html#make-it-yours">Customize a review plugin</a> · <a href="handbook.html">Open the handbook</a></p>
-<section><h2 id="choose-your-starting-point">Choose your starting point</h2>
-<div class="cards">
-<a class="card" href="fresco-start.html"><img alt="" src="assets/fresco.svg" width="56"/><small>Workspace</small><h3>Fresco</h3><p>A project workspace for agents, review decisions and local tools.</p></a>
-<a class="card" href="fresco-script.html#play"><img alt="" src="assets/fresco-script.svg" width="56"/><small>Language</small><h3>Fresco Script</h3><p>A scripting language for calculations, commands and desktop panels.</p></a>
+<article><h1 id="fresco-wiki">Fresco wiki</h1>
+<div class="home-intro">
+<p class="eyebrow">Documentation</p>
+<p class="lead">Guides for the workspace, language and plugin system.</p>
+<p>New to the products? Start with a project below. For syntax, APIs and runtime details, open the documentation index.</p>
+<div class="home-actions"><a class="action" href="wiki-library.html">Documentation index <span aria-hidden="true">↗</span></a><a href="wiki-script-spec.html">Language specification <span aria-hidden="true">↗</span></a></div>
+</div>
+<section><h2 id="start-with-a-project">Start with a project</h2>
+<p>Choose a route through the documentation. Each path links the product guide to the language or extension reference you need next.</p>
+<div class="cards path-cards">
+<a class="card" href="fresco-start.html"><small>01 / WORKSPACE</small><h3>Build and review in Fresco</h3><p>Set up a project, run agents, inspect changes, and keep review decisions together.</p><span class="card-link">Open the workspace guide ↗</span></a>
+<a class="card" href="fresco-script.html#play"><small>02 / LANGUAGE</small><h3>Make a tool with Fresco Script</h3><p>Learn the language, test a first program, then shape it into a useful local command.</p><span class="card-link">Open the language guide ↗</span></a>
+<a class="card" href="plugins.html"><small>03 / EXTENSIONS</small><h3>Extend the workflow</h3><p>Explore plugins, hooks, panels, and examples built around real project tasks.</p><span class="card-link">Open the plugin workshop ↗</span></a>
 </div>
 </section><section><h2 id="follow-one-fix">Follow one fix</h2>
-<p>A regression reaches a release candidate: one check fails while the rest of the suite passes. Work through the change from reproduction to release notes.</p>
+<p>Take a regression from a failing check to release notes. The chapters use one project so each decision has context.</p>
 <ol class="steps" type="1">
-<li><strong><a href="wiki-first-fix.html">Validate the invoice batch</a>.</strong> Compare the broken program with a corrected version and keep a repeatable check.</li>
-<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan</a>.</strong> Give Fresco a command that assigns a verification step to every changed file.</li>
-<li><strong><a href="wiki-release-desk.html">Build a release panel</a>.</strong> Record test evidence, track blockers and decide what still needs attention.</li>
-<li><strong><a href="wiki-release-notes.html">Draft release notes from Git</a>.</strong> Group commits into a Markdown draft that a reviewer can edit.</li>
+<li><strong><a href="wiki-first-fix.html">Validate the invoice batch.</a></strong> Compare the broken program with a corrected version and keep a repeatable check.</li>
+<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan.</a></strong> Assign a verification step to every changed file.</li>
+<li><strong><a href="wiki-release-desk.html">Build a release panel.</a></strong> Record test evidence, track blockers, and decide what needs attention.</li>
+<li><strong><a href="wiki-release-notes.html">Draft release notes from Git.</a></strong> Group commits into a Markdown draft a reviewer can edit.</li>
 </ol>
-<p>Use <strong>Edit and run</strong> beside a supported example to change its code or inputs. The first two calculations work in your browser. Each project includes sample inputs. You can start at any chapter. Work in a scratch directory first. These examples run locally without a model once you have <a href="versions.html">the tools</a>.</p>
-</section><section><h2 id="find-a-working-example">Find a working example</h2>
-<table>
-<thead>
-<tr>
-<th>What you want to do</th>
-<th>Try this</th>
-<th>What you keep</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Validate an invoice batch</td>
-<td><a href="wiki-recipes.html">Live example</a></td>
-<td>A total that rejects malformed entries</td>
-</tr>
-<tr>
-<td>Summarize CSV metrics</td>
-<td><a href="wiki-recipes.html">Live example</a></td>
-<td>Row, sum, mean and median from a CSV export</td>
-</tr>
-<tr>
-<td>Gate a release with a typed AI workflow</td>
-<td><a href="wiki-recipes.html">Live example</a></td>
-<td>A checked prompt workflow and a local gate</td>
-</tr>
-<tr>
-<td>Check a commit title</td>
-<td><a href="wiki-recipes.html">Live example</a></td>
-<td>An <code>APP-</code> prefix and length rule for commit subjects</td>
-</tr>
-<tr>
-<td>Reconcile shipment scans</td>
-<td><a href="wiki-recipes.html">Live example</a></td>
-<td>Missing, unexpected and repeated scan counts</td>
-</tr>
-<tr>
-<td>Forecast service recovery</td>
-<td><a href="wiki-recipes.html">Live example</a></td>
-<td>State shares after a chosen number of steps</td>
-</tr>
-<tr>
-<td>Check a change title in a plugin</td>
-<td><a href="plugins.html">Plugin workshop</a></td>
-<td>A rule for commit messages</td>
-</tr>
-<tr>
-<td>Find code affected by a change</td>
-<td><a href="wiki-example-change-impact.html">Change Impact</a></td>
-<td>A dependency trace and a Cargo helper</td>
-</tr>
-<tr>
-<td>Split tests across workers</td>
-<td><a href="wiki-example-test-shards.html">Test Shards</a></td>
-<td>A command for dividing a test run</td>
-</tr>
-<tr>
-<td>Keep a record of open issues</td>
-<td><a href="wiki-example-incident-desk.html">Incident Desk</a></td>
-<td>A reusable plugin with a local interface</td>
-</tr>
-<tr>
-<td>Check a plugin before installing</td>
-<td><a href="inspect.html">Plugin triage</a></td>
-<td>Static manifest, capability and bundle review</td>
-</tr>
-</tbody>
-</table>
-<p>Browse the <a href="wiki-catalog.html">plugin catalog</a> for all 30 examples. For a quick command lookup, open the <a href="handbook.html">handbook</a>. Press <strong>/</strong> to search pages, headings and code.</p>
+</section><section><h2 id="browse-the-reference">Browse the reference</h2>
+<div class="cards topic-cards">
+<a class="card" href="wiki-workspace.html"><small>FRESCO</small><h3>Projects and work</h3><p>Workspace, projects, agents, portfolio, settings, runs, storage, and updates.</p><span class="card-link">7 guides ↗</span></a>
+<a class="card" href="wiki-learn.html"><small>FRESCO SCRIPT</small><h3>Language and runtime</h3><p>First program, values, modules, standard library, workflows, and embedding.</p><span class="card-link">Language guides ↗</span></a>
+<a class="card" href="wiki-catalog.html"><small>EXTEND FRESCO</small><h3>Plugins and APIs</h3><p>Thirty examples plus plugin APIs, hooks, panels, configuration, and graphics.</p><span class="card-link">8 guides · 30 examples ↗</span></a>
+<a class="card" href="handbook.html"><small>QUICK LOOKUP</small><h3>Commands and releases</h3><p>Keep the command handbook, playground, plugin triage, and release history close.</p><span class="card-link">Open quick links ↗</span></a>
+</div>
+<p>Browse the <a href="wiki-library.html">full documentation library</a> for complete language references and specifications, runtime and category notes, and the public Fresco and plugin manuals.</p>
+</section><section><h2 id="find-something-specific">Find something specific</h2>
+<p>Search pages, headings, and code from any wiki page with <kbd>/</kbd>. The index includes guide sections and all plugin examples. For runnable projects, see the <a href="playgrounds.html">playgrounds</a>; for a command lookup, open the <a href="handbook.html">command handbook</a>.</p>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki-recipes.html"><small>Next</small>Live examples</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#choose-your-starting-point">Choose your starting point</a><a href="#follow-one-fix">Follow one fix</a><a href="#find-a-working-example">Find a working example</a></aside></div></body></html>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-library.html"><small>Next</small>Full documentation index</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#start-with-a-project">Start with a project</a><a href="#follow-one-fix">Follow one fix</a><a href="#browse-the-reference">Browse the reference</a><a href="#find-something-specific">Find something specific</a></aside></div></body></html>

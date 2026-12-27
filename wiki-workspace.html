@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -134,7 +138,7 @@ OK</code></pre></div>
 </section><section><h2 id="part-4-a-first-look-at-fresco-script">Part 4: A first look at Fresco Script</h2>
 <h3 id="reproduce-the-bug">Reproduce the bug</h3>
 <p>Open <strong>Scripts → New .fres</strong> or a text editor. Save these three expressions as <code>estimate.fres</code> inside your practice folder.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define tests (string-&gt;number (car args)))
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define tests (string-&gt;number (car args)))
 (define workers (string-&gt;number (cadr args)))
 (quotient tests workers)</code></pre></div>
 <p>The first two lines convert text arguments to numbers. The last expression counts complete batches. Try two adjacent suite sizes.</p>
@@ -144,7 +148,7 @@ fresco script run estimate.fres 25 6</code></pre></div>
 <p>The check accepts three expressions. Both runs print <code>4</code>. The second suite needs five batches. A program can be valid Fresco Script and still calculate the wrong answer.</p>
 <h3 id="repair-the-calculation">Repair the calculation</h3>
 <p>Replace only the last line. Save this version as <code>round.fres</code>.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(quotient (+ tests (- workers 1)) workers)</code></pre></div>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(quotient (+ tests (- workers 1)) workers)</code></pre></div>
 <p>For six workers, adding five takes 24 to 29 and 25 to 30. Dividing by six now produces four batches for the first suite and five for the second.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco script run round.fres 24 6
 fresco script run round.fres 25 6
@@ -152,7 +156,7 @@ fres --safe round.fres 25 6</code></pre></div>
 <p>Expect <code>4</code>, <code>5</code> and <code>5</code>. The last command uses the standalone interpreter. In the desktop editor you can also enter <code>25 6</code> in <strong>Optional run arguments</strong> and select <strong>Run</strong>.</p>
 <h3 id="check-bad-input-before-dividing">Check bad input before dividing</h3>
 <p>The repaired expression still assumes two valid numbers. Save this more complete version as <code>batches.fres</code> or <a href="assets/guides/batches.fres">download the reference</a>.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define (batches tests workers)
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define (batches tests workers)
   (if (and (exact-integer? tests) (&gt;= tests 0)
            (exact-integer? workers) (&gt; workers 0))
       (quotient (+ tests (- workers 1)) workers)
@@ -208,8 +212,8 @@ Suggest one more boundary case and label it as untested.</code></pre></div>
 <ul>
 <li><a href="fresco-start.html#orchestrator">Delegate a file edit</a> and compare the candidate against your own fix.</li>
 <li><a href="fresco-start.html#first-panel">Build a desktop panel</a> to track an open question, copy a checklist or record time.</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGIN_WORKSHOP.md">Build a plugin</a> or consult the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGINS.md">plugin reference</a>.</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/fresco-script/docs/REFERENCE.md">Explore Fresco Script</a> and <a href="fresco-script.html#play">try the language in your browser</a>.</li>
+<li><a href="wiki-fresco-workshop.html">Build a plugin</a> or consult the <a href="wiki-fresco-plugins-reference.html">plugin reference</a>.</li>
+<li><a href="wiki-script-reference-complete.html">Explore Fresco Script</a> and <a href="fresco-script.html#play">try the language in your browser</a>.</li>
 </ul>
 </section><section><h2 id="troubleshooting-quick-reference">Troubleshooting quick reference</h2>
 <table>

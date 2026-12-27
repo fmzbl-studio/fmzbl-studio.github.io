@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controlling Bootstrap from FRESCO · FMZBL Lab wiki</title>
+<meta name="description" content="Controlling Bootstrap from FRESCO — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-fresco-bootstrap.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
+<article><h1 id="controlling-bootstrap-from-fresco">Controlling Bootstrap from FRESCO</h1>
+<p class="lead"><code>fresco bootstrap ...</code> forwards directly to the Bootstrap DAW CLI with the original argument boundaries, stdin, stdout and exit status. It does not initialize agents, load credentials or call a model. Existing FRESCO Bash tools can use this bridge without another tool or provider dependency.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo build --bin fresco
+./target/debug/fresco bootstrap control-schema
+./target/debug/fresco bootstrap control --project /absolute/session.bootstrap
+./target/debug/fresco bootstrap control --socket /private/directory/session.sock</code></pre></div>
+<p>Set <code>BOOTSTRAP_BINARY</code> to choose the executable. Default resolution searches <code>~/code/music/bootstrap/dist/bootstrap/bootstrap</code>, then its release/development targets, then <code>bootstrap</code> on PATH.</p>
+<p>Send JSON-RPC 2.0 objects, one per line. Start with <code>schema</code> and <code>session.inspect</code>. Copy the returned revision into <code>session.transaction.params.if_revision</code> and use <code>dry_run: true</code> to preview an edit. Each transaction is one undo step. Save explicitly with <code>session.save</code>. A live UI socket shares the human's current session and undo history; stale revisions fail instead of overwriting new edits.</p>
+<p>The full protocol and executable examples are in <code>~/code/music/bootstrap/docs/CONTROL_PROTOCOL.md</code>. External VST3 import and hosting limits are in <code>~/code/music/bootstrap/docs/VST3_HOSTING.md</code>.</p>
+</article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-fresco-binary.html"><small>Previous</small>Binary distribution</a><a href="wiki-fresco-browser.html"><small>Next</small>Browser platform</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/BOOTSTRAP.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#controlling-bootstrap-from-fresco">Bootstrap</a></aside></div></body></html>

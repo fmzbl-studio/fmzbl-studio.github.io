@@ -1,44 +1,86 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco Script · FMZBL Lab</title>
+<title>Fresco Script · Language guide and playground · FMZBL Lab</title>
 <meta name="description" content="Fresco Script is FMZBL Lab's standalone language and runtime for automation, typed AI workflows and native interface panels.">
-<link rel="canonical" href="https://fmzbl.com/fresco-script.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="commons.css">
-<style>
-.fs-example{min-width:0;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--rule);border-radius:18px;background:var(--paper);padding:clamp(18px,2.4vw,30px);margin-top:22px}
-.fs-example h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;font-weight:500;margin:0 0 8px}
-.fs-example p{font-size:15px;line-height:1.55;color:#44474a;max-width:72ch;margin:0 0 12px}
-.fs-example pre{max-width:100%;background:#212225;color:#f8f9f8;border-radius:12px;padding:16px;overflow:auto;font:12.5px/1.65 var(--mono);margin:0 0 12px}
-.fs-example code{font:12.5px/1.6 var(--mono)}
-.fs-inline{background:#212225;color:#f8f9f8;border-radius:8px;padding:10px 12px;font:12px/1.6 var(--mono);overflow:auto}
-.fs-anchor{position:absolute;width:1px;height:1px;overflow:hidden}
-</style>
+<link rel="canonical" href="https://fmzbl.com/fresco-script.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="guides-design.css"><script defer src="play.js"></script>
 <script defer src="commons.js"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
-<main id="main">
-<section class="design-script page-hero">
-  <p class="kicker">Fresco Script</p>
-  <h1>One language for automation and agents.</h1>
-  <p class="lede">Fresco Script is a standalone language and runtime: pure standard modules, typed AI workflows, native UI panels and a WebAssembly runtime. Two short references below show the full surface; run them locally with <code>fres</code> or use the <a href="agent.html">Fresco Lite workspace</a> to run and iterate with a local agent.</p>
+<main id="main" class="script-guide">
+<section class="script-hero">
+  <p class="script-kicker"><img class="script-product-mark" src="assets/fresco-script.svg" alt="" width="44" height="44">Fresco Script / Field guide</p>
+  <h1>Fresco Script playground</h1>
+  <p class="lede">A Fresco Script program can make a decision, check an AI workflow or describe a user interface. These examples run on your device, so you can change the code and see what happens without installing anything.</p>
   <div class="hero-actions">
-    <a class="action" href="agent.html">Open Fresco Lite →</a>
-    <a class="action action-quiet" href="wiki-recipes.html">More examples →</a>
+    <a class="action" href="#play">Open the editor ↓</a>
+    <a class="action action-quiet" href="script.html">About the language →</a>
+    <a class="text-link" href="wiki-recipes.html">More examples →</a>
     <a class="text-link" href="#install">Install Fresco Script ↓</a>
   </div>
 </section>
 
 <section class="section" id="play">
+  <span id="try" class="fs-anchor" aria-hidden="true"></span>
   <div class="section-head">
-    <p class="kicker">Examples</p>
-    <h2>Two reference files.</h2>
-    <p class="lede">Concise, professional examples with the exact commands to run them. These are static references; the live workspace is <a href="agent.html">Fresco Lite</a>.</p>
+    <p class="kicker">Browser editor</p>
+    <h2>Run a program</h2>
+    <p class="lede">Choose a preset, edit its source and run it with the WebAssembly runtime. Open a local <code>.fres</code> file or download your edited program.</p>
   </div>
-  <span id="agenda" class="fs-anchor" aria-hidden="true"></span><span id="agents" class="fs-anchor" aria-hidden="true"></span><span id="amounts" class="fs-anchor" aria-hidden="true"></span><span id="arguments" class="fs-anchor" aria-hidden="true"></span><span id="cases" class="fs-anchor" aria-hidden="true"></span><span id="clean" class="fs-anchor" aria-hidden="true"></span><span id="dispatch" class="fs-anchor" aria-hidden="true"></span><span id="distribution" class="fs-anchor" aria-hidden="true"></span><span id="edit-label" class="fs-anchor" aria-hidden="true"></span><span id="editor-panel" class="fs-anchor" aria-hidden="true"></span><span id="example" class="fs-anchor" aria-hidden="true"></span><span id="first" class="fs-anchor" aria-hidden="true"></span><span id="forecast" class="fs-anchor" aria-hidden="true"></span><span id="functions" class="fs-anchor" aria-hidden="true"></span><span id="hint" class="fs-anchor" aria-hidden="true"></span><span id="lab" class="fs-anchor" aria-hidden="true"></span><span id="lesson" class="fs-anchor" aria-hidden="true"></span><span id="local-file" class="fs-anchor" aria-hidden="true"></span><span id="matrix" class="fs-anchor" aria-hidden="true"></span><span id="next" class="fs-anchor" aria-hidden="true"></span><span id="open-code" class="fs-anchor" aria-hidden="true"></span><span id="rate" class="fs-anchor" aria-hidden="true"></span><span id="reset-code" class="fs-anchor" aria-hidden="true"></span><span id="restock" class="fs-anchor" aria-hidden="true"></span><span id="result" class="fs-anchor" aria-hidden="true"></span><span id="run" class="fs-anchor" aria-hidden="true"></span><span id="save-code" class="fs-anchor" aria-hidden="true"></span><span id="seating" class="fs-anchor" aria-hidden="true"></span><span id="snapshot" class="fs-anchor" aria-hidden="true"></span><span id="source" class="fs-anchor" aria-hidden="true"></span><span id="status" class="fs-anchor" aria-hidden="true"></span><span id="terminal" class="fs-anchor" aria-hidden="true"></span><span id="try" class="fs-anchor" aria-hidden="true"></span>
-  <article class="fs-example" id="workflow">
-    <p class="kicker">01 / Typed AI workflow</p>
+  <div class="script-playground" id="editor-panel" aria-label="Fresco Script playground">
+    <div class="playground-copy">
+      <h3>Program settings</h3>
+      <p id="hint">The browser loads the Fresco Script WebAssembly runtime and runs your edited source locally.</p>
+      <p><a id="lesson" href="#workflow" hidden>Walkthrough ↓</a></p>
+      <label class="playground-field"><span>Program</span><select id="example" aria-label="Choose a Fresco Script example"></select></label>
+      <label class="playground-field"><span id="arguments-label">Input arguments</span><textarea id="arguments" rows="2" spellcheck="false" aria-label="Input arguments"></textarea></label>
+      <div class="playground-actions">
+        <button class="play-run" id="run" type="button">▶ Run</button><button id="inspect-workflow" type="button" hidden>Inspect workflow tree</button>
+        <button id="reset-code" type="button">Reset</button>
+        <button id="save-code" type="button">Download .fres</button>
+        <button id="open-code" type="button">Open .fres</button>
+        <input id="local-file" type="file" accept=".fres,text/plain" hidden>
+      </div>
+      <div id="cases" class="playground-cases" hidden></div>
+    </div>
+    <div class="playground-code">
+      <div class="bar"><label id="edit-label" for="source">Edit program</label><span>Ctrl / Cmd + Enter to run</span></div>
+      <textarea id="source" rows="10" spellcheck="false" aria-label="Fresco Script source"></textarea>
+      <div class="playground-console"><span id="status" aria-live="polite">Ready</span><pre id="result" aria-live="polite">Run the program to see its result.</pre></div>
+    </div>
+  </div>
+  <div class="section-head">
+    <p class="kicker">Walkthroughs</p>
+    <h2>How the examples work</h2>
+    <p class="lede">Each example starts with the idea, shows the source and gives you the command to run it. Use <a href="agent.html">Fresco Lite</a> to work with a local agent.</p>
+  </div>
+  <span id="agenda" class="fs-anchor" aria-hidden="true"></span><span id="agents" class="fs-anchor" aria-hidden="true"></span><span id="amounts" class="fs-anchor" aria-hidden="true"></span><span id="clean" class="fs-anchor" aria-hidden="true"></span><span id="dispatch" class="fs-anchor" aria-hidden="true"></span><span id="distribution" class="fs-anchor" aria-hidden="true"></span><span id="first" class="fs-anchor" aria-hidden="true"></span><span id="forecast" class="fs-anchor" aria-hidden="true"></span><span id="functions" class="fs-anchor" aria-hidden="true"></span><span id="lab" class="fs-anchor" aria-hidden="true"></span><span id="matrix" class="fs-anchor" aria-hidden="true"></span><span id="next" class="fs-anchor" aria-hidden="true"></span><span id="rate" class="fs-anchor" aria-hidden="true"></span><span id="restock" class="fs-anchor" aria-hidden="true"></span><span id="seating" class="fs-anchor" aria-hidden="true"></span><span id="snapshot" class="fs-anchor" aria-hidden="true"></span><span id="terminal" class="fs-anchor" aria-hidden="true"></span>
+  <article class="fs-example script-example" id="stock">
+    <p class="kicker">Input arguments</p>
+    <h3>How many packs should the shop buy?</h3>
+    <p>A shop with 17 notebooks needs 23 more to reach 40. Packs contain six notebooks, so the shop needs four packs. The program uses <code>ceiling</code> to round up to a whole pack. Try changing the stock to 34.</p>
+    <p>The service recovery example uses the same rounding rule. It estimates the number of services still offline after each hour of recovery.</p>
+  </article>
+  <article class="fs-example script-example" id="decision">
+    <p class="kicker">First program</p><h3>When should a worker start?</h3>
+    <p>The queue example compares the number of busy workers with a limit of five. Three is below the limit, so the program returns <code>start</code>. Change 3 to 5 in the editor to see the other branch.</p>
+    <pre><code>(if (&lt; 3 5) "start" "wait")</code></pre>
+  </article>
+  <article class="fs-example script-example" id="orbit">
+    <p class="kicker">01 / Orbit · symbolic computation</p>
+    <h3>Build a transformation, then reverse it.</h3>
+    <p>Orbit keeps expressions symbolic while you compose, expand and solve them. Here, the pipeline adds two and multiplies by three. Given 21, its inverse finds 5. These forms run inside ordinary <code>.fres</code> programs and require no model or external service.</p>
+    <pre><code>o[(-&gt; x (+ 2) (* 3))]o
+; (* (+ x 2) 3)
+
+o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o
+; 5</code></pre>
+    <p>Run either form in this editor or save it as <code>orbit.fres</code> and use <code>fres --safe orbit.fres</code> with a current source build. See the <a href="wiki-orbit.html">Orbit reference →</a> for constraints, rewrites and operator discovery.</p>
+  </article>
+  <article class="fs-example script-example" id="workflow">
+    <p class="kicker">02 / Typed AI workflow</p>
     <h3>Validate a review workflow offline, then run its local gate.</h3>
     <p>Prompts use <code>p"..."</code> with <code>-&gt;</code> branches. <code>ai-typecheck-ok?</code> checks the typed tree and <code>ai-run</code> evaluates a deterministic local expression without calling a model.</p>
     <pre><code>(import (std ai))
@@ -57,8 +99,8 @@
     "workflow=invalid")</code></pre>
     <p>Save as <code>release-ai-gate.fres</code> and run <code>fres --safe release-ai-gate.fres 40</code>. Expected output: <code>workflow=valid total=42</code>. Download: <a href="assets/guides/release-ai-gate.fres" download>release-ai-gate.fres ↓</a>.</p>
   </article>
-  <article class="fs-example" id="app">
-    <p class="kicker">02 / Visual app document</p>
+  <article class="fs-example script-example" id="app">
+    <p class="kicker">03 / Visual app document</p>
     <h3>Return a JSON interface that renders as a live app.</h3>
     <p>Programs using <code>(std json)</code> can return a visual document. Fresco Lite renders it as metrics, panels and actions, and sends button or form events back to the program.</p>
     <pre><code>(import (std json))
@@ -78,7 +120,7 @@
 <section class="section section-wash" id="install">
   <div class="section-head">
     <p class="kicker">Install</p>
-    <h2>Install both commands.</h2>
+    <h2>Install the command line tools</h2>
     <p class="lede">The source installer builds Fresco and the standalone <code>fres</code> command, puts both on your path and adds a desktop launcher with the Fresco icon on Linux, macOS and Windows.</p>
   </div>
   <div class="fs-example">
@@ -119,8 +161,9 @@ fres --version</code></pre>
     <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
-    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source ↗</a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>
 </footer>
+
 </body></html>

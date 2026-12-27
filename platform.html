@@ -4,7 +4,7 @@
 <title>Platform map · FMZBL Lab</title>
 <meta name="description" content="Every capability, region and guide in the FMZBL Lab platform: language features, wiki index and plugin lifecycle.">
 <link rel="canonical" href="https://fmzbl.com/platform.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
-<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
@@ -12,8 +12,8 @@
 <section class="design-platform page-hero">
   <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
   <p class="kicker">The platform</p>
-  <h1>The whole lab, connected.</h1>
-  <p class="lede">The map of every page, the language capabilities and the plugin lifecycle. Every card links to the page that explains it.</p>
+  <h1>Tools and integrations</h1>
+  <p class="lede">Fresco hosts coding agents and plugins. Fresco Script defines the rules they use. Fresco Lite brings the language and project editor to your browser.</p>
   <div class="hero-actions"><a class="action" href="recipes.html">Browse recipes →</a><a class="action action-quiet" href="wiki.html">Open the wiki →</a></div>
 </section>
 <section id="powers" class="section">
@@ -32,8 +32,8 @@
     </article>
     <article class="power">
       <i class="power-mark arc" aria-hidden="true"></i>
-      <h3>Capabilities, not surprises</h3>
-      <p>A script starts with no authority. Files, processes, network and terminal are explicit grants you can test with <code>--safe</code>.</p>
+      <h3>Host permissions</h3>
+      <p>Embedded scripts start without host permissions. Use <code>fres --safe</code> to disable OS access in the terminal.</p>
       <span class="power-tags">--safe · --allow · audits</span>
       <div class="links"><a href="wiki-limits.html">Runtime limits →</a><a href="wiki-cli.html">CLI flags →</a></div>
     </article>
@@ -59,6 +59,13 @@
       <div class="links"><a href="fresco-script.html#play">Open playground →</a><a href="wiki-embedding.html">Embed in Rust →</a></div>
     </article>
     <article class="power">
+      <i class="power-mark quarter" aria-hidden="true"></i>
+      <h3>Symbolic work with Orbit</h3>
+      <p>Build and transform S-expressions with unknown values, solve supported constraints and inspect rewrites without evaluating arbitrary calls.</p>
+      <span class="power-tags">symbolic forms · constraints · rewrites</span>
+      <div class="links"><a href="wiki-orbit.html">Orbit reference →</a><a href="handbook.html#orbit">Run the example →</a></div>
+    </article>
+    <article class="power">
       <i class="power-mark semicircle" aria-hidden="true"></i>
       <h3>Data in, decisions out</h3>
       <p>Strings, lists, JSON, CSV, regex, templates, statistics and HTTP live in the portable standard library.</p>
@@ -70,8 +77,8 @@
 <section id="map" class="section">
   <div class="section-head">
     <p class="kicker">The map</p>
-    <h2>Every page in one index.</h2>
-    <p class="lede">Reference, guides and plugins share navigation and wiki search. Start with the region you need.</p>
+    <h2>Product directory</h2>
+    <p class="lede">Choose a product, a guide or a reference. The documentation index lists the full manuals.</p>
   </div>
   <div class="regions">
     <article class="region">
@@ -79,6 +86,10 @@
       <h3>Start here</h3>
       <p>Follow one change from a failing test to reviewed release notes, in four short projects.</p>
       <ul>
+        <li><a href="fresco.html">Fresco</a></li>
+        <li><a href="script.html">Fresco Script</a></li>
+        <li><a href="lite.html">Fresco Lite</a></li>
+        <li><a href="wiki-library.html">Documentation index</a></li>
         <li><a href="wiki-first-fix.html">Validate the invoice batch</a></li>
         <li><a href="wiki-review-route.html">Turn a diff into a review plan</a></li>
         <li><a href="wiki-release-desk.html">Build a release review panel</a></li>
@@ -91,7 +102,7 @@
       <h3>Fresco workspace</h3>
       <p>How the desktop and terminal workspace organises projects, agents, panels, runs and configuration.</p>
       <ul>
-        <li><a href="wiki-workspace.html">Invoice validation · first project</a></li>
+        <li><a href="wiki-workspace.html">First project guide</a></li>
         <li><a href="wiki-project.html">Projects and agents</a></li>
         <li><a href="wiki-panels.html">Building a native panel</a></li>
         <li><a href="wiki-portfolio.html">Portfolio and director</a></li>
@@ -107,6 +118,9 @@
       <p>The language from first expression to typed workflows, standard library and Rust embedding.</p>
       <ul>
         <li><a href="wiki-learn.html">First program: plan a room</a></li>
+        <li><a href="wiki-script-spec.html">Language specification</a></li>
+        <li><a href="wiki-script-reference-complete.html">Complete language reference</a></li>
+        <li><a href="wiki-orbit.html">Orbit and symbolic libraries</a></li>
         <li><a href="wiki-cli.html">Command line</a></li>
         <li><a href="wiki-values.html">Values and forms</a></li>
         <li><a href="wiki-modules.html">Imports and modules</a></li>
@@ -134,12 +148,12 @@
     </article>
     <article class="region">
       <div class="region-top"><span>05</span><i class="geo-mark lens" aria-hidden="true"></i></div>
-      <h3>Live corners</h3>
+      <h3>Interactive tools</h3>
       <p>Pages with something to run, tune or download. No account or model is needed for the first steps.</p>
       <ul>
         <li><a href="fresco-script.html#play">Browser playground</a></li>
         <li><a href="fresco-start.html">Release readiness workshop</a></li>
-        <li><a href="plugins.html">Meeting notes plugin workshop</a></li>
+        <li><a href="plugins.html">Commit title workshop</a></li>
         <li><a href="handbook.html">Command handbook</a></li>
         <li><a href="versions.html">Releases and checksums</a></li>
         <li><a href="proofs.html">Proof receipts</a></li>
@@ -157,7 +171,7 @@
         <li><a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a></li>
         <li><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">FMZBL Lab on GitHub ↗</a></li>
         <li><a href="versions.html">Release artifacts</a></li>
-        <li><a href="index.html#company">Company and contact</a></li>
+        <li><a href="about.html#contact">Company and contact</a></li>
       </ul>
     </article>
   </div>
@@ -200,7 +214,7 @@
     <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
-    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source ↗</a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>
 </footer>

@@ -1,37 +1,25 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FMZBL Lab</title>
-<meta name="description" content="FMZBL Lab, Montevideo. Fresco, Fresco Script and Fresco Lite: one stack for writing, running and reviewing agentic software on your own machine.">
-<link rel="icon" href="assets/mark.svg"><link rel="canonical" href="https://fmzbl.com/">
-<link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="motion.css">
-<script defer src="commons.js"></script><script defer src="motion.js"></script>
-</head><body class="lab-home">
+<title>Tools for working with coding agents · FMZBL Lab</title>
+<meta name="description" content="An independent software studio in Montevideo. We build Fresco, Fresco Script and Fresco Lite for developers working with coding agents.">
+<meta property="og:title" content="Tools for working with coding agents · FMZBL Lab"><meta property="og:description" content="An independent software studio in Montevideo. We build Fresco, Fresco Script and Fresco Lite for developers working with coding agents.">
+<link rel="canonical" href="https://fmzbl.com/">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script><link rel="stylesheet" href="bench.css"><link rel="stylesheet" href="assets/play/visual-preview.css"><link rel="stylesheet" href="assets/play/local-chat.css">
+<script defer src="motion.js"></script><script type="module" src="bench.js"></script>
+</head><body class="lab-home index">
 <a class="skip" href="#main">Skip to content</a>
-<header class="labtop">
-<a class="brand" href="./"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a>
-<nav>
-<a href="fresco-start.html">Fresco</a>
-<a href="fresco-script.html">Fresco Script</a>
-<a href="agent.html">Fresco Lite</a>
-<a href="wiki.html">Wiki</a>
-</nav>
-<button class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd>/</kbd></button>
-</header>
-
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main">
-
-<section class="hero">
-<div class="hero-copy">
-<p class="kicker">FMZBL Lab, Montevideo</p>
-<h1>We build the stack we use to ship software.</h1>
-<p class="lede">Fresco, its language and its runtime: write code, run agent workflows, and review what changed on your own machine. One studio, three products, the same runtime.</p>
-<div class="actions">
-<a class="action" href="fresco-script.html#install">Install <code>fres</code></a>
-<a class="text-link" href="platform.html">See how the pieces fit ↗</a>
-</div>
-</div>
-<div class="hero-mark">
+<section class="front">
+<div><p class="overline">Independent software studio</p>
+<h1>Tools for working<br>with coding agents<span>.</span></h1>
+<p class="intro">We build Fresco, a workspace for directing AI agents, and Fresco Script, a language for automating the checks that tell you if their work is ready.</p>
+<div class="actions"><a class="solid" href="#products">Explore products <span aria-hidden="true">→</span></a><a class="under" href="playgrounds.html">Try in your browser</a></div></div>
 <figure class="stage">
 <svg viewBox="0 0 480 360" role="img" aria-label="A moving mosaic of the lab’s circles, arcs and overlapping shapes"><defs>
 <g id="fan"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M35 120A85 85 0 0 1 120 35V120Z"/><path d="M70 120A50 50 0 0 1 120 70V120Z"/></g>
@@ -56,92 +44,28 @@
 <g clip-path="url(#blackDisc)"><path fill="var(--paper)" d="M0 120a98 98 0 0 1 196 0Z"/></g>
 <circle cx="215" cy="170" r="19" fill="var(--coral)"/>
 </g></g></g></svg>
-<figcaption><button type="button" id="pause" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></figcaption></figure>
-</div>
+<figcaption><span>Interactive mosaic</span><button type="button" id="pause" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></figcaption></figure></section>
+<section id="products" class="collection">
+<div class="chapter"><h2>Our products</h2><a class="under" href="platform.html">All tools and integrations</a></div>
+<div class="product-list"><a href="fresco.html"><div class="product-line"><img src="assets/fresco.svg" width="58" height="58" alt=""><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Fresco</h3><p class="type">Desktop &amp; terminal</p><p>Give a coding agent a task, follow its commands and review the patch alongside your test results.</p></a><a href="script.html"><div class="product-line"><img src="assets/fresco-script.svg" width="58" height="58" alt=""><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Fresco Script</h3><p class="type">Programming language</p><p>Turn a repeated check into a script. Run it on its own, embed it in Rust or use it as a Fresco plugin.</p></a><a href="lite.html"><div class="product-line"><img src="assets/fresco.svg" width="58" height="58" alt=""><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Fresco Lite</h3><p class="type">Browser workspace</p><p>Edit a project, run scripts and preview an interface in your browser. Add a local model when you want help.</p></a></div></section>
+<section class="story band">
+<div><p class="overline">Inside Fresco</p><h2>From a failed test to a reusable check.</h2><a class="under" href="wiki-first-fix.html">Read the walkthrough →</a></div>
+<div class="story-steps">
+<div><h3>Find the failure</h3><p>An invoice contains a bad line, but the total still looks valid. In Fresco, an agent can trace the calculation and show which lines the program skipped.</p></div>
+<div><h3>Decide what should happen</h3><p>The team wants the entire batch rejected. A small Fresco Script program makes that rule explicit and tests it against both good and bad invoices.</p></div>
+<div><h3>Keep the rule with the project</h3><p>A plugin can flag changes to billing code for review. The next reviewer sees the same check, even if they never saw the original bug.</p></div>
+</div></section>
+<section id="workbench" class="band">
+<p class="overline">Live playground</p><div class="chapter"><h2>Inside the runtime</h2><a class="under" href="playgrounds.html">All playgrounds</a></div>
+<p class="intro">This editor runs Fresco Script in your browser. The first example uses Orbit to find two unknown numbers from their sum and difference. Change 10 to 16 and run it again.</p>
+<div id="bench"><a href="fresco-script.html#play">Open the script playground</a></div>
 </section>
-
-<section class="work" aria-labelledby="work-h">
-<p class="kicker">The work</p>
-<h2 id="work-h">A release, from commit rule to reviewed notes.</h2>
-<p class="section-lede">Fresco is the desktop workshop. Plugins read a change, check it against the rules you wrote, and leave the evidence next to the release. Fresco Script is the language those plugins and tools are written in; it runs as a CLI, a WebAssembly runtime and a Rust crate.</p>
-<div class="work-grid">
-<div class="sample-block">
-<div class="sample-bar"><span>review.fres</span><span class="muted">Fresco Script</span></div>
-<pre class="sample"><code>(import (std ai))
-
-(define review
-  '([p"Compare the two reviews and list unresolved risks."]
-    (-&gt; p"Inspect the change for missing tests."
-        p"Propose the smallest regression test.")
-    (-&gt; p"Inspect the change for compatibility risks."
-        p"Identify which callers could break.")))
-
-(if (ai-typecheck-ok? review)
-    (string-append "workflow checks out: "
-                   (ai-run review)))</code></pre>
-</div>
-<div class="work-side">
-<h3>What Fresco does that an editor does not</h3>
-<ul class="plain">
-<li>A commit rule is a plugin, not a config file. It returns OK or the exact reason it refused.</li>
-<li>Review routes turn a diff into a checklist you can run.</li>
-<li>Evidence stays with the release: checks, risks, approvals, one handoff.</li>
-</ul>
-<p class="muted-link"><a href="fresco-start.html">Fresco →</a> <a href="fresco-script.html">Fresco Script →</a></p>
-</div>
-</div>
-</section>
-
-<section class="stack" aria-labelledby="stack-h">
-<p class="kicker">The stack</p>
-<h2 id="stack-h">One runtime, from the terminal to the browser tab.</h2>
-<ol class="stack-list">
-<li>
-<span class="stack-name"><a href="fresco-script.html">Fresco Script</a></span>
-<span class="stack-role"><code>.fres</code> language and runtime: CLI <code>fres</code>, WebAssembly build, Rust crate. Pure standard library, typed AI workflows, native panels, JSON visual apps.</span>
-<span class="stack-status">0.1.0</span>
-</li>
-<li>
-<span class="stack-name"><a href="agent.html">Fresco Lite</a></span>
-<span class="stack-role">The same runtime in a browser tab: real project files, WASM runs, visual preview, Fix and Review, and an opt-in local model with nothing leaving the page.</span>
-<span class="stack-status">browser</span>
-</li>
-<li>
-<span class="stack-name"><a href="fresco-start.html">Fresco</a></span>
-<span class="stack-role">The desktop workspace: plugins, a Scheduler, an Inbox and a time ledger that keep work and its evidence together.</span>
-<span class="stack-status">0.1.0</span>
-</li>
-<li>
-<span class="stack-name"><a href="plugins.html">Plugins</a></span>
-<span class="stack-role">Single <code>.fres</code> files with settings, pages, tools and hooks, built on Fresco Script. The <a href="wiki-catalog.html">catalog</a> and <a href="inspect.html">inspector</a> show them before install.</span>
-<span class="stack-status">30 examples</span>
-</li>
-</ol>
-</section>
-
-<section class="proof" aria-labelledby="proof-h">
-<p class="kicker">Proof</p>
-<h2 id="proof-h">Claims you can run.</h2>
-<p class="section-lede">A proof receipt pairs a hashed <code>.fres</code> source with its expected output. Run it in the browser or check it locally with the same command.</p>
-<div class="receipt">
-<div class="receipt-row"><span class="receipt-id">invoice-validation</span><span class="receipt-what">One invalid line rejects the whole invoice batch.</span><code>fres --safe total.fres 120 80</code><span class="receipt-out">200</span></div>
-<div class="receipt-row"><span class="receipt-id">csv-summary</span><span class="receipt-what">A CSV score column produces row count, sum, mean and median.</span><code>fres --safe stats.fres</code><span class="receipt-out">rows=2 sum=12 mean=6 median=6</span></div>
-</div>
-<p class="muted-link"><a href="proofs.html">The proof test bench →</a> <a href="multiverse.html">Three local models on one task →</a></p>
-</section>
-
-<section class="lab" aria-labelledby="lab-h">
-<p class="kicker">The lab</p>
-<h2 id="lab-h">What this is.</h2>
-<p class="section-lede">FMZBL Lab is an independent studio in Montevideo, Uruguay, building an independent stack for agentic software. We design the language, the runtime and the workspace together so teams can automate real work, verify the result and keep the evidence next to what changed.</p>
-<p class="muted-link"><a href="wiki.html">Wiki</a> <a href="handbook.html">Handbook</a> <a href="platform.html">Platform map</a> <a href="wiki-limits.html">Limits</a> <a href="versions.html">Releases</a> <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a></p>
-</section>
-
+<section class="band"><p class="overline">Documentation</p><h2>The Fresco wiki</h2>
+<div class="directory"><a href="wiki.html"><span class="glyph g0" aria-hidden="true"></span><h3>Guides and reference</h3><p>Learn the products, look up a command or explore the language specification.</p><span class="arrow" aria-hidden="true">→</span></a><a href="wiki-orbit.html"><span class="glyph g1" aria-hidden="true"></span><h3>Orbit</h3><p>Work backward through a calculation, solve constraints and discover operators.</p><span class="arrow" aria-hidden="true">→</span></a><a href="wiki-catalog.html"><span class="glyph g2" aria-hidden="true"></span><h3>Plugin catalog</h3><p>Read the source behind project checks, review tools and panels.</p><span class="arrow" aria-hidden="true">→</span></a></div></section>
+<section id="desk" class="band" hidden><div class="chapter"><h2>Recently viewed</h2><button id="clear-desk" class="under">Clear history</button></div><div id="recent"></div></section>
 </main>
-
-<footer id="company">
-<div><a href="./" class="brand"><img src="assets/mark.svg" width="36" alt="">FMZBL Lab</a><p>Software engineering and integration<br>Montevideo, Uruguay</p></div>
-<div><a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a></div>
-<div><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio">GitHub ↗</a></div>
-</footer>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
 </body></html>

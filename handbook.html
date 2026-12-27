@@ -4,8 +4,8 @@
 <title>Handbook · FMZBL Lab</title>
 <meta name="description" content="Choose the right command for a file, check its output and find the next step when something goes wrong.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="lab.css">
-<script defer src="guide.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head>
-<body><header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+<script defer src="guide.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head>
+<body class="support-page"><header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 <main>
 <div class="hero"><div><p class="eyebrow">Fresco + Fresco Script / 0.1.0</p><h1>Handbook</h1><p>Choose the right command for a file, check its output and find the next step when something goes wrong.</p></div></div>
 <div class="layout"><aside aria-label="Chapters"><a href="#commands">Which command do I need?</a>
@@ -13,6 +13,7 @@
 <a href="#args">Pass values to a script</a>
 <a href="#hooks">Check a plugin</a>
 <a href="#review">Review an agent run</a>
+<a href="#orbit">Explore symbolic forms</a>
 <a href="#errors">Troubleshooting</a>
 <a href="#reference">Technical references</a>
 </aside>
@@ -48,6 +49,11 @@ fres --safe commit-title.fres APP-42 Release readiness check</code></pre></div><
 <li>When you approve a change, read the file diff. Check new files and any changes outside the original task.</li>
 <li>Repeat the failing test yourself and run a nearby case that worked before. Record the inputs, actual outputs and anything still untested.</li></ol>
 <p>When a run needs a decision, consult the <a href="fresco-start.html#inbox">Inbox walkthrough</a>. For a repeatable record of the work, use the <a href="fresco-start.html#handoff">handoff panel</a>.</p>
+</section>
+<section id="orbit"><h2>Explore symbolic forms with Orbit</h2>
+<p>Orbit lets a Fresco program manipulate expressions that contain unknown values or functions. It simplifies, solves supported constraints, and keeps unsupported calls as symbolic data rather than executing them. Orbit is available in the current source and browser builds; it is not part of the 0.1.0 release downloads above.</p>
+<div class="sample"><div class="bar">Current source build</div><pre><code>fres examples/orbit.fres</code></pre></div>
+<p>The example prints <code>(((x 7) (y 3)) 5 25)</code>. Read the <a href="wiki-orbit.html">Orbit reference</a> for syntax, solving limits, rewrites and operator behavior.</p>
 </section>
 <section id="errors"><h2>Troubleshooting</h2>
 <dl><dt><strong>Command not found</strong></dt><dd>Open a new terminal after installation. On macOS or Linux use <code>command -v fresco</code>. In PowerShell use <code>Get-Command fresco</code>. Check the path against the copy you installed.</dd>

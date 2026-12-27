@@ -53,5 +53,16 @@
     "expected": "workflow=valid total=42",
     "cli": "fres --safe assets/proofs/release-ai-gate.fres 40",
     "runtime": "browser WebAssembly + fres CLI"
+  },
+  {
+    "id": "orbit",
+    "title": "Symbolic discovery",
+    "claim": "Orbit finds a power that fits three examples and predicts the result for 5.",
+    "file": "assets/proofs/orbit.fres",
+    "sha256": "02e941c0d0e9f2a3406e47a828165d88be48c754a0a3bf194d4b9946455eb431",
+    "args": [],
+    "expected": "25",
+    "cli": "fres --safe assets/proofs/orbit.fres",
+    "runtime": "browser WebAssembly + current source build"
   }
 ]

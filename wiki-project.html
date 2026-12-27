@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -349,7 +353,7 @@ $ fresco bundle --mv far-shore rules      act inside one without opening it</cod
   (in-unit (team "Ledger" "Make the billing tests trustworthy.")
     (guardian "Warden" "900" "tested"
       "Every change to billing ships with a test that failed before it.")))</code></pre></div>
-<p>For a <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PLUGINS.md">plugin</a> rollout, give one reviewer responsibility for the input and output fixtures in the catalog.</p>
+<p>For a <a href="wiki-fresco-plugins-reference.html">plugin</a> rollout, give one reviewer responsibility for the input and output fixtures in the catalog.</p>
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>((zone "Automation")
  (create-in "Automation" "Fixture Review"
    "Compare the plugin output with the supplied fixtures and report differences."))</code></pre></div>
@@ -357,14 +361,14 @@ $ fresco bundle --mv far-shore rules      act inside one without opening it</cod
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>((zone "Operations")
  (create-in "Operations" "Connector Review"
    "Check the proposed payload against the client contract and report missing fields."))</code></pre></div>
-<p>The framework is the Bundle — Zones, Units and their Associates, Directive, knowledge and Guidance — typed and always in scope; <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/BUNDLE.md">BUNDLE.md</a> is its reference and covers keeping a Bundle in a repository.</p>
+<p>The framework is the Bundle — Zones, Units and their Associates, Directive, knowledge and Guidance — typed and always in scope; <a href="wiki-fresco-bundle.html">BUNDLE.md</a> is its reference and covers keeping a Bundle in a repository.</p>
 <ul>
 <li><strong>A playbook fires no model.</strong> Every prompt in it must be a effect; anything else is refused. Planning is free, total and deterministic.</li>
 <li><strong>Planning is transactional.</strong> A playbook that fails anywhere applies nothing.</li>
 <li><strong>Effects converge on names.</strong> Convening a name that exists with the same task, or defining a rule with the same text, changes nothing; a different task or text is the change. ModelCall a playbook twice and you still have one Project — a playbook is a declaration, not a script. This is what makes an definition castable and a bootstrap safe to run on a timer.</li>
 <li><strong>Effects are typed, checked and shown before they happen.</strong> The whole playbook is type-checked first — a Rule where a Worker belongs is refused — and <code>fresco bundle plan</code> and the consent panel in the window show the same list.</li>
 </ul>
-<p>The framework, in <code>(# bundle/…)</code> (see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/BUNDLE.md">BUNDLE.md</a> for the full framework):</p>
+<p>The framework, in <code>(# bundle/…)</code> (see <a href="wiki-fresco-bundle.html">BUNDLE.md</a> for the full framework):</p>
 <table>
 <thead>
 <tr>
@@ -462,7 +466,7 @@ fresco app portfolio root/origin/a1b2/1</code></pre></div>
 <p>Home and <code>portfolio.state</code> use the open map's membership. An unassigned Director appears under the open portfolio's origin. The summary counts queued messages, while the <code>queued</code> filter returns agents with pending messages.</p>
 <p>Hover over the chat token count for a breakdown. The map summary and each agent row expose the same <code>usage</code> fields. <code>input</code> includes <code>fresh</code> and <code>cached</code> tokens. Add <code>output</code> to <code>input</code> for <code>total</code>. The <code>cache_hit_rate</code> is cached input divided by input, or null without input. <code>cache_written</code> tracks writes separately. <code>calls</code> counts reported calls. Provider prices and cache tariffs determine the charge.</p>
 <p>On Home, select a row under <strong>Waiting for you</strong> to open the first held or failed agent. An open conversation follows complete records as they arrive. If the session file shrinks or is replaced, the tab reloads its history.</p>
-<p>For backups and interrupted saves, see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/DIRECTOR_HIERARCHY.md#workspace-history-and-recovery">Workspace history and recovery</a>.</p>
+<p>For backups and interrupted saves, see <a href="wiki-fresco-director.html#workspace-history-and-recovery">Workspace history and recovery</a>.</p>
 <h3 id="operating-the-window">Operating the window</h3>
 <p><code>fresco app</code> addresses a running window. Use <code>fresco bundle --help</code> for registry, scheduling and host commands.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco app state

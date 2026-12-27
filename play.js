@@ -1,0 +1,217 @@
+(() => {
+  const el = id => document.getElementById(id)
+  const templates = {
+    restock: {
+      name: 'Stock and pack sizes', filename: 'restock.fres', args: '17 40 6', lesson: '#stock',
+      about: 'A shop has 17 notebooks and needs 40. Each pack contains 6. Change the first argument to 34 to see how many packs the shop needs.',
+      source: `(define stock (string->number (car args)))
+(define target (string->number (cadr args)))
+(define pack (string->number (caddr args)))
+(define missing (max 0 (- target stock)))
+(ceiling (/ missing pack))`
+    },
+    recovery: {
+      name: 'Service recovery', filename: 'recovery.fres', args: '80 1/2 3', lesson: '#stock',
+      about: '80 services are offline. Half recover each hour. The output estimates how many remain offline after three hours. Change the middle argument to 3/4.',
+      source: `(define offline (string->number (car args)))
+(define rate (string->number (cadr args)))
+(define hours (string->number (caddr args)))
+(ceiling (* offline (expt (- 1 rate) hours)))`
+    },
+    decision: {
+      name: 'Queue decision', filename: 'queue-decision.fres', args: '', lesson: '#decision',
+      about: 'Compare two values and return a clear decision. Edit the numbers, then run the expression.',
+      source: '(if (< 3 5) "start" "wait")'
+    },
+    orbit: {
+      name: 'Orbit · follow a pipeline', filename: 'orbit.fres', args: '', lesson: '#orbit',
+      about: 'Orbit keeps the transformation symbolic. This pipeline adds two, then multiplies by three.',
+      source: 'o[(-> x (+ 2) (* 3))]o'
+    },
+    'orbit-solve': {
+      name: 'Orbit · solve backward', filename: 'orbit-solve.fres', args: '', lesson: '#orbit',
+      about: 'Reverse multiplication and addition to find the input that produces 21.',
+      source: 'o[(-> x (+ 2) (* 3))]o[(<- 21)]o'
+    },
+    'orbit-library': {
+      name: 'Orbit · learn a function', filename: 'orbit-learn.fres', args: '', lesson: '#orbit',
+      about: 'Each pair gives an input and its expected output. The library searches powers 1 to 6 and predicts the result for a new input.',
+      source: `(import "std/orbit")
+(orbit-predict '((2 4) (3 9) (4 16)) 5)`
+    },
+    'orbit-gradient': {
+      name: 'Orbit · take a gradient', filename: 'gradient.fres', args: '', lesson: '#orbit',
+      about: 'Differentiate the same expression with respect to x and y, keeping the resulting formulas symbolic.',
+      source: `(import "std/orbit/algebra")
+(orbit-gradient '(+ (expt x 2) y) '(x y))`
+    },
+    'orbit-rules': {
+      name: 'Orbit · rewrite a pattern', filename: 'rewrite.fres', args: '', lesson: '#orbit',
+      about: 'Unwrap nested boxes. The last argument limits the number of passes, including the one that confirms the result has stopped changing.',
+      source: `(import "std/orbit/rules")
+(orbit-normalize '(box (box item))
+                 '(((box ?item) ?item))
+                 3)`
+    },
+    workflow: {
+      name: 'Typed AI workflow', filename: 'release-ai-gate.fres', args: '40', lesson: '#workflow',
+      about: 'Typecheck a review workflow offline and evaluate its local numeric gate. No model is called.',
+      source: `(import (std ai))
+
+(define review
+  '([p"Compare the two reviews and list unresolved risks."]
+    (-> p"Inspect the change for missing tests."
+        p"Propose the smallest regression test.")
+    (-> p"Inspect the change for compatibility risks."
+        p"Identify which callers could break.")))
+
+(define adjustment "(= x (&) |(+ x 2)|)")
+
+(if (ai-typecheck-ok? review)
+    (string-append "workflow=valid total=" (ai-run adjustment (car args)))
+    "workflow=invalid")`
+    },
+    app: {
+      name: 'Visual app document', filename: 'app.fres', args: '', lesson: '#app',
+      about: 'Return a JSON interface document that Fresco Lite can render as an interactive app.',
+      source: `(import (std json))
+
+(define report
+  (json-parse
+    "{\\"title\\":\\"Release checks\\",\\"subtitle\\":\\"payments-api 2.8.0\\",
+      \\"badge\\":{\\"text\\":\\"Ready\\",\\"tone\\":\\"ok\\"},
+      \\"metrics\\":[{\\"label\\":\\"Tests\\",\\"value\\":\\"42 / 42\\",\\"tone\\":\\"ok\\"}],
+      \\"actions\\":[{\\"id\\":\\"rerun\\",\\"label\\":\\"Run checks\\",\\"primary\\":true}]}"))
+
+(json-encode report)`
+    }
+  }
+
+  const picker = el('example')
+  const source = el('source')
+  const args = el('arguments')
+  const run = el('run')
+  const reset = el('reset-code')
+  const inspect = el('inspect-workflow')
+  const status = el('status')
+  const result = el('result')
+  const lesson = el('lesson')
+  let worker = null
+  let timer = null
+  let current = 'decision'
+  let fileNumber = 0
+
+  for (const [id, template] of Object.entries(templates)) picker.add(new Option(template.name, id))
+
+  function finish(label, text) {
+    clearTimeout(timer)
+    worker?.terminate()
+    worker = null
+    run.textContent = '▶ Run'
+    status.textContent = label
+    result.textContent = text
+  }
+
+  function select(id) {
+    current = templates[id] ? id : 'decision'
+    const template = templates[current]
+    picker.value = current
+    source.value = template.source
+    source.rows = Math.min(18, Math.max(5, source.value.split('\n').length + 1))
+    args.value = template.args
+    args.disabled = current.startsWith('orbit') || current === 'app'
+    el('arguments-label').textContent = args.disabled ? 'No input arguments' : 'Input arguments'
+    el('hint').textContent = template.about
+    el('edit-label').textContent = `Edit ${template.filename}`
+    lesson.href = template.lesson
+    lesson.textContent = current === 'decision' ? 'Lesson walkthrough ↓' : 'Read this example ↓'
+    lesson.hidden = false
+    inspect.hidden = current !== 'workflow'
+    finish('Ready', 'Run the program to see its result.')
+  }
+
+  function parseArguments(value) {
+    const values = []
+    let token = '', quoted = false, started = false
+    for (const char of value) {
+      if (char === '"') { quoted = !quoted; started = true }
+      else if (!quoted && /\s/.test(char)) {
+        if (started) values.push(token)
+        token = ''; started = false
+      } else { token += char; started = true }
+    }
+    if (quoted) throw new Error('Close the double quote around the argument.')
+    if (started) values.push(token)
+    return values
+  }
+
+  function execute(inspectTree = false) {
+    if (worker) return finish('Stopped', 'Run again to start over.')
+    if (!source.value.trim()) return finish('Empty program', 'Enter a Fresco Script expression.')
+    if (source.value.length + args.value.length > 65536) return finish('Input too long', 'Use fewer than 65,536 characters.')
+    let input
+    try { input = parseArguments(args.value) }
+    catch (error) { return finish('Check arguments', error.message) }
+    try {
+      const job = worker = new Worker(new URL('assets/play/worker.js', document.baseURI), {type: 'module'})
+      run.textContent = '■ Stop'
+      status.textContent = 'Loading runtime…'
+      result.textContent = ''
+      timer = setTimeout(() => finish('Load timed out', 'Check the connection and try again.'), 60000)
+      job.onmessage = ({data}) => {
+        if (worker !== job) return
+        if (data.ready) {
+          clearTimeout(timer)
+          status.textContent = 'Running locally…'
+          timer = setTimeout(() => finish('Stopped after 5 seconds', 'Check for a loop or try a smaller input.'), 5000)
+        } else if ('error' in data) finish('Error', data.error)
+        else {
+          let text = data.value
+          if (text.startsWith('"') && text.endsWith('"')) {
+            try { text = JSON.parse(text) || '""' } catch { /* Preserve Scheme-specific escapes. */ }
+          }
+          finish(inspectTree ? 'Workflow tree' : 'Result', text || 'No final value.')
+        }
+      }
+      job.onerror = () => { if (worker === job) finish('Runtime unavailable', 'Reload in a browser with WebAssembly support.') }
+      job.postMessage({source: source.value, args: input, inspect: inspectTree})
+    } catch (error) { finish('Runtime unavailable', String(error)) }
+  }
+
+  picker.addEventListener('change', () => select(picker.value))
+  source.addEventListener('input', () => finish('Ready', 'Source changed. Run it to check the result.'))
+  args.addEventListener('input', () => finish('Ready', 'Arguments changed. Run the program again.'))
+  run.addEventListener('click', () => execute())
+  inspect.addEventListener('click', () => execute(true))
+  reset.addEventListener('click', () => select(current))
+  el('save-code').addEventListener('click', () => {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([source.value], {type: 'text/plain'}))
+    link.download = templates[current]?.filename || 'program.fres'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  })
+  el('open-code').addEventListener('click', () => el('local-file').click())
+  el('local-file').addEventListener('change', async event => {
+    const file = event.target.files[0]
+    event.target.value = ''
+    if (!file) return
+    if (file.size > 65536 || !/\.fres$/i.test(file.name)) return finish('Cannot open file', 'Choose a .fres file up to 64 KiB.')
+    try {
+      const contents = await file.text()
+      const id = `local-${++fileNumber}`
+      templates[id] = {name: file.name, filename: file.name, args: '', lesson: '#play', about: 'Local file opened in this browser. Reset returns to the selected preset.', source: contents}
+      picker.add(new Option(file.name, id))
+      select(id)
+    } catch { finish('Cannot open file', 'Check that the file can be read, then try again.') }
+  })
+  el('play').addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault()
+      if (!worker) execute()
+    }
+  })
+  const requested = new URLSearchParams(location.search).get('example')
+  const initial = location.hash === '#try' ? 'recovery' : 'restock'
+  select(Object.hasOwn(templates,requested) ? requested : initial)
+})()

@@ -12,9 +12,9 @@
 
 <main id="main">
 <section class="design-agent page-hero">
-  <p class="kicker">Fresco Lite · browser agent workspace</p>
-  <h1>Agent work, end to end in the browser.</h1>
-  <p class="lede">A local model works inside a real Fresco Script project: it writes files, runs code in WebAssembly, inspects typed AI workflows, renders visual apps, repairs errors and reviews the project. Choose a 229 MB Lite model or larger Qwen downloads up to 986 MB; Full sandbox adds the complete workspace. Nothing loads until you opt in; files stay in this browser or a folder you choose.</p>
+  <p class="kicker"><a href="lite.html">Fresco Lite</a> / Project editor</p>
+  <h1>Fresco Lite</h1>
+  <p class="lede">Edit a file and run it to see the result beside the source. The sample project works without an AI model. For file imports, templates and review tools, switch to Full sandbox.</p>
   <div class="hero-actions">
     <a class="action" href="#workspace">Open workspace ↓</a>
     <a class="action action-quiet" href="#explore" id="hero-full">Full sandbox</a>
@@ -24,7 +24,7 @@
 
 <section class="fl-section" id="workspace" aria-labelledby="workspace-title">
   <div class="fl-head">
-    <div><p class="kicker">Workspace</p><h2 id="workspace-title">Files, runtime, preview and agent.</h2></div>
+    <div><p class="kicker">Workspace</p><h2 id="workspace-title">Project files</h2></div>
     <p class="fl-head-note">Project files persist in this browser. Connect a local folder to read and write files you choose; the agent writes only inside that folder and the visible editor.</p>
   </div>
   <div class="fl-app" id="lite-app">
@@ -55,7 +55,8 @@
         </form>
         <div class="fl-templates" data-full hidden>
           <p class="fl-side-label">TEMPLATES</p>
-          <button type="button" class="fl-template-btn" data-template="app">Visual app</button>
+          <button type="button" class="fl-template-btn" data-template="orbit">Orbit equations</button>
+        <button type="button" class="fl-template-btn" data-template="app">Visual app</button>
           <button type="button" class="fl-template-btn" data-template="workflow">AI workflow</button>
           <button type="button" class="fl-template-btn" data-template="plugin">Plugin panel</button>
         </div>
@@ -175,20 +176,20 @@
 
 <section class="fl-section fl-about" id="explore" aria-labelledby="explore-title">
   <div class="fl-head">
-    <div><p class="kicker">Capabilities</p><h2 id="explore-title">A full work loop, inside the tab.</h2></div>
+    <div><p class="kicker">Capabilities</p><h2 id="explore-title">What runs in your browser</h2></div>
     <p class="fl-head-note">The agent uses real tools on the same workspace you edit: model generation, file writes, WebAssembly execution, workflow inspection, preview rendering and project review.</p>
   </div>
   <div class="fl-full-note">
     <div>
       <p class="kicker">Workspace modes</p>
-      <h3>Lite for a focused loop. Full sandbox for the complete workspace.</h3>
+      <h3>When to use Full sandbox</h3>
       <p>Full sandbox adds model selection up to Qwen2.5-1.5B (986 MB), file import/export, templates, editor view controls, workflow tree previews, Fix error and Review modes, live token accounting and a persistent run ledger. Local inference is shown at <strong>$0.00</strong> with token counts for every run.</p>
     </div>
     <button type="button" class="action" id="enable-full">Enable Full sandbox</button>
   </div>
   <div class="fl-about-grid">
     <article><h3>Workspace files</h3><p>Create, edit and save Fresco Script, workflow and notes files. Open a local folder through the browser’s File System Access API; Full sandbox adds import, project export, templates and view controls.</p></article>
-    <article><h3>Real runtime</h3><p>Every generated or edited file is executed in a disposable WebAssembly worker. Failures return to the agent with the concrete error for repair.</p></article>
+    <article><h3>Fresco Script and Orbit</h3><p>Run code in an isolated WebAssembly worker. The <a href="wiki-orbit.html">Orbit template</a> uses symbolic constraints to find two numbers.</p></article>
     <article><h3>Visual sandbox</h3><p>Fresco Script programs using <code>(std json)</code> render as interactive apps with metrics, tables, charts, checklists, forms, timelines and actions.</p></article>
     <article><h3>Typed AI workflows</h3><p>Workflows use <code>p"…"</code>, <code>-&gt;</code>, <code>ai-typecheck-ok?</code> and <code>ai-run</code>. The agent checks the tree, runs the local gate and fixes errors before handing back the file; Full sandbox renders the tree in the preview.</p></article>
   </div>
@@ -229,7 +230,7 @@
     <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
-    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source ↗</a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>
 </footer>

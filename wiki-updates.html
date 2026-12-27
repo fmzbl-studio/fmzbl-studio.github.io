@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html" aria-current="page">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -54,7 +58,7 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
 <article><h1 id="fresco-updates-and-releases">Fresco updates and releases</h1>
-<p class="lead">Fresco ships a single self-contained <code>fresco</code> binary. Fresco Script AI and the Fresco Script engine are compiled into it from the workspace sources, so updating Fresco updates its runtime languages, plugin host and built-in behavior together. This page documents the update architecture, the default <strong>check + notify</strong> behavior, configuration, the <code>fresco update</code> CLI, the release feed and asset contract, verification/rollback guarantees, and the release checklist.</p>
+<p class="lead">Fresco ships a single self-contained <code>fresco</code> binary. Fresco Script AI and the Fresco Script Fresco Script engine are compiled into it from the workspace sources, so updating Fresco updates its runtime languages, plugin host and built-in behavior together. This page documents the update architecture, the default <strong>check + notify</strong> behavior, configuration, the <code>fresco update</code> CLI, the release feed and asset contract, verification/rollback guarantees, and the release checklist.</p>
 <section><h2 id="default-behavior-check-and-notify">Default behavior: check and notify</h2>
 <p>Out of the box Fresco is <strong>notify-only</strong>:</p>
 <ul>
@@ -240,7 +244,7 @@ fresco update channel stable|prerelease</code></pre></div>
 </ol>
 <p>On Linux, a running process's <code>current_exe()</code> may report <code>&lt;path&gt; (deleted)</code> after an earlier atomic replacement; the installer trims that suffix and targets the real path, matching the rebuild and Telegram upgrade behavior. On Windows a running executable can be locked; a permission error reports the path and manual instructions rather than claiming success. A read-only installation returns <code>cargo install --path . --locked</code>/manual-copy guidance.</p>
 </section><section><h2 id="self-contained-runtime-dependencies-and-manual-update-boundaries">Self-contained runtime dependencies and manual-update boundaries</h2>
-<p>Fresco compiles the Fresco Script AI workflow engine (<code>fresco-script-ai</code>) and the Fresco Script runtime (<code>fresco-script</code>) into the binary and ships its plugin runtime. Updating Fresco therefore updates those runtimes automatically; there is no background job updating other repositories.</p>
+<p>Fresco compiles the Fresco Script AI workflow engine (<code>fresco-script-ai</code>) and the Fresco Script Fresco Script runtime (<code>fresco-script</code>) into the binary and ships its plugin runtime. Updating Fresco therefore updates those runtimes automatically; there is no background job updating other repositories.</p>
 <p>These remain independent, intentionally manual programming tools:</p>
 <ul>
 <li><strong>Fresco Script</strong> (<code>fmzbl-studio/fresco-script</code>): versioned and released on its own; standalone scripts/tools update it themselves.</li>

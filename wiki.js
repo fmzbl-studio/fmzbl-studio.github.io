@@ -59,17 +59,28 @@
       if (!words.every(word => content.includes(word))) continue
       const score = (heading === text ? 100 : heading.includes(text) ? 30 : 0) +
         words.filter(w => heading.includes(w)).length * 8 + (content.includes(text) ? 3 : 0)
-      matches.push({url,title,group,score})
+      matches.push({url,title,group,score,body})
     }
     results.replaceChildren()
     if (!matches.length) results.textContent = 'No matching pages. Try a shorter term.'
     for (const match of matches.sort((a,b) => b.score-a.score).slice(0,18)) {
       const a = document.createElement('a')
       a.href = match.url
+      a.className = 'search-result'
+      a.setAttribute('aria-label', `${match.title}, ${match.group}`)
       a.textContent = match.title
       const group = document.createElement('small')
       group.textContent = match.group
-      a.append(group)
+      const excerpt = document.createElement('span')
+      excerpt.className = 'search-excerpt'
+      const body = match.body.replace(/\s+/g, ' ').trim()
+      const terms = text.split(/\s+/)
+      const at = Math.max(0, Math.min(...terms.map(word => {
+        const pos = body.toLowerCase().indexOf(word)
+        return pos < 0 ? body.length : pos
+      })) - 34)
+      excerpt.textContent = `${at ? '…' : ''}${body.slice(at, at + 128)}${body.length > at + 128 ? '…' : ''}`
+      a.append(group, excerpt)
       results.append(a)
     }
   }
@@ -90,11 +101,14 @@
 
   for (const button of document.querySelectorAll('.bar button:not(.edit-live)')) {
     button.onclick = async () => {
-      const code = button.closest('.sample').querySelector('code')
+      const sample = button.closest('.sample')
+      const code = sample.querySelector('code')
+      const editor = sample.querySelector('.repl:not([hidden]) textarea')
       try {
-        await navigator.clipboard.writeText(code.textContent)
+        await navigator.clipboard.writeText(editor ? editor.value : code.textContent)
         button.textContent = 'Copied'
       } catch {
+        if (editor) { editor.select(); return }
         const range = document.createRange()
         range.selectNodeContents(code)
         getSelection().removeAllRanges()

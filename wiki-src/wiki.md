@@ -1,41 +1,44 @@
-# Field guide
+# Fresco wiki
 
-Fresco and Fresco Script share a project from the first failing test to the release notes. Follow one change through both tools, or look up a command, hook or library.
+<div class="home-intro">
+<p class="eyebrow">Documentation</p>
+<p class="lead">Guides for the workspace, language and plugin system.</p>
+<p>New to the products? Start with a project below. For syntax, APIs and runtime details, open the documentation index.</p>
+<div class="home-actions"><a class="action" href="wiki-library.html">Documentation index <span aria-hidden="true">↗</span></a><a href="wiki-script-spec.html">Language specification <span aria-hidden="true">↗</span></a></div>
+</div>
 
-[Run six live examples](wiki-recipes.html) · [Customize a review plugin](wiki-review-route.html#make-it-yours) · [Open the handbook](handbook.html)
+## Start with a project
 
-## Choose your starting point
+Choose a route through the documentation. Each path links the product guide to the language or extension reference you need next.
 
-<div class="cards">
-<a class="card" href="fresco-start.html"><img src="assets/fresco.svg" width="56" alt=""><small>Workspace</small><h3>Fresco</h3><p>A project workspace for agents, review decisions and local tools.</p></a>
-<a class="card" href="fresco-script.html#play"><img src="assets/fresco-script.svg" width="56" alt=""><small>Language</small><h3>Fresco Script</h3><p>A scripting language for calculations, commands and desktop panels.</p></a>
+<div class="cards path-cards">
+<a class="card" href="fresco-start.html"><small>01 / WORKSPACE</small><h3>Build and review in Fresco</h3><p>Set up a project, run agents, inspect changes, and keep review decisions together.</p><span class="card-link">Open the workspace guide ↗</span></a>
+<a class="card" href="fresco-script.html#play"><small>02 / LANGUAGE</small><h3>Make a tool with Fresco Script</h3><p>Learn the language, test a first program, then shape it into a useful local command.</p><span class="card-link">Open the language guide ↗</span></a>
+<a class="card" href="plugins.html"><small>03 / EXTENSIONS</small><h3>Extend the workflow</h3><p>Explore plugins, hooks, panels, and examples built around real project tasks.</p><span class="card-link">Open the plugin workshop ↗</span></a>
 </div>
 
 ## Follow one fix
 
-A regression reaches a release candidate: one check fails while the rest of the suite passes. Work through the change from reproduction to release notes.
+Take a regression from a failing check to release notes. The chapters use one project so each decision has context.
 
-1. **[Validate the invoice batch](wiki-first-fix.html).** Compare the broken program with a corrected version and keep a repeatable check.
-2. **[Turn the diff into a review plan](wiki-review-route.html).** Give Fresco a command that assigns a verification step to every changed file.
-3. **[Build a release panel](wiki-release-desk.html).** Record test evidence, track blockers and decide what still needs attention.
-4. **[Draft release notes from Git](wiki-release-notes.html).** Group commits into a Markdown draft that a reviewer can edit.
+<ol class="steps" type="1">
+<li><strong><a href="wiki-first-fix.html">Validate the invoice batch.</a></strong> Compare the broken program with a corrected version and keep a repeatable check.</li>
+<li><strong><a href="wiki-review-route.html">Turn the diff into a review plan.</a></strong> Assign a verification step to every changed file.</li>
+<li><strong><a href="wiki-release-desk.html">Build a release panel.</a></strong> Record test evidence, track blockers, and decide what needs attention.</li>
+<li><strong><a href="wiki-release-notes.html">Draft release notes from Git.</a></strong> Group commits into a Markdown draft a reviewer can edit.</li>
+</ol>
 
-Use **Edit and run** beside a supported example to change its code or inputs. The first two calculations work in your browser. Each project includes sample inputs. You can start at any chapter. Work in a scratch directory first. These examples run locally without a model once you have [the tools](versions.html).
+## Browse the reference
 
-## Find a working example
+<div class="cards topic-cards">
+<a class="card" href="wiki-workspace.html"><small>FRESCO</small><h3>Projects and work</h3><p>Workspace, projects, agents, portfolio, settings, runs, storage, and updates.</p><span class="card-link">7 guides ↗</span></a>
+<a class="card" href="wiki-learn.html"><small>FRESCO SCRIPT</small><h3>Language and runtime</h3><p>First program, values, modules, standard library, workflows, and embedding.</p><span class="card-link">Language guides ↗</span></a>
+<a class="card" href="wiki-catalog.html"><small>EXTEND FRESCO</small><h3>Plugins and APIs</h3><p>Thirty examples plus plugin APIs, hooks, panels, configuration, and graphics.</p><span class="card-link">8 guides · 30 examples ↗</span></a>
+<a class="card" href="handbook.html"><small>QUICK LOOKUP</small><h3>Commands and releases</h3><p>Keep the command handbook, playground, plugin triage, and release history close.</p><span class="card-link">Open quick links ↗</span></a>
+</div>
 
-| What you want to do | Try this | What you keep |
-| --- | --- | --- |
-| Validate an invoice batch | [Live example](wiki-recipes.html) | A total that rejects malformed entries |
-| Summarize CSV metrics | [Live example](wiki-recipes.html) | Row, sum, mean and median from a CSV export |
-| Gate a release with a typed AI workflow | [Live example](wiki-recipes.html) | A checked prompt workflow and a local gate |
-| Check a commit title | [Live example](wiki-recipes.html) | An `APP-` prefix and length rule for commit subjects |
-| Reconcile shipment scans | [Live example](wiki-recipes.html) | Missing, unexpected and repeated scan counts |
-| Forecast service recovery | [Live example](wiki-recipes.html) | State shares after a chosen number of steps |
-| Check a change title in a plugin | [Plugin workshop](plugins.html) | A rule for commit messages |
-| Find code affected by a change | [Change Impact](wiki-example-change-impact.html) | A dependency trace and a Cargo helper |
-| Split tests across workers | [Test Shards](wiki-example-test-shards.html) | A command for dividing a test run |
-| Keep a record of open issues | [Incident Desk](wiki-example-incident-desk.html) | A reusable plugin with a local interface |
-| Check a plugin before installing | [Plugin triage](inspect.html) | Static manifest, capability and bundle review |
+Browse the <a href="wiki-library.html">full documentation library</a> for complete language references and specifications, runtime and category notes, and the public Fresco and plugin manuals.
 
-Browse the [plugin catalog](wiki-catalog.html) for all 30 examples. For a quick command lookup, open the [handbook](handbook.html). Press **/** to search pages, headings and code.
+## Find something specific
+
+Search pages, headings, and code from any wiki page with <kbd>/</kbd>. The index includes guide sections and all plugin examples. For runnable projects, see the <a href="playgrounds.html">playgrounds</a>; for a command lookup, open the <a href="handbook.html">command handbook</a>.

@@ -3,26 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco workshop · Release readiness · FMZBL Lab</title>
+<title>Release readiness workshop · Fresco · FMZBL Lab</title>
 <meta name="description" content="Prepare a release in Fresco: enforce commit title rules, generate release notes, review the change with Scheduler, track tasks, log time and hand off evidence.">
 <link rel="canonical" href="https://fmzbl.com/fresco-start.html">
 <link rel="icon" href="assets/fresco.svg">
 <link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="guides-design.css">
 <script defer src="guide.js"></script>
 <link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head>
 <body>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
-<main>
-<div class="hero">
-<div>
-<p class="eyebrow">Fresco / Desktop workshop</p>
-<h1>Release readiness in Fresco</h1>
-<p>Take a release from a commit-title convention to verified release notes and a handoff record. Configure reusable plugins, review changes with Scheduler and keep the release evidence in one project.</p>
+<a class="skip" href="#main">Skip to content</a>
+<main class="guide-shell" id="main">
+<header class="guide-masthead">
+<div class="guide-masthead-copy">
+<p class="guide-eyebrow">Fresco / Desktop workshop</p>
+<h1>A first project in Fresco</h1>
+<p class="guide-intro">In this guide, a team uses Fresco to check commit titles and collect test results before a release. The first example runs in your browser. Later sections show where each check lives in the desktop workspace.</p>
+<div class="guide-path"><a class="guide-button" href="#no-code">Begin with the rule ↓</a><a href="#install">Install Fresco</a><a href="fresco.html">About Fresco →</a></div>
 </div>
-<img src="assets/fresco.svg" width="128" height="128" alt="">
-</div>
-<div class="layout">
-<aside aria-label="Workshop chapters">
+<div class="guide-stamp"><img class="guide-product-mark" src="assets/fresco.svg" alt="" width="72" height="72"><strong>13 steps</strong><span>Project release v1.4.1<br>Browser and desktop exercises</span></div>
+</header>
+<div class="guide-map">
+<aside aria-label="Workshop chapter navigation"><nav class="guide-contents" aria-label="Workshop chapters"><span class="guide-contents-label">Workshop index</span>
 <a href="#no-code">01 · Define the rule</a>
 <a href="#install">02 · Install Fresco</a>
 <a href="#workspace">03 · Create a project</a>
@@ -37,10 +40,10 @@
 <a href="#ledger">12 · Log time</a>
 <a href="#handoff">13 · Hand off evidence</a>
 <a href="#help">Troubleshooting</a>
-</aside>
-<article>
+</nav></aside>
+<article class="guide-article">
 <section id="no-code">
-<p class="eyebrow">01 / Browser</p>
+<p class="guide-section-top"><span class="guide-count">01</span><span class="guide-eyebrow">Browser</span></p>
 <h2>Enforce a commit title rule</h2>
 <p>Our team names work items <code>APP-42</code>. Every commit title starts with <code>APP-</code> and fits within 20 characters. Try the rule here; the preview runs in the page and leaves your files alone.</p>
 <div id="trial" hidden>
@@ -58,7 +61,7 @@
 </section>
 
 <section id="install">
-<p class="eyebrow">02 / Setup</p>
+<p class="guide-section-top"><span class="guide-count">02</span><span class="guide-eyebrow">Setup</span></p>
 <h2>Install Fresco and fres</h2>
 <p>Fresco is the desktop workspace that hosts scripts, plugins and agents. The installer also adds <code>fres</code>, the standalone runner for Fresco Script programs.</p>
 <h3>Prepare your system</h3>
@@ -90,7 +93,7 @@ fres --version</code></pre></div>
 </section>
 
 <section id="workspace">
-<p class="eyebrow">03 / Project</p>
+<p class="guide-section-top"><span class="guide-count">03</span><span class="guide-eyebrow">Project</span></p>
 <h2>Create a release project</h2>
 <p>Create a dedicated folder for the release workflow so its plugins and settings stay separate from other work.</p>
 <div class="sample"><div class="bar">Terminal</div><pre><code>cd ~
@@ -104,7 +107,7 @@ fresco bundle init</code></pre></div>
 </section>
 
 <section id="plugins">
-<p class="eyebrow">04 / Reusable rule</p>
+<p class="guide-section-top"><span class="guide-count">04</span><span class="guide-eyebrow">Reusable rule</span></p>
 <h2>Install and configure Commit Check</h2>
 <p>Commit Check turns the title rule into a project plugin with settings and a hook. Open <strong>Activity → Plugins → Project → Simple</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</p>
 <ol>
@@ -129,7 +132,7 @@ fresco plugin set commit-check limit 20</code></pre></div>
 </section>
 
 <section id="first-script">
-<p class="eyebrow">05 / Local script</p>
+<p class="guide-section-top"><span class="guide-count">05</span><span class="guide-eyebrow">Local script</span></p>
 <h2>Generate release notes from Git history</h2>
 <p>Release notes begin with the commit subjects. Download <a href="assets/guides/release-notes.fres" download>release-notes.fres ↓</a> into <code>fresco-release</code>. The script reads one subject per line and groups breaking changes, fixes, features, performance, documentation, engineering and manual review items.</p>
 <div class="sample"><div class="bar">Terminal in fresco-release</div><pre><code>fres --safe --check release-notes.fres
@@ -169,7 +172,7 @@ fres --safe release-ai-gate.fres 40</code></pre></div>
 </section>
 
 <section id="first-task">
-<p class="eyebrow">06 / Optional model setup</p>
+<p class="guide-section-top"><span class="guide-count">06</span><span class="guide-eyebrow">Optional model setup</span></p>
 <h2>Configure Scheduler for review</h2>
 <p>Scheduler is the assistant on Home. A local or hosted model can review release notes and inspect changes against the repository. These chapters are optional; the plugin and release-board chapters work offline.</p>
 <h3>Choose where the request goes</h3>
@@ -183,7 +186,7 @@ fres --safe release-ai-gate.fres 40</code></pre></div>
 </section>
 
 <section id="scheduler">
-<p class="eyebrow">07 / Review</p>
+<p class="guide-section-top"><span class="guide-count">07</span><span class="guide-eyebrow">Review</span></p>
 <h2>Review the release notes draft</h2>
 <p>Keep <strong>Answer only</strong>. Paste the draft and the original commit subjects and ask Scheduler to check the classification, missing breaking changes and migration notes.</p>
 <div class="sample"><div class="bar">Scheduler</div><pre><code>Review this release notes draft for v1.4.1 against the commit subjects.
@@ -198,7 +201,7 @@ Update release checklist</code></pre></div>
 </section>
 
 <section id="orchestrator">
-<p class="eyebrow">08 / Optional file access</p>
+<p class="guide-section-top"><span class="guide-count">08</span><span class="guide-eyebrow">Optional file access</span></p>
 <h2>Delegate a release-note edit</h2>
 <p>To compare two approaches, delegate a small edit in a copy of the script and inspect the diff. Check the project folder before granting access.</p>
 <p><strong>Access → Read and change files</strong> permits edits inside the project working directory. Leave <strong>Auto-accept</strong> off and keep shell access disabled.</p>
@@ -213,7 +216,7 @@ Report the path and list your assumptions.</code></pre></div>
 </section>
 
 <section id="inbox">
-<p class="eyebrow">09 / Decisions</p>
+<p class="guide-section-top"><span class="guide-count">09</span><span class="guide-eyebrow">Decisions</span></p>
 <h2>Resolve an open release decision</h2>
 <p>Open <strong>Portfolio</strong> to find active workers and <strong>Runs</strong> for recorded output. When a worker needs input, open the request in <strong>Scheduler Inbox</strong>.</p>
 <figure><a href="assets/guides/inbox.png"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
@@ -226,7 +229,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 </section>
 
 <section id="first-panel">
-<p class="eyebrow">10 / Offline desktop</p>
+<p class="guide-section-top"><span class="guide-count">10</span><span class="guide-eyebrow">Offline desktop</span></p>
 <h2>Keep the release decision visible</h2>
 <p>Build a one-note panel for the open release question. The built-in starter works without a model.</p>
 <ol>
@@ -240,7 +243,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 </section>
 
 <section id="tasks">
-<p class="eyebrow">11 / Desktop plugin</p>
+<p class="guide-section-top"><span class="guide-count">11</span><span class="guide-eyebrow">Desktop plugin</span></p>
 <h2>Track release tasks</h2>
 <p><a href="assets/guides/tasks.fres" download>Download tasks.fres ↓</a> · install as <code>task-board</code> with <code>state</code> access. Open <strong>Task Board</strong>.</p>
 <ol>
@@ -252,7 +255,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 </section>
 
 <section id="ledger">
-<p class="eyebrow">12 / Desktop plugin</p>
+<p class="guide-section-top"><span class="guide-count">12</span><span class="guide-eyebrow">Desktop plugin</span></p>
 <h2>Record time spent on the release</h2>
 <p><a href="assets/guides/ledger.fres" download>Download ledger.fres ↓</a> · install as <code>ledger</code> with <code>state</code> access. Open <strong>Time ledger</strong>.</p>
 <p>Enter <code>v1.4.1</code> and choose <strong>Open or create sheet</strong>. Log <code>20 Prepare</code> and <code>45 Verify</code>. Copy the report; entries are listed chronologically.</p>
@@ -265,7 +268,7 @@ Minutes | Work
 </section>
 
 <section id="handoff">
-<p class="eyebrow">13 / Desktop plugin</p>
+<p class="guide-section-top"><span class="guide-count">13</span><span class="guide-eyebrow">Desktop plugin</span></p>
 <h2>Hand off release evidence</h2>
 <p><a href="assets/guides/handoff.fres" download>Download handoff.fres ↓</a> · install as <code>handoff</code> with <code>observe</code> access. The panel reads active runs, active actions and the confirmation flag from the window.</p>
 <figure><a href="assets/guides/handoff.png"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
@@ -280,7 +283,7 @@ Open question: migration note owner for the renamed status field.</code></pre></
 </section>
 
 <section id="help">
-<p class="eyebrow">Reference</p>
+<p class="guide-section-top"><span class="guide-count">14</span><span class="guide-eyebrow">Reference</span></p>
 <h2>Troubleshooting</h2>
 <details><summary>A command is missing</summary>
 <p>Open a new terminal and use <code>command -v fresco</code> on Linux or macOS, or <code>Get-Command fresco</code> on Windows. Repeat with <code>fres</code>. Ensure Cargo’s bin directory (<code>~/.cargo/bin</code>) is on PATH.</p></details>

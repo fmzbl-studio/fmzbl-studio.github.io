@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building an interactive Fresco UI · FMZBL Lab wiki</title>
+<meta name="description" content="Building an interactive Fresco UI — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-fresco-ui-reference.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
+<article><h1 id="building-an-interactive-fresco-ui">Building an interactive Fresco UI</h1>
+<p class="lead">A plugin returns a tree of Fresco Script lists. Rust validates the tree and draws native widgets. When a person interacts with the surface, Fresco sends the event and value to the hook. Its result replaces the prior tree. There is no JavaScript bundle, build step, or Fresco Script evaluation on the paint thread.</p>
+<p>Read the <a href="wiki-fresco-plugin-framework.html">framework guide</a> for installation, permissions, events, the Fresco Script bridge and the complete application snapshot contract.</p>
+<section><h2 id="first-panel">First panel</h2>
+<p>Save this complete program as <code>focus.fres</code>. It displays one priority beside the current workspace and remembers it between sessions.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "focus"
+  (version "0.1.0")
+  (capability state)
+  (setting title "My priority")
+  (page "Focus" ui)
+  (hook ui (event value)
+    (if (string=? event "save") (fresco/put "task" value) #f)
+    (list "right"
+      (list "heading" (fresco/setting "title"))
+      (list "label" (fresco/get "task" "Set your next task"))
+      (list "input" "save" "What matters today?" "Save")
+      (list "copy" "Copy priority" (fresco/get "task" "")))))</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check focus.fres
+fresco plugin try focus.fres ui open ''
+fresco plugin install focus.fres
+fresco plugin set focus title 'Next review'
+fresco visual</code></pre></div>
+<p>Click <strong>Focus</strong> in the strip. Enter a task, select <strong>Save</strong>, close the panel and open it again. The label should still show your task. The terminal can also send <code>fresco plugin run focus ui save 'Review checkout'</code>. Click Refresh in the app to read that change. A CLI call prints Fresco Script data. The visual host validates the resulting tree and draws it.</p>
+</section><section><h2 id="registration-and-lifecycle">Registration and lifecycle</h2>
+<p>Declare a page whose hook is named <code>ui</code>. It must take exactly two arguments. The first page title bound to that hook supplies the strip label. Keep one such title per installation. All surfaces receive <code>"open"</code> and an empty string on first opening and manual refresh. Buttons, input submissions, canvas gestures and timer ticks produce later events. Choose event names unambiguously. For example, avoid reusing <code>open</code> for a destructive action.</p>
+<p>The strip discovers enabled plugins in the effective registry approximately every two seconds, including ephemeral session plugins installed through the Plugins page, Scheduler, <code>fresco plugin --session</code>, or Fresco Script during the running host. Click a title to toggle its surface. Several panels or windows can be open at the same time. Only one surface occupies the central workspace. Opening another workspace replaces its predecessor. <strong>Back to Fresco</strong> closes all plugin surfaces. The native app chrome and approval dialogs stay under host control. Closing a surface stops its UI timer. It does not cancel a hook that was already executing.</p>
+<p>Update the installed source using the app or <code>fresco plugin update focus.fres</code>. Discovery reopens changed code, discarding unsent form text. A scope change closes the old instance. A disabled or removed installation disappears. A project switch drops the prior window's plugin views. The worker verifies the selected scope and source before invoking a UI hook. If a hook fails, inspect the error displayed above the workspace and use Refresh after fixing it. Changes to plugin state happen during the hook, before the host validates the rendered tree. Design mutations to tolerate retries. When a page has more than one title bound to the <code>ui</code> hook, the first title in sorted order supplies the strip label; keep one such title per installation.</p>
+<p>While a hook invocation is running, controls in that surface are disabled and events are queued rather than started concurrently. A successful response replaces the tree and clears the error; a failed response shows the error and cancels the active refresh timer until the next event or manual refresh.</p>
+</section><section><h2 id="surface-grammar">Surface grammar</h2>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list "workspace"
+  (list "refresh" 2000)
+  (list "heading" "Active jobs")
+  (list "label" (or (fresco/read "/state/runs_active") "Unavailable"))
+  (list "rule")
+  (list "native"))</code></pre></div>
+<p>This hook body needs <code>(capability observe)</code>. Each child is a separate argument. Use <code>cons</code> or <code>apply</code> when building a dynamic list of children. Do not add a list around all siblings. The optional refresh directive must come first. It asks for a <code>"tick"</code> event with empty value 100–3,600,000 ms after the last successful response. Return it again to continue polling. This is a foreground timer. Use <code>every</code> for scheduled background work.</p>
+<table>
+<thead>
+<tr>
+<th>Mount string</th>
+<th>Placement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workspace</code></td>
+<td>The central area. Can contain a single native workspace slot</td>
+</tr>
+<tr>
+<td><code>left</code>, <code>right</code></td>
+<td>Resizable side panels</td>
+</tr>
+<tr>
+<td><code>top</code>, <code>bottom</code></td>
+<td>Resizable horizontal panels, initially 150 points tall</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>Floating window inside Fresco</td>
+</tr>
+<tr>
+<td><code>desktop</code></td>
+<td>Separate OS viewport, initially 760 × 520 points. Hosts without native viewport support use an embedded window</td>
+</tr>
+<tr>
+<td><code>modal</code></td>
+<td>Centered floating dialog with a host close button; closing dismisses the surface</td>
+</tr>
+<tr>
+<td><code>popup</code></td>
+<td>Foreground popup anchored at the top right</td>
+</tr>
+<tr>
+<td><code>notification</code></td>
+<td>Foreground notification card anchored at the top right</td>
+</tr>
+<tr>
+<td><code>toast</code></td>
+<td>Foreground toast anchored at the bottom right</td>
+</tr>
+</tbody>
+</table>
+<p>Overlay mounts (<code>modal</code>, <code>popup</code>, <code>notification</code>, <code>toast</code>) render above the central workspace and side panels. Several overlays, panels and windows can be open at once; each installation has its own persistent instance and unique id. The strip button still toggles every surface, and closing a toast or modal removes that instance until it is reopened.</p>
+</section><section><h2 id="widget-reference">Widget reference</h2>
+<p>In each row, pass the tag as the first string in a list, followed by each argument in order. Text, labels, targets, event names and hints are strings. Numeric arguments are integers.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Arguments</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>heading</code>, <code>strong</code>, <code>label</code>, <code>small</code>, <code>code</code></td>
+<td>text</td>
+<td>Heading, emphasized, normal, small or monospaced text</td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td>text</td>
+<td>Rendered Markdown blocks: headings, paragraphs, lists, tables, callouts, code and inline formatting</td>
+</tr>
+<tr>
+<td><code>code-block</code></td>
+<td>text or language, text</td>
+<td>Framed monospaced block with an optional short language label</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>title, children…</td>
+<td>Titled section with a separator</td>
+</tr>
+<tr>
+<td><code>collapsible</code></td>
+<td>title, optional boolean, children…</td>
+<td>Collapsible group, closed by default or opened with <code>#t</code></td>
+</tr>
+<tr>
+<td><code>tabs</code></td>
+<td>2–8 <code>(tab title children…)</code></td>
+<td>Local tab strip; tabs switch without running a hook</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td>header list, row lists…</td>
+<td>Striped grid with 1–8 columns and up to 256 rows; cells are strings of at most 256 bytes</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>up to 128 <code>(item title detail?)</code></td>
+<td>Compact rows with an optional muted detail</td>
+</tr>
+<tr>
+<td><code>badge</code></td>
+<td>tone, label</td>
+<td>Status badge; tone is <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code> or <code>neutral</code></td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>name or name, "#rrggbb"</td>
+<td>Built-in icon: <code>check</code>, <code>alert</code>, <code>info</code>, <code>play</code>, <code>stop</code>, <code>folder</code>, <code>file</code>, <code>refresh</code>, <code>star</code>, <code>lock</code>, <code>spark</code>, <code>heart</code>, <code>clock</code>, <code>wrench</code></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>width, height, pixels</td>
+<td>Inline pixel image; row-major RRGGBBAA hex, dimensions 1–2048</td>
+</tr>
+<tr>
+<td><code>rule</code></td>
+<td>none</td>
+<td>Separator</td>
+</tr>
+<tr>
+<td><code>native</code></td>
+<td>none</td>
+<td>Embed the native workspace once in a workspace surface</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>"#rrggbb", text</td>
+<td>Tinted label</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>0–100, label</td>
+<td>Labeled progress bar</td>
+</tr>
+<tr>
+<td><code>chart</code></td>
+<td>2–512 integers</td>
+<td>Line chart scaled to its range</td>
+</tr>
+<tr>
+<td><code>row</code></td>
+<td>children</td>
+<td>Horizontal layout with wrapping</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>children</td>
+<td>Vertical layout</td>
+</tr>
+<tr>
+<td><code>card</code></td>
+<td>children</td>
+<td>Framed content</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>2–4 children</td>
+<td>Equal columns, stacking when each would be narrower than 210 points</td>
+</tr>
+<tr>
+<td><code>button</code></td>
+<td>event, label</td>
+<td>Sends event with empty value</td>
+</tr>
+<tr>
+<td><code>checkbox</code></td>
+<td>event, label, boolean</td>
+<td>Checkbox; a change sends event with <code>"true"</code> or <code>"false"</code></td>
+</tr>
+<tr>
+<td><code>toggle</code></td>
+<td>event, label, boolean</td>
+<td>Toggle button; a click sends event with <code>"true"</code> or <code>"false"</code></td>
+</tr>
+<tr>
+<td><code>slider</code></td>
+<td>event, label, min, max, value</td>
+<td>Integer slider within ±1,000,000 and <code>min &lt; max</code>; a change sends the new integer as text</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td>event, label, current, option…</td>
+<td>Dropdown with 1–64 options (128 bytes each); a choice sends the option text</td>
+</tr>
+<tr>
+<td><code>input</code>, <code>multiline</code></td>
+<td>event, hint, submit label</td>
+<td>Sends field text as value and clears the field on submit</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>label, text</td>
+<td>User click copies the text</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>target, label</td>
+<td>User click opens runs, actions, plugins or settings and leaves the workspace replacement</td>
+</tr>
+<tr>
+<td><code>canvas</code></td>
+<td>width, height, event, shapes…</td>
+<td>Custom drawing and input, described below</td>
+</tr>
+</tbody>
+</table>
+<p>Use a distinct event name per input or control. Field drafts live in the instance under that event name; input drafts are cleared on submission and all drafts are discarded when code changes or the surface closes. Inputs accept up to 16,384 characters. Interactive controls store their current value in the same per-event draft map and send an event whenever the user changes them, so the hook decides how to persist or route the new value. <code>tabs</code> selection and <code>collapsible</code> open state are local view state. A <code>select</code> whose <code>current</code> value is not one of the options falls back to the first option. The view budget is 512 widgets and drawing commands combined, 12 levels of nesting and 256 KiB of string arguments. For long datasets, paginate or summarize in the hook and render only the visible portion.</p>
+<h3 id="host-rendering-and-control-behavior">Host rendering and control behavior</h3>
+<p>The host implements the validated tree with native controls and keeps all chrome and approval dialogs under its own authority:</p>
+<ul>
+<li>Text tags render as heading, monospace code, small, strong or normal label. <code>markdown</code> uses the same rich document renderer as Scheduler answers, and <code>code-block</code> frames monospaced text with its optional language label. <code>rule</code> is a separator. <code>color</code> accepts only <code>#rrggbb</code>, <code>progress</code> only 0–100 plus a label, and <code>chart</code> 2–512 integer samples scaled to their own range. <code>badge</code> tones map to the theme state colours with a written label.</li>
+<li><code>row</code> wraps children horizontally, <code>group</code> and <code>section</code> stack vertically, <code>card</code> frames children, and <code>columns</code> requires 2–4 children and stacks when the available width is less than 210 points times the number of columns. <code>collapsible</code> uses the standard disclosure control. <code>tabs</code> renders its tab strip and only the selected tab's children, keeping selection per instance. <code>table</code> renders a horizontally scrollable striped grid.</li>
+<li><code>native</code> is valid only in a <code>workspace</code> mount and at most once per tree; it embeds the normal Fresco workspace. All other mounts are plugin-owned panels, windows or foreground overlays.</li>
+<li><code>link</code> targets only <code>runs</code>, <code>actions</code>, <code>plugins</code> and <code>settings</code>; activating one opens that view and closes the workspace surface if it occupied the main area. <code>copy</code> copies its value on click.</li>
+<li><code>button</code> sends its event with an empty value. <code>input</code> and <code>multiline</code> use one draft per event name, are disabled while a hook runs, and send the field text as the value on their submit button. <code>checkbox</code>, <code>toggle</code>, <code>slider</code> and <code>select</code> use the same draft map and send their new value immediately when changed. Controls are disabled while a hook invocation is running.</li>
+<li><code>icon</code> renders a namespaced host glyph and never loads a file. <code>image</code> and canvas <code>pixels</code> accept inline RGBA hexadecimal only; the renderer never loads an image path, URL or download. Dimensions and byte length are validated before painting.</li>
+<li><code>canvas</code> clips drawing to its rectangle and scales down to the available width. It stays passive when its event string is empty. Otherwise clicks, drags, drag release and focused key presses send the event with coordinates or key names. When a click or drag lands inside a <code>hit</code> region, the region id is appended to the event value (for example <code>click 42 30 dial</code>), using the topmost region after <code>layer</code> transforms.</li>
+<li><code>refresh</code> is allowed only as the first child of a surface, requires an integer 100–3,600,000, and schedules one <code>tick</code> with an empty value after the previous successful response. Closing the surface or receiving an error stops the timer.</li>
+<li>Each open surface is reconciled approximately every two seconds against the effective registry. A changed source, scope change, disabled or removed installation drops or reopens the instance; multiple panels, overlays and desktop windows can coexist and one workspace surface may occupy the center.</li>
+</ul>
+<p>The Plugins management page shows each plugin's version and source/bundle fingerprint, offers <strong>Session</strong>, <strong>Project</strong> and <strong>Global</strong> scopes, and lets session copies be unloaded without touching lower scopes. Session plugins are ephemeral and last only for the current run. Action review shows the version/fingerprint provenance of queued and revision requests. The Advanced authoring workspace creates and opens single files or complete directory projects (<code>plugin.fres</code> plus supporting files), lists the project file tree, adds and removes relative paths, edits and saves each file, reloads from disk, checks and reviews the whole bundle, and tries draft hooks in memory. Project templates create <code>blank</code>, Panel app (<code>panel</code>), Canvas app (<code>canvas</code>), Automation (<code>automation</code>) and Multi-module (<code>multi-module</code>) layouts. Paths are validated and symlink escapes are refused when saving. For management and authoring page controls, see <a href="wiki-fresco-plugins-reference.html#the-plugins-page-in-the-app">The Plugins page in the app</a>.</p>
+</section><section><h2 id="draw-from-primitives">Draw from primitives</h2>
+<p>Save as <code>signal.fres</code>. The canvas uses a logical coordinate system that stays the same when a panel shrinks. Click it or focus it and press an arrow key. The label shows the event payload. Change the drawing in the file, run <code>fresco plugin update signal.fres</code>, and leave the panel open to see the change.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "signal"
+  (version "0.1.0")
+  (page "Signal" ui)
+  (hook ui (event value)
+    (list "desktop"
+      (list "heading" "Pipeline")
+      (list "canvas" 460 146 "pick"
+        (list "rect" 0 0 460 146 "#142033")
+        (list "path" 3 "#88aeca" 80 65 220 65 300 95 380 95)
+        (list "circle" 80 65 15 "#68e5ba")
+        (list "polygon" "#ffca70" 372 84 393 95 372 106)
+        (list "layer" 30 95 100
+          (list "text" 0 0 16 "#ffffff" "Accepted")))
+      (list "label" (if (string=? event "pick") value "Select a stage")))))</code></pre></div>
+<p>Coordinates start at the top left. X increases rightward and Y downward. Painter order follows declaration order. The host clips to the outer canvas and scales it down proportionally to fit the available width. Colors are <code>#RRGGBB</code> or <code>#RRGGBBAA</code>. Alpha FF is opaque. Each command is a list.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rect</code></td>
+<td>x, y, width, height, fill</td>
+</tr>
+<tr>
+<td><code>circle</code></td>
+<td>center x, center y, radius, fill</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>stroke width, color, x1, y1, x2, y2, …</td>
+</tr>
+<tr>
+<td><code>polygon</code></td>
+<td>fill, x1, y1, x2, y2, x3, y3, … in convex perimeter order</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>x, y, font size, color, text</td>
+</tr>
+<tr>
+<td><code>text-rotated</code></td>
+<td>x, y, font size, color, angle in degrees (−360–360), text</td>
+</tr>
+<tr>
+<td><code>arc</code></td>
+<td>center x, center y, radius, start angle, end angle, stroke width, color</td>
+</tr>
+<tr>
+<td><code>bezier</code></td>
+<td>stroke width, color, start x/y, control 1 x/y, control 2 x/y, end x/y (four pairs)</td>
+</tr>
+<tr>
+<td><code>hit</code></td>
+<td>region id (1–64 letters, digits, <code>-</code> or <code>_</code>), x, y, width, height</td>
+</tr>
+<tr>
+<td><code>pixels</code></td>
+<td>x, y, width, height, row-major RGBA hexadecimal string with eight digits per pixel, no prefix</td>
+</tr>
+<tr>
+<td><code>layer</code></td>
+<td>x offset, y offset, scale percent, nested commands…</td>
+</tr>
+</tbody>
+</table>
+<p>Angles are degrees clockwise from the positive x axis in the logical coordinate system; <code>arc</code> rejects equal start and end angles. <code>bezier</code> samples a cubic curve. <code>hit</code> draws nothing and names an interaction region; hit regions inside a <code>layer</code> inherit its offset and scale. Text rotation pivots at the text origin.</p>
+<p>For example, <code>(list "pixels" 0 0 2 1 "ff0000ff00ff00ff")</code> draws one red pixel and one green pixel. The host creates a mesh from the supplied data. It never opens an image path or downloads an asset. Dimensions and radii are 1–4096, coordinates −32768–32768, strokes and fonts 1–128. A path takes 2–512 points and a polygon takes 3–512. Each layer scales by 1–200 percent. Keep layers shallow. The renderer clamps nested scaling and text sizes.</p>
+<p>An empty canvas event name makes the drawing passive. Otherwise the hook receives your event name and one of these <strong>strings</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>click 30 40</code></td>
+<td>Click at logical position 30,40</td>
+</tr>
+<tr>
+<td><code>click 30 40 dial</code></td>
+<td>Click inside the topmost <code>hit</code> region named <code>dial</code></td>
+</tr>
+<tr>
+<td><code>drag 31 42</code></td>
+<td>Pointer movement during a drag</td>
+</tr>
+<tr>
+<td><code>release 32 46</code></td>
+<td>End of a drag</td>
+</tr>
+<tr>
+<td><code>key ArrowRight</code></td>
+<td>Key press while the canvas has focus</td>
+</tr>
+</tbody>
+</table>
+<p>The hook decides what a shape means and performs its own hit testing. Input is sampled while the worker is available. Avoid designs that require every pointer sample. For continuous updates, use a refresh interval and compute the next state from the latest available data. These commands expose a 2D display list. They do not expose GPU shaders, raw OS events or a Rust pointer.</p>
+</section><section><h2 id="draw-with-the-graphics-core">Draw with the graphics core</h2>
+<p>For custom drawings beyond the compact canvas language, use the embedded <code>std/graphics</code> module and the <code>graphics</code> widget. It accepts a validated <code>fresco-graphics</code> scene with arbitrary paths, transforms, gradients, strokes, clips, groups, filters, text and inline pixel images. The same scene can be rendered offline to SVG, HTML, PNG or PPM through the <code>graphics/*</code> bindings.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std graphics))
+
+(plugin "signal-graphics"
+  (version "0.1.0")
+  (page "Signal" ui)
+  (hook ui (event value)
+    (list "desktop"
+      (list "graphics" 280 180 "pick"
+        (g/scene 280 180
+          (list
+            (g/shape-node (g/rect 20 20 240 120 18)
+                          'id "panel"
+                          'fill (g/linear (list 20 20) (list 260 140)
+                                          (list (g/stop 0 "#38bdf8")
+                                                (g/stop 1 "#a855f7"))))
+            (g/text "Custom drawing" 140 80
+                    'fill "#ffffff"
+                    'typography (g/opts 'size 20 'weight 700 'align "center")))
+          'background "#0f172a")))
+      (list "label" (if (string=? event "pick") value "Click the scene")))))</code></pre></div>
+<p>The <code>graphics</code> widget arguments are width, height, event name and the scene value. Dimensions must match the scene. Event payloads use the same pointer and key shapes as canvas events; when a click or drag lands on a node, its <code>id</code>, <code>group</code> or <code>layer</code> is appended. The live egui view supports transforms, paths, shapes, fills, strokes, text, inline images, groups, clipping and hit testing, while gradients, filters, masks and blend modes are approximate on the paint thread. The SVG, HTML, PNG and PPM renderers support the full scene model. Scene construction, queries and SVG/HTML/PNG rendering are pure; writing snapshot files requires the <code>graphics-write</code> capability. See <a href="wiki-graphics.html">GRAPHICS.md</a> for the complete core and Fresco Script API.</p>
+</section><section><h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No strip label</td>
+<td>Installation, scope, enabled status, page binding and two arguments</td>
+</tr>
+<tr>
+<td>Empty output in terminal</td>
+<td>Run the hook with both strings, including the empty string for open</td>
+</tr>
+<tr>
+<td>Expected a widget list</td>
+<td>Verify each sibling is a separate child and each tag is a string</td>
+</tr>
+<tr>
+<td>Wrong color</td>
+<td>Use six hex digits for a color label, six or eight in a canvas</td>
+</tr>
+<tr>
+<td>Saved state changed but view did not</td>
+<td>Refresh the view and check validation errors</td>
+</tr>
+<tr>
+<td>Side panel too narrow</td>
+<td>Drag its divider or use a workspace surface</td>
+</tr>
+<tr>
+<td>Window appears embedded</td>
+<td>Check viewport support in the current backend</td>
+</tr>
+</tbody>
+</table>
+<p>Explore <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/agent-map">Agent Map</a> for live reads, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/release-desk">Release Desk</a> for a stateful workspace, and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/evolution-lab">Evolution Lab</a> for a multi-file project using the richer widgets, canvas primitives, inline images and bundle-aware self-evolution.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-fresco-programming-plugins.html"><small>Previous</small>Programming plugins</a><a href="wiki-fresco-testing.html"><small>Next</small>Testing</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/UI.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#first-panel">First panel</a><a href="#registration-and-lifecycle">Registration and lifecycle</a><a href="#surface-grammar">Surface grammar</a><a href="#widget-reference">Widget reference</a><a href="#draw-from-primitives">Draw from primitives</a><a href="#draw-with-the-graphics-core">Draw with the graphics core</a><a href="#troubleshooting">Troubleshooting</a></aside></div></body></html>

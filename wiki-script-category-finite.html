@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a retrieval index migration · FMZBL Lab wiki</title>
+<meta name="description" content="Check a retrieval index migration — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-category-finite.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script · Categories</div>
+<article><h1 id="check-a-retrieval-index-migration">Check a retrieval index migration</h1>
+<p class="lead">Run <code>fres --safe examples/category_migration.fres</code>. The first deduplicator would merge chunk <code>c</code> into <code>ab</code>. Both IDs exist in their respective indexes. Yet the checker returns <code>(rejected (naturality cites c errata manual))</code>. Following the original citation and translating the document gives <code>errata</code>. Translating the chunk and following its new citation gives <code>manual</code>. The second deduplicator merges only chunks from the same source and returns an accepted crosswalk suitable for rewriting references.</p>
+<section><h2 id="api">API</h2>
+<p>Import <code>"std/category/finite"</code>. Each check returns <code>#f</code> on success or the first witness in input order. Use proper lists and pure, deterministic procedures defined on the specified inputs. Callback errors propagate.</p>
+<ul>
+<li><code>(finite/category objects arrows then)</code> packages a list of <code>(object identity-arrow)</code> rows, a list of <code>(name source target)</code> rows and a composition procedure. Include every identity and composite. <code>(then f g)</code> returns the name of the arrow that runs f followed by g.</li>
+<li><code>(finite/check category)</code> checks unique names, endpoints, identities, units, closure and associativity on composable triples.</li>
+<li><code>(finite/diagram rows follow)</code> describes a functor into finite sets. <code>(rows object)</code> lists distinct row IDs. <code>(follow arrow row)</code> returns one target ID. Represent many-to-many links as a separate object with two projections.</li>
+<li><code>(finite/functor-check category diagram)</code> validates the category, row uniqueness, reference integrity and preservation of units and composition.</li>
+<li><code>(finite/naturality-check category old new translate)</code> validates both diagrams over the same category, checks that <code>(translate object row)</code> lands in the new set and compares both paths for every arrow and row.</li>
+<li><code>(finite/migrate category old new translate)</code> returns <code>(rejected witness)</code> or <code>(accepted ((object ((old-id new-id) ...)) ...))</code>. It performs no writes.</li>
+</ul>
+<p>The guarantee covers only modeled relationships. Encode tenant, license or source edition as additional projections when those must be preserved. No injectivity, coverage of new rows or similarity of text is implied. Use small schemas and bounded snapshots. The exhaustive category check scans triples of arrows and reference membership uses linear list search.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-architecture.html"><small>Previous</small>Runtime architecture</a><a href="wiki-script-category-markov.html"><small>Next</small>Markov category</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/category/finite.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#api">API</a></aside></div></body></html>

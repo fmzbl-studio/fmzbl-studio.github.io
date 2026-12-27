@@ -2,6 +2,21 @@ const WORKBENCH_KEY = 'fmzbl.workbench.v2'
 
 const SCRIPT_TEMPLATES = [
   {
+    id: 'orbit', name: 'Solve a pair of equations', tag: 'ORBIT',
+    about: 'The sum is 10 and the difference is 4. Orbit finds x and y. Change either number to try another pair.',
+    args: '',
+    source: `o[(= (+ x y) 10)]o[
+  (= (- x y) 4)]o[
+  (solve x y)]o`
+  },
+  {
+    id: 'orbit-library', name: 'Learn a rule from examples', tag: 'ORBIT',
+    about: 'The examples pair each number with its square. The search checks candidate powers against every pair, then applies the first match to 5.',
+    args: '',
+    source: `(import "std/orbit")
+(orbit-predict '((2 4) (3 9) (4 16)) 5)`
+  },
+  {
     id: 'invoice-batch', name: 'Validate an invoice batch', tag: 'VALIDATION',
     about: 'Reject the whole invoice batch when any line is not a valid nonnegative amount in cents.',
     args: '1250 300 75',
@@ -197,7 +212,8 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
 
   host.innerHTML = `<section class="fresco-bench" aria-label="Fresco workbench">
     <div class="fb-modes" role="tablist" aria-label="Workbench modes">
-      <button type="button" class="fb-mode is-active" role="tab" data-mode="workflow" aria-selected="true">AI workflows</button>
+      <button type="button" class="fb-mode is-active" role="tab" data-mode="script" aria-selected="true">Scripts</button>
+      <button type="button" class="fb-mode" role="tab" data-mode="workflow" aria-selected="false">AI workflows</button>
       <button type="button" class="fb-mode" role="tab" data-mode="visual" aria-selected="false">Visual app</button>
       <button type="button" class="fb-mode" role="tab" data-mode="chat" aria-selected="false">Local chat <span class="fb-optional">optional</span></button>
     </div>
@@ -620,7 +636,8 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
       switchMode(next.dataset.mode)
     })
   }
-  switchMode('workflow')
+  const requested = new URLSearchParams(location.search).get('mode')
+  switchMode(['workflow','visual','chat'].includes(requested) ? requested : 'script')
 
   // Per-panel editors, reset and download.
   for (const modeName of ['script', 'workflow', 'visual']) {

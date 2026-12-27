@@ -31,13 +31,13 @@ def expand(match):
     return f'[Download {name}](assets/guides/{name})\n\n```{name}\n{data}\n```'
 
 groups = {
-    'Start here': [('wiki','Wiki home'), ('recipes','Live examples'), ('first-fix','01 · Validate the invoice'),
+    'Start here': [('wiki','Wiki home'), ('library','Full documentation index'), ('recipes','Code examples'), ('first-fix','01 · Validate the invoice'),
                    ('review-route','02 · Route the review'), ('release-desk','03 · Build a release panel'),
                    ('release-notes','04 · Draft release notes')],
     'Fresco': [('workspace','Working in Fresco'), ('project','Projects and agents'),
                ('portfolio','Portfolio'), ('settings','Settings'), ('runs','Detached runs'),
                ('storage','Storage'), ('updates','Updates')],
-    'Fresco Script': [('learn','Your first program'), ('cli','Command line'), ('values','Values and forms'),
+    'Fresco Script': [('learn','Your first program'), ('wiki-script-spec.html','Language specification'), ('wiki-script-reference-complete.html','Full reference'), ('orbit','Orbit expressions'), ('cli','Command line'), ('values','Values and forms'),
                       ('modules','Imports and modules'), ('stdlib','Standard library'), ('cookbook','Cookbook'),
                       ('workflows','Typed workflows'), ('embedding','Embed in Rust'), ('limits','Runtime limits')],
     'Extend Fresco': [('catalog','Plugin catalog'), ('commit','Commit title workshop'),
@@ -45,7 +45,7 @@ groups = {
                       ('config-script','Script configuration'), ('core','Core API'), ('graphics','Graphics')],
     'Quick links': [('agent.html','Fresco Lite'), ('handbook.html','Command handbook'), ('fresco-script.html#play','Playground'),
                     ('plugins.html','Plugin workshop'), ('wiki-recipes.html','Examples'), ('inspect.html','Plugin triage'),
-                    ('museum.html','Debugging exhibits'), ('versions.html','Releases')]
+                    ('museum.html','Debugging exhibits'), ('versions.html','Releases')],
 }
 pages = {key:(group,title) for group, entries in groups.items() for key,title in entries if '.html' not in key}
 sources = {}
@@ -56,7 +56,94 @@ for key, doc in {'workspace':'GETTING_STARTED','project':'PROJECT','portfolio':'
 for key, doc in {'commit':'PLUGIN_WORKSHOP','plugin-api':'PLUGINS','framework':'PLUGIN_FRAMEWORK','panels':'UI'}.items():
     sources[key] = (P,doc+'.md')
 sources['learn'] = (S,'docs/GETTING_STARTED.md')
+sources['orbit'] = (S,'docs/ORBIT.md')
 sources['cookbook'] = (S,'docs/COOKBOOK.md')
+extra_docs = {
+    'plugin-design': (F,'spec/PLUGIN_DESIGN.md','Plugin reference','Plugin architecture specification'),
+    'script-compatibility': (S,'docs/AUDIT.md','Fresco Script','Compatibility and testing'),
+    'script-changelog': (S,'CHANGELOG.md','Fresco Script','Language changelog'),
+    'script-licensing': (S,'LICENSING.md','Fresco Script','Licensing'),
+    'fresco-licensing': (F,'docs/LICENSING.md','Fresco','Fresco licensing'),
+    'fresco-agent-guide': (F,'docs/FRESCO_SCRIPT_AI_AGENT_GUIDE.md','Fresco Script integration','Authoring scripts for agents'),
+    'fresco-agent-efficiency': (F,'docs/AGENT_EFFICIENCY.md','Fresco','Context and input size'),
+    'fresco-intents': (F,'docs/INTENT_SKETCHES.md','Fresco','Intent sketches'),
+    'fresco-identity': (F,'docs/FRESCO_VISUAL_IDENTITY.md','Fresco','Visual identity'),
+    'fresco-workshop': (F,'docs/PLUGIN_WORKSHOP.md','Fresco','Fresco plugin workshop'),
+    'fresco-plugin-framework': (F,'docs/PLUGIN_FRAMEWORK.md','Fresco','Plugin framework in Fresco'),
+    'plugin-history': (P,'CHANGELOG.md','Plugin reference','Plugin changelog'),
+    'script-reference-complete': (S,'docs/REFERENCE.md','Fresco Script','Complete language reference'),
+    'script-spec': (S,'docs/SPEC.md','Fresco Script','Language specification'),
+    'script-versioning': (S,'docs/VERSIONING.md','Fresco Script','Versioning and compatibility'),
+    'script-architecture': (S,'docs/ARCHITECTURE.md','Fresco Script','Runtime architecture'),
+    'script-category-finite': (S,'docs/category/finite.md','Fresco Script · Categories','Finite category'),
+    'script-category-markov': (S,'docs/category/markov.md','Fresco Script · Categories','Markov category'),
+    'script-category-routes': (S,'docs/category/routes.md','Fresco Script · Categories','Route category'),
+    'script-browser': (S,'browser/README.md','Fresco Script · Runtime','Browser runtime'),
+    'script-engine': (S,'engine/README.md','Fresco Script · Runtime','Engine runtime'),
+    'fresco-agent': (F,'docs/AGENT.md','Fresco','Agents'),
+    'fresco-script-turns': (F,'docs/AGENT_FRESCO_SCRIPT_AI.md','Fresco Script integration','Run Fresco Script in a turn'),
+    'fresco-architecture': (F,'docs/ARCHITECTURE.md','Fresco','Architecture'),
+    'fresco-binary': (F,'docs/BINARY.md','Fresco','Binary distribution'),
+    'fresco-bootstrap': (F,'docs/BOOTSTRAP.md','Fresco','Bootstrap'),
+    'fresco-browser': (F,'docs/BROWSER.md','Fresco','Browser platform'),
+    'fresco-bundle': (F,'docs/BUNDLE.md','Fresco','Bundles'),
+    'fresco-capabilities': (F,'docs/CAPABILITIES.md','Fresco','Capabilities'),
+    'fresco-computer': (F,'docs/COMPUTER.md','Fresco','Computer integration'),
+    'fresco-cost': (F,'docs/COST_TRANSPARENCY.md','Fresco','Cost transparency'),
+    'fresco-features': (F,'docs/FEATURES.md','Fresco','Features'),
+    'fresco-director': (F,'docs/DIRECTOR_HIERARCHY.md','Fresco','Director hierarchy'),
+    'fresco-script-guide': (F,'docs/FRESCO_SCRIPT.md','Fresco Script integration','Fresco Script integration'),
+    'fresco-script-ai': (F,'docs/FRESCO_SCRIPT_AI.md','Fresco Script integration','AI workflows'),
+    'fresco-getting-started': (F,'docs/GETTING_STARTED.md','Fresco','Getting started'),
+    'fresco-knowledge': (F,'docs/KNOWLEDGE.md','Fresco','Knowledge'),
+    'fresco-plugins-reference': (F,'docs/PLUGINS.md','Fresco','Plugin reference'),
+    'fresco-programming-plugins': (F,'docs/PROGRAMMING_PLUGINS.md','Fresco','Programming plugins'),
+    'fresco-ui-reference': (F,'docs/UI.md','Fresco','UI reference'),
+    'fresco-testing': (F,'docs/TESTING.md','Fresco','Testing'),
+    'fresco-telegram': (F,'docs/TELEGRAM.md','Fresco','Telegram integration'),
+    'fresco-tensor': (F,'docs/TENSOR.md','Fresco','Tensor'),
+    'fresco-formula': (F,'docs/formula.md','Fresco','Formula'),
+    'fresco-docs-index': (F,'docs/README.md','Fresco','Documentation overview'),
+    'fresco-memdex': (F,'docs/MEMDEX.md','Fresco','Memdex'),
+    'fresco-narration': (F,'docs/NARRATION.md','Fresco','Narration'),
+    'fresco-portfolio': (F,'docs/PORTFOLIO.md','Fresco','Portfolio reference'),
+    'fresco-project': (F,'docs/PROJECT.md','Fresco','Project reference'),
+    'fresco-storage': (F,'docs/STORAGE.md','Fresco','Storage reference'),
+    'fresco-workflows': (F,'docs/WORKFLOW_RUNTIME.md','Fresco','Workflow runtime'),
+    'fresco-windows': (F,'docs/WINDOWS.md','Fresco','Windows support'),
+    'fresco-window-management': (F,'docs/WINDOW_MANAGEMENT.md','Fresco','Window management'),
+    'fresco-handbook-start': (F,'docs/handbook/start.md','Fresco handbook','Handbook start'),
+    'fresco-handbook-architecture': (F,'docs/handbook/architecture.md','Fresco handbook','Handbook architecture'),
+    'fresco-handbook-evolution': (F,'docs/handbook/evolution.md','Fresco handbook','Handbook evolution'),
+    'fresco-handbook-script-core': (F,'docs/handbook/script-core.md','Fresco handbook','Script core'),
+    'fresco-handbook-workspace': (F,'docs/handbook/scripts-workspace.md','Fresco handbook','Scripts and workspace'),
+    'fresco-studio': (F,'docs/studio/fresco.md','Fresco Studio','Studio overview'),
+    'fresco-studio-script': (F,'docs/studio/fresco-script.md','Fresco Studio','Fresco Script in Studio'),
+    'plugin-framework-reference': (P,'PLUGIN_FRAMEWORK.md','Plugin reference','Plugin framework'),
+    'plugin-programming': (P,'PROGRAMMING_PLUGINS.md','Plugin reference','Programming plugins'),
+    'plugin-ui-reference': (P,'UI.md','Plugin reference','Plugin UI'),
+}
+for key,(repo,path,group,title) in extra_docs.items():
+    if (root.parent/repo/path).is_file():
+        sources[key]=(repo,path)
+        pages[key]=(group,title)
+    else:
+        raise FileNotFoundError(root.parent/repo/path)
+library_sections = {
+    'Fresco Script · Core reference': 'learn orbit cli values modules stdlib cookbook workflows embedding limits script-reference-complete script-spec script-versioning script-architecture script-compatibility script-changelog script-licensing',
+    'Fresco Script · Categories and runtimes': 'script-category-finite script-category-markov script-category-routes script-browser script-engine',
+    'Fresco · Product guides': 'fresco-getting-started workspace project portfolio settings runs storage updates fresco-agent fresco-architecture fresco-binary fresco-bootstrap fresco-browser fresco-bundle fresco-capabilities fresco-computer fresco-cost fresco-features fresco-director fresco-knowledge fresco-memdex fresco-narration fresco-plugins-reference fresco-programming-plugins fresco-ui-reference fresco-testing fresco-telegram fresco-tensor fresco-formula fresco-docs-index fresco-portfolio fresco-project fresco-storage fresco-workflows fresco-windows fresco-window-management config-script core graphics fresco-agent-efficiency fresco-intents fresco-identity fresco-workshop fresco-plugin-framework fresco-licensing',
+    'Fresco Script · Product integration': 'fresco-script-guide fresco-script-ai fresco-script-turns fresco-agent-guide',
+    'Fresco · Handbook and Studio': 'fresco-handbook-start fresco-handbook-architecture fresco-handbook-evolution fresco-handbook-script-core fresco-handbook-workspace fresco-studio fresco-studio-script',
+    'Plugin reference': 'catalog plugin-design plugin-history plugin-api plugin-framework-reference plugin-programming plugin-ui-reference commit framework panels',
+}
+library_text = '# Documentation library\n\nThe wiki brings together the public product guides, complete language reference and specification, runtime notes, and plugin documentation. Search these pages from the rail, or choose a section below.\n\n'
+for group,keys in library_sections.items():
+    library_text += '## '+group+'\n\n'
+    for key in keys.split():
+        if key in pages:
+            library_text += f'- [{pages[key][1]}]({url(key)})\n'
+    library_text += '\n'
 chunks = re.split(r'(?m)^## [1-9]\. ',read(S,'docs/REFERENCE.md'))
 assert len(chunks)==10
 slices = {'cli':[1],'values':[2,3],'modules':[4],'stdlib':[5,6],'workflows':[7],'embedding':[8],'limits':[9]}
@@ -104,6 +191,8 @@ for key,(group,title) in pages.items():
     original=None
     if key=='catalog':
         text=catalog_text
+    elif key=='library':
+        text=library_text
     elif key in slices:
         original=(S,'docs/REFERENCE.md')
         text='# '+title+'\n\n'+''.join('## '+chunks[n] for n in slices[key])
@@ -113,63 +202,12 @@ for key,(group,title) in pages.items():
         if key.startswith('example-'):
             folder=original[1].split('/')[0]
             manifest=next(folder+'/'+n for n in ('manifest.fres','plugin.fres') if folder+'/'+n in files)
-            text=text.split('\n## License\n')[0]
             text+='\n\n## Plugin source\n\n[All files]('+github(P,folder,'tree')+') · [Open '+manifest+']('+github(P,manifest)+')\n\n```fres\n'+read(P,manifest).rstrip()+'\n```\n'
     else:
         text=re.sub(r'(?m)^\{\{source:([\w.-]+)\}\}$',expand,(root/'wiki-src'/(key+'.md')).read_text())
-    # Fresco Script is presented as its own complete programming language.
-    text=re.sub(r'(`{3,})(?:scheme|lisp)\b', r'\1fres', text)
-    text=text.replace('parser scheme','parser fres')
-    text=text.replace('`steel`/`0.8.3`', 'the Fresco Script runtime version')
-    text=text.replace('`steel-core 0.8.3` (MIT OR Apache-2.0)', 'the bundled Fresco Script runtime')
-    text=text.replace('`steel-core 0.8.3`', 'the bundled Fresco Script runtime')
-    text=text.replace('steel/', 'internal/')
-    text=text.replace('STEEL_BACKEND_NAME', 'BACKEND_NAME').replace('STEEL_BACKEND_VERSION', 'BACKEND_VERSION')
-    hidden=[]
-    def mask(m):
-        hidden.append(m.group(0))
-        return f'\x00{len(hidden)-1}\x00'
-    text=re.sub(r'```.*?```', mask, text, flags=re.S)
-    text=re.sub(r'`[^`\n]+`', mask, text)
-    prose_fixes=[
-      ("Fresco Script is Fresco's scripting language, based on a Scheme runtime.", "Fresco Script is Fresco's scripting language: a complete, standalone language with a typed AI workflow layer."),
-      ('[R7RS-small](https://standards.scheme.org/official/r7rs.pdf)', 'the Fresco Script language standard'),
-    ]
-    for a,b in prose_fixes: text=text.replace(a,b)
-    for a,b in [(r'Scheme-based Lisp','modern Lisp-style language'),(r'Lisp-style language with Scheme foundations','modern Lisp-style language'),(r'Scheme-based','Fresco Script'),(r'based on a Scheme runtime','built as its own complete language'),(r'Steel Scheme prelude','Fresco Script runtime prelude'),(r'Steel prelude','Fresco Script runtime prelude'),(r'Steel VM','Fresco Script runtime'),(r'Steel backend','runtime backend'),(r'R7RS/full Fresco Script compatibility layer','complete Fresco Script compatibility layer'),(r'\bScheme\b','Fresco Script'),(r'\bSteel\b','Fresco Script'),(r'\bscheme\b','Fresco Script'),(r'\bsteel\b','Fresco Script')]:
-        text=re.sub(a,b,text,flags=re.I)
-    text=re.sub(r'(Fresco Script)(\s+\1)+', r'\1', text, flags=re.I)
-    for i,t in enumerate(hidden): text=text.replace(f'\x00{i}\x00', t)
-    text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'FMZBL Lab', text, flags=re.I)
-    for a,b in [('Learn Fresco Script by planning a room','Learn Fresco Script with a practical booking scenario'),
-                ('Double a number','Function basics'),('Clean sign-ups','Normalize contacts'),
-                ('Plan a workshop','Check agenda timing'),('Check shipments','Reconcile shipments'),
-                ('Skip ahead a million hours','Compute long-horizon forecasts'),
-                ('Why does the outage take two hours?','Model service recovery with a transition matrix')]:
-        text=text.replace(a,b)
-    text=re.sub(r'(?:is\s+)?operated by BUSYCAPY SAS', 'is based in Montevideo, Uruguay', text, flags=re.I)
-    text=text.replace('BUSYCAPY SAS','FMZBL Lab')
-    text=re.sub(r'FMZBL Lab(\s*·\s*FMZBL Lab)+', 'FMZBL Lab', text)
+    # Render the actual published contracts, including backend identifiers.
     rendered=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--no-highlight','--wrap=none'],input=text,text=True)
     doc=BeautifulSoup(rendered,'html.parser')
-    # Do not publish license details on site pages; point commercial questions to contact.
-    for h in list(doc.find_all('h2')):
-        if h.get('id') == 'license' or h.get_text(strip=True).lower() in ('license', 'licensing'):
-            node = h
-            while node is not None:
-                nxt = node.find_next_sibling()
-                if node is not h and node.name == 'h2':
-                    break
-                node.decompose()
-                node = nxt
-    for el in list(doc.find_all(['p', 'li', 'td'])):
-        txt = el.get_text(' ', strip=True)
-        if re.search(r'AGPL|commercial (dual )?license|commercial option|LICENSING|proprietary|BUSYCAPY', txt, re.I):
-            if el.name == 'td':
-                s2 = re.sub(r',?\s*AGPL-3\.0-only', '', el.decode_contents())
-                el.clear(); el.append(BeautifulSoup(s2, 'html.parser'))
-            else:
-                el.clear(); el.append('Commercial licensing: contact hello@fmzbl.com.')
     for a in doc.select('a[href^="assets/guides/"]'):
         if a['href'].endswith(('.fres','.sh')):
             a['download']=''
@@ -192,7 +230,7 @@ def nav(current):
     for group,entries in groups.items():
         items.append(f'<h2>{group}</h2>')
         for key,title in entries:
-            here=' aria-current="page"' if current==key or (key=='catalog' and current.startswith('example-')) else ''
+            here=' aria-current="page"' if current==key or url(current)==key or (key=='catalog' and current.startswith('example-')) else ''
             href=key if '.html' in key else url(key)
             items.append(f'<a href="{href}"{here}>{escape(title)}</a>')
     return '\n'.join(items)
@@ -214,7 +252,9 @@ for key,(doc,original) in docs.items():
             if target==path and not link.path:
                 local=key
             if target=='docs/REFERENCE.md' and repo==S:
-                local=next((k for k in slices if docs[k][0].find(id=link.fragment)), 'cli')
+                local=next((k for k in slices if docs[k][0].find(id=link.fragment)), 'script-reference-complete')
+            if repo==F and target.startswith('fresco-script/'):
+                local=reverse.get((S,target[len('fresco-script/'):]))
             frag='#'+link.fragment if link.fragment else ''
             if local and (not frag or docs[local][0].find(id=link.fragment)):
                 a[attr]=url(local)+frag
@@ -255,7 +295,7 @@ for key,(doc,original) in docs.items():
         if 0<=pos<len(keys) and key.startswith('example-')==keys[pos].startswith('example-'):
             other=keys[pos]
             pager+=f'<a href="{url(other)}"><small>{side}</small>{escape(pages[other][1])}</a>'
-    origin=f'<a href="{github(*original)}">Source · main</a>' if original else '<a href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a>'
+    origin=f'<a href="{github(*original)}">Source · main</a>' if original else '<a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a>'
     output=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(fulltitle)} · FMZBL Lab wiki</title>
@@ -266,7 +306,7 @@ for key,(doc,original) in docs.items():
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages">{nav(key)}</nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / {group}</div>
 <article>{doc}</article>

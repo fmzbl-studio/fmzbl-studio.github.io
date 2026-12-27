@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Script AI engine · FMZBL Lab wiki</title>
+<meta name="description" content="Fresco Script AI engine — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-engine.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script · Runtime</div>
+<article><h1 id="fresco-script-ai-engine">Fresco Script AI engine</h1>
+<p class="lead">The AI layer of Fresco Script lets a program describe model work as readable code: prompts, branches, mediators, review gates, memory and context selection. The same program can be checked offline for types, categories and the minimum number of model calls before anything runs, and a host supplies the model through an explicit <code>ModelHost</code> interface.</p>
+<p>The engine lives in this repository as a workspace member and is published through <code>fresco_script::ai</code>; no separate language repository or runtime is required.</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/releases/tag/v0.1.0">Download Fresco Script 0.1.0</a> for the CLI and matching engine sources. The engine uses the same version as the standalone runtime.</p>
+<h3 id="prompt-and-text-literals">Prompt and text literals</h3>
+<p>From the repository root run <code>fres examples/review.fres</code>. To inspect types and cost offline, pipe <code>($ p"Review " s"""{"id":7}""")</code> to <code>fres --ai-canvas -</code>. When a model host runs it, the effective prompt is <code>Review {"id":7}</code>.</p>
+<p>The workflow parser accepts <code>p"…"</code> and legacy <code>"…"</code> as <code>Expr::Prompt</code>. <code>s"…"</code> lowers to <code>Expr::Quote(Expr::Prompt(…))</code> and is inert. Triple quotes after either prefix preserve raw multiline text. Both spellings share the existing cost analysis and canonical engine formatter. The CLI preserves explicit markers when required for automatic entry selection. See <a href="wiki-cli.html#strings-prompts-and-entry-selection">the reference</a>.</p>
+<details>
+<summary>Technical overview for the curious</summary>
+<p><code>fresco-script-ai</code> is the native typed AI workflow and model-orchestration engine of Fresco Script. It is a workspace member of the Fresco Script repository and is published through the public <code>fresco_script::ai</code> module; there is no external runtime or separate language repository.</p>
+<p>The crate provides:</p>
+<ul>
+<li><strong>Typed programs</strong>: parsing, formatting, macro expansion, module resolution, records, static type/category checking and provable model-call cost floors.</li>
+<li><strong>Orchestration</strong>: deterministic and model-backed evaluation with an explicit <code>ModelHost</code> host contract, concurrency limits, call budgets and diagnostics.</li>
+<li><strong>Context and memory</strong>: records, context trees, symbolic memory (<code>memdex</code>), content-addressed snapshots and checkpoint replay.</li>
+<li><strong>Agents and models</strong>: model graphs, learned-function identities, routing, mediation and execution traces.</li>
+<li><strong>Portable standard library</strong>: embedded AI workflow modules available under <code>std/*</code> inside typed programs.</li>
+</ul>
+<p>The crate is std-only, forbids unsafe code and performs no network or model I/O on its own. Hosts supply effects through <code>ModelHost</code> and the runtime boundary.</p>
+</details>
+<section><h2 id="relationship-to-fresco-script">Relationship to Fresco Script</h2>
+<p>The Fresco Script runtime is the general-purpose surface of the language. The AI engine is the typed workflow and orchestration layer of the same language and repository:</p>
+<ul>
+<li><code>fresco_script::ai</code> re-exports the engine API and adds source/value bridges.</li>
+<li><code>fresco_script::ai_regions</code> extracts embedded <code>(ai-types ...)</code> regions and literal <code>(ai/typecheck "...")</code> calls from <code>.fres</code> files.</li>
+<li><code>std/ai</code> exposes typechecking helpers to Fresco Script, and <code>ai/typecheck</code> is a pure host binding available in the standalone CLI and Fresco hosts.</li>
+<li><code>fres --typecheck FILE.fres</code> checks a typed AI workflow <code>.fres</code> file, or compiles a Fresco Script <code>.fres</code> file and checks all embedded AI regions; <code>.fres</code> content is auto-detected.</li>
+</ul>
+</section><section><h2 id="verification">Verification</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo test --locked -p fresco-script-ai</code></pre></div>
+<p>The engine tests cover syntax, macro expansion, typing and cost inference, orchestration, records, memory/context, agents, model graphs and the embedded standard modules.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-browser.html"><small>Previous</small>Browser runtime</a><a href="wiki-fresco-agent.html"><small>Next</small>Agents</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/engine/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#relationship-to-fresco-script">Relationship to Fresco Script</a><a href="#verification">Verification</a></aside></div></body></html>

@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html" aria-current="page">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html" aria-current="page">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -48,7 +52,7 @@
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
-<a href="wiki-recipes.html">Examples</a>
+<a href="wiki-recipes.html" aria-current="page">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
@@ -124,6 +128,6 @@
 <p>Run <code>fresco plugin check panel-hook.fres</code> and <code>fresco plugin try panel-hook.fres ui check "APP-42 Fix login"</code>.</p>
 <p>Browse the <a href="wiki-catalog.html">plugin catalog</a> or open the <a href="handbook.html">handbook</a> for command details.</p>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki.html"><small>Previous</small>Wiki home</a><a href="wiki-first-fix.html"><small>Next</small>01 · Validate the invoice</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-library.html"><small>Previous</small>Full documentation index</a><a href="wiki-first-fix.html"><small>Next</small>01 · Validate the invoice</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#fresco-script--typed-ai-workflow">Fresco Script · Typed AI workflow</a><a href="#fresco-script--visual-app-document">Fresco Script · Visual app document</a><a href="#fresco--commit-title-hook">Fresco · Commit title hook</a><a href="#fresco--panel-hook">Fresco · Panel hook</a></aside></div></body></html>

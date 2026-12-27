@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bundled knowledge for agents and scripts · FMZBL Lab wiki</title>
+<meta name="description" content="Bundled knowledge for agents and scripts — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-fresco-knowledge.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
+<article><h1 id="bundled-knowledge-for-agents-and-scripts">Bundled knowledge for agents and scripts</h1>
+<p class="lead">Fresco ships a small, curated, <strong>offline</strong> knowledge base compiled into the binary. Agents and Fresco Script programs can inspect how Fresco Script AI and Fresco Script, plugins, configuration, and Fresco itself work without reading the repository, calling the network, or assuming any files exist in the workspace. The same service is shared by the agent tool and every script/plugin host so answers and limits never drift between surfaces.</p>
+<section><h2 id="architecture">Architecture</h2>
+<ul>
+<li><strong>Curated topics</strong>: Markdown files under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/fresco-core/knowledge"><code>fresco-core/knowledge/</code></a> are embedded with <code>include_str!</code> by <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/fresco-core/src/knowledge.rs"><code>fresco-core/src/knowledge.rs</code></a>. Each file is short, stable guidance with links to the authoritative repository docs (<code>docs/FRESCO_SCRIPT_AI.md</code>, <code>docs/FRESCO_SCRIPT.md</code>, <code>docs/PLUGINS.md</code>, <code>docs/CONFIGURATION.md</code>, <code>docs/ARCHITECTURE.md</code>, etc.).</li>
+<li><strong>One shared module</strong>: <code>fresco_core::knowledge</code> owns the topic table, headings, listing, term search, bounded reads, and bounds. <code>fresco-agent</code> re-exports it, <code>fresco-plugin</code> serves it through its <code>RecordHost</code>, and <code>fresco-project::script_host</code> serves it through <code>fresco/knowledge</code>. No crate reads the workspace, network, environment, or collection for an answer; all operations are deterministic functions of the embedded table and arguments.</li>
+<li><strong>Pure API</strong>:
+<ul>
+<li><code>knowledge::topics()</code> — <code>&amp;[Topic { id, title, summary, body }]</code></li>
+<li><code>knowledge::headings(body)</code> — Markdown section headings</li>
+<li><code>knowledge::list(query, limit)</code> — filtered topic list + headings/summaries</li>
+<li><code>knowledge::search(query, limit)</code> — case-insensitive, all-term ranked search with bounded single-line excerpts</li>
+<li><code>knowledge::read(topic_id, max_bytes, max_lines)</code> — one topic with title/id/summary header, hard limits, and an explicit truncation marker</li>
+<li><code>knowledge::perform(action, argument, limit)</code> — shared dispatcher for <code>list</code> / <code>search</code> / <code>read</code> used by script bindings.</li>
+</ul></li>
+</ul>
+<h3 id="bundled-topics">Bundled topics</h3>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai</code></td>
+<td>Fresco Script AI workflow syntax/records/modules/runtime limits, authoring doctrine, commands, <code>config.fres</code></td>
+</tr>
+<tr>
+<td><code>fresco-script</code></td>
+<td>Fresco Script language, <code>fresco-script</code> embedding API, <code>script_host</code> bindings/capabilities, diagnostics, entry points</td>
+</tr>
+<tr>
+<td><code>plugins</code></td>
+<td>Manifest grammar, capability table, host procedures, topics/state/actions/UI, reviewed self-rewrites, limits</td>
+</tr>
+<tr>
+<td><code>configuration</code></td>
+<td>Settings precedence/storage, <code>fresco.fres</code>/<code>config.fres</code> discovery and host API, <code>config.fres</code>, sandbox</td>
+</tr>
+<tr>
+<td><code>architecture</code></td>
+<td>Workspace crates, front ends, data/authority flow, security boundaries, extension model</td>
+</tr>
+<tr>
+<td><code>agent-usage</code></td>
+<td>Tool protocol, <code>knowledge</code> tool, narration, working rules, authority, memory</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="agent-tool">Agent tool</h2>
+<p>The <code>knowledge</code> tool is first-class on both agent dialects (parsed <code>&lt;act&gt;</code> and native JSON tool calls), with one shared parser table and one execution path:</p>
+<div class="sample"><div class="bar">json<button type="button">Copy</button></div><pre class="json" tabindex="0"><code>{
+  "name": "knowledge",
+  "arguments": {
+    "action": "search",
+    "query": "plugin capability",
+    "limit": 4,
+    "why": "check plugin capability names before writing a manifest"
+  }
+}</code></pre></div>
+<p>Equivalent act dialect:</p>
+<div class="sample"><div class="bar">xml<button type="button">Copy</button></div><pre class="xml" tabindex="0"><code>&lt;act tool="knowledge"&gt;
+  &lt;arg name="action"&gt;read&lt;/arg&gt;
+  &lt;arg name="topic"&gt;plugins&lt;/arg&gt;
+  &lt;arg name="limit"&gt;80&lt;/arg&gt;
+&lt;/act&gt;</code></pre></div>
+<ul>
+<li><code>action</code>: <code>list</code>, <code>search</code>, or <code>read</code> (common aliases are normalized). Omitting it infers <code>read</code> from <code>topic</code>, <code>search</code> from <code>query</code>, otherwise <code>list</code>.</li>
+<li><code>query</code>: filter for <code>list</code>, or whitespace-separated terms for <code>search</code> (all terms must match, case-insensitively; ties break alphabetically).</li>
+<li><code>topic</code>: topic id for <code>read</code> (for example <code>ai</code>, <code>fresco-script</code>, <code>plugins</code>, <code>configuration</code>, <code>architecture</code>, <code>agent-usage</code>).</li>
+<li><code>limit</code>: result count for list/search (default 5, max 8) or line limit for read (default 120, max 200); zero/omitted uses the default, out-of-range values are clamped.</li>
+</ul>
+<p>The agent system prompt tells minds to consult <code>knowledge</code> before answering questions about Fresco Script AI and Fresco Script, plugins, configuration, or Fresco architecture. Progress narration labels it "consulting the bundled Fresco knowledge base" and shows which verb/subject was asked and how many lines came back.</p>
+</section><section><h2 id="fresco-script-binding">Fresco Script binding</h2>
+<p>Both script hosts expose the same read-only service:</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(fresco/knowledge "list" "" 12)
+(fresco/knowledge "search" "fresco script" 4)
+(fresco/knowledge "read" "plugins" 80)</code></pre></div>
+<p>Signature: <code>(fresco/knowledge action argument limit)</code>:</p>
+<ul>
+<li><code>action</code>: string, <code>list</code> / <code>search</code> / <code>read</code> (aliases normalized).</li>
+<li><code>argument</code>: filter/query for list/search, topic id for read.</li>
+<li><code>limit</code>: integer ≥ 0; 0 uses the default; read also has the fixed 8 KiB byte ceiling.</li>
+</ul>
+<p>Availability:</p>
+<ul>
+<li><strong>Shared host</strong> (<code>fresco-project/src/script_host.rs</code>, <code>HOST_BINDINGS</code>): available to <code>fresco script</code>, config scripts, and any host over <code>Host</code> with no capability required (it is read-only bundled docs, so it adds no privilege to <code>Capabilities::NONE</code>/<code>READ_ONLY</code>/<code>CONFIG</code>). Argument arity/types/negative limits are validated and errors become ordinary diagnostics.</li>
+<li><strong>Plugin host</strong> (<code>fresco-plugin/src/lib.rs</code>, <code>RecordHost</code>): registered as <code>fresco/knowledge</code> with arity 3 and requires no manifest capability; plugins keep the same capability model and gain no filesystem/network/state authority.</li>
+</ul>
+<h3 id="example-plugin">Example plugin</h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/examples/plugins/guide.fres"><code>examples/plugins/guide.fres</code></a> is a capability-free plugin exposing the knowledge base as Scheduler tools:</p>
+<ul>
+<li><code>fresco plugin try examples/plugins/guide.fres topics ""</code></li>
+<li><code>fresco plugin try examples/plugins/guide.fres search "plugin capability"</code></li>
+<li><code>fresco plugin try examples/plugins/guide.fres read plugins</code></li>
+</ul>
+<p>Its hooks simply call <code>(fresco/knowledge "list"/"search"/"read" ...)</code>.</p>
+</section><section><h2 id="bounds-and-safety">Bounds and safety</h2>
+<p>All limits are constants in <code>fresco-core/src/knowledge.rs</code> and are clamped by the implementation, not trusted from callers:</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Results per list/search</td>
+<td><code>MAX_RESULTS</code> = 8 (default <code>DEFAULT_RESULTS</code> = 5)</td>
+</tr>
+<tr>
+<td>Search/list response bytes</td>
+<td><code>MAX_LIST_BYTES</code> / <code>MAX_SEARCH_BYTES</code> = 6 KiB</td>
+</tr>
+<tr>
+<td>Read bytes (including header and truncation marker)</td>
+<td><code>MAX_READ_BYTES</code> = 8 KiB</td>
+</tr>
+<tr>
+<td>Read lines</td>
+<td><code>MAX_READ_LINES</code> = 200 (default <code>DEFAULT_READ_LINES</code> = 120)</td>
+</tr>
+<tr>
+<td>Search excerpt</td>
+<td><code>MAX_EXCERPT_BYTES</code> = 280</td>
+</tr>
+<tr>
+<td>Query/filter bytes</td>
+<td><code>MAX_QUERY_BYTES</code> = 512</td>
+</tr>
+</tbody>
+</table>
+<p>Safety properties:</p>
+<ul>
+<li><strong>Read-only</strong>: no write/effects path exists; nothing is returned to a model that can change host state.</li>
+<li><strong>Offline and workspace-free</strong>: topic bodies are compiled in; no filesystem, network, environment, or collection reads. Works identically in a fresh empty project and in tests with <code>FRESCO_TEST_SANDBOX</code>.</li>
+<li><strong>Deterministic</strong>: same arguments yield byte-identical output; ordering is explicit (alphabetical ties, stable topic order).</li>
+<li><strong>Honest truncation</strong>: searches/lists say how many matches were cut; reads end with <code>[truncated: ...]</code> when either bound applies.</li>
+<li><strong>No new privilege</strong>: the binding is ungated in both hosts and grants no capability beyond reading compiled-in documentation.</li>
+</ul>
+</section><section><h2 id="updating-the-knowledge-base-avoiding-drift">Updating the knowledge base (avoiding drift)</h2>
+<ol type="1">
+<li>Edit the curated topic markdown in <code>fresco-core/knowledge/*.md</code> (and update <code>TOPICS</code> summary/title in <code>fresco-core/src/knowledge.rs</code> if a summary changes).</li>
+<li>Keep the files as concise stable guidance, and link to the authoritative docs in the repository (listed at the bottom of each topic) instead of duplicating long tables that change often. Repository docs remain the single source of truth; the topic says where to find the full detail.</li>
+<li>Keep each topic within one default read (<code>MAX_READ_BYTES</code>) and retain Markdown headings (<code>#</code>/<code>##</code>), which the list output uses for discoverability.</li>
+<li>Rebuild Fresco: embedding is compile-time (<code>include_str!</code>), so source edits take effect only after rebuilding. No runtime download or cache exists.</li>
+<li>Run the focused tests:
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo test --offline --locked -p fresco-core --lib knowledge
+cargo test --offline --locked -p fresco-agent --features api --lib -- knowledge
+cargo test --offline --locked -p fresco-plugin --lib knowledge
+cargo test --offline --locked -p fresco-project --lib knowledge</code></pre></div></li>
+</ol>
+</section><section><h2 id="clitui-discoverability-proposed-not-yet-wired">CLI/TUI discoverability (proposed, not yet wired)</h2>
+<p><code>src/main.rs</code> and <code>src/tui.rs</code> are owned by another surface; no CLI command was added here. A clean follow-up would add:</p>
+<ul>
+<li><code>fresco knowledge list [QUERY]</code>, <code>fresco knowledge search TERMS...</code>, and <code>fresco knowledge read TOPIC [--lines N]</code> calling <code>fresco_core::knowledge</code> through <code>perform</code> (same defaults/limits; prints the same bounded text).</li>
+<li>A <code>/help</code> or <code>/docs</code> pointer in the TUI/command palette to the <code>knowledge</code> tool and <code>docs/KNOWLEDGE.md</code>.</li>
+</ul>
+<p>Until then, the knowledge base is reachable from every agent turn (the <code>knowledge</code> tool), every <code>fresco script</code> / config script (<code>fresco/knowledge</code>), and every plugin hook (the same binding, demonstrated by <code>guide.fres</code>).</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-fresco-getting-started.html"><small>Previous</small>Getting started</a><a href="wiki-fresco-plugins-reference.html"><small>Next</small>Plugin reference</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/KNOWLEDGE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#agent-tool">Agent tool</a><a href="#fresco-script-binding">Fresco Script binding</a><a href="#bounds-and-safety">Bounds and safety</a><a href="#updating-the-knowledge-base-avoiding-drift">Updating the knowledge base (avoiding drift)</a><a href="#clitui-discoverability-proposed-not-yet-wired">CLI/TUI discoverability (proposed, not yet wired)</a></aside></div></body></html>

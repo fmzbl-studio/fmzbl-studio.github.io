@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -86,7 +90,7 @@
 </tr>
 <tr>
 <td>Build a live visual interface</td>
-<td><a href="wiki-framework.html#a-live-desktop-monitor">Working example</a> and <a href="wiki-panels.html">UI reference</a></td>
+<td><a href="wiki-framework.html#a-live-desktop-monitor">Working example</a> and <a href="wiki-plugin-ui-reference.html">UI reference</a></td>
 </tr>
 <tr>
 <td>Use Fresco Script and Fresco Script AI together</td>
@@ -98,7 +102,7 @@
 </tr>
 <tr>
 <td>See software development examples</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/PROGRAMMING_PLUGINS.md">Programming guide</a></td>
+<td><a href="wiki-plugin-programming.html">Programming guide</a></td>
 </tr>
 <tr>
 <td>Package, test and maintain a plugin</td>
@@ -178,7 +182,7 @@
 <p>The principle is simple: if a mistake could grant authority, spend money, execute a process, change files or bypass review, Rust enforces it. For behavior, choose the highest-level fitting tool in this order: <strong>Fresco Script <code>.fres</code></strong> for policy, helpers, automations, plugins and user-facing behavior; <strong>Fresco Script AI</strong> for workflow/orchestration and language semantics with real Fresco Script AI modules/fingerprints; and <strong>Rust</strong> underneath for authoritative engine, security, transactions, persistence, performance and low-level host bindings. Prefer Fresco Script when it fits, do not duplicate Fresco Script AI algorithms in Fresco Script, and keep Rust as the closed boundary. Hosts pass data, not interpolated source, and validate the policy result before acting. Catalog helpers (change-impact Cargo metadata reader and case-reducer process driver) follow this split as standalone <code>.fres</code> tools over the Fresco Script OS host.</p>
 </section><section><h2 id="a-first-plugin-in-five-minutes">A first plugin in five minutes</h2>
 <p>Suppose each change needs a short handoff that your teammates can paste into an issue. Put the following program in a new file named <code>handoff-note.fres</code>.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "handoff-note"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "handoff-note"
   (version "0.1.0")
   (setting team "Platform")
   (page "Write a handoff" format-note)
@@ -320,7 +324,7 @@ fresco plugin update handoff-project</code></pre></div>
 </table>
 <h3 id="give-an-event-its-own-name">Give an event its own name</h3>
 <p>Save this file as <code>build-feed.fres</code>. The producer uses the stable topic <code>ci.finished</code>. The plugin author chose the internal function name <code>record</code>.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "build-feed"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "build-feed"
   (version "0.1.0")
   (capability state)
   (on "ci.finished" record)
@@ -360,7 +364,7 @@ fresco plugin run build-feed latest</code></pre></div>
 </tbody>
 </table>
 <p>Tab and activity changes are sampled on frames. Operation events cover calls through the window's structured operation dispatcher, including reviewed plugin operations. They convey the dispatch result without raw arguments, message bodies or response data. An ok result can mean a confirmation was opened. It does not guarantee a background task completed.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "activity-log"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "activity-log"
   (version "0.1.0")
   (capability observe)
   (capability state)
@@ -395,7 +399,7 @@ invokes the policy directly and reads its answer, which is deterministic:
     &lt;runner&gt; route.fres busy side delegate   -&gt; default</code></pre></div>
 <p><strong>Fast Smart Reply</strong> is optional. Install from <strong>Explore examples</strong> after reading the source. It receives eligible local message text. Use a project installation if different clients have different delegation rules. Classification is deterministic Fresco Script. It does not call a model or store the message. Answer generation and any accepted work can still use models and incur costs.</p>
 <p>The public contract is <code>(capability chat)</code>, <code>(on "scheduler.route" classify)</code> and a two-argument hook taking phase and message. A simple subscriber follows.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "status-side"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "status-side"
   (version "0.1.0")
   (capability chat)
   (on "scheduler.route" choose)
@@ -444,13 +448,13 @@ fresco plugin run fast-smart-reply classify idle 'Implement the parser and run t
 <p>Expect <code>side</code>, <code>quick</code>, <code>delegate</code>, then <code>pass</code>. You can also change <code>side</code>, <code>quick</code>, <code>max-question</code> and <code>project-trigger</code>. A nonempty trigger selects requests beginning with your phrase for delegation. Preview tests the classifier alone. The host can still apply its precedence rules.</p>
 </section><section><h2 id="two-languages-in-one-hook">Two languages in one hook</h2>
 <p>Use Fresco Script to manage state, decisions, forms and graphics. Use the existing Fresco Script AI interpreter for a deterministic calculation or data transformation inside a hook. Source and input cross separate arguments. Supply the input through the inlet <code>(&amp;)</code> so pasted text stays data.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "estimate"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "estimate"
   (version "0.1.0")
   (capability ai)
   (hook add-buffer (minutes)
     (fresco/ai "(= x (&amp;) |(+ x 15)|)" minutes)))</code></pre></div>
 <p>Save as <code>estimate.fres</code>. Running <code>fresco plugin try estimate.fres add-buffer 40</code> prints <code>55</code>. The return value is text. Check <code>string-&gt;number</code> before using a number in Fresco Script. Each call creates a fresh Fresco Script AI run with a fresh record. Source, input and output each have a 64 KiB limit. This bridge disables model calls, imports and external resources. For work that needs the full host, propose a reviewed app operation. A Fresco Script AI diagnostic fails the hook.</p>
-<p>The Fresco Script engine behind Fresco Script is private to the adapter in <code>fresco-script</code>. Write against the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/procedures.txt">procedure list</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/base.fres">base library</a>. The supported language is a bounded Fresco Script subset with integers, recursion, closures, pairs, vectors and higher-order procedures. A complete R7RS system or the host filesystem is not part of the contract. Keep recursive traversals bounded, supply both branches of <code>if</code>, and test non-ASCII inputs.</p>
+<p>The Steel Scheme engine behind Fresco Script is private to the adapter in <code>fresco-script</code>. Write against the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/procedures.txt">procedure list</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/base.fres">base library</a>. The supported language is a bounded Fresco Script subset with integers, recursion, closures, pairs, vectors and higher-order procedures. A complete R7RS system or the host filesystem is not part of the contract. Keep recursive traversals bounded, supply both branches of <code>if</code>, and test non-ASCII inputs.</p>
 </section><section><h2 id="a-live-desktop-monitor">A live desktop monitor</h2>
 <p>Install <strong>Agent Map</strong> from Explore examples. Open it from the strip. The header reads the actual window's Scheduler activity and counts of runs and actions. The three stages below it show the latest explicit reports from your own producer. Until it sends data, those stages are idle.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin set agent-map title 'Checkout migration'
@@ -511,7 +515,7 @@ fresco plugin run agent-map report</code></pre></div>
 <p>These are point-in-time views. Reading a schema does not execute an operation. Inspect <code>fresco app state</code> and <code>fresco app api</code> with an attached window to find the fields your build supplies. Even read access can expose client data. Review combinations of observe, state, chat and proposal permissions before enabling an installation.</p>
 <h3 id="request-a-change">Request a change</h3>
 <p>The app capability queues a structured operation. Construct JSON strings with <code>fresco/json</code> so quotes and newlines remain inside the argument.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "reviewer"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "reviewer"
   (version "0.1.0")
   (capability app)
   (page "Request a review" draft)
@@ -531,9 +535,9 @@ fresco plugin run agent-map report</code></pre></div>
 <li>Keep a copy of the prior source and state. Deliver reviewed code, setup instructions, tests and a rollback procedure. Record which Fresco build you used. The catalog suite runs with <code>FRESCO=/absolute/path/to/fresco bash test.sh</code>.</li>
 </ol>
 <p>For a larger stateful example, read <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/release-desk">Release Desk</a>. It separates evidence from blockers, records one undo step and drafts a handoff for review. A complete progress bar alone cannot approve a release.</p>
-
-
+</section><section><h2 id="license">License</h2>
+<p>The public catalog and bundled plugin sources are licensed under <strong>AGPL-3.0-only</strong> with an optional generic commercial dual license from BUSYCAPY SAS. See the catalog's <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">contributor agreement</a>.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-plugin-api.html"><small>Previous</small>Plugin API</a><a href="wiki-panels.html"><small>Next</small>Native panels</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/PLUGIN_FRAMEWORK.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#shared-capability-model">Shared capability model</a><a href="#a-first-plugin-in-five-minutes">A first plugin in five minutes</a><a href="#installation-and-data">Installation and data</a><a href="#extension-points">Extension points</a><a href="#conversation-routing">Conversation routing</a><a href="#two-languages-in-one-hook">Two languages in one hook</a><a href="#a-live-desktop-monitor">A live desktop monitor</a><a href="#release-checklist">Release checklist</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#shared-capability-model">Shared capability model</a><a href="#a-first-plugin-in-five-minutes">A first plugin in five minutes</a><a href="#installation-and-data">Installation and data</a><a href="#extension-points">Extension points</a><a href="#conversation-routing">Conversation routing</a><a href="#two-languages-in-one-hook">Two languages in one hook</a><a href="#a-live-desktop-monitor">A live desktop monitor</a><a href="#release-checklist">Release checklist</a><a href="#license">License</a></aside></div></body></html>

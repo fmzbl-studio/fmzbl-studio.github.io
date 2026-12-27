@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Differentiable tensors in Fresco Script · FMZBL Lab wiki</title>
+<meta name="description" content="Differentiable tensors in Fresco Script — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-fresco-tensor.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a href="wiki-workspace.html">Working in Fresco</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Fresco Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="fresco-script.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
+<article><h1 id="differentiable-tensors-in-fresco-script">Differentiable tensors in Fresco Script</h1>
+<p class="lead">Fresco Script's numeric plane remains exact. It uses rational and turned quantities to answer auditable questions and must never silently acquire floating-point rounding. Training is a separate, explicitly approximate domain built from small layers.</p>
+<section><h2 id="current-implementation-and-planned-layers">Current implementation and planned layers</h2>
+<p>The crate currently implements the first two layers only:</p>
+<ol type="1">
+<li><strong>Tensor value</strong> — dense shape plus <code>f32</code> values. No graph and no model.</li>
+<li><strong>Backend contract</strong> — allocation, readback, elementwise add/multiply, and matrix multiplication. The dependency-free CPU backend defines their meaning.</li>
+</ol>
+<p>The following are design direction, not APIs available in <code>fresco-tensor</code> yet:</p>
+<ol start="3" type="1">
+<li><strong>Operations</strong> — reductions, broadexecuting, and neural operations composed from the base where practical.</li>
+<li><strong>Gradient tape</strong> — reverse-mode differentiation.</li>
+<li><strong>Parameters and optimizer</strong> — named tensors and optimizers.</li>
+<li><strong>Model</strong> — embedding, normalization, attention, and feed-forward layers.</li>
+<li><strong>Fresco Script crossing</strong> — explicit host capabilities for bounded data, training, evaluation, and checkpoints.</li>
+<li><strong>Accelerator</strong> — another backend behind the same contract.</li>
+</ol>
+<p>Add each layer only when it has a useful, testable role. Keep an operation as composition until profiling shows that a dedicated kernel matters.</p>
+<p>For example, the current CPU backend can multiply two matrices:</p>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>use fresco_tensor::{Cpu, Shape, Tensor};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let left = Tensor::from_vec(Cpu, Shape::new(vec![2, 2])?, vec![1.0, 2.0, 3.0, 4.0])?;
+    let right = Tensor::from_vec(Cpu, Shape::new(vec![2, 2])?, vec![5.0, 6.0, 7.0, 8.0])?;
+    let product = left.matmul(&amp;right)?;
+    assert_eq!(product.to_vec()?, vec![19.0, 22.0, 43.0, 50.0]);
+    Ok(())
+}</code></pre></div>
+</section><section><h2 id="boundaries">Boundaries</h2>
+<p>These are boundaries for any future host integration; the crate does not yet load corpora, train models, or write checkpoints.</p>
+<ul>
+<li>Exact numeric values cross into tensors only through an explicit approximate conversion.</li>
+<li>Tensor data never becomes ordinary prompt text implicitly.</li>
+<li>Loading corpora and writing checkpoints are host capabilities, not powers granted by tensor syntax.</li>
+<li>Allocation, steps, elapsed time and checkpoint size are host-bounded.</li>
+<li>The CPU backend remains available for deterministic tests and machines with no accelerator.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-fresco-telegram.html"><small>Previous</small>Telegram integration</a><a href="wiki-fresco-formula.html"><small>Next</small>Formula</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/TENSOR.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#current-implementation-and-planned-layers">Current implementation and planned layers</a><a href="#boundaries">Boundaries</a></aside></div></body></html>

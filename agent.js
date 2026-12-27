@@ -892,6 +892,10 @@ addEventListener('pagehide', () => { try { model?.unload() } catch { /* ignore *
 // ---------------------------------------------------------------- full sandbox actions
 
 const TEMPLATES = {
+  orbit: () => ({ name: 'orbit.fres', content: `; Find two numbers from their sum and difference.
+o[(= (+ x y) 10)]o[
+  (= (- x y) 4)]o[
+  (solve x y)]o` }),
   app: () => ({ name: 'app.fres', content: visualDocToFrescoScript(starterDoc) }),
   workflow: () => ({ name: 'workflow.fres', content: starterWorkflow }),
   plugin: () => ({ name: 'panel-hook.fres', content: starterPlugin })
@@ -902,6 +906,10 @@ for (const button of document.querySelectorAll('.fl-template-btn')) {
     const kind = button.dataset.template
     if (!TEMPLATES[kind]) return
     const tpl = TEMPLATES[kind]()
+    // A second template must not replace a project file with the same name.
+    const basename = tpl.name.slice(0, -5)
+    let count = 2
+    while (workspace.has(tpl.name)) tpl.name = basename + '-' + count++ + '.fres'
     workspace.write(tpl.name, tpl.content)
     await selectFile(tpl.name)
     projectMeta.textContent = `Added template ${tpl.name}`

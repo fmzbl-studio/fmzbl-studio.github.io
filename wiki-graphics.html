@@ -8,10 +8,11 @@
 <nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
-<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
-<a href="wiki-recipes.html">Live examples</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
 <a href="wiki-first-fix.html">01 · Validate the invoice</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -26,6 +27,9 @@
 <a href="wiki-updates.html">Updates</a>
 <h2>Fresco Script</h2>
 <a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
 <a href="wiki-cli.html">Command line</a>
 <a href="wiki-values.html">Values and forms</a>
 <a href="wiki-modules.html">Imports and modules</a>
@@ -68,7 +72,7 @@
 <tbody>
 <tr>
 <td><code>fresco-graphics</code> (<code>lib fresco_graphics</code>)</td>
-<td>Std-only, <code>#![forbid(unsafe_code)]</code> graphics library: geometry, colors/paints, paths/shapes, typography, styling, scene/display list, neutral value + JSON model, SVG/HTML renderers, software rasterizer + PNG encoder, bounded snapshots., edition 2021.</td>
+<td>Std-only, <code>#![forbid(unsafe_code)]</code> graphics library: geometry, colors/paints, paths/shapes, typography, styling, scene/display list, neutral value + JSON model, SVG/HTML renderers, software rasterizer + PNG encoder, bounded snapshots. AGPL-3.0-only, edition 2021.</td>
 </tr>
 <tr>
 <td><code>fresco-graphics-script</code></td>
@@ -143,7 +147,7 @@
 <h3 id="scene-representation-in-fresco-script">Scene representation in Fresco Script</h3>
 <p>Canonical maps cross the Fresco Script boundary as alists of <code>(symbol . value)</code> pairs (keys may also be strings on input), lists as proper lists, and raw pixel buffers as bytevectors <code>#u8(...)</code>. Optional absent fields may be omitted or set to <code>#f</code>. <code>Value::Null</code> crosses back to <code>#f</code>.</p>
 <p>Example node map built by the prelude:</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(list (cons 'kind "path")
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list (cons 'kind "path")
       (cons 'path (list (cons 'commands commands)))
       (cons 'style (list (cons 'fill fill)
                          (cons 'stroke stroke)
@@ -530,6 +534,6 @@ cargo clippy --offline --locked -p fresco-graphics -p fresco-graphics-script --a
 <li><strong>File/image loading</strong>: external image loading is intentionally absent; if needed later, add an explicitly capability-gated reader with size/dimension caps and keep inline RGBA as the default/preferred path.</li>
 </ol>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki-core.html"><small>Previous</small>Core API</a></nav>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-core.html"><small>Previous</small>Core API</a><a href="wiki-plugin-design.html"><small>Next</small>Plugin architecture specification</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/GRAPHICS.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#core-types-fresco-graphics">Core types ( fresco-graphics )</a><a href="#fresco-script-bindings-graphics">Fresco Script bindings ( graphics/* )</a><a href="#fresco-script-api-import-std-graphics">Fresco Script API ( (import (std graphics)) )</a><a href="#renderers-and-backends">Renderers and backends</a><a href="#limits-and-diagnostics">Limits and diagnostics</a><a href="#examples-and-tests">Examples and tests</a><a href="#host-integration-follow-ups">Host integration follow-ups</a></aside></div></body></html>
