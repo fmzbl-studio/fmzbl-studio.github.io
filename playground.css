@@ -1,0 +1,75 @@
+.desk, #lab {
+  margin: 1.6rem 0;
+  padding: clamp(14px, 3vw, 28px);
+  background: #212225;
+  color: #f8f9f8;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.desk .tools, #distribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.desk .tools + .tools { margin-top: 20px }
+.desk [hidden], #lab[hidden] {display: none}
+.desk label, #lab label {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  gap: 6px;
+  font-size: .9rem;
+}
+.desk .arguments {flex: 1 1 16rem}
+.desk :is(button, select, input), #lab :is(button, select) {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: .94rem;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #f8f9f866;
+  border-radius: 6px;
+  background: #212225;
+  color: #f8f9f8;
+}
+.desk :is(input, textarea, select), #lab select {min-width: 0; font-size: 1rem}
+.desk :is(button, select, summary), #lab :is(button, select) {cursor: pointer}
+.desk :is(button, select):hover, #lab :is(button, select):hover {border-color: #ef7c7c}
+.desk :focus-visible, #lab :focus-visible {outline: 2px solid #ef7c7c; outline-offset: 3px}
+#editor-panel {margin: 1.25rem 0; padding: 0; border: 0; background: transparent}
+#edit-label, #status, #lab .eyebrow {color: #ef7c7c}
+#source, #arguments, #result, #matrix, #distribution {
+  font: .92rem/1.55 PlexMono, monospace;
+}
+#source, #result {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  background: #101111;
+  border-radius: 6px;
+  color: #f8f9f8;
+  border: 0;
+  margin: .75rem 0 0;
+  padding: 14px;
+  resize: vertical;
+  overflow: auto;
+}
+#source, #arguments {font-size: 1rem}
+#arguments {width: 100%; background: #101111}
+#hint {color: #f8f9f8; font-size: 1rem; line-height: 1.5}
+#run {color: #101111; background: #ef7c7c; border-color: #ef7c7c; padding-inline: 24px}
+#run:hover {background: #f8f9f8}
+.readout {margin-top: 24px}
+#result {white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem}
+#lab label {margin-bottom: 1rem}
+#lab input[type=range] {width: 100%; accent-color: #ef7c7c}
+#matrix {background: transparent; color: #f8f9f8; padding: 0}
+#lab .meter {display: flex; height: 24px; margin: 16px 0; border-radius: 12px; overflow: hidden}
+.meter i:first-child {background: #f8f9f8}
+.meter i:nth-child(2) {background: #ef7c7c}
+.meter i:nth-child(3) {background: #a73333}
+#distribution {margin-bottom: 20px; color: #f8f9f8}
+#distribution span {color: inherit}
+#seating img {display: block; max-width: 100%; height: auto}

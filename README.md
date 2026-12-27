@@ -1,11 +1,17 @@
-# FMZBL LAB
+# FMZBL Lab
 
-[fmzbl.com](https://fmzbl-studio.github.io) · Developer tools by BUSYCAPY SAS, Uruguay.
+[FMZBL Lab](https://fmzbl-studio.github.io/) is operated by BUSYCAPY SAS in Montevideo, Uruguay.
 
-## Guides and playground
+## Learning paths
 
-The site serves the two guides directly from `fresco-start.html` and
-`fresco-script.html`. The playground reads examples from the latter page.
+- [The missing seat](fresco-start.html) follows a booking bug from reproduction through handoff.
+- [Learn Fresco Script](fresco-script.html) combines ten editable programs with a local terminal course.
+- [Meeting notes](plugins.html) and [lunar signals](signal.html) exercise the plugin host.
+- [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
+
+## Browser runtime
+
+The playground reads examples from the latter page.
 `play.js` creates one module worker per run. The worker loads the generated
 bindings and WebAssembly from `assets/play/`.
 
@@ -30,5 +36,5 @@ material BUSYCAPY SAS owns or has authority to sublicense.
 ## Browser checks
 
 With Python Playwright and Chromium installed, run
-`python3 tools/check-playground.py` against the local preview. Pass a site
+`python3 tools/check-site.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
 URL as the first argument to check a deployment.
