@@ -44,7 +44,8 @@ groups = {
                       ('plugin-api','Plugin API'), ('framework','Hooks and events'), ('panels','Native panels'),
                       ('config-script','Script configuration'), ('core','Core API'), ('graphics','Graphics')],
     'Quick links': [('learn.html','Learning roadmap'), ('handbook.html','Command handbook'), ('fresco-script.html#play','Playground'),
-                    ('plugins.html','Meeting notes'), ('signal.html','Lunar receiver'), ('versions.html','Releases')]
+                    ('plugins.html','Plugin workshop'), ('proofs.html','Proof receipts'), ('inspect.html','Plugin triage'),
+                    ('museum.html','Debugging exhibits'), ('versions.html','Releases')]
 }
 pages = {key:(group,title) for group, entries in groups.items() for key,title in entries if '.html' not in key}
 sources = {}
@@ -273,7 +274,14 @@ for key,(doc,original) in docs.items():
         if not href:
             return tag
         parsed=urlsplit(href.group(1))
-        external=parsed.scheme in ('http','https') and parsed.netloc.lower() not in ('fmzbl.com','www.fmzbl.com')
+        if parsed.scheme in ('http','https') and parsed.netloc.lower() in ('fmzbl.com','www.fmzbl.com'):
+            path=parsed.path.lstrip('/') or './'
+            relative=path + (('?'+parsed.query) if parsed.query else '') + (('#'+parsed.fragment) if parsed.fragment else '')
+            tag=re.sub(r'href="[^"]*"', 'href="'+relative+'"', tag, count=1)
+            tag=re.sub(r'\s+target="[^"]*"', '', tag)
+            tag=re.sub(r'\s+rel="[^"]*"', '', tag)
+            return tag
+        external=parsed.scheme in ('http','https')
         if external and 'target=' not in tag:
             return tag.replace('<a ', '<a target="_blank" rel="noopener" ', 1)
         return tag

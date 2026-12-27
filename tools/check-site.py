@@ -62,9 +62,6 @@ with sync_playwright() as pw:
         if name == 'fresco-start.html':
             page.fill('#trial input','APP-42 Round up')
             assert 'OK' in page.inner_text('#trial output')
-        if name == 'signal.html':
-            page.locator('#power').press('End')
-            assert '100' in page.inner_text('.meter output')
         if page.locator('.layout aside').count():
             assert page.locator('aside [aria-current]').count() == 1, name
         print(name, 'ok')

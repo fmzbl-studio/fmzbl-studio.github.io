@@ -102,7 +102,7 @@ cd fresco-release
 fresco bundle init</code></pre></div>
 <p>Look for <strong>BUNDLE</strong> and the project path. Fresco creates a <code>.bundle</code> directory for project-local settings.</p>
 <div class="sample"><div class="bar">Launch from the same folder</div><pre><code>fresco visual</code></pre></div>
-<figure><a href="assets/guides/home.png" target="_blank" rel="noopener"><img id="home-tip" src="assets/guides/home.png" alt="Fresco Home with project and model controls" loading="lazy"></a><figcaption>Home in a sample project. Confirm the project selector shows <code>fresco-release</code> and leave the launch terminal open.</figcaption></figure>
+<figure><a href="assets/guides/home.png"><img id="home-tip" src="assets/guides/home.png" alt="Fresco Home with project and model controls" loading="lazy"></a><figcaption>Home in a sample project. Confirm the project selector shows <code>fresco-release</code> and leave the launch terminal open.</figcaption></figure>
 <p>Use <strong>Scripts</strong> for programs, <strong>Activity → Plugins</strong> for tools and <strong>Home</strong> for Scheduler. The plugin and script chapters work without a model.</p>
 </section>
 
@@ -115,7 +115,7 @@ fresco bundle init</code></pre></div>
 <li>Select <strong>commit-check</strong> under <strong>Installed</strong>, open <strong>Advanced → Try a hook</strong> and run <code>Fix login</code>. Defaults allow any prefix and 72 characters, so it passes.</li>
 <li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Save settings and test <code>Fix login</code> again. It should return <strong>Start with APP-</strong>.</li>
 </ol>
-<figure><a href="assets/guides/plugins.png" target="_blank" rel="noopener"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and installed plugins"></a><figcaption>Project installs follow this workspace. Session installs disappear on exit; global installs are shared.</figcaption></figure>
+<figure><a href="assets/guides/plugins.png"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and installed plugins"></a><figcaption>Project installs follow this workspace. Session installs disappear on exit; global installs are shared.</figcaption></figure>
 <h3>Check the rule from the terminal</h3>
 <div class="sample"><div class="bar">Terminal in fresco-release</div><pre><code>fresco plugin settings commit-check
 fresco plugin run commit-check check "APP-42 Fix login flow"
@@ -180,7 +180,7 @@ fres --safe release-ai-gate.fres 40</code></pre></div>
 <li><strong>Local.</strong> If Ollama is installed, run <code>ollama list</code> to find the model name and choose <code>ollama:&lt;name&gt;</code> in the model selector.</li>
 <li><strong>Hosted.</strong> In <strong>Settings → API keys</strong>, save the provider key and select a model available to your account. The provider receives the prompt and project context and may charge for requests. Keep credentials out of messages.</li>
 </ul>
-<figure><a href="assets/guides/settings.png" target="_blank" rel="noopener"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider key fields"></a><figcaption>Confirm the selected model on Home. The simulator entry is for offline testing.</figcaption></figure>
+<figure><a href="assets/guides/settings.png"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider key fields"></a><figcaption>Confirm the selected model on Home. The simulator entry is for offline testing.</figcaption></figure>
 <h3>Start with read-only context</h3>
 <p>Turn off <strong>Auto-accept</strong>. Next to <strong>Ask</strong>, choose <strong>Access → Answer only</strong> so Scheduler can use the conversation and supplied context without changing files.</p>
 </section>
@@ -219,7 +219,7 @@ Report the path and list your assumptions.</code></pre></div>
 <p class="eyebrow">09 / Decisions</p>
 <h2>Resolve an open release decision</h2>
 <p>Open <strong>Portfolio</strong> to find active workers and <strong>Runs</strong> for recorded output. When a worker needs input, open the request in <strong>Scheduler Inbox</strong>.</p>
-<figure><a href="assets/guides/inbox.png" target="_blank" rel="noopener"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
+<figure><a href="assets/guides/inbox.png"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
 <p>A worker may ask whether the renamed status field requires a migration note. Reply with the rule and the test that proves it, for example: “Document the old and new field names and add a test that parses a v1.3 response.” Then choose <strong>Send reply</strong> and <strong>Mark done</strong> once resolved.</p>
 <h3 id="meeting-notes">Turn discussion into a checklist</h3>
 <div class="sample"><div class="bar">Scheduler</div><pre><code>Make a checklist with owners and dates. Flag missing facts.
@@ -251,7 +251,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 <li>Start the regression task, mark it done after the run passes and confirm <strong>1 of 2 complete</strong>.</li>
 <li>Use <strong>Copy checklist</strong> and paste the result into the release record.</li>
 </ol>
-<figure><a href="assets/guides/tasks.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot; undo reverses the last edit.</figcaption></figure>
+<figure><a href="assets/guides/tasks.png"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot; undo reverses the last edit.</figcaption></figure>
 </section>
 
 <section id="ledger">
@@ -263,7 +263,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 Minutes | Work
 20 | Prepare
 45 | Verify</code></pre>
-<figure><a href="assets/guides/ledger.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger with a sample sheet and entries"></a><figcaption>The display lists newest entries first; the copied report starts with the oldest.</figcaption></figure>
+<figure><a href="assets/guides/ledger.png"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger with a sample sheet and entries"></a><figcaption>The display lists newest entries first; the copied report starts with the oldest.</figcaption></figure>
 <p>Try <strong>Remove newest</strong> and <strong>Restore last removal</strong>. The total falls to 20 minutes and returns to 65.</p>
 </section>
 
@@ -271,7 +271,7 @@ Minutes | Work
 <p class="eyebrow">13 / Desktop plugin</p>
 <h2>Hand off release evidence</h2>
 <p><a href="assets/guides/handoff.fres" download>Download handoff.fres ↓</a> · install as <code>handoff</code> with <code>observe</code> access. The panel reads active runs, active actions and the confirmation flag from the window.</p>
-<figure><a href="assets/guides/handoff.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
+<figure><a href="assets/guides/handoff.png"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
 <p>Choose <strong>Handoff → Copy status</strong> and append the checks you actually ran. Zero active runs does not record earlier results; check <strong>Runs</strong> for outcomes and <strong>Scheduler Inbox</strong> for open questions.</p>
 <div class="sample"><div class="bar">Example handoff</div><pre><code>Release v1.4.1
 Commit rule: commit-check prefix APP-, limit 20 — passed.

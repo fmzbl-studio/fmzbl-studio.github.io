@@ -6,10 +6,11 @@
 
 - [The missing seat](fresco-start.html) follows a booking bug from reproduction through handoff.
 - [Learn Fresco Script](fresco-script.html) combines ten editable programs with a local terminal course.
-- [Meeting notes](plugins.html) and [lunar signals](signal.html) exercise the plugin host.
+- [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
-- [Learning roadmap](learn.html) maps eight stages from first expression to platform builder, with a WebAssembly game, saved progress and links to every lesson.
+- [Learning roadmap](learn.html) maps eight stages from first expression to platform builder, with nine browser challenges, saved progress and links to every lesson.
+- [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
 
 ## Wiki build
 
@@ -25,6 +26,18 @@ documentation, the plugin catalog or the guides under `wiki-src/`.
 and challenge drafts live in `localStorage` (`fmzbl.learn.v1`) with JSON
 export/import. The browser challenges run real Fresco Script through
 `assets/play/worker.js` and `assets/play/runtime_bg.wasm`.
+
+## Proof receipts and tools
+
+`assets/proofs/proofs.json` lists source hashes, inputs and expected outputs for
+runnable claims. `python3 tools/check-proofs.py <path-to-fres>` verifies the
+receipts against a local `fres` binary; `.github/workflows/proofs.yml` builds
+`fres` and runs the same check in CI. `proofs.html` runs browser-compatible
+receipts through the WASM worker.
+
+`inspect.html` performs local static triage of a plugin file or project folder
+without uploading or executing it. `museum.html` runs six debugging exhibits in
+the browser using the same WASM worker.
 
 ## Motion
 

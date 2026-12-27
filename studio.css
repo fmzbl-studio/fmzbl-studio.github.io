@@ -406,3 +406,7 @@ h2{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:cla
   .geo-right-top{top:18vh}
 }
 @media(max-width:900px){.margin-geometry{display:none}}
+
+.power.tool-card{text-decoration:none;color:inherit}
+.power.tool-card:hover{background:var(--wash)}
+.tool-go{margin-top:18px;font-size:14px;color:var(--action);text-decoration:underline;text-underline-offset:4px}

@@ -26,28 +26,42 @@ mkdir -p "$HOME/.local/bin"
 FRESCO_BIN="$BIN_DIR/fresco"
 [ -x "$FRESCO_BIN" ] || FRESCO_BIN="$HOME/.local/bin/fresco"
 
+fetch_icon() {
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL https://fmzbl.com/assets/app/fresco-icon.png -o "$1" 2>/dev/null \
+      || curl -fsSL https://raw.githubusercontent.com/fmzbl/fmzbl-lab/main/assets/app/fresco-icon.png -o "$1" 2>/dev/null \
+      || true
+  fi
+  if [ ! -s "$1" ] && command -v wget >/dev/null 2>&1; then
+    wget -qO "$1" https://fmzbl.com/assets/app/fresco-icon.png 2>/dev/null \
+      || wget -qO "$1" https://raw.githubusercontent.com/fmzbl/fmzbl-lab/main/assets/app/fresco-icon.png 2>/dev/null \
+      || true
+  fi
+}
+
 case "$(uname -s)" in
   Linux)
     DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
     ICON_DIR="$DATA/icons/hicolor/512x512/apps"
     mkdir -p "$ICON_DIR" "$DATA/applications"
-    if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://fmzbl.com/assets/app/fresco-icon.png -o "$ICON_DIR/fresco.png" 2>/dev/null || true
-    fi
+    fetch_icon "$ICON_DIR/fresco.png"
     DESKTOP="$DATA/applications/fresco.desktop"
     cat > "$DESKTOP" <<DESKTOP_EOF
 [Desktop Entry]
 Type=Application
 Name=Fresco
 Comment=Agent orchestration workspace
-Exec=$FRESCO_BIN visual
+Exec="$FRESCO_BIN" visual
 Icon=$ICON_DIR/fresco.png
 Terminal=false
-Categories=Development;Utility;
+Categories=Development;
 StartupWMClass=fresco
 DESKTOP_EOF
     chmod +x "$DESKTOP"
-    for desktop_dir in "$HOME/Desktop" "$HOME/Área de trabajo" "$HOME/Escritorio"; do
+    desktop_candidates=""
+    command -v xdg-user-dir >/dev/null 2>&1 && desktop_candidates="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+    for desktop_dir in $desktop_candidates "$HOME/Desktop" "$HOME/Área de trabajo" "$HOME/Escritorio"; do
+      [ -n "$desktop_dir" ] || continue
       if [ -d "$desktop_dir" ]; then
         cp "$DESKTOP" "$desktop_dir/Fresco.desktop"
         chmod +x "$desktop_dir/Fresco.desktop"
@@ -62,9 +76,7 @@ DESKTOP_EOF
     APP="$HOME/Applications/Fresco.app"
     mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
     ICON="$APP/Contents/Resources/fresco.png"
-    if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://fmzbl.com/assets/app/fresco-icon.png -o "$ICON" 2>/dev/null || true
-    fi
+    fetch_icon "$ICON"
     if [ -f "$ICON" ] && command -v sips >/dev/null 2>&1 && command -v iconutil >/dev/null 2>&1; then
       ICONSET="$(mktemp -d)/AppIcon.iconset"
       mkdir -p "$ICONSET"

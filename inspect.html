@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plugin triage · FMZBL Lab</title>
+<meta name="description" content="Inspect a .fres plugin file or project folder locally in your browser: manifest fields, declared capabilities, hooks, settings, tools, pages, imports, syntax balance and bundle limits. Static triage, not a security audit.">
+<link rel="canonical" href="https://fmzbl.com/inspect.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="inspect.css">
+<script defer src="inspect.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="margin-geometry" aria-hidden="true">
+  <div class="geo-group geo-left">
+    <span class="geo geo-quarter"></span>
+    <span class="geo geo-disc"></span>
+    <span class="geo geo-arc"></span>
+  </div>
+  <div class="geo-group geo-right-top">
+    <span class="geo geo-semicircle"></span>
+    <span class="geo geo-ring"></span>
+    <span class="geo geo-dot"></span>
+  </div>
+  <div class="geo-group geo-left-low">
+    <span class="geo geo-lens"></span>
+    <span class="geo geo-quarter geo-turn"></span>
+    <span class="geo geo-semicircle geo-side"></span>
+  </div>
+  <div class="geo-group geo-right-low">
+    <span class="geo geo-split"></span>
+    <span class="geo geo-arc geo-turn-back"></span>
+    <span class="geo geo-disc geo-small"></span>
+  </div>
+</div>
+
+<header class="top">
+  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+  <nav aria-label="Primary">
+    <a href="learn.html">Learn</a>
+    <a href="fresco-start.html">Fresco</a>
+    <a href="fresco-script.html">Fresco Script</a>
+    <a href="plugins.html">Plugins</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="platform.html">Platform</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero inspect-hero">
+  <p class="kicker">Plugin triage</p>
+  <h1>Inspect a plugin before installing it</h1>
+  <p class="lede">Run local static triage on a <code>.fres</code> plugin file or a plugin project folder: manifest fields, declared capabilities, hooks, settings, tools, pages, imports and includes, syntax balance and bundle limits. Files stay in this browser tab and no plugin code is executed.</p>
+  <p class="disclaimer" role="note"><span class="disclaimer-mark" aria-hidden="true">!</span><span>Static triage, not a security audit. Confirm every plugin with <code>fresco plugin check</code> and review the source in Fresco before installing.</span></p>
+  <div class="hero-actions">
+    <a class="action" href="#bench">Open the triage bench ↓</a>
+    <a class="action action-quiet" href="plugins.html">Plugin workshop →</a>
+    <a class="text-link" href="wiki-plugin-api.html">Plugin API reference →</a>
+  </div>
+</section>
+
+<section class="triage-section" id="bench" aria-labelledby="bench-title">
+  <div class="section-head triage-head">
+    <p class="kicker">Quarantine bench</p>
+    <h2 id="bench-title">Load a package. Read its declarations.</h2>
+    <p class="lede">Drop a single <code>.fres</code> manifest or a whole project folder. The bench parses the text, maps what the manifest asks for, and checks the bundle rules the host enforces.</p>
+  </div>
+
+  <noscript><p class="noscript">This bench needs JavaScript to read and parse files inside your browser. Nothing is uploaded. You can still run <code>fresco plugin check &lt;path&gt;</code> in Fresco or the terminal.</p></noscript>
+
+  <div class="triage-layout">
+    <div class="triage-input">
+      <div class="dropzone" id="dropzone" role="group" aria-labelledby="drop-title" aria-describedby="drop-hint">
+        <div class="drop-mark" aria-hidden="true"><span></span><span></span></div>
+        <div class="drop-copy">
+          <h3 id="drop-title">Drop a .fres file or plugin folder</h3>
+          <p id="drop-hint">Drag a single manifest or a project folder here, or choose one below. A project folder should keep <code>plugin.fres</code> at its root.</p>
+        </div>
+        <div class="input-actions" role="group" aria-label="Choose a plugin package">
+          <label class="action file-action"><span>Choose .fres file</span><input class="sr-only" id="file-input" type="file" accept=".fres"></label>
+          <label class="action action-quiet file-action"><span>Choose project folder</span><input class="sr-only" id="folder-input" type="file" webkitdirectory multiple></label>
+          <button class="action action-quiet" type="button" id="load-sample">Load sample</button>
+        </div>
+      </div>
+
+      <p class="status-line" id="triage-status" role="status" aria-live="polite">No package loaded yet. Load the sample or choose a .fres file or project folder.</p>
+
+      <div class="sample-card" id="sample-card" hidden>
+        <div class="sample-head">
+          <p class="kicker">Sample project</p>
+          <span class="mini-tag">note-desk/ · 2 files</span>
+        </div>
+        <p class="sample-note">A small stateful plugin project with one capability, two hooks, settings and one include. The bench reads these files exactly as if you had dropped the folder; it does not run them.</p>
+        <p class="sample-file">plugin.fres</p>
+        <pre class="sample-code" id="sample-code" tabindex="0" aria-label="Sample plugin.fres manifest"></pre>
+        <p class="sample-file">lib/helper.fres</p>
+        <pre class="sample-code sample-code-short" id="sample-helper" tabindex="0" aria-label="Sample lib/helper.fres"></pre>
+      </div>
+
+      <ul class="bench-facts" aria-label="Bench facts">
+        <li><strong>Runs here</strong><span>Reading and parsing happen in this tab. Nothing is uploaded.</span></li>
+        <li><strong>No execution</strong><span>Host hooks are never called and plugin code is never evaluated.</span></li>
+        <li><strong>Host handoff</strong><span>The report ends with the exact <code>fresco plugin check</code> command to run next.</span></li>
+      </ul>
+    </div>
+
+    <div class="triage-results" id="results-panel" aria-label="Triage results">
+      <div class="results-empty" id="results-empty">
+        <p class="kicker">Awaiting a package</p>
+        <h2>Reports appear here.</h2>
+        <p>Load a <code>.fres</code> file, a plugin folder or the sample. The report lists what the package declares, what it points to and which host limits it could trip.</p>
+        <ul class="empty-facts">
+          <li>Parsed as text, never executed</li>
+          <li>Files stay in this browser tab</li>
+          <li>Static triage, not a security audit</li>
+        </ul>
+      </div>
+      <div class="report" id="report" role="region" aria-labelledby="report-title" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="triage-section triage-reading" aria-labelledby="reading-title">
+  <div class="section-head">
+    <p class="kicker">Reading the report</p>
+    <h2 id="reading-title">What the bench can and cannot tell you.</h2>
+    <p class="lede">The report is a reading aid for source review. It shortens the first pass over an unfamiliar plugin; it does not replace the host validator or your own review in Fresco.</p>
+  </div>
+  <div class="read-grid">
+    <article class="read-card">
+      <small>01 · Static parse</small>
+      <h3>What it reads</h3>
+      <p>Manifest clauses, capability requests, hook, setting, page and tool names, import and include paths, parenthesis and string balance, plus file sizes, paths and directory depth.</p>
+      <p class="read-note">Comments (<code>;</code>) and string contents are skipped when balancing parentheses, with backslash escapes honored.</p>
+    </article>
+    <article class="read-card">
+      <small>02 · Limits</small>
+      <h3>What it cannot prove</h3>
+      <p>Capabilities are requests enforced by the host, not proof of safety. Balance checks are not a compiler. Symlinks and special files are invisible to the browser File API, so this bench cannot detect them.</p>
+      <p class="read-note">A short report means few static findings, never an approval.</p>
+    </article>
+    <article class="read-card">
+      <small>03 · Host check</small>
+      <h3>How to confirm</h3>
+      <p>Run <code>fresco plugin check</code> on the file or folder, review the source in Fresco, then try hooks with <code>fresco plugin try</code>. Install only after that review.</p>
+      <p class="read-links"><a href="plugins.html">Plugin workshop →</a><a href="wiki-plugin-api.html">Plugin API reference →</a></p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-brand">
+    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <p>Montevideo, Uruguay</p>
+    <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
+  </div>
+  <nav aria-label="Learn">
+    <h2>Learn</h2>
+    <a href="fresco-start.html">The missing seat</a>
+    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="plugins.html">Plugin workshop</a>
+    <a href="learn.html">Learning roadmap</a>
+  </nav>
+  <nav aria-label="Reference">
+    <h2>Reference</h2>
+    <a href="wiki.html">Wiki home</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="wiki-catalog.html">Plugin catalog</a>
+    <a href="wiki-cli.html">CLI reference</a>
+  </nav>
+  <nav aria-label="Source">
+    <h2>Source</h2>
+    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
+    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+  </nav>
+</footer>
+</body></html>

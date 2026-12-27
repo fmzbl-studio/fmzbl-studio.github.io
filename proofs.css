@@ -1,0 +1,22 @@
+.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.proof-card{border:1px solid var(--rule);border-radius:18px;padding:clamp(20px,2.4vw,28px);background:var(--paper);min-width:0;display:flex;flex-direction:column}
+.proof-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--action);margin-bottom:12px}
+.proof-runtime{color:#5c5f61;letter-spacing:.02em;text-transform:none}
+.proof-claim{font-size:17px;line-height:1.45;color:#242628;margin:0 0 16px;max-width:48ch}
+.proof-meta{margin:0 0 16px;display:grid;gap:8px}
+.proof-meta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:baseline}
+.proof-meta dt{font:10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#5c5f61}
+.proof-meta dd{margin:0;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.proof-meta code{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.proof-meta .hash{font-size:11px;color:#5c5f61}
+.proof-source{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:14px;font-size:13px}
+.proof-source summary{cursor:pointer;color:var(--action);font:11px/1.4 var(--mono);letter-spacing:.04em}
+.proof-source pre{margin:12px 0 0;max-height:260px;overflow:auto;background:#1b1d1f;color:#f8f9f8;border-radius:10px;padding:14px;font:12px/1.65 var(--mono)}
+.proof-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
+.proof-result{margin-top:14px;min-height:44px;border-top:1px solid var(--rule);padding-top:10px}
+.proof-status{font:11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#5c5f61}
+.proof-result.pass .proof-status{color:var(--action)}
+.proof-result.fail .proof-status{color:#9f2626}
+.proof-output{margin:8px 0 0;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#212225;max-height:120px;overflow:auto}
+@media(max-width:900px){.proof-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.proof-meta div{grid-template-columns:1fr;gap:2px}}

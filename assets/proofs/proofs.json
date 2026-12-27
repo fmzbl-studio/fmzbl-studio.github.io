@@ -1,0 +1,57 @@
+[
+  {
+    "id": "invoice-validation",
+    "title": "Invoice validation",
+    "claim": "One invalid line rejects the whole invoice batch.",
+    "file": "assets/proofs/total.fres",
+    "sha256": "b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9",
+    "args": [
+      "120",
+      "80"
+    ],
+    "expected": "200",
+    "cli": "fres --safe assets/proofs/total.fres 120 80",
+    "runtime": "browser WebAssembly + fres CLI"
+  },
+  {
+    "id": "invoice-rejection",
+    "title": "Invoice rejection",
+    "claim": "A malformed amount returns a validation message instead of a partial total.",
+    "file": "assets/proofs/total.fres",
+    "sha256": "b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9",
+    "args": [
+      "120",
+      "bad",
+      "80"
+    ],
+    "expected": "Enter one or more nonnegative amounts in cents",
+    "cli": "fres --safe assets/proofs/total.fres 120 bad 80",
+    "runtime": "browser WebAssembly + fres CLI"
+  },
+  {
+    "id": "csv-summary",
+    "title": "CSV summary",
+    "claim": "A CSV score column produces row count, sum, mean and median.",
+    "file": "assets/proofs/csv_summary.fres",
+    "sha256": "74cc72798de4e6b803e108271e558cfe964c7ba53ad849f4d20991d2728843d7",
+    "args": [
+      "name,score\nana,4\nbo,8\n"
+    ],
+    "expected": "rows=2 sum=12 mean=6 median=6",
+    "cli": "fres --safe assets/proofs/csv_summary.fres",
+    "runtime": "browser WebAssembly + fres CLI"
+  },
+  {
+    "id": "ai-workflow-gate",
+    "title": "AI workflow gate",
+    "claim": "A typed review workflow typechecks offline; ai-run executes the deterministic local body.",
+    "file": "assets/proofs/release-ai-gate.fres",
+    "sha256": "a63ef377779dd2fd14e9c8cc06ad88cbd8d62fde028b52931a9b3bc90e5557a9",
+    "args": [
+      "40"
+    ],
+    "expected": "workflow=valid total=42",
+    "cli": "fres --safe assets/proofs/release-ai-gate.fres 40",
+    "runtime": "browser WebAssembly + fres CLI"
+  }
+]

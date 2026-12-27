@@ -28,7 +28,7 @@ Each project includes sample inputs. You can start at any chapter. Work in a pra
 | Find code affected by a change | [Change Impact](wiki-example-change-impact.html) | A dependency trace and a Cargo helper |
 | Split tests across workers | [Test Shards](wiki-example-test-shards.html) | A command for dividing a test run |
 | Keep a record of open issues | [Incident Desk](wiki-example-incident-desk.html) | A reusable plugin with a local interface |
-| Check an input at the boundary | [Lunar receiver](signal.html) | A plugin hook and a batch script |
+| Check a plugin before installing | [Plugin triage](inspect.html) | Static manifest, capability and bundle review |
 | Clean a registration list | [Run the sign-up example](fresco-script.html?example=clean#play) | A script for trimming and deduplicating addresses |
 
 Browse the [plugin catalog](wiki-catalog.html) for all 30 examples. For a quick command lookup, open the [handbook](handbook.html). Press **/** to search pages, headings and code.

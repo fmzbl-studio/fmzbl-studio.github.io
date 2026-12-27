@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof receipts · FMZBL Lab</title>
+<meta name="description" content="Runnable proof receipts for Fresco Script claims: exact source hashes, inputs, outputs, browser WebAssembly execution and CLI verification.">
+<link rel="canonical" href="https://fmzbl.com/proofs.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="proofs.css">
+<script defer src="proofs.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="margin-geometry" aria-hidden="true">
+  <div class="geo-group geo-left">
+    <span class="geo geo-quarter"></span>
+    <span class="geo geo-disc"></span>
+    <span class="geo geo-arc"></span>
+  </div>
+  <div class="geo-group geo-right-top">
+    <span class="geo geo-semicircle"></span>
+    <span class="geo geo-ring"></span>
+    <span class="geo geo-dot"></span>
+  </div>
+  <div class="geo-group geo-left-low">
+    <span class="geo geo-lens"></span>
+    <span class="geo geo-quarter geo-turn"></span>
+    <span class="geo geo-semicircle geo-side"></span>
+  </div>
+  <div class="geo-group geo-right-low">
+    <span class="geo geo-split"></span>
+    <span class="geo geo-arc geo-turn-back"></span>
+    <span class="geo geo-disc geo-small"></span>
+  </div>
+</div>
+
+<header class="top">
+  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+  <nav aria-label="Primary">
+    <a href="learn.html" aria-current="page">Learn</a>
+    <a href="fresco-start.html">Fresco</a>
+    <a href="fresco-script.html">Fresco Script</a>
+    <a href="plugins.html">Plugins</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="platform.html">Platform</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <p class="kicker">Proof receipts</p>
+  <h1>Claims with runnable receipts.</h1>
+  <p class="lede">Each receipt pairs a real Fresco Script file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>fres</code> command.</p>
+  <div class="hero-actions">
+    <a class="action" href="recipes.html">Browse recipes →</a>
+    <a class="action action-quiet" href="handbook.html">Command handbook →</a>
+    <a class="text-link" href="fresco-script.html#play">Open the playground →</a>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head">
+    <p class="kicker">Receipts</p>
+    <h2>Run the proof, compare the output.</h2>
+    <p class="lede">Browser runs use the bundled WebAssembly runtime in a disposable worker with a five-second limit. Local verification uses the <code>fres --safe</code> command shown on each receipt.</p>
+  </div>
+  <div class="proof-grid">
+    <article class="proof-card" data-proof="invoice-validation">
+      <div class="proof-head"><span>Invoice validation</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <p class="proof-claim">One invalid line rejects the whole invoice batch.</p>
+      <dl class="proof-meta">
+        <div><dt>Input</dt><dd><code>120 80</code></dd></div>
+        <div><dt>Expected output</dt><dd><code>200</code></dd></div>
+        <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/total.fres 120 80</code></dd></div>
+      </dl>
+      <details class="proof-source"><summary>Show Fresco Script source · total.fres</summary><pre><code>(define (cents? n)
+  (and (integer? n) (&gt;= n 0)))
+
+(define amounts (map string-&gt;number args))
+(define valid (filter cents? amounts))
+
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
+      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+    </article><article class="proof-card" data-proof="invoice-rejection">
+      <div class="proof-head"><span>Invoice rejection</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <p class="proof-claim">A malformed amount returns a validation message instead of a partial total.</p>
+      <dl class="proof-meta">
+        <div><dt>Input</dt><dd><code>120 bad 80</code></dd></div>
+        <div><dt>Expected output</dt><dd><code>Enter one or more nonnegative amounts in cents</code></dd></div>
+        <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/total.fres 120 bad 80</code></dd></div>
+      </dl>
+      <details class="proof-source"><summary>Show Fresco Script source · total.fres</summary><pre><code>(define (cents? n)
+  (and (integer? n) (&gt;= n 0)))
+
+(define amounts (map string-&gt;number args))
+(define valid (filter cents? amounts))
+
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
+      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+    </article><article class="proof-card" data-proof="csv-summary">
+      <div class="proof-head"><span>CSV summary</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <p class="proof-claim">A CSV score column produces row count, sum, mean and median.</p>
+      <dl class="proof-meta">
+        <div><dt>Input</dt><dd><code>name,score
+ana,4
+bo,8
+</code></dd></div>
+        <div><dt>Expected output</dt><dd><code>rows=2 sum=12 mean=6 median=6</code></dd></div>
+        <div><dt>Source SHA-256</dt><dd><code class="hash">74cc72798de4e6b803e108271e558cfe964c7ba53ad849f4d20991d2728843d7</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/csv_summary.fres</code></dd></div>
+      </dl>
+      <details class="proof-source"><summary>Show Fresco Script source · csv_summary.fres</summary><pre><code>; Summarize a CSV document with a numeric &quot;score&quot; column using std/csv and
+; std/statistics. With no argument a small built-in sample is used.
+; Example: fres examples/csv_summary.fres &quot;name,score\nana,4\nbo,8\n&quot;
+(import &quot;std/csv&quot;)
+(import &quot;std/statistics&quot;)
+
+(define input
+  (if (null? args)
+      &quot;name,score\nana,4\nbo,8\n&quot;
+      (car args)))
+(define rows (csv-parse input))
+(define records (csv-rows-&gt;records rows))
+(define scores
+  (map (lambda (record)
+         (string-&gt;number (cdr (assoc &quot;score&quot; record))))
+       records))
+(string-append
+ &quot;rows=&quot; (number-&gt;string (length records))
+ &quot; sum=&quot; (number-&gt;string (stats-sum scores))
+ &quot; mean=&quot; (number-&gt;string (stats-mean scores))
+ &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre></details>
+      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+    </article><article class="proof-card" data-proof="ai-workflow-gate">
+      <div class="proof-head"><span>AI workflow gate</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <p class="proof-claim">A typed review workflow typechecks offline; ai-run executes the deterministic local body.</p>
+      <dl class="proof-meta">
+        <div><dt>Input</dt><dd><code>40</code></dd></div>
+        <div><dt>Expected output</dt><dd><code>workflow=valid total=42</code></dd></div>
+        <div><dt>Source SHA-256</dt><dd><code class="hash">a63ef377779dd2fd14e9c8cc06ad88cbd8d62fde028b52931a9b3bc90e5557a9</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/release-ai-gate.fres 40</code></dd></div>
+      </dl>
+      <details class="proof-source"><summary>Show Fresco Script source · release-ai-gate.fres</summary><pre><code>; Validate a two-branch AI review workflow offline, then run a deterministic
+; local workflow. No model is called; ai-run evaluates only its local body.
+(import (std ai))
+
+(define review
+  &#x27;([p&quot;Compare the two reviews and list unresolved risks.&quot;]
+    (-&gt; p&quot;Inspect the change for missing tests.&quot;
+        p&quot;Propose the smallest regression test.&quot;)
+    (-&gt; p&quot;Inspect the change for compatibility risks.&quot;
+        p&quot;Identify which callers could break.&quot;)))
+
+(define adjustment &quot;(= x (&amp;) |(+ x 2)|)&quot;)
+
+(if (ai-typecheck-ok? review)
+    (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
+    &quot;workflow=invalid&quot;)</code></pre></details>
+      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+    </article>
+  </div>
+  <div class="section-foot">
+    <span class="foot-note">Receipts are evidence, not a security audit. For a plugin, confirm with <code>fresco plugin check</code>.</span>
+    <a class="text-link" href="inspect.html">Inspect a plugin before installing →</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-brand">
+    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <p>Montevideo, Uruguay</p>
+    <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
+  </div>
+  <nav aria-label="Learn">
+    <h2>Learn</h2>
+    <a href="fresco-start.html">The missing seat</a>
+    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="plugins.html">Plugin workshop</a>
+    <a href="learn.html">Learning roadmap</a>
+  </nav>
+  <nav aria-label="Reference">
+    <h2>Reference</h2>
+    <a href="wiki.html">Wiki home</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="wiki-catalog.html">Plugin catalog</a>
+    <a href="wiki-cli.html">CLI reference</a>
+  </nav>
+  <nav aria-label="Source">
+    <h2>Source</h2>
+    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
+    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+  </nav>
+</footer>
+</body></html>

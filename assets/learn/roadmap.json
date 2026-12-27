@@ -89,22 +89,6 @@
       ]
     },
     {
-      "id": "6",
-      "title": "Plugins and panels",
-      "time": "12–16 h",
-      "prerequisite": "Stages 4–5",
-      "outcome": "Turn a rule into a scoped plugin with hooks, a panel, settings and persistent state.",
-      "project": "Extend Meeting notes into a project plugin, then build a small stateful desk.",
-      "stamp": "Plugin Builder",
-      "links": [
-        "plugins.html",
-        "wiki-commit.html",
-        "wiki-plugin-api.html",
-        "wiki-framework.html",
-        "signal.html"
-      ]
-    },
-    {
       "id": "7",
       "title": "Platform builder",
       "time": "16–24 h",
