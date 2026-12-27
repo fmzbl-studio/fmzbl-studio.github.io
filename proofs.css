@@ -20,3 +20,4 @@
 .proof-output{margin:8px 0 0;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#212225;max-height:120px;overflow:auto}
 @media(max-width:900px){.proof-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.proof-meta div{grid-template-columns:1fr;gap:2px}}
+.proof-card .run-proof:disabled{opacity:.6;cursor:progress}

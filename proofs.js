@@ -33,15 +33,20 @@
       worker.postMessage({ module: compiledModule, source, args });
     });
   }
-  fetch('assets/proofs/proofs.json').then(r => r.json()).then(proofs => {
+  fetch('assets/proofs/proofs.json?v=orbit').then(r => r.json()).then(proofs => {
     const byId = new Map(proofs.map(p => [p.id, p]));
     for (const card of cards) {
       const proof = byId.get(card.dataset.proof);
-      if (!proof) continue;
+      if (!proof) {
+        card.querySelector('.proof-status').textContent = 'Example unavailable. Reload to retry.';
+        continue;
+      }
       const button = card.querySelector('.run-proof');
       const box = card.querySelector('.proof-result');
       const status = card.querySelector('.proof-status');
       const output = card.querySelector('.proof-output');
+      status.textContent = 'Not run';
+      button.disabled = false;
       button.addEventListener('click', async () => {
         if (button.disabled) return;
         button.disabled = true;

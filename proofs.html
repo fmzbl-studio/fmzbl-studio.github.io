@@ -4,7 +4,7 @@
 <title>Proof receipts · FMZBL Lab</title>
 <meta name="description" content="Runnable proof receipts for Fresco Script claims: exact source hashes, inputs, outputs, browser WebAssembly execution and CLI verification.">
 <link rel="canonical" href="https://fmzbl.com/proofs.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="proofs.css">
-<script defer src="proofs.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page">
+<script defer src="proofs.js?v=orbit2"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
@@ -45,8 +45,8 @@
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
-      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="invoice-rejection">
       <div class="proof-head"><span>Invoice rejection</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
       <p class="proof-claim">A malformed amount returns a validation message instead of a partial total.</p>
@@ -66,8 +66,8 @@
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
-      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="csv-summary">
       <div class="proof-head"><span>CSV summary</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
       <p class="proof-claim">A CSV score column produces row count, sum, mean and median.</p>
@@ -101,8 +101,8 @@ bo,8
  &quot; sum=&quot; (number-&gt;string (stats-sum scores))
  &quot; mean=&quot; (number-&gt;string (stats-mean scores))
  &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre></details>
-      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.fres" download>Download source ↓</a></div>
-      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="ai-workflow-gate">
       <div class="proof-head"><span>AI workflow gate</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
       <p class="proof-claim">A typed review workflow typechecks offline; ai-run executes the deterministic local body.</p>
@@ -128,8 +128,8 @@ bo,8
 (if (ai-typecheck-ok? review)
     (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
     &quot;workflow=invalid&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source ↓</a></div>
-      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article>
     <article class="proof-card" data-proof="orbit">
       <div class="proof-head"><span>Symbolic discovery</span><span class="proof-runtime">Browser and current source build</span></div>
@@ -143,8 +143,8 @@ bo,8
       <details class="proof-source"><summary>Show Fresco Script source · orbit.fres</summary><pre><code>(import "std/orbit")
 (orbit-predict '((2 4) (3 9) (4 16)) 5)
 </code></pre></details>
-      <div class="proof-actions"><button type="button" class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.fres" download>Download source ↓</a></div>
-      <div class="proof-result" aria-live="polite"><span class="proof-status">Not run</span><pre class="proof-output"></pre></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.fres" download>Download source ↓</a></div>
+      <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article>
   </div>
   <div class="section-foot">
