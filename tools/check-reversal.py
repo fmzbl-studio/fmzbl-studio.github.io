@@ -9,6 +9,17 @@ with sync_playwright() as p:
     page.wait_for_selector('#change-check')
     print(page.inner_text('#change-result'))
     assert 'at least 51' in page.inner_text('#change-result')
+    page.click('#check-sites summary')
+    fields=page.locator('#check-sites input')
+    status=page.locator('#check-sites [role=status]')
+    assert fields.count()==3
+    assert '24 lunches' in status.inner_text()
+    fields.nth(2).check()
+    assert '12 lunches' in status.inner_text()
+    fields.nth(0).check()
+    assert 'could tie' in status.inner_text()
+    fields.nth(1).check()
+    assert 'trail by at least 12' in status.inner_text()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     with page.expect_download() as file:
         page.click('#change-check')

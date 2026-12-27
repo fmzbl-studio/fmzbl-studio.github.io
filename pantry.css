@@ -50,3 +50,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 #replay code{overflow-wrap:anywhere}
 #main #run-replay{padding:10px 16px;background:var(--ink);color:white;text-decoration:none}
 #main #run-replay:disabled{opacity:.6}
+#check-sites label{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:17px;cursor:pointer}
+#check-sites input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--action)}
+#check-sites [role=status]{font-size:22px}

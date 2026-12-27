@@ -48,3 +48,31 @@
                 choices)
               (let ((best (vector-ref paths goal)))
                 (list gap (car best) (reverse (cdr best)))))))))
+
+; Which bounds would rule out every reversal, not just the cheapest one?
+; Each question is (site maximum-requests-to-remove-gain possible-gain).
+; A confirmed upper bound removes that site's contribution independently.
+; With equal cost per check, eliminating the largest contributions first
+; minimizes the number of affirmative answers needed for each guarantee.
+(define (check-order rows)
+  (define (larger a b)
+    (let ((x (list-ref a 2)) (y (list-ref b 2)))
+      (or (> x y) (and (= x y) (< (car a) (car b))))))
+  (define (question row)
+    (let ((change (opportunity row)))
+      (if change
+          (list (car row) (+ (list-ref row 1) (list-ref change 2)) (list-ref change 1))
+          #f)))
+  (sort (filter (lambda (x) x) (map question rows)) larger))
+
+; Output: cheapest reversal or #f, ordered checks, minimum count to rule out
+; a reversal, minimum count to preserve a strict lead (#f for a starting tie).
+(define (audit-comparison rows)
+  (let* ((gap (deficit rows)) (checks (check-order rows))
+         (total (apply + (cons 0 (map (lambda (x) (list-ref x 2)) checks)))))
+    (define (fewest maximum)
+      (let loop ((pending checks) (remaining total) (count 0))
+        (cond ((<= remaining maximum) count)
+              ((null? pending) #f)
+              (else (loop (cdr pending) (- remaining (list-ref (car pending) 2)) (+ 1 count))))))
+    (list (minimum-change rows) checks (fewest gap) (fewest (- gap 1)))))

@@ -11,7 +11,7 @@ export function question(result,size){
     return row
   })
   const gap=Math.abs(result.gap-result.shareGap)
-  const code="(minimum-change '(\n"+rows.map(row=>'  ('+row.join(' ')+')').join('\n')+'))\n'
+  const code="(audit-comparison '(\n"+rows.map(row=>'  ('+row.join(' ')+')').join('\n')+'))\n'
   return {gap,rows,trailing,leading,code}
 }
 
@@ -22,7 +22,7 @@ export function verifyAnswer({rows,gap},value){
     if(possible>gap)fail()
     return null
   }
-  const [initial,count,changes]=JSON.parse(value.replaceAll('(','[').replaceAll(')',']').replaceAll(' ',','))
+  const [initial,count,changes]=Array.isArray(value)?value:JSON.parse(value.replaceAll('(','[').replaceAll(')',']').replaceAll(' ',','))
   const extra=new Map(changes)
   if(initial!==gap||extra.size!==changes.length||!Number.isSafeInteger(count))fail()
   let total=0,margin=0
@@ -37,4 +37,20 @@ export function verifyAnswer({rows,gap},value){
   }
   if(margin!==1||total!==count||details.length!==extra.size)fail()
   return {count,details}
+}
+
+// Independent check against the original shipment and request counts.
+export function verifyAudit(request,value){
+  const [answer,checks,noLoss,strict]=JSON.parse(value.replaceAll('#f','null')
+    .replaceAll('(','[').replaceAll(')',']').replaceAll(' ',','))
+  const expected=request.rows.filter(([,n,a,b])=>a>Math.max(n,b))
+    .map(([id,n,a,b])=>[id,Math.max(n,b),a-Math.max(n,b)])
+    .sort((a,b)=>b[2]-a[2]||a[0]-b[0])
+  if(JSON.stringify(expected)!==JSON.stringify(checks))throw Error('Invalid thresholds')
+  let remaining=checks.reduce((n,r)=>n+r[2],0)
+  const margins=[remaining-request.gap]
+  for(const row of checks)margins.push(margins.at(-1)-row[2])
+  if(noLoss!==margins.findIndex(n=>n<=0)||(strict??-1)!==margins.findIndex(n=>n<0))
+    throw Error('Invalid threshold count')
+  return {answer:verifyAnswer(request,answer??'#f'),checks,noLoss,strict}
 }

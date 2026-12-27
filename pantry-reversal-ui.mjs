@@ -1,4 +1,4 @@
-import {question,verifyAnswer} from './pantry-reversal.mjs'
+import {question,verifyAudit} from './pantry-reversal.mjs'
 import {save,table} from './pantry-files.mjs'
 const el=id=>document.getElementById(id)
 let operation
@@ -41,7 +41,7 @@ export function offerReversal(result,size){
         worker.postMessage({source,args:[]})
       })
       if(operation!==controller)return
-      const answer=verifyAnswer(request,value)
+      const {answer,checks,noLoss,strict}=verifyAudit(request,value)
       if(!answer){
         output.textContent=`${trailing} cannot pull ahead by increasing requests alone with these shipments.`
       }else{
@@ -55,6 +55,7 @@ export function offerReversal(result,size){
           output.append(explanation)
         }
       }
+      if(checks.length)offerChecks(output,request,checks,noLoss,strict)
       save('change-check','reversal.cedr',source)
       el('change-check').hidden=false
     }catch{
@@ -67,4 +68,41 @@ export function offerReversal(result,size){
       worker?.terminate()
     }
   }
+}
+
+function offerChecks(output,{gap,trailing},checks,noLoss,strict){
+  const panel=document.createElement('details')
+  panel.id='check-sites'
+  const summary=document.createElement('summary')
+  summary.textContent='Which records could settle this?'
+  const intro=document.createElement('p')
+  intro.textContent='Try assuming that requests stayed within the limits below. Leave a site unchecked to allow any number of extra requests there. These are hypothetical limits, not measured totals.'
+  const minimum=document.createElement('p')
+  const countText=n=>n===1?'The first limit':`The first ${n} limits`
+  minimum.textContent=(noLoss===0?`${trailing} already cannot pull ahead.`:
+    `${countText(noLoss)} would rule out a win for ${trailing==='Pantry'?'Pantry':'proportional distribution'}.`)+
+    (strict===null?' The starting totals are tied, so these checks cannot establish a strict winner.':
+      ` ${strict===0?'The original lead already holds.':countText(strict)+' would preserve a strict lead.'} Each count is the minimum if the chosen limits hold.`)
+  const controls=document.createElement('div')
+  const result=document.createElement('p')
+  result.setAttribute('role','status')
+  const controlsBySite=checks.map(([id,limit,gain])=>{
+    const input=document.createElement('input')
+    input.type='checkbox'
+    const label=document.createElement('label')
+    label.append(input,`Site ${id} received at most ${limit} requests`)
+    controls.append(label)
+    return {input,gain}
+  })
+  function update(){
+    const max=controlsBySite.reduce((n,s)=>s.input.checked?n:n+s.gain,-gap)
+    const units=Math.abs(max)===1?'lunch':'lunches'
+    result.textContent=max>0?`${trailing} could still lead by up to ${max} ${units}.`:
+      max===0?`${trailing} could tie but cannot pull ahead.`:
+      `${trailing} would trail by at least ${-max} ${units}.`
+  }
+  controls.onchange=update
+  update()
+  panel.append(summary,intro,controls,result,minimum)
+  output.append(panel)
 }
