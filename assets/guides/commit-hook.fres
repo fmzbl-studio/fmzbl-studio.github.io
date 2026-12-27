@@ -1,0 +1,10 @@
+(plugin "commit-hook"
+  (version "0.1.0")
+  (setting limit "20")
+  (hook check (title)
+    (let ((limit (string->number (fresco/setting "limit"))))
+      (cond
+        ((not (string-prefix? title "APP-")) "Start with APP-")
+        ((> (string-length title) limit)
+         (string-append "Over limit by " (number->string (- (string-length title) limit))))
+        (else "OK")))))

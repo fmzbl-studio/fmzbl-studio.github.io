@@ -46,54 +46,6 @@
     'commit-title.fres':'APP-142 add invoice','dispatch.fres':'A17 B03 C21 / A17 A17 D09',
     'forecast.fres':'2'
   }
-  document.querySelectorAll('.sample').forEach((box,i)=>{
-    const pre=box.querySelector('pre')
-    const type=pre.classList[0]
-    const original=pre.textContent
-    const simple=page==='wiki-learn.html' && ['scheme','fres'].includes(type)
-    const workspace=page==='wiki-workspace.html' && /^\(define \(amounts|\(define amounts/.test(original)
-    if(!Object.hasOwn(samples,type) && !simple && !workspace) return
-    const label=Object.hasOwn(samples,type)?type:'example-'+(i+1)+'.fres'
-    const initial=Object.hasOwn(samples,type)?samples[type]:(/batches-needed/.test(original)?'25 6':(/\bargs\b/.test(original)?'1250 300 75':''))
-    const edit=document.createElement('button')
-    edit.type='button'
-    edit.className='edit-live'
-    edit.textContent='Edit and run'
-    edit.setAttribute('aria-expanded','false')
-    const bar=box.querySelector('.bar')
-    const copy=bar.querySelector('button')
-    bar.insertBefore(edit,copy)
-    const panel=document.createElement('div')
-    panel.className='repl'
-    panel.hidden=true
-    panel.innerHTML='<label>Source<textarea spellcheck="false" autocapitalize="off"></textarea></label><label>Arguments<input spellcheck="false" placeholder="Optional inputs"></label><button type="button" class="run">Run</button><button type="button" class="reset">Reset</button><button type="button" class="save">Save .fres</button><output aria-live="polite">Run to see the result.</output>'
-    box.append(panel)
-    const source=panel.querySelector('textarea'), args=panel.querySelector('input')
-    const result=panel.querySelector('output'), run=panel.querySelector('.run')
-    source.value=original
-    args.value=initial
-    source.rows=Math.min(17,Math.max(3,original.split('\n').length+1))
-    let stop
-    edit.onclick=()=>{
-      panel.hidden=!panel.hidden
-      edit.setAttribute('aria-expanded',String(!panel.hidden))
-      edit.textContent=panel.hidden?'Edit and run':'View original'
-      copy.hidden=!panel.hidden
-      if(panel.hidden)stop?.()
-    }
-    run.onclick=()=>{
-      if(stop)return stop()
-      if(args.value.split('"').length%2===0){result.textContent='Close the quoted input.';return}
-      const inputs=Array.from(args.value.matchAll(/"([^"]*)"|(\S+)/g),m=>m[1]??m[2])
-      run.textContent='Stop'
-      stop=launch(source.value,inputs,result,()=>{stop=null;run.textContent='Run'})
-    }
-    panel.onkeydown=e=>{
-      if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run.click()}
-    }
-    panel.querySelector('.reset').onclick=()=>{stop?.();source.value=original;args.value=initial;result.textContent='Original restored.'}
-    panel.querySelector('.save').onclick=()=>save(source.value,label)
-  })
   const host=document.getElementById('route-builder')
   if(!host) return
   host.className='sample'

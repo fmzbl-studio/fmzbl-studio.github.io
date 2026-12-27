@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     for name in docs:
-        if name == "fresco.html":
+        if name in {"fresco.html", "learn.html", "museum.html", "recipes.html"}:
             continue
         page.goto(base + name)
         page.evaluate('document.fonts.ready')

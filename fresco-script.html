@@ -1,448 +1,126 @@
 <!doctype html>
-<html lang="en" id="quickstart">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn Fresco Script · FMZBL Lab</title>
-<meta name="description" content="Learn Fresco Script with ten editable programs. Validate invoices, inspect a typed workflow and build a native Fresco panel.">
-<link rel="canonical" href="https://fmzbl.com/fresco-script.html">
-<link rel="icon" href="assets/fresco-script.svg">
-<link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="playground.css">
-<script defer src="guide.js"></script>
-<script defer src="play.js"></script>
-<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head>
-<body>
-<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="learn.html">Learn</a><a href="fresco-script.html#play" aria-current="page">Playground</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
-<main>
-<div class="hero">
-<div><p class="eyebrow">Language course · 0.1.0</p>
-<h1>Fresco Script</h1>
-<p>Start with an operations toolkit for invoices, schedules and reorder points. Learn Fresco Script by editing ten working programs, then turn the same logic into a desktop panel.</p>
-<p><a href="#play">Run the first example ↓</a> · <a href="#install">Install the CLI</a></p></div>
-<img src="assets/fresco-script.svg" width="160" height="160" alt="">
-</div>
-<div class="layout">
-<aside aria-label="Course chapters">
-<a href="#play"><span>00</span> Playground</a>
-<a href="#first"><span>01</span> Expressions</a>
-<a href="#amounts"><span>02</span> Validation</a>
-<a href="#restock"><span>03</span> Order quantities</a>
-<a href="#functions"><span>04</span> Functions</a>
-<a href="#clean"><span>05</span> Text</a>
-<a href="#agenda"><span>06</span> Recursion</a>
-<a href="#dispatch"><span>07</span> Comparison</a>
-<a href="#workflow"><span>08</span> Workflows</a>
-<a href="#agents"><span>09</span> Planning</a>
-<a href="#try"><span>10</span> Experiment</a>
-<a href="#forecast"><span>11</span> Matrices</a>
-<a href="#install"><span>12</span> Install</a>
-<a href="#seating"><span>13</span> Desktop panel</a>
-<a href="#snapshot"><span>14</span> Live state</a>
-<a href="#next"><span>15</span> Debugging</a>
-</aside>
-<article>
-<section id="play">
-<p class="eyebrow">00 / Playground</p>
-<h2>Run the operations toolkit in your browser</h2>
-<p>This course builds one operations toolkit for a team: validate invoices, calculate reorder quantities, normalize contact lists, check schedules, reconcile shipments, forecast availability and package the result as a Fresco plugin. The first script calculates a reorder. Press <strong>Run</strong>, change the inputs and compare the result.</p>
-<div class="desk">
-<div class="tools"><label>Example <select id="example"></select></label><input type="file" id="local-file" accept=".fres" hidden><button id="open-code">Open .fres</button><button id="reset-code">Reset</button><button id="save-code">Download .fres</button></div>
-<details id="editor-panel" open><summary id="edit-label">Edit script</summary>
-<textarea id="source" rows="6" aria-label="Fresco Script source" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea></details>
-<p class="caption" id="hint"></p>
-<div class="tools" id="cases" hidden></div>
-<div class="tools"><label class="arguments">Arguments <input id="arguments" spellcheck="false" autocomplete="off" placeholder="Separate with spaces"></label><button id="run" disabled>▶ Run</button></div>
-<div class="readout"><span id="status">Ready</span><pre id="result" role="status" tabindex="0">The final value appears here.</pre></div>
-</div>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Script · FMZBL Lab</title>
+<meta name="description" content="Fresco Script is FMZBL Lab's standalone language and runtime for automation, typed AI workflows and native interface panels.">
+<link rel="canonical" href="https://fmzbl.com/fresco-script.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="commons.css">
+<style>
+.fs-example{min-width:0;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--rule);border-radius:18px;background:var(--paper);padding:clamp(18px,2.4vw,30px);margin-top:22px}
+.fs-example h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;font-weight:500;margin:0 0 8px}
+.fs-example p{font-size:15px;line-height:1.55;color:#44474a;max-width:72ch;margin:0 0 12px}
+.fs-example pre{max-width:100%;background:#212225;color:#f8f9f8;border-radius:12px;padding:16px;overflow:auto;font:12.5px/1.65 var(--mono);margin:0 0 12px}
+.fs-example code{font:12.5px/1.6 var(--mono)}
+.fs-inline{background:#212225;color:#f8f9f8;border-radius:8px;padding:10px 12px;font:12px/1.6 var(--mono);overflow:auto}
+.fs-anchor{position:absolute;width:1px;height:1px;overflow:hidden}
+</style>
+<script defer src="commons.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
-<noscript>The editor needs JavaScript and WebAssembly. Download the source files below and use the <a href="#install">terminal instructions</a> to follow along.</noscript>
-<p><a id="lesson" href="#restock">Read the walkthrough ↓</a></p>
-<p>Run <strong>Exact fit</strong> and compare 34 with 33. One missing unit changes the pack count because the remainder crosses a pack boundary.</p>
-<details><summary>How the editor handles your work</summary>
-<ul><li>Open <strong>Edit</strong> to change the code. Press Ctrl or ⌘ + Enter to run. The last expression becomes the result. Each run starts fresh.</li>
-<li>Quotes keep spaces inside one argument. In <code>"Edge gateway" 17 40 6</code> the script receives four strings. Cases replace arguments only. Reset restores the selected example.</li>
-<li>Switching examples keeps your edits in this tab. Before reloading, use <strong>Download .fres</strong> to keep a copy. Open accepts a local file up to 64 KiB.</li>
-<li>The first run downloads the <a href="https://github.com/fmzbl-studio/fresco-script/tree/main/browser" target="_blank" rel="noopener">WebAssembly interpreter</a>. A worker evaluates your code locally with no direct disk, network or model access. It stops after five seconds of execution. The review example inspects a workflow tree.</li></ul></details>
+<main id="main">
+<section class="design-script page-hero">
+  <p class="kicker">Fresco Script</p>
+  <h1>One language for automation and agents.</h1>
+  <p class="lede">Fresco Script is a standalone language and runtime: pure standard modules, typed AI workflows, native UI panels and a WebAssembly runtime. Two short references below show the full surface; run them locally with <code>fres</code> or use the <a href="agent.html">Fresco Lite workspace</a> to run and iterate with a local agent.</p>
+  <div class="hero-actions">
+    <a class="action" href="agent.html">Open Fresco Lite →</a>
+    <a class="action action-quiet" href="wiki-recipes.html">More examples →</a>
+    <a class="text-link" href="#install">Install Fresco Script ↓</a>
+  </div>
 </section>
-<section id="first">
-<p class="eyebrow">01 / Expressions</p>
-<h2>Read a function and its arguments</h2>
-<p><a data-example="double" href="?example=double#play">Load Function basics</a>. Leave <strong>Arguments</strong> at <code>21</code>. Run the two lines below, then change the 2 in the first line to 3 and compare the result.</p>
-<div class="sample"><div class="bar">double.fres<a href="assets/guides/double.fres" download>Download</a></div><pre tabindex="0"><code>(define (double n) (* 2 n))
-(double (string-&gt;number (car args)))</code></pre></div>
-<p>The first line names a function and its input <code>n</code>. In Fresco Script the operation comes first, so <code>(* 2 n)</code> multiplies 2 by that input. A definition gives the calculation a name. The second line calls it.</p>
-<ol><li><code>args</code> is a list of strings. <code>(car args)</code> takes the first string, <code>"21"</code>.</li>
-<li><code>string-&gt;number</code> turns it into the number <code>21</code>.</li>
-<li><code>double</code> returns <code>42</code>. With your edit, it returns <code>63</code>.</li></ol>
-<p>Try <code>hello</code>. The conversion returns <code>#f</code>, the false value. Multiplication expects numbers. Reset the example, then learn how to catch that mistake before the arithmetic.</p>
+
+<section class="section" id="play">
+  <div class="section-head">
+    <p class="kicker">Examples</p>
+    <h2>Two reference files.</h2>
+    <p class="lede">Concise, professional examples with the exact commands to run them. These are static references; the live workspace is <a href="agent.html">Fresco Lite</a>.</p>
+  </div>
+  <span id="agenda" class="fs-anchor" aria-hidden="true"></span><span id="agents" class="fs-anchor" aria-hidden="true"></span><span id="amounts" class="fs-anchor" aria-hidden="true"></span><span id="arguments" class="fs-anchor" aria-hidden="true"></span><span id="cases" class="fs-anchor" aria-hidden="true"></span><span id="clean" class="fs-anchor" aria-hidden="true"></span><span id="dispatch" class="fs-anchor" aria-hidden="true"></span><span id="distribution" class="fs-anchor" aria-hidden="true"></span><span id="edit-label" class="fs-anchor" aria-hidden="true"></span><span id="editor-panel" class="fs-anchor" aria-hidden="true"></span><span id="example" class="fs-anchor" aria-hidden="true"></span><span id="first" class="fs-anchor" aria-hidden="true"></span><span id="forecast" class="fs-anchor" aria-hidden="true"></span><span id="functions" class="fs-anchor" aria-hidden="true"></span><span id="hint" class="fs-anchor" aria-hidden="true"></span><span id="lab" class="fs-anchor" aria-hidden="true"></span><span id="lesson" class="fs-anchor" aria-hidden="true"></span><span id="local-file" class="fs-anchor" aria-hidden="true"></span><span id="matrix" class="fs-anchor" aria-hidden="true"></span><span id="next" class="fs-anchor" aria-hidden="true"></span><span id="open-code" class="fs-anchor" aria-hidden="true"></span><span id="rate" class="fs-anchor" aria-hidden="true"></span><span id="reset-code" class="fs-anchor" aria-hidden="true"></span><span id="restock" class="fs-anchor" aria-hidden="true"></span><span id="result" class="fs-anchor" aria-hidden="true"></span><span id="run" class="fs-anchor" aria-hidden="true"></span><span id="save-code" class="fs-anchor" aria-hidden="true"></span><span id="seating" class="fs-anchor" aria-hidden="true"></span><span id="snapshot" class="fs-anchor" aria-hidden="true"></span><span id="source" class="fs-anchor" aria-hidden="true"></span><span id="status" class="fs-anchor" aria-hidden="true"></span><span id="terminal" class="fs-anchor" aria-hidden="true"></span><span id="try" class="fs-anchor" aria-hidden="true"></span>
+  <article class="fs-example" id="workflow">
+    <p class="kicker">01 / Typed AI workflow</p>
+    <h3>Validate a review workflow offline, then run its local gate.</h3>
+    <p>Prompts use <code>p"..."</code> with <code>-&gt;</code> branches. <code>ai-typecheck-ok?</code> checks the typed tree and <code>ai-run</code> evaluates a deterministic local expression without calling a model.</p>
+    <pre><code>(import (std ai))
+
+(define review
+  '([p"Compare the two reviews and list unresolved risks."]
+    (-&gt; p"Inspect the change for missing tests."
+        p"Propose the smallest regression test.")
+    (-&gt; p"Inspect the change for compatibility risks."
+        p"Identify which callers could break.")))
+
+(define adjustment "(= x (&amp;) |(+ x 2)|)")
+
+(if (ai-typecheck-ok? review)
+    (string-append "workflow=valid total=" (ai-run adjustment (car args)))
+    "workflow=invalid")</code></pre>
+    <p>Save as <code>release-ai-gate.fres</code> and run <code>fres --safe release-ai-gate.fres 40</code>. Expected output: <code>workflow=valid total=42</code>. Download: <a href="assets/guides/release-ai-gate.fres" download>release-ai-gate.fres ↓</a>.</p>
+  </article>
+  <article class="fs-example" id="app">
+    <p class="kicker">02 / Visual app document</p>
+    <h3>Return a JSON interface that renders as a live app.</h3>
+    <p>Programs using <code>(std json)</code> can return a visual document. Fresco Lite renders it as metrics, panels and actions, and sends button or form events back to the program.</p>
+    <pre><code>(import (std json))
+
+(define report
+  (json-parse
+    "{\"title\":\"Release checks\",\"subtitle\":\"payments-api 2.8.0\",
+      \"badge\":{\"text\":\"Ready\",\"tone\":\"ok\"},
+      \"metrics\":[{\"label\":\"Tests\",\"value\":\"42 / 42\",\"tone\":\"ok\"}],
+      \"actions\":[{\"id\":\"rerun\",\"label\":\"Run checks\",\"primary\":true}]}"))
+
+(json-encode report)</code></pre>
+    <p>Save as <code>app.fres</code> and run <code>fres --safe app.fres</code>. It prints the JSON document. Open <a href="agent.html">Fresco Lite</a> and run or generate an app file to see the interactive preview.</p>
+  </article>
 </section>
-<section id="amounts">
-<p class="eyebrow">02 / Validation</p>
-<h2>Validate every invoice line before totaling</h2>
-<p>A customer owes 120 cents for paper and 80 for binding. <a data-example="total" href="?example=total#play">Run Total an invoice</a> once for <code>200</code>. Choose <strong>Invalid amount</strong>. Returning 200 again would silently drop an item.</p>
-<div class="sample"><div class="bar">total.fres<a href="assets/guides/total.fres" download>Download</a></div><pre tabindex="0"><code>(define (cents? n)
-  (and (integer? n) (&gt;= n 0)))
 
-(define amounts (map string-&gt;number args))
-(define valid (filter cents? amounts))
-
-(if (and (pair? amounts)
-         (= (length valid) (length amounts)))
-    (fold-left + 0 valid)
-    &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></div>
-<p>Use the editor to replace the final <code>if</code> expression with <code>(list amounts valid)</code>. Run <code>120 bad 80</code>. You’ll see <code>((120 #f 80) (120 80))</code>.</p>
-<p><code>map</code> converts each value. <code>filter</code> keeps only values passing the <code>cents?</code> test. The two lengths must agree before <code>fold-left</code> can add the amounts, starting at zero. <code>pair?</code> also rejects an empty invoice.</p>
-<p><strong>Check yourself.</strong> Reset the source, then compare a single zero with a blank argument field. One represents a valid free item. The other has no items.</p>
+<section class="section section-wash" id="install">
+  <div class="section-head">
+    <p class="kicker">Install</p>
+    <h2>Install both commands.</h2>
+    <p class="lede">The source installer builds Fresco and the standalone <code>fres</code> command, puts both on your path and adds a desktop launcher with the Fresco icon on Linux, macOS and Windows.</p>
+  </div>
+  <div class="fs-example">
+    <pre><code>curl -fsSL https://fmzbl.com/install/fresco.sh | sh
+fresco --version
+fres --version</code></pre>
+    <p>Windows PowerShell: <code>irm https://fmzbl.com/install/fresco.ps1 | iex</code>. Prebuilt Windows installer and platform checksums: <a href="versions.html">Releases →</a>. Full Fresco workflow: <a href="fresco-start.html">Release readiness in Fresco →</a>.</p>
+  </div>
 </section>
-<section id="restock">
-<p class="eyebrow">03 / Whole packs</p>
-<h2>Calculate exact reorder quantities</h2>
-<p><a data-example="restock" href="?example=restock#play">Return to the program</a> and select <strong>Original inputs</strong>. The gap is 23. Three packs add 18, leaving five missing. Four add 24, leaving one spare.</p>
-<div class="sample"><div class="bar">Fresco Script</div><pre tabindex="0"><code>(quotient (+ 23 5) 6)</code></pre></div>
-<p><code>quotient</code> takes the whole part of a division. Adding five first rounds any partial pack up. An exact gap of six still buys one pack because 11 divided by six has a whole part of one. The formula assumes a nonnegative gap and a positive pack size.</p>
-<div class="sample"><div class="bar">restock.fres<a href="assets/guides/restock.fres" download>Download</a></div><pre tabindex="0"><code>(define (count? n)
-  (and (exact-integer? n) (&gt;= n 0)))
-
-(define (restock item stock target pack)
-  (cond
-    ((or (string=? item &quot;&quot;)
-         (not (count? stock))
-         (not (count? target))
-         (not (count? pack))
-         (= pack 0))
-     &quot;Enter an item, two whole counts of zero or more, and a positive pack size.&quot;)
-    ((&gt;= stock target)
-     (string-append item &quot;: no order needed.&quot;))
-    (else
-     (let* ((gap (- target stock))
-            (packs (quotient (+ gap (- pack 1)) pack))
-            (after (+ stock (* packs pack))))
-       (string-append item &quot;: order &quot;
-                      (number-&gt;string packs)
-                      (if (= packs 1) &quot; pack&quot; &quot; packs&quot;)
-                      &quot; for a total of &quot;
-                      (number-&gt;string after)
-                      (if (= after 1) &quot; unit.&quot; &quot; units.&quot;))))))
-
-(if (= (length args) 4)
-    (apply restock (car args) (map string-&gt;number (cdr args)))
-    &quot;Usage: restock.fres ITEM STOCK TARGET PACK&quot;)</code></pre></div>
-<p>Read <code>cond</code> as a sequence of exits. Invalid counts stop at the first branch. A fully stocked target stops at the second. Only the last branch divides. Inside <code>let*</code>, each name can use earlier values.</p>
-<p><strong>Test invalid inputs.</strong> Set the pack size to zero to see the validation message; remove a field to trigger the argument-count check and required field order.</p>
-</section>
-<section id="functions">
-<p class="eyebrow">04 / Functions</p>
-<h2>Create reusable calculators with closures</h2>
-<p>Suppliers ship in different pack sizes. Paste this into <a data-example="double" href="?example=double#play">the Function basics editor</a> in place of both lines. This version provides all its own inputs.</p>
-<div class="sample"><div class="bar">Fresco Script</div><pre tabindex="0"><code>(define (pack-counter size)
-  (lambda (gap)
-    (quotient (+ gap (- size 1)) size)))
-
-(define sixes (pack-counter 6))
-(map sixes (list 0 1 6 7 23))</code></pre></div>
-<p>Expect <code>(0 1 1 2 4)</code>. The <code>lambda</code> creates a function that remembers <code>size</code> after <code>pack-counter</code> finishes. That remembered environment makes this a closure.</p>
-<p>Replace <code>sixes</code> in the last line with <code>(pack-counter 8)</code>. You should get <code>(0 1 1 1 3)</code>. The list of gaps stayed the same. Reset when you finish.</p>
-</section>
-<section id="clean">
-<p class="eyebrow">05 / Text</p>
-<h2>Normalize and deduplicate contact data</h2>
-<p><a data-example="clean" href="?example=clean#play">Run Normalize contacts</a> with an empty field. Six rows become three addresses, in order of first appearance. Empty input uses the sample. Two quoted spaces, <code>"  "</code>, supply one blank row instead.</p>
-<div class="sample"><div class="bar">clean.fres<a href="assets/guides/clean.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/list&quot;)
-
-(define sample
-  &#x27;(&quot; Mia@example.org &quot; &quot;lee@example.org&quot; &quot;   &quot;
-    &quot;mia@example.org&quot; &quot;Sam@example.org&quot; &quot; LEE@example.org&quot;))
-
-(define (normalize address)
-  (string-downcase (trim address)))
-
-(define rows (if (null? args) sample args))
-(define cleaned (map normalize rows))
-(define nonempty (filter (lambda (s) (not (string=? s &quot;&quot;))) cleaned))
-(define contacts (unique nonempty))
-
-(if (null? contacts)
-    &quot;No addresses left&quot;
-    (string-join contacts &quot;\n&quot;))</code></pre></div>
-<p><code>import</code> brings in list utilities. <code>trim</code> removes surrounding whitespace and <code>string-downcase</code> folds case before <code>unique</code> compares rows. Applying <code>unique</code> first would keep both spellings of Mia’s address.</p>
-<p><strong>Try a policy change.</strong> Replace <code>(string-downcase (trim address))</code> with <code>(trim address)</code>. The six sample rows now produce five addresses. Decide which policy fits your own registration system. This example neither verifies addresses nor merges plus aliases.</p>
-</section>
-<section id="agenda">
-<p class="eyebrow">06 / Recursion</p>
-<h2>Detect the first schedule overrun</h2>
-<p><a data-example="agenda" href="?example=agenda#play">Check agenda timing</a> with <code>45 5 15 20 10 5</code>. The first number is the time budget. The next five are session lengths. After the first three sessions five minutes remain.</p>
-<div class="sample"><div class="bar">agenda.fres<a href="assets/guides/agenda.fres" download>Download</a></div><pre tabindex="0"><code>(define (minutes? n)
-  (and (integer? n) (exact? n) (&gt; n 0)))
-
-(define times (map string-&gt;number args))
-
-(define (fit available topics position)
-  (cond
-    ((null? topics) (list &#x27;minutes-left available))
-    ((&gt; (car topics) available)
-     (list &#x27;first-overrun position
-           &#x27;minutes-short (- (fold-left + 0 topics) available)))
-    (else (fit (- available (car topics))
-               (cdr topics)
-               (+ position 1)))))
-
-(if (and (&gt;= (length times) 2)
-         (= (length times) (length (filter minutes? times))))
-    (fit (car times) (cdr times) 1)
-    &quot;Enter a duration and at least one topic in positive whole minutes&quot;)</code></pre></div>
-<p>Session four needs ten. Why does the program report <code>minutes-short 10</code>? It counts <em>all</em> unfinished work, including the last five-minute session.</p>
-<p>Each call to <code>fit</code> handles one topic. It subtracts the head of the list, passes the tail via <code>cdr</code> and advances the position. When no topics remain, the function returns the remaining time. Test <code>55 5 15 20 10 5</code> to reach that exit exactly on time.</p>
-</section>
-<section id="dispatch">
-<p class="eyebrow">07 / Comparison</p>
-<h2>Reconcile expected and scanned shipment IDs</h2>
-<p>Three labels went out and three came back. <a data-example="dispatch" href="?example=dispatch#play">Run Reconcile shipments</a> to find missing IDs, unexpected IDs and repeat scans. A slash surrounded by spaces separates expected IDs from scans.</p>
-<div class="sample"><div class="bar">dispatch.fres<a href="assets/guides/dispatch.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/list&quot;)
-
-(define (compare-orders expected scanned)
-  (define (missing-from other)
-    (lambda (id) (not (member id other))))
-  (list (cons &#x27;missing (filter (missing-from scanned) expected))
-        (cons &#x27;unexpected (filter (missing-from expected) scanned))
-        (list &#x27;repeat-scans (- (length scanned)
-                               (length (unique scanned))))))
-
-(define (split rows expected)
-  (cond
-    ((null? rows) &quot;Separate the expected IDs and scans with /&quot;)
-    ((string=? (car rows) &quot;/&quot;)
-     (cond
-       ((null? expected) &quot;Enter at least one expected ID&quot;)
-       ((member &quot;/&quot; (cdr rows)) &quot;Use only one / separator&quot;)
-       ((not (= (length expected) (length (unique expected))))
-        &quot;Check the expected list for duplicate IDs&quot;)
-       (else (compare-orders (reverse expected) (cdr rows)))))
-    (else (split (cdr rows) (cons (car rows) expected)))))
-
-(split args &#x27;())</code></pre></div>
-<p>The expected list is missing two scans, B03 and C21. D09 is unexpected, and A17 was scanned twice. <code>missing-from</code> closes over the other list. Swapping lists reverses the question. Repeated scans need a separate count because membership records only presence.</p>
-<p>Enter <code>A17 B03 / B03 A17</code>. An empty <code>(missing)</code> and <code>(unexpected)</code> with <code>(repeat-scans 0)</code> means you can reconcile the shipment regardless of order.</p>
-</section>
-<section id="workflow">
-<p class="eyebrow">08 / Workflows</p>
-<h2>Run and inspect typed workflows</h2>
-<p>Fresco Script supports ordinary expressions and a typed workflow notation. <a data-example="workflow" href="?example=workflow#play">Run a local workflow</a> from a program. Start with 40 and verify <code>total=42</code>.</p>
-<div class="sample"><div class="bar">workflow.fres<a href="assets/guides/workflow.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/ai&quot;)
-(define adjustment &quot;(= x (&amp;) |(+ x 2)|)&quot;)
-(string-append &quot;total=&quot; (ai-run adjustment (car args)))</code></pre></div>
-<p><code>(&amp;)</code> takes the workflow input. The expression binds that input to <code>x</code> and evaluates <code>(+ x 2)</code> between the bars. <code>ai-run</code> hands the result back to the surrounding script as text. Try changing the adjustment to <code>(+ x 5)</code>.</p>
-<h3>Inspect a review before connecting a model</h3>
-<p>In workflow notation <code>s"…"</code> carries text and <code>p"…"</code> requests a model response. Choose <a data-example="review" href="?example=review#play">Inspect a review</a>, then <strong>Inspect</strong>. Trace the two arrows from their first prompt to their second.</p>
-<div class="sample"><div class="bar">review.fres<a href="assets/guides/review.fres" download>Download</a></div><pre tabindex="0"><code>([p&quot;Compare the two reviews and list unresolved risks.&quot;]
- (-&gt; p&quot;Inspect the change for missing tests.&quot;
-     p&quot;Propose the smallest regression test.&quot;)
- (-&gt; p&quot;Inspect the change for compatibility risks.&quot;
-     p&quot;Identify which callers could break.&quot;))</code></pre></div>
-<p>The tree has two review branches and a mediator that combines them. Count five prompt nodes. The inspector sends none of them to a model. On your machine, download the file and run these checks from its folder.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>fres --safe --typecheck review.fres
-fres --safe --ai-tree review.fres</code></pre></div>
-</section>
-<section id="agents">
-<p class="eyebrow">09 / Planning</p>
-<h2>Plan dependent tasks in execution order</h2>
-<p><a data-example="plan" href="?example=plan#play">Plan dependent tasks</a> and verify <code>("builder" 2 complete)</code>. The test review and API review can start independently; the report depends on both.</p>
-<div class="sample"><div class="bar">plan.fres<a href="assets/guides/plan.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/agent&quot;)
-(import &quot;std/model&quot;)
-
-(define registry
-  (list (model-spec &quot;reader&quot; &#x27;local 4000 10 5 &#x27;(chat))
-        (model-spec &quot;builder&quot; &#x27;local 8000 20 8 &#x27;(chat tools))))
-(define chosen
-  (model-route-required registry &#x27;((capability . tools))))
-
-(define plan
-  (agent-plan
-   (list (agent-task &#x27;tests &quot;Review the tests&quot;)
-         (agent-task &#x27;api &quot;Review the public API&quot;)
-         (agent-task &#x27;report &quot;Combine findings&quot;
-                     &#x27;((deps . (tests api)))))))
-
-(define result
-  (agent-run-plan plan
-    (lambda (task) (symbol-&gt;string (agent-task-id task)))))
-
-(list (model-spec-id chosen)
-      (length (agent-plan-ready plan))
-      (cdr (assq &#x27;status result)))</code></pre></div>
-<p>The model registry is sample data. Only <code>builder</code> advertises <code>tools</code>. The local callback returns each task’s name. A complete status tells you the dependency plan ran through, without claiming that a review took place.</p>
-<p><strong>Make one task wait.</strong> Replace the API task with the following expression. Leave the report unchanged. The ready count should fall to one.</p>
-<div class="sample"><div class="bar">Fresco Script</div><pre tabindex="0"><code>(agent-task &#x27;api &quot;Review the public API&quot;
-            &#x27;((deps . (tests))))</code></pre></div>
-</section>
-<section id="try">
-<p class="eyebrow">10 / Experiment</p>
-<h2>Model service recovery with a transition matrix</h2>
-<p>Start with 1,000 healthy services. Every hour, 3% of healthy services slow down. Of the services already slow, 20% recover and 10% go offline. A healthy service cannot jump straight to offline.</p>
-<form id="lab" hidden>
-<p class="eyebrow">Reliability lab · interactive</p>
-<label>Hours ahead <select name="hours">
-<option>0</option><option selected>1</option><option>2</option><option>6</option><option>24</option><option>168</option><option>1000000</option>
-</select></label>
-<label>Hourly recovery from offline <output id="rate">50%</output>
-<input name="recovery" type="range" min="0" max="100" step="5" value="50"></label>
-<p><code id="matrix"></code></p>
-<div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
-<output id="distribution" aria-live="polite"></output>
-<button type="reset">Reset experiment ↺</button>
-</form>
-<p>At hour one, expect 30 slow services. At hour two, about three go offline. Set 24 hours and raise the recovery rate. The last row shows the probabilities for a service that begins the hour offline.</p>
-<p>These are expected shares under the stated transition model. The controls run locally in JavaScript. The next exercise implements the same model in Fresco Script.</p>
-</section>
-<section id="forecast">
-<p class="eyebrow">11 / Matrices</p>
-<h2>Compute long-horizon forecasts with matrix exponentiation</h2>
-<p><a data-example="forecast" href="?example=forecast#play">Open Forecast service availability</a>. Set the input to 2. The last value, <code>0.003</code>, matches the 0.30% offline share from the lab. Each row describes where one state can move, and every row sums to one.</p>
-<div class="sample"><div class="bar">forecast.fres<a href="assets/guides/forecast.fres" download>Download</a></div><pre tabindex="0"><code>; Rows represent the current state. Columns represent the next state.
-; State order is healthy, degraded, offline.
-(define transition
-  &#x27;((0.97 0.03 0.00)
-    (0.20 0.70 0.10)
-    (0.50 0.00 0.50)))
-
-(define (dot xs ys)
-  (fold-left + 0 (map * xs ys)))
-
-(define (advance row matrix)
-  (map (lambda (column) (dot row column))
-       (apply map list matrix)))
-
-(define (square matrix)
-  (map (lambda (row) (advance row matrix)) matrix))
-
-(define (forecast row matrix n)
-  (cond ((zero? n) row)
-        ((even? n) (forecast row (square matrix) (quotient n 2)))
-        (else (forecast (advance row matrix) matrix (- n 1)))))
-
-(define steps (string-&gt;number (car args)))
-(if (and (integer? steps) (&gt;= steps 0))
-    (forecast &#x27;(1 0 0) transition steps)
-    &quot;Use a nonnegative whole number of steps&quot;)</code></pre></div>
-<p>One call to <code>advance</code> combines the current shares with the columns of the transition matrix. Squaring that matrix gives a two-hour step. Squaring again gives four hours. When the remaining count is even, double the step and halve the count. For an odd count, take one step first.</p>
-<p>Set the input to <code>1000000</code> to see about 89.29% healthy. For a 75% recovery rate, change the final row to <code>(0.75 0.00 0.25)</code> and compare a 24-hour run with the slider.</p>
-</section>
-<section id="install">
-<p class="eyebrow">12 / Install</p>
-<h2>Install fres and run the same file locally</h2>
-<p>Open Terminal on macOS or Linux, or PowerShell on Windows. Try <code>fres --version</code>. If a version appears, skip to <a href="#terminal">your first local run</a>. Fresco Script works independently of the desktop app.</p>
-<h3>Build the current runner</h3>
-<p>The <a href="versions.html">archived binaries</a> were published before the switch to <code>fres</code> and <code>.fres</code> files. For this course, use the current source.</p>
-
-<p>Install Git, <a href="https://rustup.rs/" target="_blank" rel="noopener">stable Rust</a> and your platform’s build tools. Use Xcode Command Line Tools on macOS, build-essential on Debian or Ubuntu, or C++ Build Tools on Windows. This command builds the tagged release.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fres</code></pre></div>
-<p>To build the current branch on macOS or Linux, review the <a href="install/fresco-script.sh">shell installer</a>.</p>
-<h3 id="terminal">Your first local run</h3>
-<p>Download <a href="assets/guides/restock.fres" download>restock.fres</a> into Downloads and open that directory in your terminal. The first command compiles without running. The second should order four packs for a total of 41 units.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cd ~/Downloads
-fres --safe --check restock.fres
-fres --safe restock.fres &quot;Edge gateway&quot; 17 40 6</code></pre></div>
-<p>The CLI grants OS capabilities by default. Use <code>--safe</code> throughout these exercises to withhold them. None of the calculations requires network or filesystem functions.</p>
-</section>
-<section id="seating">
-<p class="eyebrow">13 / Desktop panel</p>
-<h2>Package a release check as a Fresco plugin panel</h2>
-<p>The commit-title rule becomes a native Fresco panel with an input, a setting and a copy button inside <a href="fresco-start.html#workspace">a Fresco workspace</a>. The next two lessons use the desktop plugin host.</p>
-<h3>Start with a single event</h3>
-<p>In <strong>Scripts → New .fres</strong> paste this small panel, save as <code>title-check.fres</code>, then open <strong>Activity → Plugins → Project → Choose .fres file…</strong>. Select the file, review its id and install it.</p>
-<div class="sample"><div class="bar">title-check.fres</div><pre><code>(plugin "title-check"
-  (version "0.1.0")
-  (page "Title check" ui)
-  (hook ui (event value)
-    (list "right"
-      (list "heading" "Commit title")
-      (list "input" "check" "Commit title" "Check title")
-      (list "label"
-        (if (string=? event "check")
-            (if (string-prefix? (trim value) "APP-")
-                "Prefix accepted"
-                "Start with APP-")
-            "Enter the candidate commit title.")))))</code></pre></div>
-<p>Open <strong>Title check</strong>, enter <code>APP-42 Fix login</code> and select <strong>Check title</strong>. The input sends the event name <code>check</code> and the text you typed to <code>ui</code>. The returned list draws a fresh panel with the verdict.</p>
-<h3>Add a setting and copy action</h3>
-<p>Download and install this second plugin the same way. Open <strong>Release panel</strong> and enter <code>APP-42 Release check</code>. Check the verdict, then use <strong>Copy verdict</strong>. In <strong>Plugins → Installed → release-panel → Configuration</strong> set <code>limit</code> to 24 and save settings. Refresh the panel and check a longer title to see the limit applied.</p>
-<div class="sample"><div class="bar">release-panel.fres<a href="assets/guides/release-panel.fres" download>Download</a></div><pre tabindex="0"><code>(plugin &quot;release-panel&quot;
-  (version &quot;0.1.0&quot;)
-  (setting limit &quot;20&quot;)
-  (page &quot;Release panel&quot; ui)
-  (hook ui (event value)
-    (define max (string-&gt;number (fresco/setting &quot;limit&quot;)))
-    (define title (trim value))
-    (define (verdict)
-      (cond
-        ((not (and (exact-integer? max) (&gt; max 0)))
-         &quot;Set limit to a positive whole number in Plugins.&quot;)
-        ((not (string=? event &quot;check&quot;))
-         &quot;Enter a commit title to check.&quot;)
-        ((not (string-prefix? title &quot;APP-&quot;)) &quot;Start with APP-&quot;)
-        ((&gt; (string-length title) max)
-         (string-append &quot;Over limit by &quot;
-                        (number-&gt;string (- (string-length title) max))))
-        (else &quot;OK&quot;)))
-    (define text (verdict))
-    (list &quot;right&quot;
-      (list &quot;heading&quot; &quot;Release readiness&quot;)
-      (list &quot;label&quot; (string-append &quot;Title limit: &quot; (fresco/setting &quot;limit&quot;)))
-      (list &quot;input&quot; &quot;check&quot; &quot;Commit title&quot; &quot;Check title&quot;)
-      (list &quot;card&quot; (list &quot;strong&quot; text)
-                   (list &quot;copy&quot; &quot;Copy verdict&quot; text)))))</code></pre></div>
-<p>Both <code>value</code> and the saved setting start as text. The guard rejects an invalid limit before comparing lengths. Empty titles fail the prefix rule, and a valid title within the limit returns <code>OK</code>. The copied verdict is a plain line you can paste into a release handoff.</p>
-</section>
-<section id="snapshot">
-<p class="eyebrow">14 / Live state</p>
-<h2>Build a workspace status panel from live state</h2>
-<p>What changes when the window supplies the data? Follow the <a href="fresco-start.html#handoff">handoff exercise</a> with the source below. Review the <code>observe</code> permission before installing. This panel reads two activity counters and a confirmation flag.</p>
-<div class="sample"><div class="bar">handoff.fres<a href="assets/guides/handoff.fres" download>Download</a></div><pre tabindex="0"><code>; Read a small set of window counters. No transcript or task content is copied.
-(plugin &quot;handoff&quot;
-  (version &quot;0.1.0&quot;)
-  (capability observe)
-  (page &quot;Handoff&quot; ui)
-  (hook ui (event value)
-    (define (read-count key)
-      (or (fresco/read (string-append &quot;/state/&quot; key)) &quot;unknown&quot;))
-    (define runs (read-count &quot;runs_active&quot;))
-    (define actions (read-count &quot;actions_active&quot;))
-    (define pending (read-count &quot;confirmation_pending&quot;))
-    (define decision
-      (cond ((string=? pending &quot;true&quot;) &quot;Review the open decision&quot;)
-            ((string=? pending &quot;false&quot;) &quot;No confirmation open&quot;)
-            (else &quot;Window status unavailable&quot;)))
-    (define summary
-      (string-append &quot;Active runs: &quot; runs
-                     &quot;\nActive actions: &quot; actions &quot;\n&quot; decision))
-    (list &quot;right&quot;
-      (list &quot;refresh&quot; 5000)
-      (list &quot;heading&quot; &quot;Workspace handoff&quot;)
-      (list &quot;badge&quot; (if (string=? pending &quot;false&quot;) &quot;neutral&quot; &quot;warning&quot;) decision)
-      (list &quot;label&quot; (string-append &quot;Active runs: &quot; runs))
-      (list &quot;label&quot; (string-append &quot;Active actions: &quot; actions))
-      (list &quot;rule&quot;)
-      (list &quot;copy&quot; &quot;Copy status&quot; summary)
-      (list &quot;label&quot; &quot;Add the next owner and deadline before sharing.&quot;))))</code></pre></div>
-<p>The state reader returns text for a present boolean and <code>#f</code> for a missing path. Even the string <code>"false"</code> counts as true in a condition. Compare it explicitly so the badge can distinguish an idle window from missing data.</p>
-<p><strong>Change the cadence.</strong> In a copy, replace the refresh value <code>5000</code> with <code>15000</code>. Save and review the update in Plugins. The open panel requests a new <code>tick</code> after 15 seconds. Closing the panel ends the cycle.</p>
-</section>
-<section id="next">
-<p class="eyebrow">15 / Debugging</p>
-<h2>Verify behavior and record provenance</h2>
-<p>Download <a href="assets/guides/total.fres" download>total.fres</a>. In its folder, check the syntax, try a normal case, then supply malformed input. The final command prints source and dependency provenance that a teammate can compare against their copy.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>fres --safe --check total.fres
-fres --safe total.fres 120 80
-fres --safe total.fres 120 bad 80
-fres --fingerprint total.fres</code></pre></div>
-<ul><li><strong>Unexpected EOF.</strong> Look for a missing closing quote or parenthesis. In the browser, Reset restores the example.</li>
-<li><strong>Wrong output.</strong> Return an intermediate value such as <code>amounts</code>. Compare what you supplied with what the program actually parsed.</li>
-<li><strong>Stopped after five seconds.</strong> Reduce the input and check that every recursive step moves closer to its exit.</li></ul>
-<p>Ready for another build? Explore the <a href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/COOKBOOK.md" target="_blank" rel="noopener">cookbook</a>, or look up a procedure in the <a href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md" target="_blank" rel="noopener">language reference</a>.</p>
-</section>
-</article>
-</div>
 </main>
-<footer><a href="index.html">FMZBL Lab</a><a href="#quickstart">Back to top ↑</a><a href="mailto:hello@fmzbl.com">Commercial licensing: hello@fmzbl.com</a></footer>
-</body>
-</html>
+<footer class="site-footer" id="contact">
+  <div class="footer-brand">
+    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <p>Montevideo, Uruguay</p>
+    <p class="footer-small">Software and language tools from Montevideo, Uruguay.</p>
+  </div>
+  <nav aria-label="Learn">
+    <h2>Learn</h2>
+    <a href="fresco-start.html">Release readiness</a>
+    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="plugins.html">Plugin workshop</a>
+    <a href="agent.html">Fresco Lite</a>
+  </nav>
+  <nav aria-label="Reference">
+    <h2>Reference</h2>
+    <a href="wiki.html">Wiki home</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="wiki-catalog.html">Plugin catalog</a>
+    <a href="wiki-cli.html">CLI reference</a>
+    <a href="proofs.html">Proof receipts</a>
+    <a href="inspect.html">Plugin triage</a>
+    <a href="museum.html">Debugging exhibits</a>
+    <a href="multiverse.html">Local multiverse</a>
+  </nav>
+  <nav aria-label="Source">
+    <h2>Source</h2>
+    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
+    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+  </nav>
+</footer>
+</body></html>

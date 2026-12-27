@@ -43,8 +43,8 @@ groups = {
     'Extend Fresco': [('catalog','Plugin catalog'), ('commit','Commit title workshop'),
                       ('plugin-api','Plugin API'), ('framework','Hooks and events'), ('panels','Native panels'),
                       ('config-script','Script configuration'), ('core','Core API'), ('graphics','Graphics')],
-    'Quick links': [('learn.html','Learning roadmap'), ('handbook.html','Command handbook'), ('fresco-script.html#play','Playground'),
-                    ('plugins.html','Plugin workshop'), ('proofs.html','Proof receipts'), ('inspect.html','Plugin triage'),
+    'Quick links': [('agent.html','Fresco Lite'), ('handbook.html','Command handbook'), ('fresco-script.html#play','Playground'),
+                    ('plugins.html','Plugin workshop'), ('wiki-recipes.html','Examples'), ('inspect.html','Plugin triage'),
                     ('museum.html','Debugging exhibits'), ('versions.html','Releases')]
 }
 pages = {key:(group,title) for group, entries in groups.items() for key,title in entries if '.html' not in key}
@@ -263,7 +263,7 @@ for key,(doc,original) in docs.items():
 <link rel="canonical" href="https://fmzbl.com/{url(key)}"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>

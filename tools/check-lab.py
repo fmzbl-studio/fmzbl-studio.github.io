@@ -32,26 +32,6 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     page.locator('#clear-desk').click()
     assert not page.is_visible('#desk')
 
-    # Script mode: run real Fresco Script and persist drafts.
-    page.click('[data-primary="script"]')
-    page.wait_for_function("document.querySelector('[data-status=\"script\"]').textContent === 'Complete'", timeout=15000)
-    result = page.inner_text('[data-result="script"]')
-    print('script invoice-batch:', result)
-    assert result.strip() == '1625'
-    page.locator('[data-list="script"] [data-id="commit-title"]').click()
-    page.fill('[data-args="script"]', '"Fix login"')
-    page.click('[data-primary="script"]')
-    page.wait_for_function("document.querySelector('[data-result=\"script\"]').textContent.includes('Start with APP-')", timeout=15000)
-    print('script commit-title:', page.inner_text('[data-result="script"]'))
-    page.locator('[data-list="script"] [data-id="invoice-batch"]').click()
-    page.fill('[data-source="script"]', '(+ 5 6)')
-    page.reload()
-    page.wait_for_selector('.fresco-bench')
-    assert page.input_value('[data-source="script"]') == '(+ 5 6)'
-    page.click('[data-reset="script"]')
-    assert 'cents?' in page.input_value('[data-source="script"]')
-    print('script drafts: ok')
-
     # AI workflow mode: inspect the typed tree and run the local gate.
     page.click('.fb-mode[data-mode="workflow"]')
     page.click('[data-inspect="workflow"]')
@@ -92,24 +72,35 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert not external, ('external requests before opt-in', external)
     print('chat gate: ok (no external requests)')
 
-    # Generated wiki examples with live editing.
-    for path, results in [
-        ('wiki-first-fix', ['1550', 'Enter one or more nonnegative amounts in cents']),
-        ('wiki-recipes', ['1625', 'rows=2 sum=12 mean=6 median=6', 'workflow=valid total=42', 'OK', 'missing "B03" "C21"', '0.9469']),
-        ('wiki-learn', ['24', '1', '4', '(4 5 5)', '5', '0 1', '25', 'idle-slots 5']),
-    ]:
-        page.goto(f'{base}/{path}.html')
-        editors = page.locator('.sample:has(.edit-live)')
-        assert editors.count() == len(results), (path, editors.count(), len(results))
-        for i, want in enumerate(results):
-            editor = editors.nth(i)
-            editor.locator('.edit-live').click()
-            editor.locator('.run').click()
-            output = editor.locator('output')
-            page.wait_for_function("e=>!['Running…','Loading Fresco Script…','Run to see the result.'].includes(e.textContent)", arg=output.element_handle())
-            got = output.inner_text()
-            print(path, i, got[:75].replace('\n', ' / '))
-            assert want in got, (want, got)
+    # Static short references: no live editors in wiki pages.
+    page.goto(f'{base}/wiki-recipes.html')
+    assert page.locator('.sample').count() == 4
+    assert page.locator('.edit-live').count() == 0
+    text = page.inner_text('main')
+    for phrase in ['Typed AI workflow', 'Visual app document', 'Commit title hook', 'Panel hook', 'fresco plugin check commit-hook.fres']:
+        assert phrase in text, phrase
+    page.goto(f'{base}/wiki-first-fix.html')
+    assert page.locator('.edit-live').count() == 0
+    print('static wiki references: ok')
+
+    # Fresco Lite workspace: real page, preview and opt-in gate.
+    external.clear()
+    page.goto(f'{base}/agent.html')
+    page.wait_for_selector('#preview .vp-root', timeout=15000)
+    assert page.locator('#file-list li').count() == 3
+    assert page.locator('#agent-consent').is_visible() and page.locator('#agent-chat').is_hidden()
+    assert page.locator('#preview').inner_text().find('Release readiness') >= 0
+    assert not external, ('external requests on agent page before opt-in', external)
+    page.locator('#file-list button', has_text='workflow.fres').click()
+    page.wait_for_timeout(500)
+    page.click('#inspect-file')
+    page.wait_for_function("document.querySelector('#run-status').textContent === 'Workflow inspected'", timeout=15000)
+    page.wait_for_timeout(150)
+    assert 'Compare the two reviews' in page.inner_text('#run-output') or 'Summarize the change' in page.inner_text('#run-output')
+    page.click('#run-file')
+    page.wait_for_function("document.querySelector('#run-status').textContent.startsWith('Complete')", timeout=15000)
+    assert 'workflow=valid score=42' in page.inner_text('#run-output')
+    print('fresco lite workspace: ok')
 
     # Route builder exports a valid plugin.
     page.goto(base + '/wiki-review-route.html#make-it-yours')

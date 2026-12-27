@@ -46,14 +46,13 @@
   const input = dialog.querySelector('input'), results = dialog.querySelector('.lab-hits')
   const top = [
     ['index.html#workbench','Workbench','Scripts, AI workflows, visual apps and local chat'],
-    ['wiki-recipes.html','Live examples','Edit a working program'],
+    ['wiki-recipes.html','Examples','Short Fresco and Fresco Script references'],
+    ['agent.html','Fresco Lite','Browser agent workspace for files, scripts and visual apps'],
     ['wiki-review-route.html#make-it-yours','Plugin builder','Customize a review rule and export my-review.fres'],
     ['fresco-start.html','Fresco','Release readiness workshop'],
     ['fresco-script.html#play','Fresco Script playground','Ten programs with editable inputs'],
     ['wiki-catalog.html','Plugin library','30 examples with source'],
-    ['learn.html','Learning path','Eight stages and browser challenges'],
     ['inspect.html','Plugin inspector','Review a file on your computer'],
-    ['museum.html','Debugging room','Repair a failing program'],
     ['proofs.html','Test bench','Verify outputs'],
     ['multiverse.html','Local multiverse','Optional browser chat with three agents'],
     ['versions.html','Downloads','Platforms and releases'],

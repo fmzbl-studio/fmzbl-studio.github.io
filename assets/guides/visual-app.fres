@@ -1,0 +1,12 @@
+(import (std json))
+
+(define report
+  (json-parse
+    "{\"title\":\"Release checks\",\"subtitle\":\"payments-api 2.8.0\",
+      \"badge\":{\"text\":\"Ready\",\"tone\":\"ok\"},
+      \"metrics\":[{\"label\":\"Tests\",\"value\":\"42 / 42\",\"tone\":\"ok\"}],
+      \"panels\":[{\"type\":\"checklist\",\"title\":\"Release gates\",
+        \"items\":[{\"label\":\"Unit tests\",\"detail\":\"412 passed\",\"status\":\"ok\"}]}],
+      \"actions\":[{\"id\":\"rerun\",\"label\":\"Run checks\",\"primary\":true}]}"))
+
+(json-encode report)

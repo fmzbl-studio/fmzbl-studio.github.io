@@ -26,12 +26,12 @@ Use **Edit and run** beside a supported example to change its code or inputs. Th
 
 | What you want to do | Try this | What you keep |
 | --- | --- | --- |
-| Validate an invoice batch | [Live example](wiki-recipes.html#validate-an-invoice-batch) | A total that rejects malformed entries |
-| Summarize CSV metrics | [Live example](wiki-recipes.html#summarize-csv-metrics) | Row, sum, mean and median from a CSV export |
-| Gate a release with a typed AI workflow | [Live example](wiki-recipes.html#gate-a-release-with-a-typed-ai-workflow) | A checked prompt workflow and a local gate |
-| Check a commit title | [Live example](wiki-recipes.html#check-a-commit-title) | An `APP-` prefix and length rule for commit subjects |
-| Reconcile shipment scans | [Live example](wiki-recipes.html#reconcile-shipment-scans) | Missing, unexpected and repeated scan counts |
-| Forecast service recovery | [Live example](wiki-recipes.html#forecast-service-recovery) | State shares after a chosen number of steps |
+| Validate an invoice batch | [Live example](wiki-recipes.html) | A total that rejects malformed entries |
+| Summarize CSV metrics | [Live example](wiki-recipes.html) | Row, sum, mean and median from a CSV export |
+| Gate a release with a typed AI workflow | [Live example](wiki-recipes.html) | A checked prompt workflow and a local gate |
+| Check a commit title | [Live example](wiki-recipes.html) | An `APP-` prefix and length rule for commit subjects |
+| Reconcile shipment scans | [Live example](wiki-recipes.html) | Missing, unexpected and repeated scan counts |
+| Forecast service recovery | [Live example](wiki-recipes.html) | State shares after a chosen number of steps |
 | Check a change title in a plugin | [Plugin workshop](plugins.html) | A rule for commit messages |
 | Find code affected by a change | [Change Impact](wiki-example-change-impact.html) | A dependency trace and a Cargo helper |
 | Split tests across workers | [Test Shards](wiki-example-test-shards.html) | A command for dividing a test run |

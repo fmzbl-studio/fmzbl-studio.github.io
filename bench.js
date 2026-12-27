@@ -197,8 +197,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
 
   host.innerHTML = `<section class="fresco-bench" aria-label="Fresco workbench">
     <div class="fb-modes" role="tablist" aria-label="Workbench modes">
-      <button type="button" class="fb-mode is-active" role="tab" data-mode="script" aria-selected="true">Script</button>
-      <button type="button" class="fb-mode" role="tab" data-mode="workflow" aria-selected="false">AI workflows</button>
+      <button type="button" class="fb-mode is-active" role="tab" data-mode="workflow" aria-selected="true">AI workflows</button>
       <button type="button" class="fb-mode" role="tab" data-mode="visual" aria-selected="false">Visual app</button>
       <button type="button" class="fb-mode" role="tab" data-mode="chat" aria-selected="false">Local chat <span class="fb-optional">optional</span></button>
     </div>
@@ -621,7 +620,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
       switchMode(next.dataset.mode)
     })
   }
-  switchMode('script')
+  switchMode('workflow')
 
   // Per-panel editors, reset and download.
   for (const modeName of ['script', 'workflow', 'visual']) {

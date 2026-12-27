@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Lite · FMZBL Lab</title>
+<meta name="description" content="Fresco Lite is a browser agent workspace for Fresco Script: local model opt-in, project files, live WebAssembly execution, visual app previews, workflow inspection and project review.">
+<link rel="canonical" href="https://fmzbl.com/agent.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="commons.css">
+<link rel="stylesheet" href="assets/play/visual-preview.css">
+<script defer src="commons.js"></script><script type="module" src="agent.js"></script>
+</head><body class="fl-body">
+<a class="skip" href="#main">Skip to content</a>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+
+<main id="main">
+<section class="design-agent page-hero">
+  <p class="kicker">Fresco Lite · browser agent workspace</p>
+  <h1>Agent work, end to end in the browser.</h1>
+  <p class="lede">A local model works inside a real Fresco Script project: it writes files, runs code in WebAssembly, inspects typed AI workflows, renders visual apps, repairs errors and reviews the project. Nothing loads until you opt in; files stay in this browser or a folder you choose.</p>
+  <div class="hero-actions">
+    <a class="action" href="#workspace">Open workspace ↓</a>
+    <a class="action action-quiet" href="#explore">Explore the project</a>
+    <a class="text-link" href="multiverse.html">Full-page chat →</a>
+  </div>
+</section>
+
+<section class="fl-section" id="workspace" aria-labelledby="workspace-title">
+  <div class="fl-head">
+    <div><p class="kicker">Workspace</p><h2 id="workspace-title">Files, runtime, preview and agent.</h2></div>
+    <p class="fl-head-note">Project files persist in this browser. Connect a local folder to read and write files you choose; the agent writes only inside that folder and the visible editor.</p>
+  </div>
+  <div class="fl-app" id="lite-app">
+    <header class="fl-bar">
+      <div class="fl-project">
+        <strong id="project-name">Browser project</strong>
+        <span id="project-meta" role="status" aria-live="polite">Loading workspace…</span>
+      </div>
+      <div class="fl-bar-actions">
+        <button type="button" class="fl-btn" id="open-folder" hidden>Open folder</button>
+        <button type="button" class="fl-btn" id="save-file">Save</button>
+        <button type="button" class="fl-btn" id="download-file">Download</button>
+        <button type="button" class="fl-btn fl-btn-quiet" id="reset-project">Reset</button>
+      </div>
+    </header>
+    <div class="fl-grid">
+      <aside class="fl-files" aria-label="Project files">
+        <div class="fl-pane-head"><span>FILES</span><span id="file-count">0</span></div>
+        <ul id="file-list" class="fl-file-list"></ul>
+        <form id="new-file-form" class="fl-new-file">
+          <label class="fl-sr" for="new-file-name">New file name</label>
+          <input id="new-file-name" placeholder="notes.md" maxlength="80" spellcheck="false" autocomplete="off">
+          <button type="submit" class="fl-btn fl-btn-quiet">Add</button>
+        </form>
+        <p class="fl-files-note" id="folder-note">Files are stored in this browser. Open a local folder to work on disk.</p>
+      </aside>
+
+      <section class="fl-center" aria-label="Editor and preview">
+        <div class="fl-editor">
+          <div class="fl-pane-head">
+            <span id="active-file">app.fres</span>
+            <span class="fl-pane-actions">
+              <button type="button" class="fl-btn" id="run-file">Run</button>
+              <button type="button" class="fl-btn" id="inspect-file">Inspect</button>
+            </span>
+          </div>
+          <textarea id="editor" class="fl-editor-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Fresco Script file editor"></textarea>
+          <div class="fl-console">
+            <div class="fl-console-head"><span>RUNTIME</span><span id="run-status" role="status" aria-live="polite">Ready</span></div>
+            <pre id="run-output">Run the file to see its result.</pre>
+          </div>
+        </div>
+        <div class="fl-preview-pane">
+          <div class="fl-pane-head"><span>LIVE PREVIEW</span><span id="preview-name">app.fres</span></div>
+          <div id="preview" class="fl-preview" aria-live="polite"><div class="fl-preview-empty">Run the app file or ask the agent to build one.</div></div>
+        </div>
+      </section>
+
+      <aside class="fl-agent" aria-label="Fresco Lite agent">
+        <div class="fl-pane-head"><span>FRESCO LITE</span><span id="agent-pill" class="fl-pill">Model off</span></div>
+
+        <div id="agent-consent" class="fl-consent">
+          <h3>Local model setup</h3>
+          <p>Fresco Lite runs LFM2.5-350M in this tab through WebAssembly. Setup downloads the 229 MB model and wllama 4.1.0 once, then caches the model in this browser.</p>
+          <dl class="fl-specs">
+            <div><dt>Model</dt><dd>LFM2.5-350M Q4_K_M · 229 MB · <a href="https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF" target="_blank" rel="noopener">LiquidAI/LFM2.5-350M-GGUF ↗</a></dd></div>
+            <div><dt>Runtime</dt><dd>wllama 4.1.0 (MIT) · jsDelivr · WebAssembly</dd></div>
+            <div><dt>Scope</dt><dd>~1 GB memory · 10–30 s per role · small model, can be wrong</dd></div>
+          </dl>
+          <p class="fl-honest"><strong>Model scope.</strong> LFM2.5-350M handles short generation and review tasks. It is fallible, has no shell or network access, and works best with concrete requests. Files are read and written only in this workspace or the folder you connect.</p>
+          <div class="fl-consent-actions" id="agent-actions">
+            <button type="button" class="action" id="agent-setup">Set up local model</button>
+            <button type="button" class="action action-quiet" id="agent-skip">Not now</button>
+          </div>
+          <p class="fl-note" id="agent-note" role="status" aria-live="polite">Model not loaded.</p>
+          <div class="fl-progress" id="agent-progress" hidden>
+            <div class="fl-progress-head"><strong id="agent-progress-label">Preparing model…</strong><span id="agent-progress-value">0%</span></div>
+            <progress id="agent-progress-bar" max="100" value="0">0%</progress>
+            <p class="fl-note" id="agent-progress-detail">Starting download…</p>
+            <button type="button" class="action action-quiet" id="agent-cancel">Cancel setup</button>
+          </div>
+          <div class="fl-error" id="agent-error" role="alert" hidden></div>
+          <div class="fl-declined" id="agent-declined" hidden>
+            <p><strong>Local model is off.</strong> Nothing was downloaded. Setup remains available when you need it.</p>
+            <button type="button" class="action action-quiet" id="agent-reopen">Setup options</button>
+          </div>
+        </div>
+
+        <div id="agent-chat" class="fl-chat" hidden>
+          <div class="fl-modes" role="group" aria-label="Agent task mode">
+            <button type="button" class="fl-mode is-active" data-mode="explore">Explore project</button>
+            <button type="button" class="fl-mode" data-mode="app">Visual app</button>
+            <button type="button" class="fl-mode" data-mode="workflow">AI workflow</button>
+            <button type="button" class="fl-mode" data-mode="script">Fresco Script</button>
+            <button type="button" class="fl-mode" data-mode="explain">Explain</button>
+          </div>
+          <div class="fl-model-line">
+            <span><i aria-hidden="true"></i>LFM2.5-350M · running locally</span>
+            <button type="button" class="fl-btn fl-btn-quiet" id="agent-unload">Unload</button>
+          </div>
+          <div class="fl-activity-wrap">
+            <div class="fl-pane-head"><span>ACTIVITY</span><span id="activity-count">0 tools</span></div>
+            <ol id="agent-activity" class="fl-activity" aria-live="polite"></ol>
+          </div>
+          <div id="agent-messages" class="fl-messages" aria-live="polite"></div>
+          <div class="fl-suggest" id="agent-suggest" aria-label="Example tasks">
+            <button type="button" class="fl-chip" data-mode="explore" data-prompt="Explore our project. Tell us what is strong and propose creative professional products we could build with Fresco and Fresco Script.">Explore the project</button>
+            <button type="button" class="fl-chip" data-mode="app" data-prompt="Build a release readiness app for payments-api 2.8.0 with three gates: tests passed, integration passed, release notes signed. Include Run checks and Approve release actions.">Build a visual app</button>
+            <button type="button" class="fl-chip" data-mode="workflow" data-prompt="Write a typed AI review workflow with test and compatibility branches, then run its deterministic local gate.">Write an AI workflow</button>
+          </div>
+          <form id="agent-form" class="fl-agent-form">
+            <label class="fl-sr" for="agent-request">Task for Fresco Lite</label>
+            <textarea id="agent-request" rows="3" maxlength="700" placeholder="Describe an app, script, workflow or review…"></textarea>
+            <div class="fl-agent-foot">
+              <span class="fl-hint" id="agent-hint">0 / 700 · Ctrl or ⌘ + Enter sends</span>
+              <div class="fl-agent-buttons">
+                <button type="button" class="action action-quiet" id="agent-stop" hidden>Stop</button>
+                <button type="submit" class="action" id="agent-send" disabled>Send</button>
+              </div>
+            </div>
+          </form>
+          <p class="fl-note" id="agent-status" role="status" aria-live="polite">Ready.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="fl-section fl-about" id="explore" aria-labelledby="explore-title">
+  <div class="fl-head">
+    <div><p class="kicker">Capabilities</p><h2 id="explore-title">A full work loop, inside the tab.</h2></div>
+    <p class="fl-head-note">The agent uses real tools on the same workspace you edit: model generation, file writes, WebAssembly execution, workflow inspection, preview rendering and project review.</p>
+  </div>
+  <div class="fl-about-grid">
+    <article><h3>Workspace files</h3><p>Create, edit and save Fresco Script, workflow and notes files. Open a local folder through the browser’s File System Access API to read and write files you choose.</p></article>
+    <article><h3>Real runtime</h3><p>Every generated or edited file is executed in a disposable WebAssembly worker. Failures return to the agent with the concrete error for repair.</p></article>
+    <article><h3>Visual sandbox</h3><p>Fresco Script programs using <code>(std json)</code> render as interactive apps with metrics, tables, charts, checklists, forms, timelines and actions.</p></article>
+    <article><h3>Typed AI workflows</h3><p>Workflows use <code>p"…"</code>, <code>-&gt;</code>, <code>ai-typecheck-ok?</code> and <code>ai-run</code>. The agent checks the tree, runs the local gate and fixes errors before handing back the file.</p></article>
+  </div>
+  <div class="fl-limits">
+    <p><strong>Boundaries.</strong> A browser page cannot control the operating system, open arbitrary applications or run shell commands. Fresco Lite controls this workspace, its runtime, its preview and a local folder you explicitly choose. The model is local, opt-in and small; review what it writes before shipping.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-brand">
+    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <p>Montevideo, Uruguay</p>
+    <p class="footer-small">Software and language tools from Montevideo, Uruguay.</p>
+  </div>
+  <nav aria-label="Learn">
+    <h2>Learn</h2>
+    <a href="fresco-start.html">Release readiness</a>
+    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="plugins.html">Plugin workshop</a>
+    <a href="agent.html">Fresco Lite</a>
+  </nav>
+  <nav aria-label="Reference">
+    <h2>Reference</h2>
+    <a href="wiki.html">Wiki home</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="wiki-catalog.html">Plugin catalog</a>
+    <a href="wiki-cli.html">CLI reference</a>
+    <a href="proofs.html">Proof receipts</a>
+    <a href="inspect.html">Plugin triage</a>
+    <a href="museum.html">Debugging exhibits</a>
+    <a href="multiverse.html">Local multiverse</a>
+    <a href="agent.html">Fresco Lite</a>
+  </nav>
+  <nav aria-label="Source">
+    <h2>Source</h2>
+    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
+    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+  </nav>
+</footer>
+</body></html>

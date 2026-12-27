@@ -10,8 +10,8 @@
 - [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
-- [Learning roadmap](learn.html) maps eight stages from first expression to platform builder, with nine browser challenges, saved progress and links to every lesson.
-- [Workbench](index.html#workbench) runs Fresco Script, typechecks AI workflows, renders visual apps from Fresco JSON and mounts an opt-in local model chat.
+- [Workbench](index.html#workbench) typechecks AI workflows, renders visual apps from Fresco JSON and mounts an opt-in local model chat.
+- [Fresco Lite](agent.html) is the full browser agent workspace: project files, local folder access, WebAssembly runs, visual previews, workflow inspection, project review and repair loops. Its reusable module lives in `~/code/fresco/fresco-lite`.
 - [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
 - [Local multiverse](multiverse.html) is an optional small-model chat: after an explicit opt-in download it runs LFM2.5-350M locally through WebAssembly with visible Planner, Reviewer and Tester roles.
 
@@ -79,7 +79,7 @@ Commercial licensing: hello@fmzbl.com.
 ## Browser checks
 
 With Python Playwright and Chromium installed, run
-`python3 tools/check-site.py`, `python3 tools/check-lab.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
+`python3 tools/check-site.py`, `python3 tools/check-lab.py` and `python3 tools/check-local-chat.py` against the local preview. Pass a site
 URL as the first argument to check a deployment. `python3 tools/check-multiverse.py`
 is an optional live check for the full-page local chat; `tools/check-visual.py`
 checks the visual templates and renderer; `tools/check-local-chat.py` checks the

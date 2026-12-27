@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live examples · FMZBL Lab wiki</title>
-<meta name="description" content="Live examples — FMZBL Lab wiki reference.">
+<title>Short references · FMZBL Lab wiki</title>
+<meta name="description" content="Short references — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-recipes.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -44,58 +44,19 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="learn.html">Learning roadmap</a>
+<a href="agent.html">Fresco Lite</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
-<a href="proofs.html">Proof receipts</a>
+<a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
-<article><h1 id="live-examples">Live examples</h1>
-<p class="lead">These programs run in this page. Select <strong>Edit and run</strong> beside a listing to change its input, edit its source or save your version as a <code>.fres</code> file. Each run starts fresh. Double quotes keep spaces inside an argument.</p>
-<section><h2 id="validate-an-invoice-batch">Validate an invoice batch</h2>
-<p>Each argument is an amount in cents. The program parses every entry before summing and rejects the whole batch when an entry is not a nonnegative whole number, so a malformed import never produces a final-looking partial total.</p>
-<p><a download="" href="assets/guides/total.fres">Download total.fres</a></p>
-<div class="sample"><div class="bar">total.fres<button type="button">Copy</button></div><pre class="total.fres" tabindex="0"><code>(define (cents? n)
-  (and (integer? n) (&gt;= n 0)))
-
-(define amounts (map string-&gt;number args))
-(define valid (filter cents? amounts))
-
-(if (and (pair? amounts)
-         (= (length valid) (length amounts)))
-    (fold-left + 0 valid)
-    "Enter one or more nonnegative amounts in cents")</code></pre></div>
-<p>Run <code>1250 300 75</code> to get <code>1625</code>. Change the middle amount to <code>pending</code> (<code>1250 pending 75</code>) to see the validation message. To run a saved copy locally, use <code>fres --safe total.fres 1250 300 75</code>. For larger imports, see <a href="wiki-cookbook.html#csv-with-stdcsv">the CSV examples</a>.</p>
-</section><section><h2 id="summarize-csv-metrics">Summarize CSV metrics</h2>
-<p>The program reads a CSV document with a numeric <code>score</code> column and reports the row count, sum, mean and median using the standard CSV and statistics modules. With no arguments it uses a built-in sample.</p>
-<p><a download="" href="assets/guides/csv_summary.fres">Download csv_summary.fres</a></p>
-<div class="sample"><div class="bar">csv_summary.fres<button type="button">Copy</button></div><pre class="csv_summary.fres" tabindex="0"><code>; Summarize a CSV document with a numeric "score" column using std/csv and
-; std/statistics. With no argument a small built-in sample is used.
-; Example: fres examples/csv_summary.fres "name,score\nana,4\nbo,8\n"
-(import "std/csv")
-(import "std/statistics")
-
-(define input
-  (if (null? args)
-      "name,score\nana,4\nbo,8\n"
-      (car args)))
-(define rows (csv-parse input))
-(define records (csv-rows-&gt;records rows))
-(define scores
-  (map (lambda (record)
-         (string-&gt;number (cdr (assoc "score" record))))
-       records))
-(string-append
- "rows=" (number-&gt;string (length records))
- " sum=" (number-&gt;string (stats-sum scores))
- " mean=" (number-&gt;string (stats-mean scores))
- " median=" (number-&gt;string (stats-median scores)))</code></pre></div>
-<p>With no arguments it prints <code>rows=2 sum=12 mean=6 median=6</code>. To check a larger export, replace the sample rows <code>"name,score\nana,4\nbo,8\n"</code> with <code>"name,score\nana,4\nbo,8\ncy,6\n"</code> to get <code>rows=3 sum=18 mean=6 median=6</code>.</p>
-</section><section><h2 id="gate-a-release-with-a-typed-ai-workflow">Gate a release with a typed AI workflow</h2>
-<p>The workflow describes a review prompt with two branches, checks that it typechecks, then runs a deterministic local expression on the supplied integer. No model is called.</p>
+<article><h1 id="short-references">Short references</h1>
+<p class="lead">Four concise references: two Fresco Script files and two Fresco plugin files. These are static examples. Copy a file and run the commands locally, or open <a href="agent.html">Fresco Lite</a> to work on files with a local agent.</p>
+<section><h2 id="fresco-script--typed-ai-workflow">Fresco Script · Typed AI workflow</h2>
+<p>Define a typed review workflow with <code>p"..."</code> prompts and <code>-&gt;</code> branches, check it offline, then run a deterministic local gate.</p>
 <p><a download="" href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres</a></p>
 <div class="sample"><div class="bar">release-ai-gate.fres<button type="button">Copy</button></div><pre class="release-ai-gate.fres" tabindex="0"><code>; Validate a two-branch AI review workflow offline, then run a deterministic
 ; local workflow. No model is called; ai-run evaluates only its local body.
@@ -113,79 +74,56 @@
 (if (ai-typecheck-ok? review)
     (string-append "workflow=valid total=" (ai-run adjustment (car args)))
     "workflow=invalid")</code></pre></div>
-<p>Run it with <code>40</code> to get <code>workflow=valid total=42</code>. Change <code>40</code> to <code>10</code> to get <code>workflow=valid total=12</code>.</p>
-</section><section><h2 id="check-a-commit-title">Check a commit title</h2>
-<p>The rule requires an <code>APP-</code> prefix and a title of at most 20 characters. It returns <code>OK</code>, <code>Start with APP-</code>, or the number of characters over the limit. Arguments are joined with spaces, so quoted and unquoted titles both work.</p>
-<p><a download="" href="assets/guides/commit-title.fres">Download commit-title.fres</a></p>
-<div class="sample"><div class="bar">commit-title.fres<button type="button">Copy</button></div><pre class="commit-title.fres" tabindex="0"><code>(define limit 20)
+<p>Run <code>fres --safe release-ai-gate.fres 40</code> to get <code>workflow=valid total=42</code>.</p>
+</section><section><h2 id="fresco-script--visual-app-document">Fresco Script · Visual app document</h2>
+<p>Use <code>(std json)</code> to return a visual interface document. Fresco Lite renders it as metrics, panels and actions.</p>
+<p><a download="" href="assets/guides/visual-app.fres">Download visual-app.fres</a></p>
+<div class="sample"><div class="bar">visual-app.fres<button type="button">Copy</button></div><pre class="visual-app.fres" tabindex="0"><code>(import (std json))
 
-(define title (string-join args " "))
+(define report
+  (json-parse
+    "{\"title\":\"Release checks\",\"subtitle\":\"payments-api 2.8.0\",
+      \"badge\":{\"text\":\"Ready\",\"tone\":\"ok\"},
+      \"metrics\":[{\"label\":\"Tests\",\"value\":\"42 / 42\",\"tone\":\"ok\"}],
+      \"panels\":[{\"type\":\"checklist\",\"title\":\"Release gates\",
+        \"items\":[{\"label\":\"Unit tests\",\"detail\":\"412 passed\",\"status\":\"ok\"}]}],
+      \"actions\":[{\"id\":\"rerun\",\"label\":\"Run checks\",\"primary\":true}]}"))
 
-(cond
-  ((not (string-prefix? title "APP-")) "Start with APP-")
-  ((&gt; (string-length title) limit)
-   (string-append "Over limit by "
-                  (number-&gt;string (- (string-length title) limit))))
-  (else "OK"))</code></pre></div>
-<p>Run <code>APP-142 add invoice</code> (19 characters) to get <code>OK</code>. Change the argument to <code>APP-142 add invoice validation</code> to get <code>Over limit by 10</code>.</p>
-</section><section><h2 id="reconcile-shipment-scans">Reconcile shipment scans</h2>
-<p>Expected parcel IDs and received scans are separated by <code>/</code>. The program reports expected IDs that were never scanned, scans that are not in the expected list, and the number of repeat scans.</p>
-<p><a download="" href="assets/guides/dispatch.fres">Download dispatch.fres</a></p>
-<div class="sample"><div class="bar">dispatch.fres<button type="button">Copy</button></div><pre class="dispatch.fres" tabindex="0"><code>(import "std/list")
-
-(define (compare-orders expected scanned)
-  (define (missing-from other)
-    (lambda (id) (not (member id other))))
-  (list (cons 'missing (filter (missing-from scanned) expected))
-        (cons 'unexpected (filter (missing-from expected) scanned))
-        (list 'repeat-scans (- (length scanned)
-                               (length (unique scanned))))))
-
-(define (split rows expected)
-  (cond
-    ((null? rows) "Separate the expected IDs and scans with /")
-    ((string=? (car rows) "/")
-     (cond
-       ((null? expected) "Enter at least one expected ID")
-       ((member "/" (cdr rows)) "Use only one / separator")
-       ((not (= (length expected) (length (unique expected))))
-        "Check the expected list for duplicate IDs")
-       (else (compare-orders (reverse expected) (cdr rows)))))
-    (else (split (cdr rows) (cons (car rows) expected)))))
-
-(split args '())</code></pre></div>
-<p>Run <code>A17 B03 C21 / A17 A17 D09</code> to get <code>((missing "B03" "C21") (unexpected "D09") (repeat-scans 1))</code>. Replace the scans after <code>/</code> with <code>C21 A17 B03</code> to confirm order does not matter: <code>((missing) (unexpected) (repeat-scans 0))</code>.</p>
-</section><section><h2 id="forecast-service-recovery">Forecast service recovery</h2>
-<p>Rows of the transition matrix give the next-state shares for healthy, degraded and offline service. The argument is the number of steps; the program advances the starting healthy row by matrix exponentiation.</p>
-<p><a download="" href="assets/guides/forecast.fres">Download forecast.fres</a></p>
-<div class="sample"><div class="bar">forecast.fres<button type="button">Copy</button></div><pre class="forecast.fres" tabindex="0"><code>; Rows represent the current state. Columns represent the next state.
-; State order is healthy, degraded, offline.
-(define transition
-  '((0.97 0.03 0.00)
-    (0.20 0.70 0.10)
-    (0.50 0.00 0.50)))
-
-(define (dot xs ys)
-  (fold-left + 0 (map * xs ys)))
-
-(define (advance row matrix)
-  (map (lambda (column) (dot row column))
-       (apply map list matrix)))
-
-(define (square matrix)
-  (map (lambda (row) (advance row matrix)) matrix))
-
-(define (forecast row matrix n)
-  (cond ((zero? n) row)
-        ((even? n) (forecast row (square matrix) (quotient n 2)))
-        (else (forecast (advance row matrix) matrix (- n 1)))))
-
-(define steps (string-&gt;number (car args)))
-(if (and (integer? steps) (&gt;= steps 0))
-    (forecast '(1 0 0) transition steps)
-    "Use a nonnegative whole number of steps")</code></pre></div>
-<p>Run it with <code>2</code> to get <code>(0.9469 0.05009999999999999 0.003)</code>. Change <code>2</code> to <code>24</code> to see the longer-horizon distribution <code>(0.8928624670284188 0.08928251596332754 0.017855017008253152)</code>.</p>
+(json-encode report)</code></pre></div>
+<p>Run <code>fres --safe visual-app.fres</code> to print the JSON document. Open <a href="agent.html">Fresco Lite</a> to preview and edit it as an app.</p>
+</section><section><h2 id="fresco--commit-title-hook">Fresco · Commit title hook</h2>
+<p>A plugin hook with one setting: titles start with <code>APP-</code> and stay within the configured limit.</p>
+<p><a download="" href="assets/guides/commit-hook.fres">Download commit-hook.fres</a></p>
+<div class="sample"><div class="bar">commit-hook.fres<button type="button">Copy</button></div><pre class="commit-hook.fres" tabindex="0"><code>(plugin "commit-hook"
+  (version "0.1.0")
+  (setting limit "20")
+  (hook check (title)
+    (let ((limit (string-&gt;number (fresco/setting "limit"))))
+      (cond
+        ((not (string-prefix? title "APP-")) "Start with APP-")
+        ((&gt; (string-length title) limit)
+         (string-append "Over limit by " (number-&gt;string (- (string-length title) limit))))
+        (else "OK")))))</code></pre></div>
+<p>Run <code>fresco plugin check commit-hook.fres</code>, then <code>fresco plugin try commit-hook.fres check "APP-42 Fix login"</code> to get <code>OK</code>.</p>
+</section><section><h2 id="fresco--panel-hook">Fresco · Panel hook</h2>
+<p>A native page with one input and a verdict card. Save as <code>panel-hook.fres</code>, check it, then try the event locally.</p>
+<p><a download="" href="assets/guides/panel-hook.fres">Download panel-hook.fres</a></p>
+<div class="sample"><div class="bar">panel-hook.fres<button type="button">Copy</button></div><pre class="panel-hook.fres" tabindex="0"><code>(plugin "panel-check"
+  (version "0.1.0")
+  (page "Commit guard" ui)
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Commit guard")
+      (list "input" "check" "Commit title" "Check")
+      (list "card"
+        (list "strong"
+          (if (and (string=? event "check")
+                   (string-prefix? (trim value) "APP-"))
+              "OK"
+              "Start with APP-"))))))</code></pre></div>
+<p>Run <code>fresco plugin check panel-hook.fres</code> and <code>fresco plugin try panel-hook.fres ui check "APP-42 Fix login"</code>.</p>
+<p>Browse the <a href="wiki-catalog.html">plugin catalog</a> or open the <a href="handbook.html">handbook</a> for command details.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki.html"><small>Previous</small>Wiki home</a><a href="wiki-first-fix.html"><small>Next</small>01 · Validate the invoice</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#validate-an-invoice-batch">Validate an invoice batch</a><a href="#summarize-csv-metrics">Summarize CSV metrics</a><a href="#gate-a-release-with-a-typed-ai-workflow">Gate a release with a typed AI workflow</a><a href="#check-a-commit-title">Check a commit title</a><a href="#reconcile-shipment-scans">Reconcile shipment scans</a><a href="#forecast-service-recovery">Forecast service recovery</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#fresco-script--typed-ai-workflow">Fresco Script · Typed AI workflow</a><a href="#fresco-script--visual-app-document">Fresco Script · Visual app document</a><a href="#fresco--commit-title-hook">Fresco · Commit title hook</a><a href="#fresco--panel-hook">Fresco · Panel hook</a></aside></div></body></html>
