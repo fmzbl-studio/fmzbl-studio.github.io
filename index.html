@@ -26,7 +26,8 @@
 <nav><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav>
 <button class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 <main id="main">
-<section class="intro">
+<section class="intro has-decor">
+<div class="section-decor decor-intro" aria-hidden="true"><span class="sd sd-ring sd-i1"></span><span class="sd sd-dot sd-i2"></span><span class="sd sd-quarter flip sd-i3"></span></div>
 <div class="statement">
 <h1>FMZBL Lab</h1>
 <p>FMZBL Lab is a software studio in Montevideo building an independent stack for agentic software. We design our own language, runtime and workspace so teams can automate real work, verify results and ship with confidence — not just demos.</p>
@@ -61,21 +62,25 @@
 </g></g></g></svg>
 <figcaption><button type="button" id="remix">Rearrange</button><button type="button" id="pause" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></figcaption></figure>
 </section>
-<section id="tools" class="pair">
+<section id="tools" class="pair has-decor">
+<div class="section-decor decor-pair" aria-hidden="true"><span class="sd sd-orbit sd-p1"></span><span class="sd sd-dot sd-p2"></span></div>
 <a href="fresco-start.html"><img src="assets/fresco.svg" alt=""><div><h2>Fresco</h2><p>A workspace where an agent’s decisions, changes and test results stay together with the project.</p></div><span>↗</span></a>
 <a href="fresco-script.html"><img src="assets/fresco-script.svg" alt=""><div><h2>Fresco Script</h2><p>A language for the small routines that grow into command-line tools and panels inside Fresco.</p></div><span>↗</span></a>
 </section>
 <section id="desk" hidden><div class="heading"><h2>Your desk</h2><button id="clear-desk">Clear history</button></div><div id="recent"></div></section>
-<section id="workbench" class="room"><div class="heading"><div><small>01 / Try</small><h2>Workbench</h2></div><p>Typecheck AI workflows, build visual apps and talk to an optional local model. Drafts stay in this browser; the full agent workspace is <a href="agent.html">Fresco Lite</a>.</p></div>
+<section id="workbench" class="room has-decor">
+<div class="section-decor decor-workbench" aria-hidden="true"><span class="sd sd-orbit sd-wb1"></span><span class="sd sd-quarter sd-wb2"></span><span class="sd sd-orbit sd-wb3"></span></div><div class="heading"><div><small>01 / Try</small><h2>Workbench</h2></div><p>Typecheck AI workflows, build visual apps and talk to an optional local model. Drafts stay in this browser; the full agent workspace is <a href="agent.html">Fresco Lite</a>.</p></div>
 <div id="bench"></div><div class="more"><a href="fresco-script.html#play">Full playground ↗</a><a href="wiki-recipes.html">Short references ↗</a></div></section>
-<section id="learn" class="room"><div class="heading"><div><small>02 / Build</small><h2>Release workflow, end to end</h2></div><p>Follow one release through a commit rule, a review route, an evidence panel and a generated handoff. Each step produces a file you can reuse.</p></div>
+<section id="learn" class="room has-decor">
+<div class="section-decor decor-build" aria-hidden="true"><span class="sd sd-quarter sd-b1"></span><span class="sd sd-orbit sd-b2"></span><span class="sd sd-dot sd-b3"></span></div><div class="heading"><div><small>02 / Build</small><h2>Release workflow, end to end</h2></div><p>Follow one release through a commit rule, a review route, an evidence panel and a generated handoff. Each step produces a file you can reuse.</p></div>
 <div class="pathway" id="paths">
 <a href="plugins.html"><b>01</b><svg viewBox="0 0 120 120"><use href="#sun"/></svg><h3>Enforce the rule</h3><p>A commit title guard with prefix and length checks.</p></a>
 <a href="wiki-review-route.html#make-it-yours"><b>02</b><svg viewBox="0 0 120 120"><use href="#fan"/></svg><h3>Route the review</h3><p>A plugin that turns a Git diff into a checklist.</p></a>
 <a href="wiki-release-desk.html"><b>03</b><svg viewBox="0 0 120 120"><use href="#moon"/></svg><h3>Track the evidence</h3><p>A desktop panel that records checks, risks and approvals.</p></a>
 <a href="wiki-release-notes.html"><b>04</b><svg viewBox="0 0 120 120"><use href="#wave"/></svg><h3>Write the handoff</h3><p>A release draft assembled from commit messages.</p></a>
 </div></section>
-<section class="room" id="site-tools"><div class="heading"><div><small>03 / Explore</small><h2>Inside the lab</h2></div><a href="agent.html">Open Fresco Lite ↗</a></div>
+<section class="room has-decor" id="site-tools">
+<div class="section-decor decor-shelf" aria-hidden="true"><span class="sd sd-orbit sd-s1"></span><span class="sd sd-quarter flip sd-s2"></span><span class="sd sd-dot sd-s3"></span></div><div class="heading"><div><small>03 / Explore</small><h2>Inside the lab</h2></div><a href="agent.html">Open Fresco Lite ↗</a></div>
 <div class="shelf">
 <a href="agent.html">Fresco Lite <span>Agent workspace for files, workflows and visual apps</span></a>
 <a href="wiki-catalog.html">Plugin library <span>30 projects with source</span></a>
@@ -84,8 +89,10 @@
 <a href="platform.html">Platform map <span>How the parts fit together</span></a>
 <a href="multiverse.html">Local multiverse <span>Optional small-model chat with three agents</span></a>
 </div></section>
-<section class="room" id="install"><div class="heading"><div><small>04 / Local setup</small><h2>On your machine</h2></div><p>Fresco runs on Linux, macOS and Windows. The standalone <code>fres</code> command runs <code>.fres</code> files outside the workspace. Use <code>fres --safe</code> for calculations that need no system access.</p></div>
+<section class="room has-decor" id="install">
+<div class="section-decor decor-install" aria-hidden="true"><span class="sd sd-ring sd-in1"></span><span class="sd sd-quarter sd-in2"></span><span class="sd sd-orbit sd-in3"></span></div><div class="heading"><div><small>04 / Local setup</small><h2>On your machine</h2></div><p>Fresco runs on Linux, macOS and Windows. The standalone <code>fres</code> command runs <code>.fres</code> files outside the workspace. Use <code>fres --safe</code> for calculations that need no system access.</p></div>
 <div class="more"><a href="fresco-start.html#install">Install Fresco ↗</a><a href="fresco-script.html#install">Install Fresco Script ↗</a><a href="versions.html">Downloads and checksums ↗</a></div></section>
 </main>
-<footer id="company"><div><a href="./" class="brand"><img src="assets/mark.svg" width="36" alt="">FMZBL Lab</a><p>Software engineering and integration<br>Montevideo, Uruguay</p></div><div id="contact"><a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a><p>Commercial licensing: hello@fmzbl.com</p></div><div><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio">GitHub ↗</a><p><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab">Site source ↗</a></p></div></footer>
+<footer id="company" class="has-decor">
+<div class="section-decor decor-footer" aria-hidden="true"><span class="sd sd-orbit sd-f1"></span><span class="sd sd-quarter flip sd-f2"></span></div><div><a href="./" class="brand"><img src="assets/mark.svg" width="36" alt="">FMZBL Lab</a><p>Software engineering and integration<br>Montevideo, Uruguay</p></div><div id="contact"><a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a><p>Commercial licensing: hello@fmzbl.com</p></div><div><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio">GitHub ↗</a><p><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab">Site source ↗</a></p></div></footer>
 </body></html>
