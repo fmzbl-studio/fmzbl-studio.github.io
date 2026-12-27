@@ -1,0 +1,16 @@
+(plugin "review-route"
+  (version "0.1.0")
+  (hook run (path)
+    (let ((starts? (lambda (prefix)
+                     (let ((n (string-length prefix)))
+                       (and (>= (string-length path) n)
+                            (string=? (substring path 0 n) prefix))))))
+      (let ((task
+              (cond
+                ((string=? path "") #f)
+                ((starts? "booking/") "Test guest counts 24, 25 and 26")
+                ((starts? "migrations/") "Review forward and rollback steps")
+                ((starts? "docs/") "Preview the rendered page and follow its links")
+                ((starts? "tests/") "Run the changed test and its neighboring cases")
+                (else "Assign a reviewer and identify a test"))))
+        (if task (string-append "- [ ] " task " — " path) #f)))))

@@ -26,14 +26,6 @@
     forecast: [['One hour', '1'], ['Two hours', '2'], ['One day', '24']]
   }
   const chapters = new Map()
-  for (const link of document.querySelectorAll('[data-example]')) {
-    link.onclick = event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      select(link.dataset.example)
-      location.hash = 'play'
-    }
-  }
   let fileNumber = 0
   const picker = el('example'), editor = el('source'), args = el('arguments'), button = el('run')
   const originals = new Map(), drafts = new Map()
@@ -46,8 +38,9 @@
     picker.add(new Option(labels[name], name))
     const open = document.createElement('a')
     open.textContent = 'Try it'
-    open.href = '#play'
-    open.onclick = () => select(name)
+    open.href = '?example=' + encodeURIComponent(name) + '#play'
+    open.target = '_blank'
+    open.rel = 'noopener'
     link.after(open)
   }
   function finish(status, result) {
@@ -85,7 +78,7 @@
       }
     }
     el('editor-panel').open = !['restock','clean','agenda','dispatch'].includes(name)
-    el('edit-label').textContent = 'Edit ' + (chapters.has(name) ? name + '.fsct' : picker.selectedOptions[0].textContent)
+    el('edit-label').textContent = 'Edit ' + (chapters.has(name) ? name + '.fres' : picker.selectedOptions[0].textContent)
     el('lesson').hidden = !chapters.has(name)
     if (chapters.has(name)) {
       el('lesson').href = '#' + chapters.get(name)
@@ -150,8 +143,8 @@
     const file = localFile.files[0]
     if (!file) return
     localFile.value = ''
-    if (file.size > 65536 || !/\.fsct$/i.test(file.name)) {
-      finish('Cannot open file', 'Choose a .fsct file up to 64 KiB.')
+    if (file.size > 65536 || !/\.fres$/i.test(file.name)) {
+      finish('Cannot open file', 'Choose a .fres file up to 64 KiB.')
       return
     }
     try {
@@ -170,7 +163,7 @@
   el('save-code').onclick = () => {
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([editor.value], {type:'text/plain'}))
-    link.download = chapters.has(current) ? current + '.fsct' : picker.selectedOptions[0].textContent
+    link.download = chapters.has(current) ? current + '.fres' : picker.selectedOptions[0].textContent
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }

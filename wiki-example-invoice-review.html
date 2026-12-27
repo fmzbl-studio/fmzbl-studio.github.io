@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice review · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-invoice-review.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="invoice-review">Invoice review</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/invoice-review/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Submit a reference and a positive integer amount in cents. The plugin passes the amount through a local Fresco Script AI expression and queues an accounting request. A repeated reference returns the first ID even if the amount changes. Use a new reference for revisions. Scheduler can look up IDs.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install invoice-review/manifest.fres
+fresco plugin run invoice-review submit INV-7 4200
+fresco plugin run invoice-review lookup INV-7
+fresco plugin actions invoice-review</code></pre></div>
+<p>Inspect the pending message before approval. The accounting connector reads FRESCO_CONNECTOR_ACCOUNTING for delivery. No invoice is paid by this plugin.</p>
+<section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/invoice-review">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/invoice-review/manifest.fres">Open invoice-review/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Run once per invoice. Amounts are integer cents.
+(plugin "invoice-review"
+  (version "0.1.0")
+  (capability state)
+  (capability propose)
+  (capability ai)
+  (page "Submit invoice" submit)
+  (page "Find request" lookup)
+  (tool lookup "Look up a review request ID by invoice reference")
+  (hook lookup (reference) (fresco/get reference "unknown"))
+  (hook submit (reference cents)
+    (define (queue amount)
+      (let ((total (fresco/ai "(= x (&amp;) |(+ x 0)|)" amount)))
+        (fresco/put reference
+          (fresco/propose "accounting"
+            (string-append "Invoice " reference " for " total " cents")))))
+    (let ((existing (fresco/get reference ""))
+          (amount (string-&gt;number cents)))
+      (cond
+        ((not (string=? existing "")) existing)
+        ((or (not (integer? amount)) (&lt;= amount 0)) "Invalid amount")
+        (else (queue (number-&gt;string amount)))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-notes-audit.html"><small>Previous</small>Notes Audit</a><a target="_blank" rel="noopener" href="wiki-example-csv-report.html"><small>Next</small>CSV Report</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/invoice-review/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

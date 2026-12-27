@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolution Lab · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-evolution-lab.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="evolution-lab">Evolution Lab</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/evolution-lab/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">A complete multi-file example project: <code>plugin.fres</code> imports <code>lib/helpers.fres</code> and includes <code>lib/views.fres</code>, while <code>notes/scratch.txt</code> is a removable asset. It demonstrates the richer UI widgets and canvas primitives, inline pixels, offline knowledge and storage reads, the computer binding, and bundle-aware reviewed self-evolution.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check examples/plugins/evolution-lab
+fresco plugin try examples/plugins/evolution-lab summary
+fresco plugin try examples/plugins/evolution-lab guide plugins
+fresco plugin install examples/plugins/evolution-lab
+fresco plugin run evolution-lab ui open ''
+fresco plugin run evolution-lab evolve 1      # queues a complete bundle revision
+fresco plugin actions evolution-lab
+# review, approve and apply with the printed ID</code></pre></div>
+<p><code>evolve 1</code> proposes version 0.2.0 with an updated <code>lib/helpers.fres</code>, a new <code>lib/generation.fres</code>, and <code>notes/scratch.txt</code> removed. Rollback restores every file of version 0.1.0.</p>
+<section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/evolution-lab">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/evolution-lab/plugin.fres">Open evolution-lab/plugin.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Evolution Lab: a complete multi-file plugin showcase.
+; It combines lib modules, rich UI widgets and canvas primitives, inline
+; images, table/list layout, knowledge and storage reads, the computer binding,
+; and a reviewed self-evolution proposal for the whole project bundle.
+(import "lib/helpers")
+(include "lib/views.fres")
+(plugin "evolution-lab"
+  (version "0.1.0")
+  (capability state)
+  (capability rewrite)
+  (capability computer)
+  (setting title "Evolution Lab")
+  (page "Evolution Lab" ui)
+  (tool summary "Read the lab note, review budget and guidance mode.")
+  (tool guide "Search the offline Fresco knowledge base for plugin topics.")
+  (tool disk "Inspect read-only Fresco storage status.")
+  (tool desktop "List computer windows through the audited computer engine.")
+  (hook ui (event value)
+    (if (string=? event "note") (fresco/put "note" value) #f)
+    (if (string=? event "auto") (fresco/put "auto" value) #f)
+    (if (string=? event "notify") (fresco/put "notify" value) #f)
+    (if (string=? event "budget") (fresco/put "budget" value) #f)
+    (if (string=? event "mode") (fresco/put "mode" value) #f)
+    (if (string=? event "canvas") (fresco/put "canvas-event" value) #f)
+    (if (string=? event "propose")
+        (let ((id (fresco/rewrite-bundle (evolve-files (fresco/files) "1"))))
+          (fresco/put "proposal" id))
+        #f)
+    (let ((guide (fresco/knowledge "search" "plugins" 3))
+          (disk (fresco/storage "status" "" 2)))
+      (views (fresco/setting "title")
+             (fresco/get "note" "Ready to evolve")
+             (string=? (fresco/get "auto" "true") "true")
+             (string=? (fresco/get "notify" "false") "true")
+             (fresco/get "budget" "60")
+             (fresco/get "mode" "Guided")
+             (fresco/get "canvas-event" "")
+             (fresco/get "proposal" "none yet")
+             guide
+             disk)))
+  (hook summary ()
+    (format-summary (fresco/get "note" "Ready to evolve")
+                    (fresco/get "budget" "60")
+                    (fresco/get "mode" "Guided")))
+  (hook guide (query)
+    (fresco/knowledge "search" query 4))
+  (hook disk ()
+    (fresco/storage "status" "" 3))
+  (hook desktop ()
+    (fresco/computer "window.list" "{}"))
+  (hook evolve (step)
+    (let ((n (string-&gt;number step)))
+      (if (and (integer? n) (&gt; n 0) (&lt;= n 999))
+          (fresco/rewrite-bundle
+            (evolve-files (fresco/files) (number-&gt;string n)))
+          "Expected a generation 1-999"))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-route-lab.html"><small>Previous</small>Route Lab</a><a target="_blank" rel="noopener" href="wiki-example-learn-limit.html"><small>Next</small>Learn Limit</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/evolution-lab/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

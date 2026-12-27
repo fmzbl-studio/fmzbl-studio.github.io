@@ -1,0 +1,51 @@
+/* Motion is attached only to the existing landing illustration pieces. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero figure svg .motion-spiral,
+  .hero figure svg .motion-coral,
+  .hero figure svg .motion-disc {
+    transform-box: view-box;
+    transform-origin: 98px 83px;
+    will-change: transform;
+  }
+
+  .hero figure svg .motion-spiral,
+  .hero figure svg .motion-coral {
+    animation: fmzbl-orbit 20s cubic-bezier(.45, 0, .25, 1) infinite;
+  }
+
+  .hero figure svg .motion-disc {
+    animation: fmzbl-disc 20s cubic-bezier(.45, 0, .25, 1) infinite;
+  }
+
+  .hero figure svg .motion-hidden-dot {
+    display: none;
+  }
+
+  .hero figure.paused svg .motion-spiral,
+  .hero figure.paused svg .motion-coral,
+  .hero figure.paused svg .motion-disc {
+    animation-play-state: paused;
+  }
+
+  @keyframes fmzbl-orbit {
+    0%, 9%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    24% { transform: translate(12px, -5px) rotate(72deg) scale(1.08); }
+    43% { transform: translate(-8px, 5px) rotate(168deg) scale(.96); }
+    62% { transform: translate(7px, 8px) rotate(252deg) scale(1.1); }
+    81% { transform: translate(-4px, -3px) rotate(324deg) scale(1.03); }
+    91% { transform: translate(0, 0) rotate(360deg) scale(1); }
+  }
+
+  @keyframes fmzbl-disc {
+    0%, 9%, 100% { transform: translate(0, 0) scale(1); }
+    24% { transform: translate(-52px, -4px) scale(.92); }
+    43% { transform: translate(-14px, 39px) scale(.82); }
+    62% { transform: translate(53px, 17px) scale(.96); }
+    81% { transform: translate(29px, -28px) scale(1.08); }
+    91% { transform: translate(0, 0) scale(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero figure svg .motion-hidden-dot { display: none; }
+}

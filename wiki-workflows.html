@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typed workflows · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-workflows.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html" aria-current="page">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Fresco Script</div>
+<article><h1 id="typed-workflows">Typed workflows</h1>
+<section><h2 id="ai-orchestration-engine-included-in-fresco-script-fresco_scriptai">AI orchestration engine included in Fresco Script (<code>fresco_script::ai</code>)</h2>
+<p>Re-exports from <code>fresco-script-ai</code>: <code>parse</code>, <code>parse_embedded</code>, <code>format</code>, <code>pretty_format</code>, <code>tokens</code>, <code>learned_function_id</code>, <code>eval</code>, <code>orchestrate</code>, <code>orchestrate_with_inlet</code>, <code>orchestrate_with_limits</code>, <code>resolve_modules</code>, <code>resolve_modules_checked</code>, <code>ModuleName</code>, <code>InvalidModuleName</code>, <code>ModuleResolver</code>, <code>NoModules</code>, <code>Expr</code>, <code>Record</code>, <code>ModelHost</code>, <code>Orchestration</code>, <code>RuntimeDiagnostic</code>, <code>RuntimeLimits</code>, <code>Firing</code>, <code>Inlet</code>, <code>Concept</code>, <code>AiValue</code>, <code>AiError</code>. Helpers: <code>fnv1a64(text) -&gt; u64</code>, <code>stem_id(text) -&gt; String</code>, <code>learned_id(text) -&gt; String</code>, <code>orchestrate_source(source, record, model_host)</code>, <code>resolve_checked(program, resolver)</code>, <code>solve_source(source, resolver) -&gt; Result&lt;Solved, String&gt;</code>, <code>typecheck_source(source, resolver) -&gt; Result&lt;Vec&lt;CategoryDiagnostic&gt;, String&gt;</code>, <code>source_from_forms(&amp;[Value]) -&gt; Result&lt;String, String&gt;</code>, <code>source_from_value(&amp;Value) -&gt; Result&lt;String, String&gt;</code> and <code>typecheck_value(&amp;Value) -&gt; Result&lt;Value, String&gt;</code> (the portable report alist). The AI type system is re-exported too: <code>typecheck</code>, <code>solve</code>, <code>signatures</code>, <code>check_categorical</code>, <code>normalize_categorical</code>, <code>CategoryDiagnostic</code>, <code>Cost</code>, <code>Object</code>, <code>Signature</code>, <code>Solved</code>. Constants <code>LEARNED_ID_PREFIX = "lf-"</code>, <code>FRESCO_SCRIPT_ID_PREFIX = "ks-"</code>. <code>ModelHost::fire(&amp;self, prompt: &amp;str) -&gt; Option&lt;String&gt;</code> is the only model-call entry point; <code>Record::from_texts</code> creates a run record for <code>orchestrate_source</code>.</p>
+<h3 id="ai-workflow-typechecking-from-fresco-script-fres-files-and-the-cli">AI workflow typechecking from Fresco Script, <code>.fres</code> files and the CLI</h3>
+<p>Fresco Script includes the AI workflow typechecker and surfaces it without model or network authority. <code>.fres</code> is the single user-facing source extension; the checker auto-detects whether a file is Fresco Script or typed AI workflow content:</p>
+<ul>
+<li><p><code>fres --typecheck FILE.fres</code> on a typed AI workflow <code>.fres</code> file parses the AI program, resolves imports and runs the same solved-signature and cost-floor analysis as <code>ai typecheck</code>.</p></li>
+<li><p>On a Fresco Script <code>.fres</code> file, <code>fres --typecheck FILE.fres</code> compiles the Fresco Script source (catching syntax/module errors) and typechecks every embedded AI workflow region: <code>(ai-types FORM ...)</code> forms (macro from <code>std/ai</code>, reader values serialized back to AI workflow source) and literal <code>ai/typecheck</code>, <code>ai-typecheck</code>, <code>ai/run</code> and <code>ai-run</code> calls with literal source. Quoted data is skipped. Inside quasiquoted lists, only expressions activated by matching unquotes or unquote-splicing contribute to the reported cost. Output labels each region (<code>[ai-types #1] ...</code>) and exits 1 on any Fresco Script compile error, AI workflow parse/module error or type/cost diagnostic.</p></li>
+<li><p><code>(ai-run source [input])</code> in <code>std/ai</code> calls <code>(ai/run source input)</code>. <code>OsHost</code> supplies this binding under <code>--safe</code>. It accepts a workflow source string and one text input or <code>#f</code> for no input. Each invocation uses a fresh record and the standard engine limits. The result is text. Only embedded modules are available. Named resources, external module files and model access are unavailable. Literal sources are checked by <code>--typecheck</code>. Dynamic source is parsed when invoked.</p></li>
+<li><p><code>(ai/typecheck value)</code> is a pure host binding registered by the standalone CLI/<code>OsHost</code> (no OS capability is required, including with <code>--safe</code>). <code>value</code> is an AI workflow source string or a proper list of forms (serialized with <code>source_from_value</code>). It parses and resolves the AI workflow source, returning an association list: <code>((ok . #t/#f) (diagnostics . ("..." ...)) (types . ("name : In -&gt; Out  ·  N calls" ...)) (declared . ("name" ...)) (fires . n) (weight . n))</code>.</p></li>
+<li><p><code>(import (std ai))</code> provides <code>(ai-typecheck source)</code>, <code>(ai-typecheck-ok? source)</code>, <code>(ai-typecheck-diagnostics source)</code> and the macro <code>(ai-types FORM ...)</code>. A <code>.fres</code> file can write AI types directly:</p>
+<div class="sample"><div class="bar">lisp<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(import (std ai))
+(ai-types
+  (_ classify Incident Severity)
+  (~ classify (x) "review"))</code></pre></div></li>
+<li><p>Fresco Script code in a zero-authority host without <code>ai/typecheck</code> receives the missing host-binding diagnostic; there is no implicit AI workflow authority.</p></li>
+</ul>
+<p><code>OsHost</code> registers both <code>ai/typecheck</code> and <code>ai/run</code>. The standalone CLI can use them without an import. Import <code>std/ai</code> for the Scheme helpers. Checking a workflow never executes it. Running one locally permits no model calls. Both bindings resolve embedded AI workflow <code>std/*</code> modules. Rust embedders can provide a <code>ModuleResolver</code> for external imports.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-cookbook.html"><small>Previous</small>Cookbook</a><a target="_blank" rel="noopener" href="wiki-embedding.html"><small>Next</small>Embed in Rust</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#ai-orchestration-engine-included-in-fresco-script-fresco_scriptai">AI orchestration engine included in Fresco Script ( fresco_script::ai )</a></aside></div></body></html>

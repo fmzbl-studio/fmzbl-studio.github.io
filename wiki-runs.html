@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detached runs · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-runs.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html" aria-current="page">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Fresco</div>
+<article><h1 id="detached-runs">Detached runs</h1>
+<p class="lead">Detached Fresco Script runs continue after the Fresco frontend closes. Fresco writes their output to a log and records them in the process registry. The registry is shared by the terminal app, Visual, and the <code>fresco processes</code> command.</p>
+<section><h2 id="start-a-detached-run">Start a detached run</h2>
+<p>In the terminal app, enable background mode for runs you start afterward:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>/background on
+/background off</code></pre></div>
+<p>Without <code>on</code> or <code>off</code>, <code>/background</code> toggles the setting. In Visual, select <strong>background</strong> beside the run button on the Runs tab. From a shell, start a program directly:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco processes run '(? "the long task")'</code></pre></div>
+<p>The shell command prints the run ID. A run started from <code>/background</code> or Visual also appears in the Runs view. Fresco adopts live detached runs from the registry when reopened, so they can be followed there and from the Processes tab. Lists and detail views show a readable label — the name you gave the run, the source filename or first meaningful line, the command/program summary, the workspace, status, age and model where applicable — rather than only an ID or PID. Renaming persists in the run record and process registry, and leaving the name empty restores the automatic label.</p>
+<p><code>config.fres</code> settings beside the program apply to detached runs, including resume. See <a target="_blank" rel="noopener" href="wiki-settings.html#program-run-configuration-configfres">Program run configuration</a>.</p>
+</section><section><h2 id="list-and-control-runs">List and control runs</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Terminal app</th>
+<th>Visual</th>
+<th>Shell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List</td>
+<td><code>/processes</code></td>
+<td>Processes tab</td>
+<td><code>fresco processes</code></td>
+</tr>
+<tr>
+<td>Name a run</td>
+<td><code>/processes rename ID NAME</code></td>
+<td>Rename on a process row</td>
+<td><code>fresco processes rename ID NAME</code></td>
+</tr>
+<tr>
+<td>Read output</td>
+<td><code>/processes log ID</code></td>
+<td>Select a process row</td>
+<td><code>fresco processes log ID [LINES]</code></td>
+</tr>
+<tr>
+<td>Pause or continue</td>
+<td><code>/processes pause ID</code> / <code>/processes resume ID</code></td>
+<td>Runs view</td>
+<td><code>fresco processes pause ID</code> / <code>resume ID</code></td>
+</tr>
+<tr>
+<td>Answer a waiting input</td>
+<td><code>/processes input ID PORT VALUE</code></td>
+<td>Runs view</td>
+<td><code>fresco processes input ID PORT VALUE</code></td>
+</tr>
+<tr>
+<td>Stop</td>
+<td><code>/processes stop ID</code></td>
+<td>Runs view or Processes tab</td>
+<td><code>fresco processes stop ID</code></td>
+</tr>
+<tr>
+<td>Remove an ended record</td>
+<td><code>/processes forget ID</code></td>
+<td>Forget button</td>
+<td><code>fresco processes forget ID</code></td>
+</tr>
+<tr>
+<td>Remove all ended records</td>
+<td><code>/processes reap</code></td>
+<td>Reap control</td>
+<td><code>fresco processes reap</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>pause</code>, <code>resume</code>, and <code>stop</code> accept <code>all</code> in the shell and terminal app. <code>fresco processes</code> also has the aliases <code>fresco ps</code> and <code>fresco jobs</code>.</p>
+</section><section><h2 id="registry-and-logs">Registry and logs</h2>
+<p>By default, Fresco stores one record and one log per run under <code>~/.fresco/processes/</code>. <code>FRESCO_PROCESSES_DIR</code> changes that directory, which is useful for isolated installations or test environments. Records are plain text; the process table is checked to determine whether a recorded process is still alive. Old records can remain after a reboot or crash; remove ended records with <code>forget ID</code> or <code>reap</code>.</p>
+<p>Stopping a run sends a termination signal to its process group so its active model and command subprocesses also stop. If graceful termination does not finish, Fresco escalates to a kill signal.</p>
+<p>Detached process management is supported on Linux and macOS. Windows is not supported.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-settings.html"><small>Previous</small>Settings</a><a target="_blank" rel="noopener" href="wiki-storage.html"><small>Next</small>Storage</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PROCESSES.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#start-a-detached-run">Start a detached run</a><a target="_blank" rel="noopener" href="#list-and-control-runs">List and control runs</a><a target="_blank" rel="noopener" href="#registry-and-logs">Registry and logs</a></aside></div></body></html>

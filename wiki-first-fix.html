@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reproduce the missing seat · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-first-fix.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html" aria-current="page">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Start here</div>
+<article><h1 id="reproduce-the-missing-seat">Reproduce the missing seat</h1>
+<p class="lead">The bug report says “Four tables for 25 guests.” Your first job is to give the next person a reliable way to see it.</p>
+<section><h2 id="prepare-a-practice-project">Prepare a practice project</h2>
+<p>Use <a target="_blank" rel="noopener" href="versions.html">Fresco Script 0.1.0</a> and Git. Create an empty folder for this exercise. The shell examples use Bash. Save <a target="_blank" rel="noopener" href="assets/guides/estimate.fres">estimate.fres</a> in the folder and open a terminal there.</p>
+<p><a target="_blank" rel="noopener" href="assets/guides/estimate.fres">Download estimate.fres</a></p>
+<div class="sample"><div class="bar">estimate.fres<button type="button">Copy</button></div><pre class="estimate.fres" tabindex="0"><code>(define guests (string-&gt;number (car args)))
+(define seats (string-&gt;number (cadr args)))
+(quotient guests seats)</code></pre></div>
+<p>The inputs arrive as text. The first two lines turn them into numbers. Integer division gives the number of <em>full</em> tables. It discards the one person left over.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres --safe estimate.fres 24 6
+fres --safe estimate.fres 25 6</code></pre></div>
+<p>Both commands return 4. Write down the expected result for 25 before changing anything. A change that always adds one table would break the first test.</p>
+</section><section><h2 id="keep-a-failing-case">Keep a failing case</h2>
+<p>Save <a target="_blank" rel="noopener" href="assets/guides/tables.fres">tables.fres</a> next to the original. The corrected program adds one less than the capacity before it divides. With six seats, 24 becomes 29 and still needs four tables. 25 becomes 30 and needs five.</p>
+<p><a target="_blank" rel="noopener" href="assets/guides/tables.fres">Download tables.fres</a></p>
+<div class="sample"><div class="bar">tables.fres<button type="button">Copy</button></div><pre class="tables.fres" tabindex="0"><code>(define (tables guests seats)
+  (if (and (exact-integer? guests) (&gt;= guests 0)
+           (exact-integer? seats) (&gt; seats 0))
+      (quotient (+ guests (- seats 1)) seats)
+      "Enter a whole guest count of zero or more and a positive whole seat count."))
+
+(if (= (length args) 2)
+    (apply tables (map string-&gt;number args))
+    "Enter the number of guests and the seats per table.")</code></pre></div>
+<p>A small check makes this reusable. Download <a target="_blank" rel="noopener" href="assets/guides/check-seats.sh">check-seats.sh</a> to the same folder.</p>
+<p><a target="_blank" rel="noopener" href="assets/guides/check-seats.sh">Download check-seats.sh</a></p>
+<div class="sample"><div class="bar">check-seats.sh<button type="button">Copy</button></div><pre class="check-seats.sh" tabindex="0"><code>#!/usr/bin/env bash
+set -eu
+program=${1:-tables.fres}
+check() {
+  actual=$(fres --safe "$program" "$1" "$2")
+  if [ "$actual" != "$3" ]; then
+    printf 'FAIL %s guests, %s seats: expected %s, got %s\n' "$1" "$2" "$3" "$actual" &gt;&amp;2
+    exit 1
+  fi
+  printf 'PASS %s guests, %s seats: %s tables\n' "$1" "$2" "$actual"
+}
+check 0 6 0
+check 24 6 4
+check 25 6 5
+check 26 6 5
+check 12 3 4</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>bash check-seats.sh estimate.fres</code></pre></div>
+<p>Expect a failure for 25. The script exits with status 1 so a build can catch the regression. Run it again with the replacement.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>bash check-seats.sh tables.fres</code></pre></div>
+<p>Expect five passing rows. Try a table size of eight by adding the cases 16, 17 and 18 with expected counts 2, 3 and 3. The script takes these cases one at a time. Give a zero seat count to the corrected program separately and read its validation message.</p>
+</section><section><h2 id="put-the-fix-under-review">Put the fix under review</h2>
+<p>In a <strong>new empty Git project</strong> with the downloaded files and a configured Git identity, create a baseline and a separate change. These commands make local commits. Nothing is pushed.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git init
+mkdir booking
+cp estimate.fres booking/tables.fres
+git add booking/tables.fres
+git commit -m 'chore: add the original booking calculation'
+cp tables.fres booking/tables.fres
+bash check-seats.sh booking/tables.fres
+git add booking/tables.fres check-seats.sh
+git diff --cached</code></pre></div>
+<p>Leave the change staged for <a target="_blank" rel="noopener" href="wiki-review-route.html">the review plugin</a>. For a second opinion, <a target="_blank" rel="noopener" href="fresco-start.html#scheduler">ask Scheduler to review the boundary</a> and compare its reasoning with the test output. The model step is optional.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki.html"><small>Previous</small>Wiki home</a><a target="_blank" rel="noopener" href="wiki-review-route.html"><small>Next</small>02 · Route the review</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#prepare-a-practice-project">Prepare a practice project</a><a target="_blank" rel="noopener" href="#keep-a-failing-case">Keep a failing case</a><a target="_blank" rel="noopener" href="#put-the-fix-under-review">Put the fix under review</a></aside></div></body></html>

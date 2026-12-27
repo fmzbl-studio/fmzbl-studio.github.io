@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn a diff into a review plan · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-review-route.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html" aria-current="page">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Start here</div>
+<article><h1 id="turn-a-diff-into-a-review-plan">Turn a diff into a review plan</h1>
+<p class="lead">Fresco can apply a hook to every line of input. Feed it a list of changed paths and it can prepare a review checklist for your pull request.</p>
+<section><h2 id="try-a-single-path">Try a single path</h2>
+<p>Download <a target="_blank" rel="noopener" href="assets/guides/review-route.fres">review-route.fres</a>. Run these commands in the folder where you saved it. The path at the end is sample text. The plugin never opens that file.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check review-route.fres
+fresco plugin try review-route.fres run booking/tables.fres</code></pre></div>
+<p>Expect the following output.</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>review-route ok
+- [ ] Test guest counts 24, 25 and 26 — booking/tables.fres</code></pre></div>
+</section><section><h2 id="read-the-rule">Read the rule</h2>
+<p><a target="_blank" rel="noopener" href="assets/guides/review-route.fres">Download review-route.fres</a></p>
+<div class="sample"><div class="bar">review-route.fres<button type="button">Copy</button></div><pre class="review-route.fres" tabindex="0"><code>(plugin "review-route"
+  (version "0.1.0")
+  (hook run (path)
+    (let ((starts? (lambda (prefix)
+                     (let ((n (string-length prefix)))
+                       (and (&gt;= (string-length path) n)
+                            (string=? (substring path 0 n) prefix))))))
+      (let ((task
+              (cond
+                ((string=? path "") #f)
+                ((starts? "booking/") "Test guest counts 24, 25 and 26")
+                ((starts? "migrations/") "Review forward and rollback steps")
+                ((starts? "docs/") "Preview the rendered page and follow its links")
+                ((starts? "tests/") "Run the changed test and its neighboring cases")
+                (else "Assign a reviewer and identify a test"))))
+        (if task (string-append "- [ ] " task " — " path) #f)))))</code></pre></div>
+<p>The outer <code>let</code> defines a small prefix checker. It compares the lengths first so a one-character path is safe to test. The first matching branch wins. The last branch asks for a human decision on unfamiliar files. Only blank lines disappear.</p>
+</section><section><h2 id="connect-it-to-git">Connect it to Git</h2>
+<p>Check the project registry with <code>fresco plugin list</code>. If another plugin already uses this name, try this in a fresh project. Install from the repository root where you want to run the command.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install review-route.fres
+printf '%s\n' booking/tables.fres docs/setup.md check-seats.sh | fresco plugin pipe review-route run</code></pre></div>
+<p>The preview should give you three tasks. Now run it on the actual staged change from <a target="_blank" rel="noopener" href="wiki-first-fix.html">the booking exercise</a>.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git diff --cached --name-only | fresco plugin pipe review-route run</code></pre></div>
+<p>Copy the output into your review description. If it’s empty, run <code>git status --short</code>. The command only sees staged changes. To review the last commit instead, use <code>git diff --name-only HEAD~1 HEAD</code> on a branch with at least two commits.</p>
+<p>This is a line-based review aid. Git may quote unusual paths. A rename, generated file or path containing a newline deserves a look at the full diff. No task is executed automatically.</p>
+</section><section><h2 id="add-your-own-rule">Add your own rule</h2>
+<p>Suppose the booking team adds a payment service. Put these clauses before the general booking rule. The more specific prefix must come first.</p>
+<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>((starts? "booking/payments/") "Check duplicate charges and failed refunds")
+((starts? "design/") "Check keyboard navigation and narrow screens")</code></pre></div>
+<p>Bump the manifest version to <code>0.2.0</code>. Test both the new case and a neighboring file before updating the installed copy.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin try review-route.fres run booking/payments/refund.fres
+fresco plugin try review-route.fres run booking/tables.fres
+fresco plugin update review-route.fres</code></pre></div>
+<p>The first case should mention refunds and the second should still mention guest counts. To remove this project installation, run <code>fresco plugin remove review-route</code>.</p>
+</section><section><h2 id="save-the-evidence">Save the evidence</h2>
+<p>After inspecting the staged diff and running the checks in the practice repository, commit the two staged files with a short subject such as <code>fix: reserve a table for the last guest</code>. Keep the test output. The <a target="_blank" rel="noopener" href="wiki-release-desk.html">release panel</a> gives you a place to record what passed and what is still open.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-first-fix.html"><small>Previous</small>01 · Reproduce the bug</a><a target="_blank" rel="noopener" href="wiki-release-desk.html"><small>Next</small>03 · Build a release panel</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#try-a-single-path">Try a single path</a><a target="_blank" rel="noopener" href="#read-the-rule">Read the rule</a><a target="_blank" rel="noopener" href="#connect-it-to-git">Connect it to Git</a><a target="_blank" rel="noopener" href="#add-your-own-rule">Add your own rule</a><a target="_blank" rel="noopener" href="#save-the-evidence">Save the evidence</a></aside></div></body></html>

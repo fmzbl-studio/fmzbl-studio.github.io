@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Reducer · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-case-reducer.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="case-reducer">Case Reducer</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Minimize a failing text fixture. Start from an input known to reproduce a failure. Each trial removes a contiguous block of lines. Keep the deletion when the same failure remains. Otherwise test the next block and eventually shrink the block size to one line. The result is locally minimal under single-line deletion when the reproducer is deterministic.</p>
+<section><h2 id="in-fresco">In Fresco</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install case-reducer/manifest.fres
+fresco plugin run case-reducer start "$(cat case-reducer/input.txt)"
+fresco plugin run case-reducer status
+fresco plugin run case-reducer candidate</code></pre></div>
+<p>The first candidate is empty. Run your reproducer on it. Use <code>fresco plugin run case-reducer verdict 1 pass</code> with the actual step number. Use fail only for the target failure. Repeat with the next step and candidate. A stale step is rejected. On done, read <code>fresco plugin run case-reducer best</code>. Scheduler can read status, candidate and best and record verdicts. Starting a new reduction replaces the current one. State is local plaintext. Use one installation per simultaneous reduction.</p>
+</section><section><h2 id="automatic-trials">Automatic trials</h2>
+<p>The optional Fresco Script helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>fres</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>FRESCO_SCRIPT_TIMEOUT</code>). No Fresco installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres case-reducer/reduce.fres case-reducer/input.txt mismatch -- \
+  sh -c 's=$(cat); case "$s" in *OPEN*CLOSE*) echo mismatch &gt;&amp;2; exit 7;; *) exit 0;; esac'</code></pre></div>
+<p>The output matches expected.txt. Use a separate output path to preserve the original. Fresco Script strings are UTF-8 text; the helper rejects NUL and inputs larger than 65,536 bytes. Unlike shell command substitution, the helper keeps trailing newlines. A very long fixture or slow command can exceed the process and invocation limits. Source: <code>reduce.fres</code>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/case-reducer">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/manifest.fres">Open case-reducer/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Minimize one known failing text fixture by deleting contiguous groups of lines.
+; Fail means the SAME failure still occurs. A different failure counts as pass.
+(plugin "case-reducer"
+  (version "0.1.0")
+  (capability state)
+  (page "Start reduction" start)
+  (page "Read candidate" candidate)
+  (page "Record result" verdict)
+  (page "Best failing input" best)
+  (tool candidate "Read the current candidate verbatim. Run the original reproducer separately.")
+  (tool best "Read the smallest confirmed failing input found so far.")
+  (tool status "Read the pending step number or done.")
+  (tool verdict "Record step number and fail for the same failure or pass otherwise. Returns next step number or done.")
+  (hook best () (fresco/get "best" ""))
+  (hook status () (fresco/get "status" "idle"))
+  (hook candidate () (fresco/get "candidate" ""))
+  (hook start (fixture)
+    (if (string=? fixture "") "Supply a known failing fixture"
+        (let ((id (number-&gt;string (+ 1 (string-&gt;number (fresco/get "serial" "0"))))))
+          (fresco/put "best" fixture)
+          (fresco/put "candidate" "")
+          (fresco/put "serial" id)
+          (fresco/put "width" "0")
+          (fresco/put "offset" "0")
+          ; Test empty input first. The first candidate is intentionally empty.
+          (fresco/put "status" id))))
+  (hook verdict (step result)
+    ; Offsets are positions in the original string. Never rebuild line endings.
+    (define (skip text pos lines)
+      (if (or (= lines 0) (&gt;= pos (string-length text))) pos
+          (skip text (+ pos 1)
+                (if (string=? (substring text pos (+ pos 1)) "\n") (- lines 1) lines))))
+    (define (line-count text)
+      (let loop ((i 0) (n 0))
+        (if (&gt;= i (string-length text)) n (loop (skip text i 1) (+ n 1)))))
+    (define (done text)
+      (fresco/put "candidate" text)
+      (fresco/put "status" "done"))
+    (define (propose text offset width)
+      (let ((size (string-length text)))
+        (cond
+          ((= size 0) (done text))
+          ((&gt;= offset size)
+           (if (= width 1) (done text) (propose text 0 (quotient (+ width 1) 2))))
+          (else
+            (let ((end (skip text offset width))
+                  (id (number-&gt;string (+ 1 (string-&gt;number (fresco/get "serial" "0"))))))
+              (fresco/put "candidate" (string-append (substring text 0 offset) (substring text end size)))
+              (fresco/put "offset" (number-&gt;string end))
+              (fresco/put "width" (number-&gt;string width))
+              (fresco/put "serial" id)
+              (fresco/put "status" id))))))
+    (let ((pending (fresco/get "status" "idle")))
+      (cond
+        ((or (string=? pending "idle") (string=? pending "done")) pending)
+        ((not (string=? pending step)) "Stale step. Read status and candidate again.")
+        ((string=? result "fail")
+         (let ((text (fresco/get "candidate" "")))
+           (fresco/put "best" text)
+           (if (string=? text "") (done text)
+               (propose text 0 (quotient (+ (line-count text) 1) 2)))))
+        ((string=? result "pass")
+         (let ((text (fresco/get "best" "")) (width (string-&gt;number (fresco/get "width" "0"))))
+           (if (= width 0)
+               (if (= (line-count text) 1) (done text)
+                   (propose text 0 (quotient (+ (line-count text) 1) 2)))
+               (propose text (string-&gt;number (fresco/get "offset" "0")) width))))
+        (else "Use pass or fail")))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-release-desk.html"><small>Previous</small>Release Desk</a><a target="_blank" rel="noopener" href="wiki-example-workflow-lint.html"><small>Next</small>Workflow Lint</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#in-fresco">In Fresco</a><a target="_blank" rel="noopener" href="#automatic-trials">Automatic trials</a><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

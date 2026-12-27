@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Script configuration: fresco.fres and config.fres · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-config-script.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html" aria-current="page">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Extend Fresco</div>
+<article><h1 id="fresco-script-configuration-frescofres-and-configfres">Fresco Script configuration: <code>fresco.fres</code> and <code>config.fres</code></h1>
+<p class="lead">Fresco has a programmable configuration layer written in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/FRESCO_SCRIPT.md">Fresco Script</a>. The two entry points are:</p>
+<ul>
+<li><strong>Global init</strong>: <code>$FRESCO_HOME/fresco.fres</code>, default <code>~/.fresco/fresco.fres</code>. A missing file is fine. It plays the role an <code>.emacs</code> file plays for Emacs: reshape your Fresco once, at startup.</li>
+<li><strong>Project config</strong>: <code>config.fres</code> for a project or portfolio. It is loaded after the global init and overrides it.</li>
+</ul>
+<p>Both files are ordinary Fresco Script programs run by the same capability-checked host as <code>fresco script</code> and plugins. They are not a key=value format; they can use full Fresco Script definitions, compute values, and call the documented host bindings below. There is no ambient file, network or shell access: every effect crosses the host boundary and is validated.</p>
+<p>See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/FRESCO_SCRIPT.md">Fresco Script</a> for the engine architecture, the plugin and UI/automation extension points, and the standalone runner.</p>
+<section><h2 id="discovery-and-precedence">Discovery and precedence</h2>
+<p>Fresco discovers configuration scripts in this order:</p>
+<ol type="1">
+<li><strong>Global</strong>: <code>$FRESCO_HOME/fresco.fres</code>, where <code>FRESCO_HOME</code> defaults to <code>~/.fresco</code>.</li>
+<li><strong>Project</strong>, at most one file:
+<ul>
+<li>the nearest <code>config.fres</code> walking up from the current working directory, stopping at the active Bundle project root when there is one;</li>
+<li>otherwise, when Fresco is inside a Bundle project, that project's <code>&lt;project&gt;/.bundle/config.fres</code>.</li>
+</ul></li>
+</ol>
+<p>The global script runs first and the project script second, so the project wins when both set the same value. A file above a project root is not loaded for that project when the project has its own active root; without a project root, the normal nearest-ancestor search applies. A missing script is silently skipped.</p>
+<p><code>fresco bundle init</code> scaffolds <code>.bundle/config.fres</code> in every new project, so project configuration works out of the box. <code>fresco config init</code> writes a starter global <code>$FRESCO_HOME/fresco.fres</code> (and refuses to overwrite an existing one).</p>
+<h3 id="precedence-with-the-rest-of-fresco">Precedence with the rest of Fresco</h3>
+<p>Fresco loads <code>fresco/config</code> and credentials first, then runs <code>fresco.fres</code> and the project <code>config.fres</code>, before command dispatch and collection lookup.</p>
+<ul>
+<li><code>(fresco/set KEY VALUE)</code> sets a process-local runtime override for this process and every child it launches. A later script overrides an earlier one.</li>
+<li><code>(fresco/save KEY VALUE)</code> persists a value to the normal <code>fresco/config</code> file, preserving its comments and unrelated lines. It uses the same validation as <code>fresco config set</code>.</li>
+<li>Existing environment-only and transport variables are outside this API; the settings API accepts only the known persistent keys in <code>fresco config list</code>.</li>
+</ul>
+</section><section><h2 id="writing-a-configuration-script">Writing a configuration script</h2>
+<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; ~/.fresco/fresco.fres
+(define (machine-model)
+  (if (fresco/project)
+      "ollama:qwen3:4b"
+      "openrouter:z-ai/glm-5.3-flash"))
+
+(fresco/set "FRESCO_THINK" "low")
+(fresco/set "FRESCO_MODEL" (machine-model))
+(fresco/notify (string-append "Fresco ready in " (fresco/home)))
+```
+
+``````scheme
+; &lt;project&gt;/.bundle/config.fres
+; Project defaults override the global init for this project only.
+(fresco/set "FRESCO_MODEL" "ollama:qwen3:14b")
+(fresco/set "FRESCO_SCRIPT_AI_MAX_CONCURRENCY" "1")
+```
+
+A script can define functions, use `let`, `cond`, `and`, `or`, `-&gt;`, lists,
+strings and vectors, and inspect values with `(fresco/get KEY)`. The value of the
+last form is ignored by startup loading. Embedded `std/fresco/*` imports also
+resolve without filesystem authority, so a config script can share the bundled
+pure system library (`std/fresco/policy`, `std/fresco/text`,
+`std/fresco/routing`, `std/fresco/validate`, `std/fresco/prompt`,
+`std/fresco/orchestrate`, or `(std fresco)` for all of them) with plugins and
+other Fresco policies; see [Fresco Script](FRESCO_SCRIPT.md#the-fresco-system-library-stdfresco).
+
+## Host API
+
+Configuration scripts receive the capability set
+`config-read`, `config-runtime`, `config-write`, `paths`, `notify`, `ai`,
+`policy`. Every argument is validated; unknown settings and invalid values are
+errors.
+
+| Binding | Capability | Returns | Meaning |
+| --- | --- | --- | --- |
+| `(fresco/get key)` | `config-read` | string or `#f` | Effective value of a known Fresco setting (environment, then `fresco/config`). |
+| `(fresco/set key value)` | `config-runtime` | string | Set a process-local override in the environment. `key` must be a known uppercase setting; an empty value removes the override. Use `fresco/save` for `theme` and `vim_mode`. |
+| `(fresco/save key value)` | `config-write` | string | Validate and persist a known setting to `fresco/config`. |
+| `(fresco/config-path)` | `paths` | string | Path of the persistent `fresco/config` file. |
+| `(fresco/home)` | `paths` | string | Resolved `$FRESCO_HOME` (default `~/.fresco`). |
+| `(fresco/project)` | `paths` | string or `#f` | Active Bundle project root, or `#f` in the home root. |
+| `(fresco/script-path)` | `paths` | string or `#f` | The script file worker evaluated, or `#f` for `eval`/stdin. |
+| `(fresco/notify text)` | `notify` | `#t` | Emit a notice. Startup prints notices to stderr; `fresco script` prints them to stderr with a `script:` prefix. |
+| `(fresco/policy-get key)` | `policy` | string or `#f` | Read a process-local Portfolio policy override set by a configuration script. |
+| `(fresco/policy-set key value)` | `policy` | string | Set a process-local Portfolio policy override; an empty value clears it. Uses the same key/value validation as the bundled policy. |
+| `(fresco/ai source input)` | `ai` | string | Run Fresco Script with `input` as its data inlet, no model calls and no imports; source and input are limited to 64 KiB each. |
+| `(ai/typecheck source-or-forms)` | none | alist | Pure Fresco Script type and cost check over embedded `std/*` Fresco Script modules, returning `((ok . #t/#f) (diagnostics . (...)) (types . (...)) (declared . (...)) (fires . n) (weight . n))`. No model calls, filesystem, network or host authority. `(import (std ai))` provides the `(ai-types ...)` and `(ai-typecheck ...)` Fresco Script wrappers. |
+| `(fresco/app command-json)` | `app` | string | Send a JSON operation to an open Fresco window (same inbox as `fresco app`). Not granted to config scripts by default. |
+| `(fresco/plugin name hook args-list)` | `plugins` | string or `#f` | Invoke an installed plugin hook with a list of string arguments. Not granted to config scripts by default. |
+| `(fresco/knowledge action argument limit)` | none | string | Read-only search/read of the compiled-in Fresco documentation. No host authority is involved; see [KNOWLEDGE.md](KNOWLEDGE.md). |
+
+`fresco/app` and `fresco/plugin` are available through the general
+[`fresco script`](#standalone-script-command) host. Configuration startup runs
+without them so it never blocks waiting for a window or executes a plugin
+implicitly. Direct UI/panel declarations remain a plugin manifest surface; see
+[UI.md](UI.md) and [Fresco Script](FRESCO_SCRIPT.md).
+
+The general host also exposes the typed Core Script API through `(fresco/api
+topic)` and `(fresco/core operation args-list)`. Configuration startup does not
+grant `core-read`, `core-write` or domain capabilities, so the default
+`fresco.fres` and `config.fres` capability set is unchanged. Session plugin
+lifecycle operations (`plugins/session-*`, `plugins/try` and `plugins/run`)
+require `core-write` and `plugins-write`; the pure helpers live in
+`(import (std fresco plugins))`. See [CORE_SCRIPT_API.md](CORE_SCRIPT_API.md)
+for the catalog, capability matrix, safety model and wrapper libraries.
+
+## Customizing the bundled Portfolio policy
+
+Fresco ships a bundled Fresco Script policy program, `portfolio.fres`, evaluated
+through the same capability-checked host. Rust keeps the authoritative
+Portfolio state machine, transactions, security, scheduling and persistence;
+the bundled script supplies declarative policy defaults. A user's
+`fresco.fres` or a project's `config.fres` is the user-facing entry point that
+overrides those defaults:
+
+``````scheme
+; &lt;project&gt;/.bundle/config.fres
+; Give builds in this project more time before the host's hard turn wall.
+(define (seconds text) (string-&gt;number text))
+(fresco/policy-set "turn-ceiling.build" (number-&gt;string (seconds "3600")))
+(fresco/notify "Long build ceiling active for this project")
+```
+
+Precedence for a policy value is:
+
+1. bundled `portfolio.fres` default;
+2. `fresco.fres` `(fresco/policy-set ...)`;
+3. project `config.fres` `(fresco/policy-set ...)` (loaded last, so it wins).
+
+Policy overrides are process-local, not persistent settings: a project can
+reshape its own run without silently rewriting the user's `fresco/config`. A
+malformed or failing configuration script reports its diagnostic and keeps the
+policy effects that were valid; a failing bundled policy or invalid override
+falls back to the Rust default.
+
+Wired hooks in the bundled `portfolio.fres` program:
+
+- `turn-ceiling` for `watcher`, `routine`, `review` and `build` turns,
+  overridable with `(fresco/policy-set "turn-ceiling.KIND" "SECONDS")`. The host
+  still applies the authoritative Director `turn_ceiling_s` pin and
+  `FRESCO_HOST_CEILING_*` settings first, clamps the result with the soft
+  clock's grace period, and falls back to the built-in ladder values (300, 600,
+  1800, 2700 seconds).
+- `turn-kind` classification (watcher, routine, review, build), `bash-exempt`
+  command routing, `narration` spending classification and `watcher-envelope`
+  standing-watch prompt composition. Rust enforces closed outcome sets,
+  numeric and length bounds, shell-separator rejection and safe fallbacks.
+- `provider-sort` default fast-route sort (`latency` unless overridden with
+  `(fresco/policy-set "provider-sort.default" "throughput")` or `"price"`), and
+  `retry-backoff` doubling retry delay with
+  `(fresco/policy-set "retry-backoff.base" "15")` and
+  `(fresco/policy-set "retry-backoff.max" "120")` (defaults 30 and 480 seconds;
+  the host clamps the result to one day).
+
+The bundled policy program is compiled once per thread and runs each hook with
+the `PORTFOLIO` capability set. A malformed override, unknown value, script
+error or timeout falls back safely and never stops dispatch. Steward, rule,
+attention and startup-default hooks remain extension points described in
+[Fresco Script](FRESCO_SCRIPT.md); they are not wired yet and are not silently
+accepted.
+
+## Errors and safety
+
+A malformed or failing script never crashes Fresco. Diagnostics carry file, line
+and message, for example:
+
+```text
+/home/me/.fresco/fresco.fres:4: unknown Fresco setting `FRESCO_TYPO`; `fresco config list` prints the known settings
+```
+
+Forms before the failing form keep their effects; later forms in that script do
+not run. A broken global script still allows the project script to run, and
+startup continues. Errors and notices are written to stderr. Scripts are
+limited to 256 KiB of source and run under the runtime's cooperative call
+watchdog. They are user-trusted local files, but the interpreter exposes no
+ambient filesystem, network or process authority.
+
+### Test sandbox
+
+When `FRESCO_TEST_SANDBOX` is set by the test launcher, automatic `fresco.fres` and
+`config.fres` loading is suppressed so tests are isolated from a developer's
+real configuration. A fixture that specifically tests configuration scripts can
+opt in with `FRESCO_CONFIG_SCRIPT_ALLOW_TEST=1`.
+
+## Inspecting configuration scripts
+
+```sh
+fresco config scripts          # show global/project paths, parse status and suppression
+fresco config init             # create $FRESCO_HOME/fresco.fres if absent
+fresco script check FILE.fres  # parse/compile, typecheck embedded Fresco Script; no forms run
+```
+
+`fresco config scripts` reports what startup would load: each discovered file is
+parsed and compiled for the report, and a missing project file shows `none` or
+`missing`; the command does not execute the listed scripts beyond the normal
+startup loading every ordinary command performs.
+
+Which surfaces load configuration scripts: every command dispatched through the
+main Fresco worker after `fresco_core::config::load` and credential loading —
+terminal/REPL/TUI, `fresco visual`, `fresco config`, `fresco bundle`/`fresco scheduler`,
+`fresco ai`, `fresco app`, `fresco script` and the other ordinary CLI commands.
+The early special paths `fresco bootstrap`, `fresco plugin` (plugin administration),
+`fresco telegram` and `fresco plane` return before that startup path and do not load
+configuration scripts. `fresco script run`/`eval` runs with an explicit capability
+set as described below.
+
+## Standalone script command
+
+The general Fresco Script host is also available without a plugin manifest or a
+configuration file:
+
+```sh
+fresco script check fresco-script/examples/invoice.fres
+fresco script run --cap config-read FILE.fres ARG1 ARG2
+fresco script eval '(+ 40 2)'
+```
+
+The program receives its arguments as the list `args`; strings print directly
+and other values use written form. `check` parses and compiles without calling
+forms and statically typechecks embedded Fresco Script regions (`ai-types` or
+`ai/typecheck` with a literal source string). `run` and `eval` default to
+the safe read-only capability set
+(`config-read`, `paths`, `notify`, `ai`). Add capabilities explicitly with
+`--cap NAME` (repeatable or comma-separated): `config-runtime`, `config-write`,
+`policy`, `app`, `plugins`, `plugins-write`, `core-read`, `core-write`, `all`,
+or a named preset (`read-only`, `config`, `portfolio`, `all`, `none`). `-`
+reads the program from stdin. `--help` lists the capabilities.
+
+For the standalone runner with no Fresco host bindings, use the
+`fresco-script` crate and `fres` binary documented in
+[fresco-script/README.md](../fresco-script/README.md).
+</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-panels.html"><small>Previous</small>Native panels</a><a target="_blank" rel="noopener" href="wiki-core.html"><small>Next</small>Core API</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/CONFIG_SCRIPT.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#discovery-and-precedence">Discovery and precedence</a><a target="_blank" rel="noopener" href="#writing-a-configuration-script">Writing a configuration script</a></aside></div></body></html>

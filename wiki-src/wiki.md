@@ -1,0 +1,34 @@
+# Fresco wiki
+
+Learn how to use Fresco and Fresco Script by taking a software change from the first failing test to a release. Each chapter leaves you with a tool or a file you can use in your own project.
+
+## Choose your starting point
+
+<div class="cards">
+<a class="card" href="fresco-start.html"><img src="assets/fresco.svg" width="56" alt=""><small>Workspace</small><h3>Fresco</h3><p>Set up a project, ask an agent to review a change and inspect the evidence.</p></a>
+<a class="card" href="fresco-script.html#play"><img src="assets/fresco-script.svg" width="56" alt=""><small>Language</small><h3>Fresco Script</h3><p>Run ten editable programs in the browser. Start with stock counts and finish with a desktop panel.</p></a>
+</div>
+
+## Follow one fix
+
+A venue has four tables and six chairs at each. Its booking tool accepts 25 guests. Nobody notices the missing chair until the room is set up.
+
+1. **[Reproduce the booking error](wiki-first-fix.html).** Compare the broken calculation with a corrected one. Keep the tests.
+2. **[Turn the diff into a review plan](wiki-review-route.html).** Give Fresco a new command that assigns a check to every changed file.
+3. **[Build a release panel](wiki-release-desk.html).** Record the test evidence, keep track of blockers and decide what still needs attention.
+4. **[Draft release notes from Git](wiki-release-notes.html).** Group commits into a Markdown draft that a reviewer can edit.
+
+Each project includes sample inputs. You can start at any chapter. Work in a practice folder first. These examples run locally without a model once you have [the tools](versions.html).
+
+## Find a working example
+
+| What you want to do | Try this | What you keep |
+| --- | --- | --- |
+| Turn meeting notes into tasks | [Meeting notes workshop](plugins.html) | A filter that produces Markdown checkboxes |
+| Find code affected by a change | [Change Impact](wiki-example-change-impact.html) | A dependency trace and a Cargo helper |
+| Split tests across workers | [Test Shards](wiki-example-test-shards.html) | A command for dividing a test run |
+| Keep a record of open issues | [Incident Desk](wiki-example-incident-desk.html) | A reusable plugin with a local interface |
+| Check an input at the boundary | [Lunar receiver](signal.html) | A plugin hook and a batch script |
+| Clean a registration list | [Run the sign-up example](fresco-script.html?example=clean#play) | A script for trimming and deduplicating addresses |
+
+Browse the [plugin catalog](wiki-catalog.html) for all 30 examples. For a quick command lookup, open the [handbook](handbook.html). Press **/** to search pages, headings and code.

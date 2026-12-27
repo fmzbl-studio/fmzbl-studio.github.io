@@ -16,13 +16,13 @@ BIN_DIR="${CARGO_INSTALL_ROOT:-$HOME/.cargo}/bin"
 
 echo "Installing Fresco with the visual app…" >&2
 cargo install --git https://github.com/fmzbl-studio/fresco.git --locked --features visual --bin fresco --force
-echo "Installing the Fresco Script CLI (fresco-script)…" >&2
-cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fresco-script --force
+echo "Installing the Fresco Script CLI (fres)…" >&2
+cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fres --force
 
 # Leave the commands on PATH for new shells where possible.
 mkdir -p "$HOME/.local/bin"
 [ -x "$BIN_DIR/fresco" ] && ln -sf "$BIN_DIR/fresco" "$HOME/.local/bin/fresco"
-[ -x "$BIN_DIR/fresco-script" ] && ln -sf "$BIN_DIR/fresco-script" "$HOME/.local/bin/fresco-script"
+[ -x "$BIN_DIR/fres" ] && ln -sf "$BIN_DIR/fres" "$HOME/.local/bin/fres"
 FRESCO_BIN="$BIN_DIR/fresco"
 [ -x "$FRESCO_BIN" ] || FRESCO_BIN="$HOME/.local/bin/fresco"
 

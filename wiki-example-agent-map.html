@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Map · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-agent-map.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="agent-map">Agent Map</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/agent-map/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Install in a single project. The <strong>observe</strong> permission grants access to the window snapshot, including sensitive data. This example reads Scheduler activity and counts of running actions and runs. It stores reports you supply in the installation. Use test data first.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install manifest.fres
+fresco plugin set agent-map title 'Build monitor'
+fresco plugin set agent-map plan 'Design'
+fresco plugin set agent-map build 'Compiler'
+fresco plugin set agent-map verify 'QA'
+fresco plugin emit pipeline.status plan passed 'Dependencies checked'
+fresco plugin emit pipeline.status build running 'Compiling the application'
+fresco plugin emit pipeline.status verify idle 'Waiting for a build'
+fresco plugin run agent-map report</code></pre></div>
+<p>Open <strong>Agent Map</strong> above the Fresco workspace. Click the middle node to see the compiler's last message. Use Dock right, Workspace or Separate window. The initial mount defaults to desktop. The last selection persists.</p>
+<p>Your producer sends three strings to pipeline.status or on-agent. Valid stage IDs are plan, build and verify. Valid statuses are idle, running, passed and failed. Detail is at most 500 characters. Fresco Script AI increments the report number. The panel reads saved reports every two seconds. There is no heartbeat timeout. A stage shows its last reported status until you publish another update. The report tool reads those statuses. The on-agent tool writes a report.</p>
+<p>See the <a target="_blank" rel="noopener" href="wiki-panels.html">drawing API</a> and <a target="_blank" rel="noopener" href="wiki-framework.html">framework guide</a>.</p>
+<section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/agent-map">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/agent-map/manifest.fres">Open agent-map/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; A producer supplies lifecycle events explicitly. Each installation tracks
+; one pipeline. The desktop and dock read the same persistent event stream.
+(plugin "agent-map"
+  (version "0.1.0")
+  (capability state)
+  (capability observe)
+  (capability ai)
+  (setting title "Change delivery")
+  (setting plan "Planner")
+  (setting build "Builder")
+  (setting verify "Reviewer")
+  (setting mount "desktop")
+  (page "Agent Map" ui)
+  (tool report "Read the last reported state of all three pipeline stages.")
+  (on "pipeline.status" on-agent)
+  (tool on-agent "Record an observed stage (plan, build, verify), status (running, passed, failed, idle) and detail.")
+  (hook on-agent (stage status detail)
+    (cond
+      ((not (member stage '("plan" "build" "verify"))) "Unknown stage")
+      ((not (member status '("running" "passed" "failed" "idle"))) "Unknown status")
+      ((&gt; (string-length detail) 500) "Limit detail to 500 characters")
+      (else
+        (let ((serial (fresco/ai "(= x (&amp;) |(+ x 1)|)" (fresco/get "count" "0"))))
+          (fresco/put stage status)
+          (fresco/put (string-append stage "-detail") detail)
+          (fresco/put "older" (fresco/get "previous" ""))
+          (fresco/put "previous" (fresco/get "latest" ""))
+          (fresco/put "latest" (string-append serial " · " (fresco/setting stage) " · " status " · " detail))
+          (fresco/put "count" serial)))))
+  (hook report ()
+    (define (line key)
+      (string-append (fresco/setting key) " · " (fresco/get key "idle") " · "
+                     (fresco/get (string-append key "-detail") "No report")))
+    (string-append (line "plan") "\n" (line "build") "\n" (line "verify")))
+  (hook ui (event value)
+    (define (status stage) (fresco/get stage "idle"))
+    (define (tint state)
+      (cond ((string=? state "failed") "#ff8978")
+            ((string=? state "running") "#ffc857")
+            ((string=? state "passed") "#65dfbc")
+            (else "#a6b7ca")))
+    (define (card key x)
+      (let ((ink (tint (status key))))
+        (list "layer" x 24 100
+          (list "rect" 0 0 174 96 "#203144")
+          (list "rect" 0 0 174 4 ink)
+          (list "circle" 20 31 5 ink)
+          (list "text" 34 20 18 "#f5f8ff" (fresco/setting key))
+          (list "text" 14 56 18 ink (status key)))))
+    (define (pick)
+      (cond ((member event '("plan" "build" "verify")) event)
+            ((and (string=? event "map") (&gt;= (string-length value) 7)
+                  (string=? (substring value 0 6) "click "))
+             (let loop ((i 6))
+               (if (or (= i (string-length value)) (string=? (substring value i (+ i 1)) " "))
+                   (let ((x (string-&gt;number (substring value 6 i))))
+                     (cond ((not x) "plan") ((&lt; x 215) "plan") ((&lt; x 425) "build") (else "verify")))
+                   (loop (+ i 1)))))
+            (else (fresco/get "selected" "plan"))))
+    (let ((selected (pick))
+          (mount (if (member event '("right" "desktop" "workspace")) event
+                     (fresco/get "view" (fresco/setting "mount")))))
+      (if (member event '("right" "desktop" "workspace")) (fresco/put "view" event) #f)
+      (if (not (string=? selected (fresco/get "selected" "plan"))) (fresco/put "selected" selected) #f)
+      (list mount
+        (list "refresh" 2000)
+        (list "heading" (fresco/setting "title"))
+        (list "label" (string-append "Scheduler · "
+          (cond ((equal? (fresco/read "/state/scheduler/active") "true") "working")
+                ((fresco/read "/state/scheduler/active") "idle") (else "unavailable"))
+          "    /    Active runs · " (or (fresco/read "/state/runs_active") "—")
+          "    /    Actions · " (or (fresco/read "/state/actions_active") "—")))
+        (list "small" (string-append (fresco/get "count" "0") " reports · Last reported status · Refreshes every 2 seconds"))
+        (list "canvas" 640 144 "map"
+          (list "rect" 0 0 640 144 "#101b29")
+          (list "path" 3 "#6d91ad" 90 72 550 72)
+          (list "polygon" "#a6b7ca" 211 66 222 72 211 78)
+          (list "polygon" "#a6b7ca" 421 66 432 72 421 78)
+          (card "plan" 23) (card "build" 233) (card "verify" 443))
+        (list "row" (list "button" "plan" (fresco/setting "plan"))
+                    (list "button" "build" (fresco/setting "build"))
+                    (list "button" "verify" (fresco/setting "verify")))
+        (list "card"
+          (list "color" (tint (status selected)) (string-append (fresco/setting selected) " · " (status selected)))
+          (list "label" (fresco/get (string-append selected "-detail") "Waiting for a report."))
+          (list "link" "runs" "Inspect Fresco runs"))
+        (list "strong" "Recent activity")
+        (list "label" (fresco/get "latest" "Send a report with fresco plugin emit on-agent plan running 'Reading requirements'"))
+        (list "label" (fresco/get "previous" ""))
+        (list "label" (fresco/get "older" ""))
+        (list "row" (list "button" "right" "Dock right")
+                    (list "button" "desktop" "Separate window")
+                    (list "button" "workspace" "Workspace")
+                    (list "copy" "Copy last report" (fresco/get "latest" "No report")))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-cell-studio.html"><small>Previous</small>Cell Studio</a><a target="_blank" rel="noopener" href="wiki-example-credit-budget.html"><small>Next</small>credit-budget</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/agent-map/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

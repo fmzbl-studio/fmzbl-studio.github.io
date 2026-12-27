@@ -24,4 +24,4 @@
 
 (if (= (length args) 4)
     (apply restock (car args) (map string->number (cdr args)))
-    "Usage: restock.fsct ITEM STOCK TARGET PACK")
+    "Usage: restock.fres ITEM STOCK TARGET PACK")

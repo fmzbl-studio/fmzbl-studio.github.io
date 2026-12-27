@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Script cookbook · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-cookbook.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html" aria-current="page">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Fresco Script</div>
+<article><h1 id="fresco-script-cookbook">Fresco Script cookbook</h1>
+<p class="lead">New to programming? Start with the <a target="_blank" rel="noopener" href="wiki-learn.html">Getting Started tutorial</a> first, then use this document as a reference.</p>
+<p>Practical recipes for the standalone runtime and embedded library. Every snippet can be saved as a <code>.fres</code> file and run with <code>fres FILE.fres [ARGS...]</code>, or tested inline with <code>fres --eval '...'</code>.</p>
+<section><h2 id="run-a-workflow-inside-a-script">Run a workflow inside a script</h2>
+<p>Save this as <code>total.fres</code>. Run <code>fres --safe total.fres 40</code> to print <code>{"total":42}</code>. Run <code>fres --typecheck total.fres</code> to inspect the workflow without running the entry point.</p>
+<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std ai))
+(string-append s"""{"total":"""
+               (ai-run "(= x (&amp;) |(+ x 2)|)" (car args))
+               "}")</code></pre></div>
+<p>The raw string holds JSON punctuation. The inner workflow reads the argument as data through <code>(&amp;)</code>. Keep the workflow source fixed when accepting user input. For a workflow on its own the equivalent command is <code>fres --eval '(= x (&amp;) |(+ x 2)|)' 40</code>.</p>
+</section><section><h2 id="repl-and-quick-evaluation">REPL and quick evaluation</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres --repl                 # multi-line forms, definitions persist
+fres --eval '(list (car args) (+ 1 2))' hello
+fres --eval '(import "std/json") (json-pretty (json-parse "{\"ok\":true}"))'</code></pre></div>
+<p>REPL commands: <code>:help</code>, <code>:load FILE</code>, <code>:eval EXPR</code>, <code>:quit</code>. Errors print and keep the session alive. <code>--safe</code> / <code>--allow</code> / <code>--timeout</code> apply to <code>--repl</code> and <code>--eval</code> just like to files.</p>
+</section><section><h2 id="command-line-tools-with-stdcli">Command-line tools with <code>std/cli</code></h2>
+<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/cli")
+
+(define specs
+  '((--verbose flag verbose)
+    (-v flag verbose)
+    (--name value name)
+    (--tag multi tag)))
+
+(define parsed (cli-parse args specs))
+(list (cli-flag? parsed "verbose")
+      (cli-option parsed "name" "anonymous")
+      (cli-option-list parsed "tag")
+      (cli-positionals parsed))
+```
+
+`cli-usage` / `cli-help` build help text and `cli-select-subcommand` dispatches
+subcommands. Malformed options raise a catchable error.
+
+## JSON data processing
+
+``````scheme
+(import "std/os")
+(import "std/json")
+
+(let* ((doc (json-parse (read-file (car args))))
+       (value (json-get doc '("items" 0 "name") "&lt;missing&gt;")))
+  (json-encode value))
+```
+
+Use `json-pretty` for indented output, `json-object-set` / `json-object-remove`
+for immutable updates, and `json-get-required` when a missing path should be an
+error. Integers are the only JSON number representation; fractional numbers
+are rejected rather than silently rounded.
+
+## HTTP server and router
+
+``````scheme
+(import "std/http")
+(import "std/json")
+
+(define routes
+  (http-router
+   (list
+    (http-route "GET" "/health"
+                (lambda (req) (http-response-json 200 (json-object (cons "ok" #t)))))
+    (http-route "GET" "/hello/:name"
+                (lambda (req)
+                  (http-response-text
+                   200 (string-append "hello "
+                                      (cdr (assq 'name (cdr (assq 'params req)))))))))))
+
+(define server (http-listen "127.0.0.1" (string-&gt;number (car args))))
+(println (string-append "listening on " (number-&gt;string (car (cdr server)))))
+(http-serve "127.0.0.1" (car (cdr server)) routes)
+```
+
+Requests are association lists with `method`, `path`, `query`, `headers`,
+`body` and route `params`. Use `http-accept-one` for deterministic loopback
+tests inside a single process (see `examples/http_server.fres --self-test`).
+The client helper `http-request` / `http-get-response` supports plain
+`http://` URLs and returns `((status . N) (headers . ...) (body . "..."))`.
+
+## Testing scripts with `std/test`
+
+``````scheme
+(import "std/test")
+
+(define-test "addition"
+  (assert-equal 4 (+ 2 2))
+  (assert-error (error "expected")))
+
+(define-test (math multiply)
+  (assert-equal 12 (* 3 4)))
+
+(define-test-skipped "browser check"
+  (assert #t))
+
+(run-report)
+```
+
+Assertions: `assert`, `assert-true`, `assert-false`, `assert-equal`,
+`assert-not-equal`, `assert-error`. `define-test` accepts an optional
+`(group name)` form, and `define-test-skipped` records a skipped test without
+running its body. `run-tests` returns a summary alist (including `passed`,
+`failed`, `skipped`, `assertions`, `failures` and per-test results);
+`test-count` and `test-group-results` query it, and `run-report` renders a
+report string. The registry is pure Fresco Script data, so test suites run in
+sandboxed embedded runtimes too.
+
+## Regular expressions with `std/regex`
+
+``````scheme
+(import "std/regex")
+
+(define log-line "GET /items/42 status=200 latency=17ms")
+
+(regex-match "status=(\\d+)" log-line)
+;; =&gt; ("status=200" "200")
+
+(regex-find "/(\\w+)/(\\d+)" log-line)
+;; =&gt; ((start . 4) (end . 12) (match . "/items/42") (groups . ("items" "42")))
+
+(regex-find-all "(\\w+)=(\\w+)" "a=1 b=22")
+;; =&gt; two match alists with groups ("a" "1") and ("b" "22")
+
+(regex-replace-all "\\s+" " " "a   b\tc")
+;; =&gt; "a b c"
+
+(regex-replace-all "(\\w+)=(\\d+)" "\\2:\\1" "a=1 b=22")
+;; =&gt; "1:a 22:b"
+
+(regex-split "," "a,b,,c")
+;; =&gt; ("a" "b" "" "c")
+```
+
+Use `regex-compile` once for a pattern that is reused, and pass the compiled
+value to the match/find/replace helpers. Captures are returned as strings in
+group order with `#f` for unmatched optional groups. Matching uses an NFA
+simulation without exponential backtracking. Supported syntax covers literals,
+`.`, `^`, `$`, classes and ranges, `\d`, `\w`, `\s` and negations, groups,
+alternation, greedy/lazy quantifiers, `\b`/`\B` and a leading `(?i)` flag.
+Backreferences, lookaround, named groups, multiline anchors and Unicode
+property classes are not supported. `regex-split` ignores zero-length matches.
+
+## CSV with `std/csv`
+
+``````scheme
+(import "std/csv")
+
+(define document "name,note\nAna,\"hello, world\"\nBo,\"line 1\nline 2\"\n")
+
+(define rows (csv-parse document))
+;; =&gt; (("name" "note") ("Ana" "hello, world") ("Bo" "line 1\nline 2"))
+
+(define records (csv-parse-records document))
+;; =&gt; ((("name" . "Ana") ("note" . "hello, world"))
+;;     (("name" . "Bo") ("note" . "line 1\nline 2")))
+
+(csv-format '(("a,b" "quoted \"text\"") ("1" "2")))
+;; =&gt; "\"a,b\",\"quoted \"\"text\"\"\"\r\n1,2"
+```
+
+`csv-parse` accepts CRLF, LF or lone CR line endings and handles doubled
+quotes (`""`) plus embedded delimiters and newlines. `csv-format` uses CRLF
+without a trailing newline; `csv-format-with` takes a delimiter char and line
+ending string. `csv-quote-field` and `csv-format-row` build individual pieces,
+and malformed unterminated quotes raise a catchable error.
+
+## Statistics with `std/statistics`
+
+``````scheme
+(import "std/statistics")
+
+(stats-summary '(2 4 4 4 5 5 7 9))
+;; =&gt; ((count . 8) (sum . 40) (min . 2) (max . 9) (mean . 5)
+;;     (median . 4) (mode . 4) (variance . 4) (stddev . 2))
+
+(stats-percentile '(1 2 3 4) 50)       ; =&gt; 2
+(stats-moving-average '(1 2 3 4 5) 2)  ; =&gt; (1 2 3 4)
+(stats-weighted-mean '(10 20) '(1 3))  ; =&gt; 17
+```
+
+All helpers operate on lists of integers and return integers so results stay
+portable at the host boundary: means and variances use truncated integer
+division, and standard deviations use an integer square root. Empty inputs,
+zero weights, mismatched lengths and out-of-range percentiles raise errors.
+
+## Persistent maps and sets
+
+``````scheme
+(import "std/map")
+(import "std/set")
+
+(define m (map-put-many (map-empty) '(("a" . 1) ("b" . 2))))
+(map-get (map-put m "c" 3) "c")                  ; =&gt; 3
+(set-size (set-union (list-&gt;set '(1 2)) (list-&gt;set '(2 3)))) ; =&gt; 3
+```
+
+Both use `equal?` keys and immutable updates. `std/alist` has focused helpers
+for raw association lists (`alist-put`, `alist-ref`, `alist-merge`, ...).
+
+## Unicode, bytes and binary files
+
+``````scheme
+(import "std/os")
+(import "std/bytes")
+
+(write-bytes "data.bin" (string-&gt;bytes "héllo"))
+(bytes-&gt;string (read-bytes "data.bin"))   ; =&gt; "héllo"
+(bytes-&gt;base64 (string-&gt;bytes "hello"))   ; =&gt; "aGVsbG8="
+(hex-&gt;bytes "6869")                       ; =&gt; (104 105)
+```
+
+`read-bytes`/`write-bytes` are capability-checked and bounded like text file
+access. Byte lists contain integers 0..255.
+
+## Patterns, records and multiple values
+
+``````scheme
+(import "std/list")
+
+(define-record-type point
+  (make-point x y)
+  point?
+  (x point-x set-point-x!)
+  (y point-y))
+
+(let ((p (make-point 1 2)))
+  (set-point-x! p 9)
+  (match (list (point-x p) (point-y p))
+    ((a (lit 4)) (list 'exact a))
+    ((a b) (list a b))))
+```
+
+`match` supports variables, `_` wildcard, proper and dotted (`(a b . rest)`)
+list patterns, `#t`/`#f`, and literal datums written `(lit datum)`. Use
+`let-values`, `receive` or `define-values` for multiple values from `values`;
+`parameterize` and `dynamic-wind` delimit dynamic state and cleanup; `guard`
+and `try ... catch ... finally` handle errors.
+
+## Dates, time and formatting
+
+``````scheme
+(import "std/date")
+(import "std/time")
+
+(iso-date-string (date-&gt;epoch 2024 2 29))     ; =&gt; "2024-02-29T00:00:00Z"
+(format-date (os/now) "%Y-%m-%d %H:%M:%S %A")
+(time-iso-now)
+```
+
+`std/date` is pure integer UTC arithmetic. `std/time` adds capability-gated
+`time-now`, `time-now-ms`, `time-monotonic-ms`, `time-sleep-ms`.
+
+## Plugin UI with `std/ui`
+
+The pure `std/ui` suite builds validated native plugin UI trees and neutral
+graphics scenes. Import everything explicitly with `(import (std ui))`, or
+import a single module such as `std/ui/form` or `std/ui/chart`. Trees are
+plain Fresco Script lists and work with zero host authority.
+
+``````scheme
+(import (std ui))
+
+; Native surface with refresh, layout and widgets
+(define dashboard
+  (layout/shell
+   (list (cons 'title "Operations")
+         (cons 'refresh 5000)
+         (cons 'sidebar (list (nav/sidebar (list (nav/item "Home" 'target "runs")))))
+         (cons 'main
+               (list (layout/vstack
+                      (widget/metric-grid
+                       (list '((label . "Jobs") (value . "3") (delta . "+1"))))
+                      (widget/data-table
+                       (list (cons 'columns (list (widget/table-column "name" "Name")))
+                             (cons 'rows '(((name . "api")) (name . "worker")))
+                             (cons 'page-size 10)))))))))
+(ui/valid? dashboard)             ; =&gt; #t
+(ui/summarize dashboard)          ; mount/nodes/bytes/depth/refresh/valid alist
+(ui/validate dashboard)           ; =&gt; (ok SURFACE) or (err PROBLEMS)
+```
+
+The plugin UI grammar and limits are mirrored by `ui/validate` and clamped by
+`ui/sanitize`: 11 mounts, 512 nodes, 12 nesting levels, 256 KiB of strings, 4
+columns, 8 tabs, tables up to 8 columns by 256 rows (256 byte cells), lists up
+to 128 items, selects up to 64 options, refresh 100 to 3600000 ms, chart 2 to
+512 integers, image sides up to 2048 and sliders within +/-1000000.
+
+``````scheme
+(import (std ui))
+
+; Schema-driven form state
+(define form
+  (form/form 'profile
+    (list (form/text-field 'name "Name" 'required #t)
+          (form/number-field 'age "Age" 'min 0 'max 120)
+          (form/toggle-field 'active "Active"))
+    'title "Profile"))
+(define state (form/init form))
+(define edited (form/change state 'age "42"))
+(define submitted (form/submit edited))
+(form/outcome-ok? submitted)      ; =&gt; #t
+(form/outcome-values submitted)   ; =&gt; ((name . "") (age . 42) ...)
+(ui/valid? (ui/desktop (form/render form submitted))) ; =&gt; #t
+
+; Custom chart scene through the graphics widget bridge
+(define scene
+  (chart/line-chart 320 180 '(2 4 3 6) '((title . "Requests"))))
+(define widget (chart/widget scene "chart:pick"))
+(ui/valid? (ui/desktop widget))   ; =&gt; #t
+
+; Components, routing, accessibility and pure ASCII helpers
+(define counter
+  (component/define 'counter
+    (list (cons 'initial 0)
+          (cons 'reduce (lambda (state action props)
+                          (if (equal? (component/action-type action) "inc")
+                              (component/result (+ state 1)
+                                                (component/log-effect "inc"))
+                              state)))
+          (cons 'render (lambda (props state) (ui/label (number-&gt;string state)))))))
+(component/state (component/update (component/mount counter '())
+                                   (component/action "inc"))) ; =&gt; 1
+(route/match-name
+ (route/match (route/route "user" "/users/:id" 'user) "/users/7")) ; =&gt; "user"
+(a11y/resolve-key a11y/standard-intents "Enter" '()) ; =&gt; activate
+(ascii/progress 3 4 4)            ; =&gt; "[###.] 75%"
+```
+
+Use `theme/*` for dark/light/high-contrast tokens and variants, `overlay/*`
+for modal, confirm, alert, popover, toast and notification descriptors and
+queues, `nav/*` for route-aware navigation menus, and `widget/*` for the
+higher-level data display widgets. `std/ui/chart` scenes are neutral graphics
+alists with node ids for hit regions and can also be passed to `std/graphics`
+render functions in a host that registers `graphics/*` bindings.
+
+## Terminal UI and colors
+
+``````scheme
+(import "std/terminal")
+
+(print (ui-box "FRESCO" '("status: ready") 24))
+(print (ui-table '("name" "value") '(("items" "42"))))
+(print (ui-progress-bar 7 10 12))
+```
+
+`std/ansi` builds/strips escape sequences, `std/color` resolves names, hex and
+RGB lists, and `std/terminal` adds box/table/progress widgets plus an immutable
+ASCII canvas (`canvas-new`, `canvas-line`, `canvas-rect`, `canvas-text`,
+`canvas-&gt;string`). `with-terminal-raw` enables raw mode and restores it even
+on error; `terminal-read-key` reads single keys.
+
+## Processes and fixtures for tests
+
+``````scheme
+(import "std/process")
+
+(process-checked "echo" '("hello"))          ; =&gt; "hello\n"
+(process-run-input "cat" '() "stdin data")   ; =&gt; (0 "stdin data" "")
+(process-pipeline '(("printf" "a\\nb\\n") ("wc" "-l")))
+```
+
+Commands run directly without shell interpolation. `process-shell` only runs
+`sh -c` when explicitly requested. `os/run` / `os/run-input` enforce process
+timeouts and bounded captured output.
+
+## Options, results and lazy streams
+
+``````scheme
+(import "std/option")
+(import "std/result")
+(import "std/lazy")
+
+(option-unwrap (option-map (option-some 21) (lambda (x) (* x 2)))) ; =&gt; 42
+(option-unwrap-or 'none 0)                                       ; =&gt; 0
+(result-and-then (result-ok 2) (lambda (x) (result-ok (+ x 1)))) ; =&gt; (ok . 3)
+(result-partition (list (result-ok 1) (result-err "bad")))       ; =&gt; ((1) ("bad"))
+
+(lazy-to-list (lazy-take 5 (lazy-map (lambda (x) (* x x))
+                                    (lazy-range 1 1000))))       ; =&gt; (1 4 9 16 25)
+(lazy-fold + 0 (lazy-take 10 (lazy-iterate (lambda (x) (* x 2)) 1)))
+(lazy-unfold (lambda (n) (if (&gt; n 4) #f (cons n (+ n 1)))) 1)    ; =&gt; (1 2 3 4)
+```
+
+Options are `(some . value)` / `none`; results are `(ok . value)` /
+`(err . error)`. `result-try` normalises caught exceptions with
+`display-to-string`, keeping results portable across hosts. Lazy streams are
+head values with tail thunks: infinite sources (`lazy-range`, `lazy-iterate`,
+`lazy-repeat`, `lazy-cycle`) must be consumed with `lazy-take`,
+`lazy-take-while`, `lazy-find` or `lazy-nth`. `lazy-concat` takes a list of
+streams while `lazy-flat-map` flattens a lazy stream of streams.
+
+## Validation and coercion with `std/schema`
+
+``````scheme
+(import "std/schema")
+
+(define user-schema
+  (schema-record
+   (list (schema-field 'name (schema-string '((min-length . 2))))
+         (schema-field 'age (schema-integer '((min . 0) (max . 120))))
+         (schema-field-default 'role (schema-enum '(admin user)) 'user))))
+
+(schema-validate user-schema '((name . "Ana") (age . 30)))
+;; =&gt; (ok (name . "Ana") (age . 30) (role . user))
+
+(schema-coerce user-schema '((name . "Ana") (age . "30")))
+;; =&gt; (ok (name . "Ana") (age . 30) (role . user))
+
+(cdr (schema-validate user-schema '((name . "A") (age . -2))))
+;; =&gt; (((path . name) ... ) ((path . age) ...))
+```
+
+Errors are structured alists with `path`, `code` and `message`;
+`schema-errors-&gt;string` renders them. Records are strict unless
+`'((allow-extra . #t))` is passed, in which case extra entries are preserved.
+String `pattern` options use full regex matching via `std/regex`. Use
+`schema-assert` / `schema-assert-coerced` when a failure should raise.
+
+## Events, state machines and retries
+
+``````scheme
+(import "std/event")
+(import "std/state-machine")
+(import "std/retry")
+
+(define bus (bus-new))
+(bus-subscribe bus "jobs/*" (lambda (topic payload) (list topic payload)))
+(bus-once bus "jobs/done" (lambda (topic payload) 'ack))
+(bus-dispatch bus "jobs/run" 7)                      ; =&gt; (((jobs/run 7)))
+(bus-dispatch bus "jobs/done" 1)                     ; invokes both, once handler removed
+
+(define machine
+  (machine-create 'idle '(idle active done)
+                  (list (machine-transition 'idle 'start 'active)
+                        (machine-transition 'active 'finish 'done
+                          (lambda (ctx state event) (cdr (assq 'ok ctx)))))
+                  '(done)))
+(machine-outcome-state (machine-step machine 'idle 'start '((ok . #t)))) ; =&gt; active
+(machine-run machine '(start finish) '((ok . #t)))   ; accepted? =&gt; #t
+
+(define policy (retry-policy 4 100 2 1000))
+(retry-schedule policy)                              ; =&gt; (100 200 400)
+(retry-run-result policy (lambda (attempt) (if (&lt; attempt 3) (error "busy") 'ok)))
+;; attempts =&gt; 3
+```
+
+The event bus is synchronous and stateful inside its closure; `once`
+subscriptions are removed before invocation. State machine guards/actions
+receive `(context state event)`; actions return the new context. Retries use
+injected sleep callbacks (`retry-run-result policy op sleep predicate`) so
+there is no clock authority. Circuit breakers are immutable values:
+`breaker-admit` returns `(allowed? . updated-breaker)`, and
+`breaker-record-success`/`failure` update the pure breaker state.
+
+## Priority queue, deque, trees and tries
+
+``````scheme
+(import "std/heap")
+(import "std/deque")
+(import "std/tree")
+
+(heap-&gt;list (heap-from-list &lt; '(5 1 3 2)))           ; =&gt; (1 2 3 5)
+(let ((p (heap-pop (heap-from-list &lt; '(4 2 7)))))
+  (list (car p) (heap-&gt;list (cdr p))))                ; =&gt; (2 (4 7))
+
+(let ((d (deque-push-back (deque-push-front (deque-of '(2)) 1))))
+  (deque-&gt;list (deque-push-back d 3)))               ; =&gt; (1 2 3)
+
+(define t (tree-from-list &lt; '((3 . c) (1 . a) (2 . b))))
+(list (tree-keys t) (tree-get t 2) (tree-height t))  ; =&gt; ((1 2 3) b 2)
+(tree-keys (tree-delete t 2))                        ; =&gt; (1 3)
+
+(define trie (trie-from-alist '(("car" . 1) ("cart" . 2) ("cat" . 3))))
+(list (trie-keys-with-prefix trie "ca") (trie-longest-prefix trie "cartoon"))
+;; =&gt; (("car" "cart" "cat") "cart")
+```
+
+All three structures are persistent. `heap-pop`, `deque-pop-front` and
+`deque-pop-back` return `(value . new-structure)`. The AVL tree keeps O(log n)
+height; the trie maps string keys and supports prefix queries.
+
+## Graph algorithms
+
+``````scheme
+(import "std/graph")
+
+(define g
+  (graph-add-edge
+   (graph-add-edge
+    (graph-add-edge (graph-new) 'a 'b 4) 'b 'c 1)
+   'a 'c 2))
+
+(graph-path g 'a 'c)                    ; =&gt; (a c)
+(graph-dijkstra g 'a)                   ; =&gt; ((a . 0) (b . 4) (c . 2))
+(graph-shortest-path g 'a 'b)           ; =&gt; ((a c b) 3)
+(graph-mst g)                           ; =&gt; ((edges ...) (weight . 3))
+(graph-has-cycle? (graph-add-edge g 'c 'a))
+(graph-bfs (graph-directed) 'isolated)  ; error: unknown start node
+```
+
+Graphs are immutable. Undirected `graph-add-edge` adds both arcs; weights are
+nonnegative integers (default 1). `graph-topological-sort` requires a directed
+graph and returns `#f` on a cycle. `graph-connected-components` uses weak
+components for directed graphs. Neighbor order follows insertion order.
+
+## Parsing, S-expressions and diffs
+
+``````scheme
+(import "std/parser")
+(import "std/sexp")
+(import "std/diff")
+
+(define integer (parse-token (parse-integer)))
+(parse-unwrap (parse-run-all
+               (parse-sep-by1 integer (parse-token (parse-char #\,)))
+               "1, 2, 3") "1, 2, 3")               ; =&gt; (1 2 3)
+
+(parse-unwrap
+ (parse-run-all
+  (parse-chainl1 integer
+    (parse-token (parse-map (parse-choice (list (parse-char #\+) (parse-char #\-)))
+                            (lambda (op) (if (char=? op #\+) + -)))))
+  "10 - 3 + 2") "10 - 3 + 2")                      ; =&gt; 9
+
+(sexp-write (sexp-read "(a 1 #\\space #(2 3) (b . c))"))
+(sexp-read-all "; comment\n1 2 (three)")
+
+(define patch (diff-unified "a\nb\n" "a\nc\n"))
+(diff-patch-roundtrip? "a\nb\n" "a\nc\n")          ; =&gt; #t
+(diff-apply "a\nb\n" patch)                        ; =&gt; "a\nc\n"
+```
+
+Parser results are `(ok value pos)` or `(err pos expected message)`;
+`parse-error-&gt;string` includes line and column. `parse-many` diagnoses
+zero-width repetitions. `std/sexp` reads Fresco Script data with line/nested block/
+datum comments, vectors, chars and escaped strings, and never evaluates code.
+`std/diff` is line LCS based (O(n*m)), renders standard unified hunks with
+context, parses patches and verifies context on apply.
+
+## Prompts, models, agents and memory
+
+``````scheme
+(import "std/prompt")
+(import "std/model")
+(import "std/agent")
+(import "std/memory")
+
+(define messages
+  (list (prompt-system "You are helpful.")
+        (prompt-user-template "Hello {{name}}" '((name . "Ana")))))
+(prompt-render messages)
+(prompt-conversation-tokens messages)
+(prompt-truncate messages 100)
+
+(define specs
+  (list (model-spec "fast" 'local 4000 10 5 '(chat))
+        (model-spec "planner" 'cloud 16000 30 20 '(chat tools))))
+(model-spec-id (model-route-required specs '((capability . tools)))) ; =&gt; "planner"
+(model-cost (car specs) (model-usage 1000 500))
+(model-normalize-response raw 'openai)             ; normalized content/tool-calls/usage
+
+(define plan
+  (agent-plan
+   (list (agent-task 'fetch "fetch data")
+         (agent-task 'build "build answer" '((deps . (fetch)))))))
+(agent-plan-topological plan)                      ; =&gt; (fetch build)
+(agent-run-plan plan (lambda (task) 'ok))          ; status =&gt; complete
+
+(define store
+  (memory-put (memory-empty)
+              (memory-record 'doc1 "Parser combinators in Fresco Script"
+                             '((tags . (parser scheme)) (timestamp . 1)))))
+(memory-search store "parser scheme")
+(memory-window store "parser" 120)
+```
+
+Model calls never perform I/O: pass an `invoke` callback to
+`model-call-with-fallback`. Costs are integer micro-units per 1000 tokens.
+Prompt token counts are deterministic estimates (ceil chars/4 plus per-message
+overhead); `prompt-truncate` keeps system messages and the newest non-system
+messages. ReAct parsing recognises Thought, Action, Action Input, Observation
+and Final Answer sections. Memory search weights tags 3, content 2, id and
+metadata 1, ranks deterministically and supports `limit`, `tag` and
+`min-score` options.
+
+## Pass results between dependent tasks
+
+Save this as `handoff.fres`. The producer returns a number. The consumer
+receives that result by name, so it can run without a global variable,
+a file or a model.
+
+```scheme
+(import "std/agent")
+(define plan
+  (agent-plan
+    (list (agent-task 'count "Count jobs")
+          (agent-task 'decide "Check capacity" '((deps . (count)))))))
+(define run
+  (agent-run-plan/inputs plan
+    (lambda (task inputs)
+      (if (eq? (agent-task-id task) 'count)
+          3
+          (if (&lt; (cdr (assq 'count inputs)) 5) "start" "wait")))))
+(cdr (assq 'results run))
+```
+
+Run `fres --safe handoff.fres`. Look for the value `3` in the first
+result and `"start"` in the second. Change `3` to `5` and the second
+answer becomes `"wait"`. A task receives only its direct dependencies.
+To distinguish an absent result from a recorded false value, test the pair
+returned by `assq` before reading its `cdr`. Inspect `(cdr (assq 'trace run))`
+to see the execution order and any error that stopped the plan.
+
+## Rubrics, structured logs, ids and schedules
+
+``````scheme
+(import "std/eval")
+(import "std/log")
+(import "std/hash")
+(import "std/id")
+(import "std/schedule")
+(import "std/jsonl")
+
+(define rubric
+  (eval-rubric (list (eval-criterion 'accuracy 2 5)
+                     (eval-criterion 'clarity 1 5))))
+(eval-score rubric '((accuracy . 4) (clarity . 5))) ; percent =&gt; 86
+(eval-aggregate 'median '(1 2 3 4))                 ; =&gt; 5/2
+(eval-report (eval-score rubric '((accuracy . 4) (clarity . 5))))
+
+(define logger
+  (log-new '((level . info) (fields . ((service . "api"))))))
+(log-format (log-info logger "started" '((port . 8080))))
+(log-format-json (log-info logger "started" '((port . 8080))))
+
+(id-deterministic-uuid "fresco" "agent")              ; deterministic UUID shape
+(id-ulid-from 1700000000000 "seed")                 ; 26-char ULID shape
+(id-short "job" 10)
+(hash-fnv1a-32-hex "hello")                         ; "4f9f2cab"
+(hash-verify-checksum "3610a686" "hello" 'crc32)    ; =&gt; #t
+
+(define schedule (schedule-parse "0 9 * * MON-FRI"))
+(schedule-next schedule 0)                          ; =&gt; 32400 (09:00 UTC)
+(schedule-match-parts? schedule 0 9 3 1 1)          ; =&gt; #t (Wednesday)
+(jsonl-parse-lines "{\"a\":1}\n{\"b\":2}\n")
+(jsonl-parse-with-errors "1\nbad\n")
+```
+
+Logging uses no clock: add a `time` field explicitly if needed. Levels are
+debug/info/warn/error/silent and `log-*` returns `#f` for filtered entries.
+Hashes are deterministic non-cryptographic checksums (never use for passwords
+or signatures). Schedules are UTC cron-style at minute precision with
+standard DOM/DOW OR semantics and a bounded next-time search. JSONL inherits
+`std/json`'s integer-number limitation.
+
+## Capability hygiene in embedded hosts
+
+The standalone CLI grants all OS capabilities by default. For embedded
+runtimes or untrusted scripts:
+
+- Use `--safe` or `--allow fs-read,time` in the CLI.
+- In Rust, pass `Capabilities::safe()` / selective flags to `OsHost::new`, or
+  use `OsHost::confined(root, caps)` to confine filesystem operations.
+- Pure modules (`std` aggregate, `std/test`, `std/json`, `std/map`,
+  `std/regex`, `std/csv`, `std/statistics`, ...) run with an empty
+  `HostDispatch`; host modules (`std/os`, `std/io`, `std/http`,
+  `std/terminal`, `std/time`, `std/process`) require the matching `os/*`
+  bindings and capability checks at call time.
+
+## Check AI types and cost from Fresco Script or the CLI
+
+Fresco Script includes the AI type and cost checker. All source files use
+`.fres`; `--typecheck` auto-detects typed AI workflow content and Fresco Script.
+Check an AI workflow `.fres` file without running it:
+
+```sh
+fres --typecheck workflow.fres
+```
+
+Call it from Fresco Script through the pure `ai/typecheck` binding or the
+host-backed `std/ai` wrappers (works in the standalone CLI even with
+`--safe`; direct `(ai/typecheck source)` needs no import):
+
+```lisp
+(import (std ai))
+(ai-typecheck-ok? "(~ below (value limit) |([less] value limit)|)")
+(ai-typecheck "(_ f A B) (~ f () (.))")
+```
+
+The report is an association list with `ok`, `diagnostics`, `types`,
+`declared`, `fires` and `weight`. A Fresco Script `.fres` file can also declare
+typed AI workflow regions directly and be checked together with its compilation:
+
+```lisp
+(import (std ai))
+
+(ai-types
+  (_ classify Incident Severity)
+  (~ classify (x) "review"))
+```
+
+```sh
+fres --typecheck script.fres
+```
+
+From Rust use `fresco_script::ai_regions::{extract, check}` and
+`fresco_script::ai::{solve_source, typecheck_source, typecheck, solve, signatures}`.
+
+## AI workflow ModelHost bridge and provenance from Rust
+
+Fresco Script includes its native `fresco-script-ai` engine for Rust hosts. The host
+supplies the `ModelHost`; Fresco Script code reaches AI workflow only through a host binding
+the host chooses to register.
+
+```rust
+use fresco_script::ai::{orchestrate_source, ModelHost, Record};
+
+struct HostModel;
+impl ModelHost for HostModel {
+    fn fire(&amp;self, prompt: &amp;str) -&gt; Option&lt;String&gt; {
+        Some(format!("host reply: {prompt}"))
+    }
+}
+
+fn main() -&gt; Result&lt;(), String&gt; {
+    let mut record = Record::from_texts::&lt;&amp;str&gt;(&amp;[]);
+    let run = orchestrate_source("(-&gt; \"hello\" \"world\")", &amp;mut record, &amp;HostModel)?;
+    assert!(run.diagnostics.is_empty());
+    println!("{:?}", run.output);
+    Ok(())
+}
+```
+
+For deterministic provenance of a Fresco Script program, run:
+
+```sh
+fres --fingerprint examples/invoice.fres
+```
+
+In Rust, `Program::provenance()`, `fresco_script::version::Provenance`, and
+`RevisionHistory` expose the same deterministic schema, engine identity,
+source/dependency fingerprints and transactional revision statuses described in
+[docs/REFERENCE.md](REFERENCE.md).
+</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-stdlib.html"><small>Previous</small>Standard library</a><a target="_blank" rel="noopener" href="wiki-workflows.html"><small>Next</small>Typed workflows</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/COOKBOOK.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#run-a-workflow-inside-a-script">Run a workflow inside a script</a><a target="_blank" rel="noopener" href="#repl-and-quick-evaluation">REPL and quick evaluation</a><a target="_blank" rel="noopener" href="#command-line-tools-with-stdcli">Command-line tools with std/cli</a></aside></div></body></html>

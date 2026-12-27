@@ -8,8 +8,8 @@ if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
 }
 Write-Host "Installing Fresco with the visual app..."
 cargo install --git https://github.com/fmzbl-studio/fresco.git --locked --features visual --bin fresco --force
-Write-Host "Installing the Fresco Script CLI (fresco-script)..."
-cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fresco-script --force
+Write-Host "Installing the Fresco Script CLI (fres)..."
+cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fres --force
 $iconDir = Join-Path $env:LOCALAPPDATA "Fresco"
 New-Item -ItemType Directory -Force -Path $iconDir | Out-Null
 Invoke-WebRequest -Uri "https://fmzbl.com/assets/app/fresco-icon.ico" -OutFile (Join-Path $iconDir "fresco.ico")

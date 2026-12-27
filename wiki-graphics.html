@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco Graphics core and Fresco Script bindings · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-graphics.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html" aria-current="page">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Extend Fresco</div>
+<article><h1 id="fresco-graphics-core-and-fresco-script-bindings">Fresco Graphics core and Fresco Script bindings</h1>
+<p class="lead">Fresco Script can draw custom graphics directly with the Fresco graphics core. A script builds a scene from paths, shapes, text, images, gradients and groups, shows it in a plugin panel or window, or renders it to SVG, HTML, PNG or PPM. The live widget handles clicks and drags with node hit testing.</p>
+<p>The graphics core gives Fresco and Fresco Script first-class access to a complete 2D vector/raster scene model rather than a fixed menu or widget helper. Custom paths are the primitive; built-in shapes, gradients, text, filters, clips, masks, inline pixels and groups all reduce to the same canonical scene and renderer pipeline.</p>
+<section><h2 id="architecture">Architecture</h2>
+<p>Two workspace crates implement the core and its scripting surface:</p>
+<table>
+<thead>
+<tr>
+<th>Crate</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fresco-graphics</code> (<code>lib fresco_graphics</code>)</td>
+<td>Std-only, <code>#![forbid(unsafe_code)]</code> graphics library: geometry, colors/paints, paths/shapes, typography, styling, scene/display list, neutral value + JSON model, SVG/HTML renderers, software rasterizer + PNG encoder, bounded snapshots. AGPL-3.0-only, edition 2021.</td>
+</tr>
+<tr>
+<td><code>fresco-graphics-script</code></td>
+<td>Capability-checked <code>graphics/*</code> <code>HostDispatch</code> bindings (<code>bindings.rs</code>), Fresco Script value conversion (<code>value.rs</code>), <code>GraphicsHost</code>/<code>GraphicsCapabilities</code>, and the pure Fresco Script prelude <code>std/graphics</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The pure Fresco Script prelude is embedded in the main <code>fresco-script</code> mirror as <code>fresco-script/src/std/graphics.fres</code> and registered in <code>fresco-script/src/module.rs</code> as <code>std/graphics</code>, so <code>(import (std graphics))</code> works in any <code>Program</code>/<code>Runtime</code> that registers the <code>graphics/*</code> bindings. The same source is mirrored at <code>fresco-graphics-script/src/std/graphics.fres</code> for hosts embedding the crate directly.</p>
+<p>The dependency direction is:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Fresco Script -&gt; (std graphics) prelude -&gt; graphics/* host bindings
+    -&gt; fresco-graphics core (scene model, queries, renderers)</code></pre></div>
+<p>The existing <code>fresco-computer::scene</code>/<code>render</code> model remains public and unchanged. It is a smaller, pixel/integer-oriented scene model for live overlay and computer-control snapshots. The rich <code>fresco-graphics</code> model is canonical for new drawing work; a follow-up adapter can convert <code>fresco-computer::scene::Scene</code> into <code>fresco_graphics::Scene</code> (and back) without breaking existing tests or callers.</p>
+</section><section><h2 id="core-types-fresco-graphics">Core types (<code>fresco-graphics</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Main types / functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>geom</code></td>
+<td><code>Point</code>/<code>Vec2</code>, <code>Size</code>, <code>Rect</code>, <code>Transform</code>. Full 2D affine matrix <code>[a c e; b d f]</code> with <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>rotate_about</code>, <code>skew</code>, <code>new</code>, <code>then</code>/<code>multiply</code>, <code>apply</code>, <code>apply_vector</code>, <code>determinant</code>, <code>invert</code>, <code>to_svg_matrix</code>, <code>from_value</code>. Bounds, intersection, union, expansion, transformed bounds, numeric limits.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>Color</code> (RGBA8, hex <code>#rgb/#rgba/#rrggbb/#rrggbbaa</code>, named colors, <code>rgb()/rgba()/hsl()/hsla()</code>, <code>to_hex</code>, <code>to_svg</code>, <code>to_hsl</code>/<code>from_hsl</code>, <code>over</code>, <code>mix</code>), <code>BlendMode</code> (normal, multiply, screen, overlay, darken, lighten, color-dodge, color-burn, hard-light, soft-light, difference, exclusion, hue, saturation, color, luminosity), <code>SpreadMode</code> (pad/repeat/reflect), <code>GradientStop</code>, <code>Paint</code> (<code>Solid</code>, <code>LinearGradient</code>, <code>RadialGradient</code> with optional focal, <code>Pattern</code>), <code>Pattern</code>, <code>Image</code> (inline RGBA8).</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>Path</code>, <code>PathCommand</code> (<code>MoveTo</code>, <code>LineTo</code>, <code>QuadTo</code>, <code>CubicTo</code>, <code>ArcTo</code> elliptical endpoint arc with rotation/large-arc/sweep, <code>Close</code>), <code>PathBuilder</code>, <code>Path::rect/rounded_rect/circle/ellipse/line/polyline/polygon/star</code>, <code>flatten</code>, <code>bounds</code>, <code>contains_point</code> (nonzero/even-odd), <code>distance_to_outline</code>, <code>transformed</code>, <code>to_svg_d</code>, <code>parse_svg_path</code>/<code>from_value</code> (canonical map, command list, or SVG path data string).</td>
+</tr>
+<tr>
+<td><code>shapes</code></td>
+<td><code>Shape</code>: <code>Rect</code>/box with radius, <code>Circle</code>, <code>Ellipse</code>, <code>Line</code>, <code>Polyline</code>, <code>Polygon</code>, <code>Star</code>, <code>Callout</code>, <code>Label</code>, <code>Badge</code>, <code>Icon</code> (check/cross/info/warning/plus/minus/arrow/dot), <code>Pointer</code>, <code>Hud</code>, <code>Axes</code>, <code>Grid</code>; each converts to paths and supports validation/bounds/containment.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>Style</code> (<code>fill</code>, <code>stroke</code>, <code>fill_rule</code>), <code>Stroke</code> (<code>paint</code>, <code>width</code>, <code>cap</code>, <code>join</code>, <code>miter_limit</code>, <code>dash</code>, <code>dash_offset</code>), <code>FillRule</code>, <code>LineCap</code>, <code>LineJoin</code>, <code>Filter</code> (<code>DropShadow</code>, <code>Blur</code>, <code>Glow</code>), <code>Clip</code>, <code>Mask</code> (<code>alpha</code>/<code>luminance</code>, <code>invert</code>).</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>Typography</code> (<code>family</code>, <code>size</code>, <code>weight</code>, <code>style</code>, <code>letter_spacing</code>, <code>line_height</code>, <code>align</code>, <code>baseline</code>, <code>wrap</code>, <code>max_width</code>), <code>FontStyle</code>, <code>TextAlign</code>, <code>Baseline</code>, <code>TextWrap</code>, <code>layout_text</code>, <code>text_bounds</code>.</td>
+</tr>
+<tr>
+<td><code>node</code></td>
+<td><code>Node</code> with <code>id</code>, <code>group</code>, <code>layer</code>, <code>z</code>, <code>ttl</code>, <code>visible</code>, <code>transform</code>, <code>opacity</code>, <code>blend</code>, <code>clip</code>, <code>mask</code>, <code>filters</code>, and <code>NodeKind</code>: <code>Path</code>, <code>Shape</code>, <code>Text</code>, <code>Image</code> (<code>ImageFit</code> fill/contain/cover), <code>Group</code>. Validation, bounds, local hit testing, canonical map conversion.</td>
+</tr>
+<tr>
+<td><code>scene</code></td>
+<td><code>Scene</code> (<code>width</code>, <code>height</code>, <code>background</code>, <code>nodes</code>), deterministic sibling ordering (effective layer, <code>z</code>, insertion index), ordered traversal, <code>bounds</code>, <code>hit_test</code>, <code>query</code> (<code>NodeQuery</code> by id/group/layer/kind), node count, validation, <code>to_value</code>/<code>from_value</code>, <code>to_json</code>/<code>from_json</code>.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>Neutral <code>Value</code>: <code>Null</code>, <code>Bool</code>, <code>Int</code>, <code>Float</code>, <code>Str</code>, <code>List</code>, ordered <code>Map</code>, <code>Bytes</code>. Deterministic JSON with <code>{"$bytes":"&lt;base64&gt;"}</code> for bytevectors, JSON parser, base64 codec, bounded depth.</td>
+</tr>
+<tr>
+<td><code>render</code></td>
+<td><code>render_svg</code>, <code>render_html</code>, <code>RenderOptions</code>; XML escaping; gradients, patterns, clip paths, masks, filters, blend modes, transforms, groups, text, inline PNG data URIs.</td>
+</tr>
+<tr>
+<td><code>raster</code> / <code>png</code></td>
+<td>Pure-std software rasterizer (<code>render_rgba</code>, <code>render_png</code>, <code>render_ppm</code>) and stored-deflate PNG encoder (<code>png::encode_png</code>).</td>
+</tr>
+<tr>
+<td><code>snapshot</code></td>
+<td><code>snapshot(scene, directory, &amp;SnapshotOptions)</code>, <code>SnapshotFormat</code> (svg/html/png), <code>SnapshotResult</code>; bounded writes, safe names, optional installed-converter PNG fallback.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scene-representation-in-fresco-script">Scene representation in Fresco Script</h3>
+<p>Canonical maps cross the Fresco Script boundary as alists of <code>(symbol . value)</code> pairs (keys may also be strings on input), lists as proper lists, and raw pixel buffers as bytevectors <code>#u8(...)</code>. Optional absent fields may be omitted or set to <code>#f</code>. <code>Value::Null</code> crosses back to <code>#f</code>.</p>
+<p>Example node map built by the prelude:</p>
+<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list (cons 'kind "path")
+      (cons 'path (list (cons 'commands commands)))
+      (cons 'style (list (cons 'fill fill)
+                         (cons 'stroke stroke)
+                         (cons 'fill_rule "nonzero")))
+      (cons 'id "shape-1"))
+```
+
+Because compact Fresco Script list forms like `('M 0 0)` are ambiguous with alists,
+path commands use canonical maps: `move-to`/`line-to` carry `point`,
+`quad-to` carries `control`+`point`, `cubic-to` carries
+`control1`+`control2`+`point`, `arc-to` carries `rx`, `ry`, `rotation`,
+`large-arc`, `sweep`, `point`, and `close` has only `type`. `Path::from_value`
+still accepts compact command lists and SVG path strings from Rust/JSON callers.
+
+## Fresco Script bindings (`graphics/*`)
+
+All bindings are registered with `fresco-graphics-script::BINDINGS` (maximum
+arity 3) and wrapped by `GraphicsHost`:
+
+```rust
+use fresco_graphics_script::{BINDINGS, GraphicsCapabilities, GraphicsHost};
+use fresco_script::{Program, Runtime};
+use std::sync::Arc;
+
+let caps = GraphicsCapabilities::default(); // no file writes
+let host = GraphicsHost::new(caps);
+let runtime = Runtime::new(Arc::new(host), BINDINGS)?;
+let program = Program::with_runtime(source, &amp;runtime)?;
+```
+
+`GraphicsHost::with_inner(caps, inner_host)` forwards non-`graphics/*`
+bindings to another `HostDispatch` (for example `OsHost` or the desktop host)
+so a single host can expose graphics plus existing capabilities.
+
+### Capabilities and security
+
+| Capability | Bindings | Notes |
+| --- | --- | --- |
+| Pure (no authority) | every binding except `graphics/snapshot` | Scene construction, validation, transforms, color math, path queries, bounds, hit tests, queries, serialization, SVG/HTML strings and PNG/PPM bytevectors all run in memory with no filesystem, network, clock, process or randomness access. |
+| `graphics-write` (`Capability::Write`) | `graphics/snapshot` | Requires `GraphicsCapabilities { write_files: true, .. }`. Writes only `&lt;validated-name&gt;.svg/.html/.png` into the caller-supplied directory; `name` is restricted to ASCII alphanumeric, `-`, `_` and cannot traverse paths. Artifact size is capped by both `SnapshotOptions::max_bytes` and `GraphicsCapabilities::max_snapshot_bytes`. |
+
+`GraphicsCapabilities::default()` denies writes. `GraphicsCapabilities::with_write(max_bytes)`
+enables bounded snapshot writes. `allow_file_paths` is reserved and false by
+default: the core loads no external files; images must be inline RGBA
+bytevectors (`Image` nodes), which renderers embed as PNG data URIs. Snapshot
+file writes are gated before `fresco_graphics::snapshot` is called.
+
+All inputs are validated with structured diagnostics (`GraphicsError { code,
+message, path }`), all SVG/HTML text and attributes are escaped, and CSS
+injected via `RenderOptions::extra_css` rejects `&lt;/` and NUL. No untrusted
+source is evaluated as code and no shell command is used for pure rendering.
+
+### Binding reference
+
+| Binding | Arity | Description |
+| --- | --- | --- |
+| `(graphics/schema)` | 0 | Binding table, capability names, core limits. |
+| `(graphics/capabilities)` | 0 | Host capability state (`write-files`, `allow-file-paths`, `max-snapshot-bytes`). |
+| `(graphics/scene scene)` / `(graphics/validate-scene scene)` | 1 | Validate and normalize a scene map. |
+| `(graphics/node node)` | 1 | Validate and normalize a node tree (recursive limits). |
+| `(graphics/path path)` | 1 | Validate/normalize a path map, command list or SVG path string. |
+| `(graphics/path-bounds path)` | 1 | Bounds map `{x,y,width,height}` or `#f`. |
+| `(graphics/path-flatten path)` | 1 | List of polylines (each a list of point maps). |
+| `(graphics/path-hit-test path point rule)` | 3 | Fill containment using `"nonzero"`/`"evenodd"` (or `#f`). |
+| `(graphics/shape shape)` | 1 | Validate/normalize a shape map. |
+| `(graphics/transform t)` | 1 | Validate/normalize a transform map, 6-list, or op map (`translate`/`scale`/`rotate`/`skew`/`matrix`/`compose`). |
+| `(graphics/transform-multiply a b)` | 2 | Compose transforms (apply `a`, then `b`). |
+| `(graphics/transform-invert t)` | 1 | Invert an affine transform; errors on singular matrices. |
+| `(graphics/transform-apply t point)` | 2 | Apply a transform to a point. |
+| `(graphics/color spec)` | 1 | Parse string or channel map/list into `{r,g,b,a}`. |
+| `(graphics/color-blend source backdrop)` | 2 | Source-over alpha compositing. |
+| `(graphics/color-mix a b t)` | 3 | Linear color interpolation for `t` in `0..=1`. |
+| `(graphics/paint p)` | 1 | Validate/normalize solid/linear/radial/pattern paints. |
+| `(graphics/stroke s)` | 1 | Validate/normalize stroke (width, caps, joins, miter, dash). |
+| `(graphics/filter f)` | 1 | Validate/normalize drop-shadow/blur/glow. |
+| `(graphics/clip c)` | 1 | Validate/normalize a clip region (path or shape). |
+| `(graphics/image i)` | 1 | Validate/normalize inline RGBA image `{width,height,pixels}`. |
+| `(graphics/typography t)` | 1 | Validate/normalize typography settings. |
+| `(graphics/text-layout text typography)` | 2 | Deterministic lines, width, height and typography estimate. |
+| `(graphics/serialize scene)` | 1 | Validate scene and return canonical neutral map. |
+| `(graphics/deserialize value)` | 1 | Parse/validate scene from a neutral map. |
+| `(graphics/to-json value)` | 1 | Deterministic JSON encoding (bytes as base64 object). |
+| `(graphics/from-json string)` | 1 | Parse JSON into neutral values. |
+| `(graphics/bounds scene)` | 1 | World-space bounds map or `#f`. |
+| `(graphics/query scene query-map)` | 2 | Matching node summaries ordered deterministically. |
+| `(graphics/hit-test scene x y)` | 3 | Topmost hit map `{id,group,layer,kind,index_path,index}` or `#f`, honoring transforms, visibility, clips, opacity and paint order. |
+| `(graphics/render-svg scene)` | 1 | Standalone SVG document string. |
+| `(graphics/render-html scene options)` | 2 | HTML snapshot string (`title`, `extra_css`); options may be `#f`/empty. |
+| `(graphics/render-png scene)` | 1 | Software-rasterized PNG bytevector (no file I/O). |
+| `(graphics/render-ppm scene)` | 1 | Software-rasterized binary PPM (P6) bytevector. |
+| `(graphics/snapshot scene dir options)` | 3 | Capability-gated snapshot files; options `{name, formats, prefer_converter, max_bytes, title}`. |
+
+## Fresco Script API (`(import (std graphics))`)
+
+The prelude is pure Fresco Script over the bindings; scripts may bypass it and call
+`graphics/*` directly. Helpers use key/value option rest arguments collected
+by `(g/opts 'key value ...)` or passed directly as alternating keys/values.
+
+### Helpers and colors
+
+- `(g/opts key value ...)` → alist of option pairs.
+- `(g/color spec)`, `(g/rgb r g b)`, `(g/rgba r g b a)`, `(g/color-mix a b t)`,
+  `(g/color-over top bottom)`
+- `(g/solid color)`, `(g/stop offset color)`,
+  `(g/linear start end stops . opts)` (opts: `'spread "pad"|"repeat"|"reflect"`),
+  `(g/radial center radius stops . opts)` (opts: `'focal point 'spread ...`),
+  `(g/pattern image . opts)`
+
+### Transforms
+
+`g/identity`, `g/translate dx [dy]`, `g/scale sx [sy]`, `g/rotate degrees [origin]`,
+`g/skew ax [ay]`, `g/matrix a b c d e f`, `g/transform spec`,
+`g/transform-multiply a b`, `g/transform-invert t`,
+`g/transform-apply t point`, `g/transform-compose list`.
+Points are `(g/point x y)` / `(g/pt x y)` or lists.
+
+### Paths
+
+- Commands: `g/move-to`, `g/line-to`, `g/quad-to cx cy x y`,
+  `g/cubic-to c1x c1y c2x c2y x y`,
+  `g/arc-to rx ry rotation large-arc sweep x y`, `g/close`.
+- `(g/path commands-or-svg-string)`, `(g/svg-path data)`.
+- Queries: `(g/path-bounds path)`, `(g/path-flatten path)`,
+  `(g/path-hit? path x y [rule])`.
+
+### Shapes
+
+`(g/shape shape-map)` plus constructors:
+`g/rect x y w h [radius]`, `g/rounded-rect x y w h radius`,
+`g/circle cx cy r`, `g/ellipse cx cy rx ry`, `g/line x1 y1 x2 y2`,
+`g/polyline points [closed]`, `g/polygon points`,
+`g/star cx cy outer inner points`,
+`g/callout x y w h radius tail-x tail-y`, `g/label x y w h [radius]`,
+`g/box x y w h [radius]`, `g/badge cx cy r`, `g/icon x y size name`,
+`g/pointer x y [size [angle]]`, `g/hud x y w h [bracket]`,
+`g/axes x y w h [x-ticks [y-ticks]]`,
+`g/grid x y w h cell-w cell-h [major-every]`.
+All return canonical shape maps; wrap them in `g/shape-node`.
+
+### Styles, filters, clips, masks
+
+- `(g/style opts)`, `(g/stroke paint width . opts)`,
+  `(g/stroke-color color width . opts)` (opts: `'cap`, `'join`,
+  `'miter_limit`, `'dash`, `'dash_offset`).
+- `(g/drop-shadow dx dy blur color)`, `(g/blur deviation)`,
+  `(g/glow radius color intensity)`, `(g/filter spec)`.
+- `(g/clip path-or-shape . opts)` (opts: `'fill-rule "nonzero"|"evenodd"`).
+- `(g/mask path-or-shape . opts)` (opts: `'fill-rule`, `'mode "alpha"|"luminance"`, `'invert`).
+
+### Images and typography
+
+- `(g/image-data width height rgba-bytevector)`,
+  `(g/solid-image width height color)` (pure Fresco Script fill of an RGBA bytevector).
+- `(g/typography alist)`, `(g/type . key-values)`,
+  `(g/text-layout text typography)`.
+  Typography keys: `family`, `size`, `weight` (100..900), `style`
+  (`normal`/`italic`/`oblique`), `letter_spacing`, `line_height`, `align`
+  (`left`/`center`/`right`/`justify`), `baseline`
+  (`alphabetic`/`top`/`middle`/`bottom`/`hanging`), `wrap`
+  (`none`/`word`/`character`), `max_width`.
+
+### Nodes
+
+Common node options accepted as key/value args: `'id`, `'group`, `'layer`,
+`'z`, `'ttl`, `'visible`, `'transform`, `'opacity`, `'blend`, `'clip`,
+`'mask`, `'filters` (list), `'fill` (color string/paint or `#f`), `'stroke`
+(stroke map/color or `#f`), `'fill-rule` (`"nonzero"`/`"evenodd"`), `'style`.
+
+- `(g/node node-map)` validate/normalize any node.
+- `(g/path-node path . opts)`
+- `(g/shape-node shape . opts)`
+- `(g/text text x y . opts)` (`'typography`; default fill black)
+- `(g/image image x y w h . opts)` (`'fit "fill"|"contain"|"cover"`)
+- `(g/group children . opts)`
+- `(g/layer name children . opts)`
+- `(g/clip-group clip children . opts)`
+
+### Scenes, rendering and queries
+
+- `(g/scene width height nodes . opts)` (opts: `'background color`)
+- `(g/validate scene)`
+- `(g/bounds scene)`
+- `(g/hit-test scene x y)`
+- `(g/query scene . id/group/layer/kind opts)`
+- `(g/svg scene)`, `(g/html scene . opts)` (opts: `'title`, `'extra_css`),
+  `(g/png scene)` bytevector, `(g/ppm scene)` bytevector.
+- `(g/snapshot scene directory . opts)` (capability-gated writes; opts:
+  `'name`, `'formats` list of `"svg"`/`"html"`/`"png"`,
+  `'prefer_converter`, `'max_bytes`, `'title`).
+- `(g/to-json value)`, `(g/from-json text)`, `(g/serialize scene)`,
+  `(g/deserialize value)`, `(g/schema)`, `(g/capabilities)`.
+
+## Renderers and backends
+
+- **SVG** (`render_svg`): full scene model — custom paths and shapes with
+  fills/strokes/dashes/fill rules, linear/radial gradients with spread modes,
+  pattern fills, opacity, all 16 blend modes via `mix-blend-mode`, affine
+  transforms, clip paths, masks (alpha/luminance/invert), drop-shadow/blur/glow
+  filters, text with family/size/weight/style/spacing/alignment/baseline and
+  multi-line `&lt;tspan&gt;` output, inline RGBA images encoded as PNG data URIs,
+  and nested groups. All text/attributes are XML-escaped.
+- **HTML** (`render_html`): escaped `&lt;!doctype html&gt;` wrapper around the SVG
+  with optional title and validated `extra_css`.
+- **Software PNG/PPM** (`render_rgba`/`render_png`/`render_ppm`): pure-std,
+  deterministic rasterizer for custom paths (fill rules), shapes, solid and
+  linear/radial gradient paints, pattern fills, strokes (distance-based,
+  caps/joins approximated), groups/transforms/opacity/blend modes, clips,
+  inline images with fill/contain/cover nearest sampling, and background.
+  Text is approximated with glyph-cell rectangles; masks are treated as clips
+  and filters are skipped with a warning in `RasterImage::warnings`.
+  Canvas/PNG limits: `MAX_RASTER_DIMENSION = 4096`.
+
+### PNG snapshots and converters
+
+`SnapshotOptions::prefer_converter` optionally tries locally installed
+`rsvg-convert`, `inkscape` or ImageMagick `convert` (15 second timeout per
+attempt) to convert the SVG into PNG. If none is available or conversion
+fails, snapshot transparently falls back to the pure-std software rasterizer.
+Converter tools are external optional programs and are never executed for
+pure `render_svg`/`render_png`/`render_html` calls. Tests rely only on the
+pure rasterizer.
+
+### Extending backends
+
+A backend consumes a validated `Scene` (call `scene.validate()` first) and
+walks `scene.ordered()` or `Scene::ordered_children` for deterministic paint
+order. Nodes expose `transform`, `opacity`, `blend`, `clip`, `mask`,
+`filters`, metadata and `NodeKind`; vector content is available through
+`Node::vector_paths()`/`Shape::to_paths()`, text through `layout_text`, and
+raster/byte content through `Image`/`png::encode_png`. New bindings over a
+backend should be added to `fresco-graphics-script::BINDINGS`, classified in
+`capability()` (`Capability::Pure` unless they touch ambient authority), and
+gated in `GraphicsHost::apply` before dispatch.
+
+## Limits and diagnostics
+
+Limits are generous for large custom drawings while bounded:
+
+| Limit | Value |
+| --- | --- |
+| Coordinates / matrix entries / angles | `MAX_COORD = 10_000_000`, `MAX_ANGLE = 360_000°` |
+| Canvas dimensions | `MAX_DIMENSION = 131_072` |
+| Scene nodes (including descendants) | `MAX_NODES = 50_000` |
+| Group nesting depth | `MAX_GROUP_DEPTH = 64` |
+| Serialized scene JSON | `MAX_SCENE_JSON_BYTES = 16 MiB` |
+| Path commands | `MAX_PATH_COMMANDS = 100_000` |
+| Flattened path points | `MAX_FLATTEN_POINTS = 500_000` |
+| Shape points / star points / ticks | 100_000 / 512 / 1_000 |
+| Gradient stops | `MAX_STOPS = 256` |
+| Stroke width / dash entries | 10_000 / 1_024 |
+| Filters per node | `MAX_FILTERS = 16` |
+| Text per node | 64 KiB / 32_768 chars |
+| Inline image side / bytes | 4_096 px / 64 MiB per scene (`MAX_IMAGE_BYTES` = 64 MiB) |
+| Software raster canvas | 4_096 × 4_096 |
+| Snapshots | default 32 MiB per artifact, host-configured ceiling `≤ 128 MiB` |
+| Value/JSON nesting | `MAX_VALUE_DEPTH = 128` |
+
+Diagnostics carry a stable `code` (`invalid`, `limit`, `parse`,
+`unsupported`, `io`), a message, and when available a location path such as
+`scene.nodes[2].style.fill`.
+
+## Examples and tests
+
+- `examples/graphics_demo.fres` builds custom paths, gradients, text, inline
+  pixels, groups, clips and filters, renders SVG/HTML/PNG, computes bounds and
+  hit-tests, and is executed by `fresco-graphics-script` integration tests.
+- `fresco-graphics/tests/core.rs` covers transforms/inversion, geometry,
+  colors/paints/strokes/filters validation, paths/shapes, serialization
+  round-trip, ordering/groups/queries, SVG/HTML escaping and features,
+  software PNG/PPM/snapshot output, and limit/malformed diagnostics.
+- `fresco-graphics-script/tests/integration.rs` runs real `fres`
+  `Runtime`/`Program` instances with registered bindings and a temporary
+  capability host: imports `(std graphics)`, executes the demo, calls low-level
+  bindings directly, builds/queries/renders scenes, snapshots to a private temp
+  directory, and verifies capability denial without `graphics-write`.
+
+Run focused checks with:
+
+```sh
+cargo test --offline --locked -p fresco-graphics -p fresco-graphics-script
+cargo clippy --offline --locked -p fresco-graphics -p fresco-graphics-script --all-targets -- -D warnings
+```
+
+## Host integration follow-ups
+
+The crates are intentionally host-independent. To wire them into live hosts:
+
+1. **`fresco-plugin` / `fresco-project` / `fresco-computer-script` hosts**: add
+   `fresco-graphics-script` as a dependency, extend binding registration with
+   `fresco_graphics_script::BINDINGS`, and wrap the existing host in
+   `GraphicsHost::with_inner(caps, Arc::new(host))`. Grant `graphics-write`
+   only for hosts that explicitly permit snapshot output (for example under a
+   configured workspace/snapshot directory).
+2. **Standalone `fresco-script` mirror**: sync `std/graphics.fres` to the
+   standalone repository and register `std/graphics` in its module table;
+   behavior is already embedded in the main mirror.
+3. **Plugin UI / live canvas**: consume `fresco_graphics::Scene` from the native
+   visual/plugin UI (or render SVG/PNG snapshots), and add a small adapter from
+   `fresco-computer::scene::Scene` to `fresco_graphics::Scene` for existing
+   computer-control drawing flows. Live overlay/TTL handling can use node
+   `ttl`/`layer` metadata.
+4. **File/image loading**: external image loading is intentionally absent; if
+   needed later, add an explicitly capability-gated reader with size/dimension
+   caps and keep inline RGBA as the default/preferred path.
+</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-core.html"><small>Previous</small>Core API</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/GRAPHICS.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#architecture">Architecture</a><a target="_blank" rel="noopener" href="#core-types-fresco-graphics">Core types ( fresco-graphics )</a></aside></div></body></html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change Impact · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-change-impact.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="change-impact">Change Impact</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/change-impact/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Which packages could be affected by a change? Supply a starting package and one pair per line. The first name consumes the second. Separate names with one ASCII space and use LF line endings. Blank lines are ignored.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin try change-impact/manifest.fres trace core "$(cat change-impact/input.txt)"</code></pre></div>
+<p>Breadth-first traversal handles cycles and duplicate paths. The first shortest explanation wins ties. A starting node with no dependents appears alone. Each arrow points from dependency to consumer. The input describes the graph to check. The plugin does not scan your filesystem.</p>
+<section><h2 id="cargo-workspaces">Cargo workspaces</h2>
+<p>From the target workspace (with a current lockfile and <code>fres</code> available; the standalone CLI default timeout is 30 seconds, configurable with <code>--timeout SECS</code> or <code>FRESCO_SCRIPT_TIMEOUT</code>) run the standalone Fresco Script helper:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>catalog=/path/to/fresco-plugins
+fres "$catalog/change-impact/cargo-impact.fres" fresco-plugin</code></pre></div>
+<p>Replace <code>fresco-plugin</code> with a package in that workspace. The helper calls <code>cargo metadata --offline --locked --no-deps</code>, collects path dependencies within the workspace (resolved through the workspace manifest paths), sorts unique consumer/dependency edges and runs the same breadth-first trace directly in Fresco Script, printing one shortest explanation per affected package. It includes optional, development, build and platform-specific edges even when a particular build skips them. The plugin's <code>trace</code> hook accepts the same kinds of graph if you prefer to pipe an explicit graph. Use the report to select tests for review. Runtime dependencies and generated code may require additional tests. Source: <code>cargo-impact.fres</code>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/change-impact">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/change-impact/manifest.fres">Open change-impact/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Each edge is "consumer dependency". Breadth-first discovery gives one shortest
+; explanation per affected target, even with cycles and duplicate edges.
+(plugin "change-impact"
+  (version "0.1.0")
+  (page "Trace affected packages" trace)
+  (tool trace "Find transitive dependents. Supply one changed package and newline-separated consumer dependency pairs.")
+  (hook trace (changed edges)
+    (define (parse n)
+      (let loop ((i 0) (start 0) (consumer #f) (out '()))
+        (if (&gt; i n) (reverse out)
+            (let ((c (if (= i n) "\n" (substring edges i (+ i 1)))))
+              (cond
+                ((string=? c "\n")
+                 (cond
+                   ((and (not consumer) (= start i)) (loop (+ i 1) (+ i 1) #f out))
+                   ((or (not consumer) (= start i)) #f)
+                   (else (loop (+ i 1) (+ i 1) #f
+                               (cons (list consumer (substring edges start i)) out)))))
+                ((string=? c " ")
+                 (and (not consumer) (&gt; i start)
+                      (loop (+ i 1) (+ i 1) (substring edges start i) out)))
+                (else (loop (+ i 1) start consumer out)))))))
+    (define (walk graph)
+      (let bfs ((queue (list (list changed changed))) (seen (list changed)) (report ""))
+        (if (null? queue) report
+            (let ((node (car (car queue))) (path (list-ref (car queue) 1)))
+              (let scan ((rest graph) (next '()) (known seen))
+                (if (null? rest)
+                    (bfs (append (cdr queue) (reverse next)) known
+                         (if (string=? report "") path (string-append report "\n" path)))
+                    (let ((user (car (car rest))) (dep (list-ref (car rest) 1)))
+                      (if (and (string=? node dep) (not (member user known)))
+                          (scan (cdr rest)
+                                (cons (list user (string-append path " -&gt; " user)) next)
+                                (cons user known))
+                          (scan (cdr rest) next known)))))))))
+    (let ((graph (parse (string-length edges))))
+      (cond ((string=? changed "") "Enter a changed package")
+            ((not graph) "Expected one consumer dependency pair per line")
+            (else (walk graph))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-commit-check.html"><small>Previous</small>Commit Check</a><a target="_blank" rel="noopener" href="wiki-example-test-shards.html"><small>Next</small>Test Shards</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/change-impact/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#cargo-workspaces">Cargo workspaces</a><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

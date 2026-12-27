@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop demo · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-desktop-demo.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="desktop-demo">Desktop demo</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/desktop-demo/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Scripted desktop automation over the audited <code>fresco/computer</code> binding. It requires <code>(capability computer)</code> and explicit operator consent via <code>FRESCO_ALLOW_COMPUTER</code> or Fresco config; every call passes through the engine's capability policy and audit log. Try it safely against the deterministic mock backend without touching a real desktop:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>FRESCO_ALLOW_COMPUTER=read FRESCO_COMPUTER_BACKEND=mock \
+  fresco plugin try desktop-demo/manifest.fres windows</code></pre></div>
+<p>The <code>demo</code> hook exercises launch, screenshot, click, typing and clipboard with read/input/launch/clipboard consent. See <code>docs/COMPUTER.md</code> in the Fresco repository for the full policy and backend options.</p>
+<section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/desktop-demo">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/desktop-demo/manifest.fres">Open desktop-demo/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; desktop-demo -- scripted desktop automation over the computer binding.
+;
+; Every hook crosses `(fresco/computer action args-json)`, which is capability
+; checked (`(capability computer)` plus Fresco consent via FRESCO_ALLOW_COMPUTER)
+; and audited by the engine. Try it safely against the mock desktop:
+;
+;   FRESCO_ALLOW_COMPUTER=1 FRESCO_COMPUTER_BACKEND=mock \
+;     fresco plugin run desktop-demo demo /tmp/desktop-demo.png
+;
+; On a real desktop grant only what the script needs, for example
+; FRESCO_ALLOW_COMPUTER=read,input,clipboard,launch. See docs/COMPUTER.md.
+(plugin "desktop-demo"
+  (version "0.1.0")
+  (capability computer)
+  (tool windows "List open windows as JSON.")
+  (tool screenshot "Capture the screen to PATH; needs read consent.")
+  (tool click "Click the pointer at 40,60; needs input consent.")
+  (tool type-demo "Type a greeting; needs input consent.")
+  (tool demo "Launch a note app, capture, click, type and copy; needs read,input,launch,clipboard.")
+
+  (hook windows ()
+    (fresco/computer "window.list" "{}"))
+
+  (hook screenshot (path)
+    (fresco/computer "screenshot" (string-append "{\"path\":\"" path "\"}")))
+
+  (hook click ()
+    (fresco/computer "pointer.click" "{\"button\":\"left\",\"count\":1}"))
+
+  (hook type-demo ()
+    (fresco/computer "key.type" "{\"text\":\"hello from Fresco Script\"}"))
+
+  (hook demo (path)
+    (define launched (fresco/computer "launch" "{\"target\":\"mock-notes\",\"args\":[\"--untitled\"]}"))
+    (define shot (fresco/computer "screenshot" (string-append "{\"path\":\"" path "\",\"ocr\":true}")))
+    (define clicked (fresco/computer "pointer.click" "{\"button\":\"left\"}"))
+    (define typed (fresco/computer "key.type" "{\"text\":\"hello from Fresco Script\"}"))
+    (define copied (fresco/computer "clipboard.set" "{\"text\":\"hello from Fresco Script\"}"))
+    (define windows (fresco/computer "window.list" "{}"))
+    windows))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-template-lab.html"><small>Previous</small>Template Lab</a><a target="_blank" rel="noopener" href="wiki-example-cell-studio.html"><small>Next</small>Cell Studio</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/desktop-demo/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embed in Rust · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-embedding.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html" aria-current="page">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Fresco Script</div>
+<article><h1 id="embed-in-rust">Embed in Rust</h1>
+<section><h2 id="rust-embedding-api">Rust embedding API</h2>
+<h3 id="value-read_all-write"><code>Value</code>, <code>read_all</code>, <code>write</code></h3>
+<p>As above. <code>Value</code> derives <code>Clone, Debug</code>; no <code>PartialEq</code> (compare via tests/write). The adapter converts engine mutable vectors to snapshot <code>Value::Vec</code> on the way out; characters, floats, void, hash tables, ports and closures still error.</p>
+<h3 id="engine-runtimeengine"><code>Engine</code> (<code>runtime::Engine</code>)</h3>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>pub trait Engine {
+    fn define(&amp;self, id: usize, params: &amp;[String], body: &amp;[Value]) -&gt; Result&lt;(), String&gt;;
+    fn call(&amp;self, id: usize, args: &amp;[Value]) -&gt; Result&lt;Value, String&gt;;
+    fn read_source(&amp;self, source: &amp;str) -&gt; Result&lt;Vec&lt;Value&gt;, String&gt; { ... }
+    fn eval(&amp;self, source: &amp;str) -&gt; Result&lt;(), String&gt; { Err("...unsupported...") }
+    fn eval_value(&amp;self, source: &amp;str) -&gt; Result&lt;Option&lt;Value&gt;, String&gt; { Err("...unsupported...") }
+    fn set_timeout(&amp;self, timeout: Duration) -&gt; Result&lt;(), String&gt; { Err("...unsupported...") }
+    fn timeout(&amp;self) -&gt; Option&lt;Duration&gt; { None }
+    fn backend_name(&amp;self) -&gt; &amp;str { "custom" }
+    fn backend_version(&amp;self) -&gt; &amp;str { "unknown" }
+}</code></pre></div>
+<p>Contract: private VM, sandboxed documented surface (no ambient IO), lexical scope/closures/proper tail calls/quotations/host errors, cooperative call deadline, data-only argument conversion, optional reader override, optional <code>eval</code> for top-level library definitions/macros, optional <code>eval_value</code> returning the final value (or <code>None</code> for void, used by the REPL/<code>--eval</code>), backend identity for provenance. Steel implementation overrides <code>read_source</code> default inherited, implements <code>eval</code> without the hook watchdog (host-controlled loading; document limits), evaluates <code>eval_value</code> under the watchdog, reports <code>steel</code>/<code>0.8.3</code>.</p>
+<h3 id="hostdispatch"><code>HostDispatch</code></h3>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>pub trait HostDispatch {
+    fn apply(&amp;self, name: &amp;str, args: &amp;[Value]) -&gt; Option&lt;Result&lt;Value, String&gt;&gt;;
+}</code></pre></div>
+<p><code>args</code> are converted data (never source). Validate and authorize every effect. <code>Some(Ok(v))</code> success; <code>Some(Err(msg))</code> Fresco Script runtime error (catchable with handler); <code>None</code> only for unknown binding (<code>unknown host binding</code>). Named bindings are registered by explicit name/arity 0-3 pairs at <code>Runtime::new</code>; duplicate names/other arities error. Bindings run outside the cooperative watchdog; a blocked callback cannot be interrupted.</p>
+<h3 id="runtime"><code>Runtime</code></h3>
+<p><code>new(host: Arc&lt;dyn HostDispatch + Send + Sync&gt;, bindings: &amp;[(&amp;'static str, usize)])</code>, <code>new_with_timeout(host, bindings, Duration)</code>, <code>new_with_timeout_ms(host, bindings, ms)</code>, <code>with_engine(impl Engine + 'static)</code>, <code>read_source</code>, <code>define</code> (validates non-empty body, non-empty identifier names without whitespace/ delimiters/control chars, unique params), <code>call</code>, <code>eval</code>, <code>eval_value</code>, <code>set_timeout</code>, <code>set_timeout_ms</code>, <code>with_timeout</code>, <code>with_timeout_ms</code>, <code>timeout</code>, <code>backend_name</code>, <code>backend_version</code>. Default timeout is <code>runtime::DEFAULT_HOOK_TIMEOUT</code> (2 s). Zero or overflow deadlines are rejected; a custom engine that does not override <code>set_timeout</code> returns an unsupported diagnostic. The Steel backend stores the configured deadline under a mutex, sends each computed deadline to the per-VM watchdog and reports <code>Some(timeout)</code>; timeout errors name the configured duration (for example <code>procedure exceeded the 2 second deadline</code> or <code>... 150 ms deadline</code>).</p>
+<h3 id="program"><code>Program</code></h3>
+<p><code>compile(source)</code> (embedded std only, empty host), <code>with_resolver(source, runtime, resolver)</code> (embedded std + host resolver, evaluates modules, defines entry hook slot 0 with <code>args</code>, records provenance), <code>compile_with_resolver(source, resolver)</code>, <code>with_runtime(source, runtime)</code> (embedded std), <code>run(&amp;[String])</code>, <code>source()</code>, <code>modules()</code>, <code>provenance()</code>, <code>set_timeout(Duration)</code>, <code>set_timeout_ms(ms)</code>, <code>with_timeout_ms(ms)</code>, <code>with_timeout(Duration)</code>, <code>timeout() -&gt; Option&lt;Duration&gt;</code>. <code>Program: Debug</code> (source/module count/provenance). Repeated <code>run</code> calls get a fresh entry frame; host/module definitions persist in the runtime.</p>
+<h3 id="oshost-fresco_scriptos_host"><code>OsHost</code> (<code>fresco_script::os_host</code>)</h3>
+<p><code>Capabilities</code> fields <code>fs_read</code>, <code>fs_write</code>, <code>process</code>, <code>env</code>, <code>net</code>, <code>time</code>, <code>random</code>, <code>terminal</code>; methods <code>none</code>/<code>safe</code>, <code>all</code>, <code>is_safe</code>, <code>parse_list</code>, <code>names</code>, <code>Display</code>. <code>OsHost::new(caps)</code>, <code>OsHost::confined(root, caps)</code> -&gt; <code>Result&lt;Self,String&gt;</code>, <code>with_process_timeout(Duration)</code>, <code>capabilities()</code>, <code>root()</code>, <code>bindings() -&gt; &amp;'static [(&amp;'static str, usize)]</code>, <code>Debug</code>. Implements <code>HostDispatch</code>; unknown names return <code>None</code>; every capability-gated call checks the flag and returns <code>Some(Err("... capability </code>x<code> not granted"))</code>. Constants: <code>MAX_FILE_BYTES</code> 4 MiB, <code>MAX_IO_BYTES</code> 1 MiB, <code>MAX_DIR_ENTRIES</code> 10 000, <code>MAX_PROCESS_OUTPUT</code> 1 MiB, <code>PROCESS_TIMEOUT</code> 10 s, <code>MAX_SLEEP_MS</code> 60 000, <code>MAX_HANDLES</code> 64, <code>MAX_RANDOM_BYTES</code> 1024.</p>
+<p>Binding table (all arity 0-3): terminal/stdio <code>os/print</code>(1), <code>os/println</code>(1), <code>os/eprint</code>(1), <code>os/eprintln</code>(1), <code>os/flush</code>(0), <code>os/read-line</code>(0), <code>os/read-all</code>(0), <code>os/read-char</code>(0), <code>os/terminal-size</code>(0), <code>os/terminal-raw</code>(1), <code>os/terminal-is-tty</code>(0); filesystem <code>os/read-file</code>(1), <code>os/read-bytes</code>(1), <code>os/write-file</code>(2), <code>os/write-bytes</code>(2), <code>os/append-file</code>(2), <code>os/file-exists?</code>(1), <code>os/file-size</code>(1), <code>os/path-kind</code>(1), <code>os/stat</code>(1), <code>os/list-dir</code>(1), <code>os/walk-dir</code>(2), <code>os/mkdir</code>(1), <code>os/remove-file</code>(1), <code>os/remove-dir</code>(1), <code>os/rename</code>(2), <code>os/chmod</code>(2), <code>os/read-lines</code>(1), <code>os/write-lines</code>(2); environment/process <code>os/env-get</code>(1), <code>os/env-set</code>(2), <code>os/env-remove</code>(1), <code>os/env-names</code>(0), <code>os/current-dir</code>(0), <code>os/change-dir</code>(1), <code>os/run</code>(2), <code>os/run-input</code>(3); time/random <code>os/now</code>(0), <code>os/now-ms</code>(0), <code>os/monotonic-ms</code>(0), <code>os/sleep-ms</code>(1), <code>os/random-int</code>(1), <code>os/random-bytes</code>(1), <code>os/random-seed</code>(1); network <code>os/tcp-listen</code>(2), <code>os/tcp-accept</code>(1), <code>os/tcp-connect</code>(2), <code>os/tcp-read</code>(2), <code>os/tcp-write</code>(2), <code>os/tcp-set-timeout</code>(2), <code>os/tcp-close</code>(1), <code>os/http-get</code>(1), <code>os/http-request</code>(3); offline workflow bindings <code>ai/typecheck</code>(1) and <code>ai/run</code>(2), which require no OS capabilities.</p>
+<p><code>os/tcp-listen(host, port)</code> returns <code>(handle actual-port)</code>; <code>os/tcp-accept</code> is nonblocking and returns a connection handle or <code>#f</code>; <code>os/tcp-read</code> returns a string, <code>""</code> on EOF, or <code>#f</code> on would-block/timeout; <code>os/tcp-set-timeout</code> sets both read/write timeouts in ms (0 clears, capped at 60 s); <code>os/run</code> returns <code>(exit-code stdout stderr)</code> and <code>os/run-input</code> accepts a third stdin string; <code>os/http-get</code> supports plain <code>http://</code> 2xx bodies and <code>os/http-request</code> takes <code>(method url body)</code> returning <code>(status headers body)</code> with <code>headers</code> as an alist of string pairs (plain <code>http://</code>, bounded, Connection: close); <code>os/read-bytes</code> returns a list of bytes and <code>os/write-bytes</code> writes one; <code>os/walk-dir(path, max-entries)</code> returns sorted relative paths without following symlink directories; <code>os/path-kind</code> returns <code>"file"</code>, <code>"dir"</code>, <code>"symlink"</code>, <code>"other"</code> or <code>#f</code>; <code>os/stat</code> returns an alist with <code>type</code>, <code>size</code>, <code>modified</code>, <code>is-file</code>, <code>is-dir</code>; <code>os/random-bytes(n)</code> returns n bytes and <code>os/random-seed(n)</code> seeds the deterministic generator; <code>os/terminal-size</code> prefers <code>stty size</code> and falls back to <code>COLUMNS</code>/<code>LINES</code> (default 80x24); <code>os/terminal-raw(bool)</code> runs <code>stty raw -echo</code>/<code>stty sane</code> best-effort with no unsafe. Confined paths reject <code>..</code>/absolute/symlink escapes outside canonical root. Std-only, no <code>unsafe</code>, errors as diagnostics.</p>
+<h3 id="embedded-ai-workflow-regions-fresco_scriptai_regions">Embedded AI workflow regions (<code>fresco_script::ai_regions</code>)</h3>
+<p><code>Region { label, source }</code>, <code>CheckedRegion { region, result }</code>, <code>SourceCheck { regions }</code> with <code>is_ok()</code>, <code>declared()</code>, <code>inferred()</code>, <code>fires()</code>, <code>weight()</code>; <code>extract(source) -&gt; Result&lt;Vec&lt;Region&gt;, String&gt;</code> and <code>check(source, resolver) -&gt; Result&lt;SourceCheck, String&gt;</code>. Extraction is pure and never executes Fresco Script or AI workflow. This is the API behind <code>fres --typecheck FILE.fres</code>.</p>
+<h3 id="module-api-summary">Module API summary</h3>
+<p><code>ModuleName</code>, <code>ModuleResolver</code>, <code>NoModules</code>, <code>InvalidModuleName</code>, <code>StdModules</code>, <code>WithStd&lt;'a&gt;(pub &amp;'a dyn ModuleResolver)</code>, <code>Module</code>, <code>LoadedProgram</code>, <code>ModuleGraph</code>, <code>ModuleError</code>, <code>FsResolver</code>, <code>std_modules()</code>, <code>MAX_MODULES</code>, <code>MAX_MODULE_SOURCE_BYTES</code>.</p>
+<h3 id="cli-entry-point">CLI entry point</h3>
+<p><code>fresco_script::cli::main()</code> is the runner used by the <code>fres</code> binary. It parses process arguments, sets up the <code>OsHost</code> capability set (and desktop bindings in the Fresco workspace build), runs files, <code>--eval</code>, <code>--repl</code>, <code>--check</code>, <code>--fingerprint</code> and <code>--typecheck</code>, and exits with code 1 after printing diagnostics prefixed with the invoked program name.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-workflows.html"><small>Previous</small>Typed workflows</a><a target="_blank" rel="noopener" href="wiki-limits.html"><small>Next</small>Runtime limits</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#rust-embedding-api">Rust embedding API</a></aside></div></body></html>

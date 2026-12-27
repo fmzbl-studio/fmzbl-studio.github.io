@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco updates and releases · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-updates.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html" aria-current="page">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Fresco</div>
+<article><h1 id="fresco-updates-and-releases">Fresco updates and releases</h1>
+<p class="lead">Fresco ships a single self-contained <code>fresco</code> binary. Fresco Script AI and the Fresco Script Fresco Script engine are compiled into it from the workspace sources, so updating Fresco updates its runtime languages, plugin host and built-in behavior together. This page documents the update architecture, the default <strong>check + notify</strong> behavior, configuration, the <code>fresco update</code> CLI, the release feed and asset contract, verification/rollback guarantees, and the release checklist.</p>
+<section><h2 id="default-behavior-check-and-notify">Default behavior: check and notify</h2>
+<p>Out of the box Fresco is <strong>notify-only</strong>:</p>
+<ul>
+<li><p>On an interactive, non-CI, non-sandboxed start, Fresco schedules a detached background check after configuration loads. It never blocks startup and never fails a command.</p></li>
+<li><p>The check is throttled by <code>$FRESCO_HOME/update-state.json</code>: a successful answer is reused for <code>FRESCO_UPDATE_INTERVAL_H</code> (default 24 hours), and a failed fetch waits <code>FRESCO_UPDATE_FAILURE_BACKOFF_MIN</code> (default 30 minutes) before retrying.</p></li>
+<li><p>When a newer release is available on the configured channel, Fresco prints one plain line naming the current and latest version and the command to install:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>fresco: update available 0.1.0 -&gt; 0.2.0; run `fresco update install` to update, or `fresco update status` for details</code></pre></div>
+<p>The same release is recorded in update state/status and posted best-effort to the Scheduler upward inbox when a project catalogue already exists. No model call is made. The notification is shown once per new version.</p></li>
+<li><p>Automatic checks and notifications are skipped under <code>FRESCO_TEST_SANDBOX</code>, in CI (<code>CI</code>/<code>GITHUB_ACTIONS</code>), on non-TTY starts/pipes, and for explicit <code>fresco update</code>, <code>fresco telegram</code>, <code>fresco plane</code>, <code>fresco bootstrap</code>, <code>fresco rebuild</code> and <code>fresco app</code> commands. No outbound request or state write happens in those cases.</p></li>
+<li><p>Fresco <strong>never silently installs</strong> an update. Installation happens only when you run <code>fresco update install</code> or when you explicitly set <code>FRESCO_UPDATE_AUTO_INSTALL=true</code> (off by default).</p></li>
+</ul>
+</section><section><h2 id="configuration">Configuration</h2>
+<p>All update settings are ordinary persistent settings in <code>fresco_core::config</code>: they appear in <code>~/.config/fresco/config</code>, <code>fresco config</code>, <code>/config</code>, the visual <strong>Settings</strong> tab (driven automatically by <code>CONFIG_DOCS</code>), and can be saved from <code>fresco.fres</code> / <code>config.fres</code> with <code>(fresco/save "FRESCO_UPDATE_..." "...")</code>. See the dedicated <a target="_blank" rel="noopener" href="wiki-settings.html#updates-and-release-channels">Updates and release channels</a> section of the configuration reference.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FRESCO_UPDATE_CHECK</code></td>
+<td><code>true</code></td>
+<td>Master switch for automatic checks/notifications and opt-in auto-install. <code>off</code>/<code>0</code> disables them; manual <code>fresco update</code> commands still work.</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_STARTUP_CHECK</code></td>
+<td><code>true</code></td>
+<td>Schedule the background check at interactive startup. Off keeps manual checks and status.</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_NOTIFY</code></td>
+<td><code>true</code></td>
+<td>Print/record the one-time notification when a newer release exists. Off checks quietly.</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_CHANNEL</code></td>
+<td><code>stable</code></td>
+<td><code>stable</code> admits only final releases; <code>prerelease</code> also admits RC/beta pre-releases and chooses the highest SemVer.</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_INTERVAL_H</code></td>
+<td><code>24</code></td>
+<td>Hours a successful cached check stays fresh (<code>1..=720</code>).</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_FAILURE_BACKOFF_MIN</code></td>
+<td><code>30</code></td>
+<td>Minutes before retrying a failed check (<code>1..=1440</code>).</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_TIMEOUT_S</code></td>
+<td><code>15</code></td>
+<td>HTTP connect/read/write timeout in seconds (<code>1..=120</code>).</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_AUTO_INSTALL</code></td>
+<td><code>false</code></td>
+<td>Explicit opt-in for an eligible interactive startup check to install after verification. Refused in tests, CI, pipes and TUI startup.</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_FEED_URL</code></td>
+<td>empty</td>
+<td>Optional <code>http://</code>/<code>https://</code> feed override (no credentials in URL). Empty uses the GitHub Releases API for <code>FRESCO_UPDATE_REPO</code>.</td>
+</tr>
+<tr>
+<td><code>FRESCO_UPDATE_REPO</code></td>
+<td><code>fmzbl-studio/fresco</code></td>
+<td><code>owner/repository</code> for the default feed and release page.</td>
+</tr>
+</tbody>
+</table>
+<p>Settings are read from the environment variables of the same names, which <code>fresco_core::config::load()</code> seeds from the config file; an explicit shell export wins. <code>fresco update enable|disable|notify|auto-install|channel</code> are convenience helpers that persist these keys through the same validated config store. <code>FRESCO_UPDATE_FEED_URL</code> is especially useful for mirrors and loopback stub tests; no token or credential is ever read or sent.</p>
+</section><section><h2 id="cli-fresco-update">CLI: <code>fresco update</code></h2>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>fresco update                         show status (same as `fresco update status`)
+fresco update status                  current, target/asset, channel, feed, settings,
+                                    executable, previous binary, state, cached latest,
+                                    last check/error and history summary
+fresco update check [--force|--now] [--channel stable|prerelease]
+fresco update install [--dry-run] [--force] [--channel stable|prerelease]
+fresco update rollback [--dry-run]
+fresco update history
+fresco update state
+fresco update enable | disable
+fresco update notify on|off
+fresco update auto-install on|off
+fresco update channel stable|prerelease</code></pre></div>
+<ul>
+<li><code>check</code> uses the TTL cache and failure backoff unless <code>--force</code>/<code>--now</code> is given, which contacts the feed immediately. It reports <code>up-to-date</code>, <code>update-available</code>, <code>older</code> (a development build newer than the latest release) or <code>no-release</code>, plus cache/network source and release URL.</li>
+<li><code>install</code> fetches the feed, selects the asset for the current target triple and its <code>.sha256</code>, and installs only if the release is newer unless <code>--force</code> allows same/older versions. <code>--dry-run</code> validates the feed/asset metadata and prints the plan without downloading the binary or changing anything.</li>
+<li><code>rollback</code> restores <code>&lt;executable&gt;.previous</code> after smoke-testing it; the rolled-back-from binary becomes the new <code>.previous</code>.</li>
+<li><code>status</code>, <code>history</code> and <code>state</code> are local and offline. <code>state</code> prints the JSON state file path and contents.</li>
+<li>Exit code is <code>0</code> on success, <code>1</code> for update failures, <code>2</code> for usage errors.</li>
+<li>Actual <code>install</code> and <code>rollback</code> replacements are refused while <code>FRESCO_TEST_SANDBOX</code> is set. <code>--dry-run</code> only validates feed/metadata and prints a plan (no download, no replacement), so it can be used with a loopback stub in tests. Read-only installations report the path and suggest <code>cargo install --path . --locked</code> or a manual copy.</li>
+<li>The <code>fresco update</code> status and notification are available from the shell; the visual Settings tab surfaces every update key automatically from <code>CONFIG_DOCS</code>.</li>
+</ul>
+</section><section><h2 id="state-cache-and-backoff">State, cache and backoff</h2>
+<p>State lives at <code>$FRESCO_HOME/update-state.json</code> (falling back to <code>$HOME/.fresco/update-state.json</code>). Writes go to a private temp file beside it and are renamed atomically; temp files are removed on failure.</p>
+<p>The JSON records:</p>
+<ul>
+<li><code>last_checked</code> / <code>last_attempt</code> (Unix seconds), <code>last_error</code>, <code>last_channel</code>, <code>last_feed_url</code>;</li>
+<li><code>latest</code>: the last successful release metadata (version, tag, assets, URL);</li>
+<li><code>notified_version</code>: the version already announced, so startup notifies once;</li>
+<li><code>installed_version</code> and a bounded <code>history</code> of <code>install</code> / <code>rollback</code> records with timestamp, from/to version, target, asset, verified checksum and status.</li>
+</ul>
+<p>A successful check is cached for <code>FRESCO_UPDATE_INTERVAL_H</code> and reused only for the same channel and feed URL; changing either invalidates the cache. A failed check stores the error and suppresses automatic retries until <code>FRESCO_UPDATE_FAILURE_BACKOFF_MIN</code> elapses. A malformed state file is reported rather than silently overwritten.</p>
+</section><section><h2 id="release-feed-and-asset-contract">Release feed and asset contract</h2>
+<p>The default feed is the public GitHub Releases API for <code>fmzbl-studio/fresco</code>:</p>
+<ul>
+<li><code>stable</code>: <code>https://api.github.com/repos/fmzbl-studio/fresco/releases/latest</code></li>
+<li><code>prerelease</code>: <code>https://api.github.com/repos/fmzbl-studio/fresco/releases?per_page=30</code></li>
+</ul>
+<p>The parser accepts a single GitHub release object, an array of release objects, or <code>{"releases":[...]}</code>. Fields used: <code>tag_name</code> (may start with <code>v</code>), <code>prerelease</code>, <code>draft</code>, <code>html_url</code>, <code>body</code>, <code>published_at</code>, and <code>assets[]</code> with <code>name</code>, <code>browser_download_url</code> and optional <code>size</code>. Draft releases are ignored. Tags must be valid SemVer (<code>major.minor.patch[-prerelease][+build]</code>); comparison delegates to <code>fresco_script::version::Version</code>. The <code>prerelease</code> channel also admits tags with a SemVer pre-release suffix.</p>
+<p>Assets are <strong>raw binaries</strong>, not archives — no external unpacker or archive crate is used:</p>
+<ul>
+<li>Binary asset: <code>fresco-&lt;version&gt;-&lt;target&gt;</code> (Windows: <code>fresco-&lt;version&gt;-&lt;target&gt;.exe</code>).</li>
+<li>Checksum asset: <code>&lt;binary asset&gt;.sha256</code>, containing either a bare 64-hex SHA-256 digest or <code>sha256sum</code>/BSD-style lines naming the asset (for example <code>&lt;hex&gt;  fresco-0.1.0-x86_64-unknown-linux-gnu</code>). Multiple lines are allowed if one names the asset.</li>
+</ul>
+<p>Supported target triples:</p>
+<table>
+<thead>
+<tr>
+<th>Target triple</th>
+<th>Platform</th>
+<th>Asset example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x86_64-unknown-linux-gnu</code></td>
+<td>Linux x86_64 glibc</td>
+<td><code>fresco-0.1.0-x86_64-unknown-linux-gnu</code></td>
+</tr>
+<tr>
+<td><code>aarch64-unknown-linux-gnu</code></td>
+<td>Linux aarch64 glibc</td>
+<td><code>fresco-0.1.0-aarch64-unknown-linux-gnu</code></td>
+</tr>
+<tr>
+<td><code>x86_64-unknown-linux-musl</code></td>
+<td>Linux x86_64 musl (selection metadata)</td>
+<td><code>fresco-0.1.0-x86_64-unknown-linux-musl</code></td>
+</tr>
+<tr>
+<td><code>aarch64-unknown-linux-musl</code></td>
+<td>Linux aarch64 musl (selection metadata)</td>
+<td><code>fresco-0.1.0-aarch64-unknown-linux-musl</code></td>
+</tr>
+<tr>
+<td><code>x86_64-apple-darwin</code></td>
+<td>macOS x86_64</td>
+<td><code>fresco-0.1.0-x86_64-apple-darwin</code></td>
+</tr>
+<tr>
+<td><code>aarch64-apple-darwin</code></td>
+<td>macOS Apple Silicon</td>
+<td><code>fresco-0.1.0-aarch64-apple-darwin</code></td>
+</tr>
+<tr>
+<td><code>x86_64-pc-windows-msvc</code></td>
+<td>Windows x86_64</td>
+<td><code>fresco-0.1.0-x86_64-pc-windows-msvc.exe</code></td>
+</tr>
+<tr>
+<td><code>aarch64-pc-windows-msvc</code></td>
+<td>Windows ARM64 (selection metadata)</td>
+<td><code>fresco-0.1.0-aarch64-pc-windows-msvc.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p>Requests carry a <code>fresco/&lt;version&gt; (+https://github.com/fmzbl-studio/fresco)</code> User-Agent, no credentials and no cookies. Only <code>http://</code> and <code>https://</code> URLs are accepted; URLs with userinfo credentials are rejected. Feed responses are capped at 2 MiB and downloaded binaries at 256 MiB (checked against both the feed's declared size and the streamed response); feeds and assets are also bounded by <code>FRESCO_UPDATE_TIMEOUT_S</code>.</p>
+</section><section><h2 id="security-verification-and-rollback">Security, verification and rollback</h2>
+<p>Installation is ordered so a failure never leaves a broken binary in place:</p>
+<ol type="1">
+<li>Refuse immediately if <code>FRESCO_TEST_SANDBOX</code> is set (CLI never overrides it).</li>
+<li>Fetch the release feed and choose the current target's asset and <code>.sha256</code>; reject missing assets/checksums, non-HTTP URLs, oversize metadata and oversize downloads.</li>
+<li>Download the checksum and binary with size bounds, compute SHA-256 with a std-only FIPS 180-4 implementation in <code>fresco-update</code>, and compare digests in constant time. A mismatch rejects the download; nothing is written to the installation path.</li>
+<li>Stage the binary in a private <code>0600</code> temp file beside the target, set the executable permissions (preserving the existing mode's executable bits on Unix, default <code>0755</code>), sync it, and run <code>&lt;staged&gt; --version</code> with a timeout. The command must succeed, identify Fresco, and report the release's expected version. A failed smoke test or timeout removes the temp file and leaves the old binary untouched.</li>
+<li>Copy the old binary to <code>&lt;path&gt;.previous</code> (via temp + rename), then atomically rename the staged binary over the target. If the rename fails, the temp file is removed and the old binary remains. Record the from/to version, asset, checksum and timestamp in <code>history</code>.</li>
+<li>Rollback smoke-tests <code>.previous</code>, stages a copy beside the target, swaps it in with rename, keeps the replaced binary as the new <code>.previous</code>, and records the rollback in history. Rollback of a failed startup is possible whenever <code>.previous</code> exists.</li>
+</ol>
+<p>On Linux, a running process's <code>current_exe()</code> may report <code>&lt;path&gt; (deleted)</code> after an earlier atomic replacement; the installer trims that suffix and targets the real path, matching the rebuild and Telegram upgrade behavior. On Windows a running executable can be locked; a permission error reports the path and manual instructions rather than claiming success. A read-only installation returns <code>cargo install --path . --locked</code>/manual-copy guidance.</p>
+</section><section><h2 id="self-contained-runtime-dependencies-and-manual-update-boundaries">Self-contained runtime dependencies and manual-update boundaries</h2>
+<p>Fresco compiles the Fresco Script AI workflow engine (<code>fresco-script-ai</code>) and the Fresco Script Fresco Script runtime (<code>fresco-script</code>) into the binary and ships its plugin runtime. Updating Fresco therefore updates those runtimes automatically; there is no background job updating other repositories.</p>
+<p>These remain independent, intentionally manual programming tools:</p>
+<ul>
+<li><strong>Fresco Script</strong> (<code>fmzbl-studio/fresco-script</code>): versioned and released on its own; standalone scripts/tools update it themselves.</li>
+<li><strong>Fresco plugin catalog</strong> (<code>fmzbl-studio/fresco-plugins</code>): remains user-managed and read per existing plugin/collection behavior; this change does not add background updates for it.</li>
+</ul>
+</section><section><h2 id="release-process-and-checklist">Release process and checklist</h2>
+<p>The first public release is <code>0.1.0</code> (tag <code>v0.1.0</code>). Release automation lives in <code>.github/workflows/release.yml</code> for each repository; it builds the assets, writes <code>.sha256</code> checksums and publishes them to GitHub Releases when a <code>v*</code> tag is pushed (or dispatched manually).</p>
+<p>Checklist before tagging:</p>
+<ul>
+<li><code>VERSION</code>, root <code>Cargo.toml</code> and every workspace crate version are the same <code>0.1.0</code>; <code>CHANGELOG.md</code> has a matching <code>## [0.1.0] - YYYY-MM-DD</code> section.</li>
+<li><code>cargo fmt --all -- --check</code>, clippy, workspace tests, <code>fresco-qa doc all</code>, <code>fresco-qa claims</code>, <code>fresco-qa cargo all</code> and <code>fresco-qa release-check</code> pass.</li>
+<li>The release workflow builds <code>fresco-0.1.0-&lt;target&gt;</code> for every published target, generates <code>fresco-0.1.0-&lt;target&gt;.sha256</code>, and attaches both to the GitHub release. Asset names are checked against <code>fresco_update::asset_name</code>.</li>
+<li>The tagging/pushing itself is a maintainer action after review; tests and preparation do not tag or push.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-storage.html"><small>Previous</small>Storage</a><a target="_blank" rel="noopener" href="wiki-learn.html"><small>Next</small>Your first program</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/UPDATES.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#default-behavior-check-and-notify">Default behavior: check and notify</a><a target="_blank" rel="noopener" href="#configuration">Configuration</a><a target="_blank" rel="noopener" href="#cli-fresco-update">CLI: fresco update</a><a target="_blank" rel="noopener" href="#state-cache-and-backoff">State, cache and backoff</a><a target="_blank" rel="noopener" href="#release-feed-and-asset-contract">Release feed and asset contract</a><a target="_blank" rel="noopener" href="#security-verification-and-rollback">Security, verification and rollback</a><a target="_blank" rel="noopener" href="#self-contained-runtime-dependencies-and-manual-update-boundaries">Self-contained runtime dependencies and manual-update boundaries</a><a target="_blank" rel="noopener" href="#release-process-and-checklist">Release process and checklist</a></aside></div></body></html>

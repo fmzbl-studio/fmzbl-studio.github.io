@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Shards · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-test-shards.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="test-shards">Test Shards</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Plan 1–32 CI workers using measured durations. Provide one line per test with a positive integer duration in milliseconds, a space and a test name. Test names may contain spaces. Use LF line endings.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin try test-shards/manifest.fres plan 2 "$(cat test-shards/input.txt)"</code></pre></div>
+<p>The sample's total is 1100 ms. Worker 1 gets 600 ms and worker 2 gets 500 ms. Jobs are sorted longest first. Equal durations preserve input order. Each job goes to the worker with the least assigned time, breaking ties by worker number. Repeated rows represent separate jobs. An unused worker has a zero load.</p>
+<p>Use a recent successful run for timings. This is a heuristic for independent tests with comparable workers. Shared setup and contention can change actual times. It returns a plan and never executes test names. For large suites plan groups of tests together to keep inputs and runtime bounded.</p>
+<section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/test-shards">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/manifest.fres">Open test-shards/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Largest processing time first. Keep equal-duration jobs in input order.
+(plugin "test-shards"
+  (version "0.1.0")
+  (page "Balance CI workers" plan)
+  (tool plan "Balance tests across 1-32 workers. Supply worker count and lines of integer milliseconds followed by a space and test name.")
+  (hook plan (workers timings)
+    (define (insert job jobs)
+      (cond ((null? jobs) (list job))
+            ((&gt; (car job) (car (car jobs))) (cons job jobs))
+            (else (cons (car jobs) (insert job (cdr jobs))))))
+    (define (parse n)
+      (let loop ((i 0) (start 0) (ms #f) (jobs '()))
+        (if (&gt; i n) jobs
+            (let ((c (if (= i n) "\n" (substring timings i (+ i 1)))))
+              (cond
+                ((string=? c "\n")
+                 (cond
+                   ((and (not ms) (= start i)) (loop (+ i 1) (+ i 1) #f jobs))
+                   ((or (not ms) (= start i)) #f)
+                   (else (loop (+ i 1) (+ i 1) #f
+                               (insert (list ms (substring timings start i)) jobs)))))
+                ((and (not ms) (string=? c " "))
+                 (let ((duration (string-&gt;number (substring timings start i))))
+                   (and (integer? duration) (&gt; duration 0)
+                        (loop (+ i 1) (+ i 1) duration jobs))))
+                (else (loop (+ i 1) start ms jobs)))))))
+    (define (empty-workers n)
+      (if (= n 0) '() (cons (list 0 "") (empty-workers (- n 1)))))
+    (define (lightest bins)
+      (let loop ((rest (cdr bins)) (best (car (car bins))))
+        (if (null? rest) best
+            (let ((load (car (car rest))))
+              (loop (cdr rest) (if (&lt; load best) load best))))))
+    (define (place job bins target)
+      (let ((bin (car bins)))
+        (if (= (car bin) target)
+            (cons (list (+ (car job) target)
+                        (string-append (list-ref bin 1) "\n  " (list-ref job 1)))
+                  (cdr bins))
+            (cons bin (place job (cdr bins) target)))))
+    (define (render bins i)
+      (let ((bin (car bins)))
+        (string-append "Worker " (number-&gt;string i) " | " (number-&gt;string (car bin))
+                       " ms" (list-ref bin 1)
+                       (if (null? (cdr bins)) "" (string-append "\n" (render (cdr bins) (+ i 1)))))))
+    (let ((n (string-&gt;number workers)) (jobs (parse (string-length timings))))
+      (cond ((not (and (integer? n) (&gt; n 0) (&lt;= n 32))) "Choose 1-32 workers")
+            ((or (not jobs) (null? jobs)) "Expected positive milliseconds and a test name per line")
+            (else
+              (let loop ((rest jobs) (bins (empty-workers n)))
+                (if (null? rest) (render bins 1)
+                    (loop (cdr rest) (place (car rest) bins (lightest bins))))))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-change-impact.html"><small>Previous</small>Change Impact</a><a target="_blank" rel="noopener" href="wiki-example-patch-review.html"><small>Next</small>Patch Review</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/test-shards/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

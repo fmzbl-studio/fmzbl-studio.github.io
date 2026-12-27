@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     for name in docs:
-        if name == 'fresco.html':
+        if name == "fresco.html":
             continue
         page.goto(base + name)
         page.evaluate('document.fonts.ready')
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            assert page.inner_text('h1') == 'FMZBL Lab'
+            assert page.inner_text('h1') == 'fmzbl lab'
             page.click('figure button')
             assert page.locator('figure.paused').count() == 1
             page.emulate_media(reduced_motion='reduce')

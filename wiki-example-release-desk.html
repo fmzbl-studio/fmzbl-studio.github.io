@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release Desk · fmzbl lab wiki</title>
+<link rel="canonical" href="https://fmzbl.com/wiki-example-release-desk.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<body><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="versions.html">Releases</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Meeting notes</a>
+<a target="_blank" rel="noopener" href="signal.html">Lunar receiver</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="release-desk">Release Desk</h1><p class="note">Run these examples from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/release-desk/wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Keep a release review in the same project as its runs. Install the plugin and open <strong>Release Desk</strong> in the strip above the workspace. Each installation tracks one active release.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check manifest.fres
+fresco plugin install manifest.fres
+fresco plugin set release-desk team Platform
+fresco plugin set release-desk connector changes</code></pre></div>
+<p>Start a version, name an owner and add short references for the test run, code review, rollback plan and staging smoke test. Each confirmation moves the progress bar by 20 points. Reopen a check to withdraw its evidence. Use the next step to record who acts next.</p>
+<p>Three independent blocker slots take precedence over progress. One open issue makes even a fully documented release <strong>BLOCKED</strong>. With no blockers, missing evidence or an unassigned owner means <strong>HOLD</strong>. <strong>READY FOR REVIEW</strong> means all five fields are present. A person still needs to verify the evidence. This plugin never deploys.</p>
+<p>Copy the handoff at any stage or propose it to the configured connector for review. Proposing records a pending action locally. Approval and delivery are separate. An identical repeat of the most recent proposal to the same connector returns its original receipt, even after rejection. Edit the handoff to submit a revision. Undo restores one board edit, including a version change, and leaves existing proposals untouched. Copy the report before starting over.</p>
+<section><h2 id="scripts-and-scheduler">Scripts and Scheduler</h2>
+<p>The page accepts the same events through the CLI. Text fields accept one line of up to 160 characters. These commands change the active checklist.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin run release-desk ui start v1.1
+fresco plugin run release-desk ui owner Ada
+fresco plugin run release-desk ui tests 'CI 712'
+fresco plugin run release-desk ui block 'Cache regression'
+fresco plugin run release-desk handoff
+fresco plugin run release-desk evidence tests</code></pre></div>
+<p>Scheduler gets two read-only tools. Ask for the current handoff or a single evidence field. Available keys are <code>owner</code>, <code>tests</code>, <code>review</code>, <code>rollback</code>, <code>smoke</code> and <code>notes</code>. Board edits and outgoing proposals stay on the page or in explicit CLI calls.</p>
+<p>Run <code>./test.sh</code> for an isolated walkthrough using the installed Fresco binary. The script keeps the session and project in a temporary directory and only creates pending actions.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/release-desk">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/release-desk/manifest.fres">Open release-desk/manifest.fres</a></p>
+<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; One active release per installation. Only the page changes its evidence.
+(plugin "release-desk"
+  (version "0.1.0")
+  (capability state)
+  (capability propose)
+  (setting team "Engineering")
+  (setting connector "releases")
+  (page "Release Desk" ui)
+  (tool handoff "Read the current release decision, evidence, owner and blockers. No deployment.")
+  (tool evidence "Read one release field by key: tests, review, rollback, smoke, owner or notes.")
+  (hook handoff ()
+    (string-append (fresco/setting "team") "\n"
+      (fresco/get "report" "Start a release in Release Desk.")))
+  (hook evidence (key)
+    (if (member key '("tests" "review" "rollback" "smoke" "owner" "notes"))
+        (let ((v (fresco/get key ""))) (if (string=? v "") "Pending" v))
+        "Choose tests, review, rollback, smoke, owner or notes."))
+  (hook ui (event value)
+    (define checks '("tests" "review" "rollback" "smoke"))
+    (define slots '("first" "second" "third"))
+    (define fields (append '("release" "owner" "notes") checks slots))
+    (define (get key) (fresco/get key ""))
+    (define (empty? s) (string=? s ""))
+    (define (filled? key) (not (empty? (get key))))
+    (define (title key)
+      (cond ((string=? key "tests") "Test run")
+            ((string=? key "review") "Code review")
+            ((string=? key "rollback") "Rollback plan")
+            ((string=? key "smoke") "Staging smoke test")
+            (else "Release owner")))
+    (define (valid? text)
+      (define (scan i content)
+        (if (= i (string-length text)) content
+            (let ((c (substring text i (+ i 1))))
+              (and (not (member c '("\n" "\r" "\t")))
+                   (scan (+ i 1) (or content (not (string=? c " "))))))))
+      (and (&lt;= (string-length text) 160) (scan 0 #f)))
+    ; The undo snapshot contains fields only. A queued proposal has its own lifecycle.
+    (define (save)
+      (map (lambda (key) (fresco/put (string-append "prev/" key) (get key))) fields)
+      (fresco/put "undo" "yes"))
+    (define (replace key text)
+      (if (string=? text (get key)) "No change."
+          (begin (save) (fresco/put key text) "Saved.")))
+    (define (change)
+      (cond
+        ((or (string=? event "open") (string=? event "draft")) "")
+        ((string=? event "undo")
+         (if (filled? "undo")
+             (begin
+               (map (lambda (key) (fresco/put key (get (string-append "prev/" key)))) fields)
+               (fresco/put "undo" "")
+               "Last edit undone. Existing proposals are unchanged.")
+             "No edit to undo."))
+        ((string=? event "start")
+         (cond ((not (valid? value)) "Enter a release name on one line, up to 160 characters.")
+               ((string=? (get "release") value) "This release is already open.")
+               (else (save)
+                     (map (lambda (key) (fresco/put key "")) fields)
+                     (fresco/put "release" value)
+                     "New release started.")))
+        ((not (filled? "release")) "Start a release first.")
+        ((member event '("owner" "notes" "tests" "review" "rollback" "smoke" "block"))
+         (cond ((not (valid? value)) "Enter one line of text, up to 160 characters.")
+               ((string=? event "block")
+                (let ((available (filter (lambda (key) (not (filled? key))) slots)))
+                  (cond ((member value (map get slots)) "Already tracked.")
+                        ((null? available) "Resolve a blocker before adding another.")
+                        (else (replace (car available) value)))))
+               (else (replace event value))))
+        (else
+          (let ((matches (filter (lambda (key) (string=? event (string-append "clear-" key)))
+                                (append checks slots))))
+            (if (null? matches) "Unknown event." (replace (car matches) ""))))))
+    (define (join lines)
+      (if (null? lines) "" (string-append "\n" (car lines) (join (cdr lines)))))
+    (define (item key)
+      (let ((done (filled? key)))
+        (list "card"
+          (list "color" (if done "#46bd91" "#e6a44d") (title key))
+          (if done (list "label" (get key)) (list "label" "Evidence needed"))
+          (if done (list "button" (string-append "clear-" key) "Reopen")
+              (list "input" key "Evidence or reference" "Confirm")))))
+    (define (blocker key)
+      (list "row" (list "label" (get key))
+            (list "button" (string-append "clear-" key) "Resolve")))
+    (define (draft report)
+      (let ((payload (string-append (fresco/setting "team") "\n" report))
+            (destination (fresco/setting "connector")))
+        (if (and (string=? payload (get "last-report"))
+                 (string=? destination (get "last-destination")))
+            (string-append "Already proposed · " (get "receipt"))
+            (let ((id (fresco/propose destination payload)))
+              (fresco/put "last-report" payload)
+              (fresco/put "last-destination" destination)
+              (fresco/put "receipt" id)
+              (string-append "Pending review · " id)))))
+    (define (render message)
+      (define open (filter filled? slots))
+      (define required (cons "owner" checks))
+      (define pending (filter (lambda (key) (not (filled? key))) required))
+      (define done (- 5 (length pending)))
+      (define status
+        (cond ((pair? open) "BLOCKED") ((pair? pending) "HOLD")
+              (else "READY FOR REVIEW")))
+      (define (entry key)
+        (string-append (title key) " · " (if (filled? key) (get key) "Pending")))
+      (define report
+        (string-append (get "release") " · " status
+          (join (map entry required))
+          (join (map (lambda (key) (string-append "Blocker · " (get key))) open))
+          (if (filled? "notes") (string-append "\nNext · " (get "notes")) "")))
+      (let ((notice (if (string=? event "draft") (draft report) message)))
+        (if (not (string=? report (get "report"))) (fresco/put "report" report) #f)
+        (list "workspace"
+          (list "heading" (string-append (fresco/setting "team") " · " (get "release")))
+          (list "row"
+            (list "color" (cond ((pair? open) "#f07565") ((pair? pending) "#e6a44d")
+                                (else "#46bd91")) status)
+            (list "button" "undo" "Undo last edit")
+            (list "link" "runs" "Inspect runs"))
+          (list "progress" (* 20 done)
+            (string-append (number-&gt;string done) " of 5 confirmed · "
+                           (number-&gt;string (length open)) " blockers"))
+          (list "label" notice)
+          (list "columns"
+            (list "card" (list "heading" "Owner")
+                  (list "label" (if (filled? "owner") (get "owner") "Unassigned"))
+                  (list "input" "owner" "Name" "Assign"))
+            (list "card" (list "heading" "Next step")
+                  (list "label" (get "notes"))
+                  (list "input" "notes" "What happens next?" "Save")))
+          (list "heading" "Evidence")
+          (list "columns" (item "tests") (item "review"))
+          (list "columns" (item "rollback") (item "smoke"))
+          (append (list "card" (list "heading" "Blockers"))
+                  (map blocker open)
+                  (list (list "input" "block" "Issue and responsible person" "Add blocker")))
+          (list "heading" "Handoff")
+          (list "code" report)
+          (list "row" (list "copy" "Copy handoff" report)
+                (list "button" "draft" (string-append "Propose to " (fresco/setting "connector")))
+                (list "link" "actions" "Review proposals"))
+          (list "rule")
+          (list "label" "Starting another release clears this checklist. Copy the handoff first.")
+          (list "input" "start" "Next release name" "Start new release"))))
+    (let ((message (change)))
+      (if (filled? "release") (render message)
+          (begin
+            (if (filled? "report") (fresco/put "report" "Start a release in Release Desk.") #f)
+            (list "workspace" (list "heading" "Release Desk")
+              (list "label" "Track one release. Assign an owner and record evidence for four checks.")
+              (list "label" message)
+              (list "input" "start" "Release name or version" "Start release")))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki-example-changelog-draft.html"><small>Previous</small>Changelog Draft</a><a target="_blank" rel="noopener" href="wiki-example-case-reducer.html"><small>Next</small>Case Reducer</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/release-desk/README.md">Source · main</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#scripts-and-scheduler">Scripts and Scheduler</a><a target="_blank" rel="noopener" href="#plugin-source">Plugin source</a></aside></div></body></html>

@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     run("no order needed")
     page.locator("#edit-label").click()
     assert page.locator("#source").is_visible()
-    page.set_input_files("#local-file", {"name": "cube.fsct", "mimeType": "text/plain",
+    page.set_input_files("#local-file", {"name": "cube.fres", "mimeType": "text/plain",
                                         "buffer": b"(define (cube n) (* n n n))\n(cube 7)"})
     page.wait_for_function("document.querySelector('#example').value === 'local-1'")
     run("343")
