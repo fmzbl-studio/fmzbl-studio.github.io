@@ -19,7 +19,7 @@
   function saveState() {
     try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch { /* storage unavailable */ }
   }
-  const STAGE_NAMES = ['Visitor','Room Planner','List Wrangler','Toolsmith','Flow Reader','Workspace Operator','Plugin Builder','Platform Architect'];
+  const STAGE_NAMES = ['Bench tour','First forms','Data and reasoning','Local tools','Workflows and AI','Fresco workspace','Plugins and panels','Platform builder'];
   function renderStages() {
     const done = Object.keys(state.stages).filter(k => state.stages[k] === true);
     const count = done.length;
@@ -36,7 +36,7 @@
     for (const button of document.querySelectorAll('.stage-done')) {
       const on = state.stages[button.dataset.stage] === true;
       button.setAttribute('aria-pressed', String(on));
-      button.textContent = on ? 'Completed ✓' : 'Mark complete';
+      button.textContent = on ? 'Completed ✓' : 'Complete stage';
       button.closest('.stage').classList.toggle('done', on);
     }
   }
@@ -90,7 +90,7 @@
     const svg = el('crown-svg');
     if (!svg) return;
     const solved = shifts.filter(s => state.shifts[String(s.id)] === true).length;
-    const lit = shifts.length ? Math.floor(solved * 26 / shifts.length) : 0;
+    const lit = shifts.length ? Math.round(solved * 26 / shifts.length) : 0;
     const ns = 'http://www.w3.org/2000/svg';
     svg.replaceChildren();
     const disc = document.createElementNS(ns, 'circle');
@@ -104,7 +104,7 @@
       line.setAttribute('class', 'relay' + (i < lit ? ' lit' : ''));
       svg.append(line);
     }
-    el('crown-count').textContent = `${lit} of 26 relays lit`;
+    el('crown-count').textContent = `${solved} of ${shifts.length} challenges passed`;
   }
   function renderShiftBar() {
     const bar = el('shift-list');
@@ -152,7 +152,7 @@
     const shift = shifts.find(s => s.id === Number(id)) || shifts[0];
     if (!shift) return;
     currentShift = shift;
-    el('shift-act').textContent = `Shift ${shift.id} · ${shift.act}`;
+    el('shift-act').textContent = `Challenge ${shift.id} · ${shift.act}`;
     el('shift-title').textContent = shift.title;
     el('shift-story').textContent = shift.story;
     el('shift-goal').textContent = shift.goal;
@@ -249,7 +249,7 @@
       saveState();
       setStatus('All checks passed');
       el('game-result').textContent = lastActual;
-      el('shift-learned').textContent = `You used ${currentShift.concepts.join(', ')}.`;
+      el('shift-learned').textContent = `Concepts: ${currentShift.concepts.join(', ')}.`;
       const next = shifts.find(s => s.id === currentShift.id + 1);
       el('next-shift').hidden = !next;
       el('shift-win').hidden = false;

@@ -7,11 +7,11 @@
       "time": "30 min",
       "prerequisite": "None",
       "outcome": "Know what Fresco, Fresco Script, plugins and the playground do; run an example and change its input.",
-      "project": "Run Double a number and change 21 to 0.",
+      "project": "Run a worked example, modify its input and verify the output.",
       "stamp": "Visitor",
       "links": [
-        "fresco-script.html?example=double#play",
-        "platform.html",
+        "recipes.html",
+        "fresco-script.html#play",
         "wiki.html"
       ]
     },
@@ -123,43 +123,43 @@
   "shifts": [
     {
       "id": 1,
-      "title": "Wake the Disc",
+      "title": "Commit title validation",
       "act": "Act I · Foundations",
       "concepts": [
         "define",
-        "function call",
-        "string->number",
-        "args"
+        "string-length",
+        "substring",
+        "cond"
       ],
-      "story": "Relay 26 is dark. The first tooth wakes when the interpreter returns twice the reading from the first argument.",
-      "goal": "Write (double n) and return twice the number in the first argument.",
-      "starter": "(define (double n) n)\n(double (string->number (car args)))",
-      "solution": "(define (double n) (* 2 n))\n(double (string->number (car args)))",
-      "hint": "Replace n with (* 2 n) inside the function body.",
+      "story": "Validate a commit title against a required APP- prefix and a 20-character limit. Return a precise correction when it fails.",
+      "goal": "Return OK, Start with APP- or Over limit by N for the title in the first argument.",
+      "starter": "(define title (car args))\n(cond\n  ((> (string-length title) 20) \"Over limit by 20\")\n  (else \"OK\"))",
+      "solution": "(define title (car args))\n(cond\n  ((> (string-length title) 20) (string-append \"Over limit by \" (number->string (- (string-length title) 20))))\n  ((not (and (>= (string-length title) 4)\n             (string=? (substring title 0 4) \"APP-\")))\n   \"Start with APP-\")\n  (else \"OK\"))",
+      "hint": "Check the length first, then whether the first four characters equal APP-.",
       "cases": [
         {
           "args": [
-            "21"
+            "APP-42 Fix login"
           ],
-          "expected": "42"
+          "expected": "OK"
         },
         {
           "args": [
-            "0"
+            "Fix login"
           ],
-          "expected": "0"
+          "expected": "Start with APP-"
         },
         {
           "args": [
-            "-5"
+            "APP-12345678901234567"
           ],
-          "expected": "-10"
+          "expected": "Over limit by 1"
         }
       ]
     },
     {
       "id": 2,
-      "title": "Gate 26",
+      "title": "Signal threshold",
       "act": "Act I · Foundations",
       "concepts": [
         "let",
@@ -167,8 +167,8 @@
         "and",
         "integer guards"
       ],
-      "story": "The receiver reads a level. Whole numbers from 70 upward open the channel; lower values keep listening; anything non-integer or negative is a sensor fault.",
-      "goal": "Read the first argument and return Keep listening, Open channel or Check the sensor.",
+      "story": "Classify a receiver level: whole numbers at or above 70 open the channel; lower nonnegative values keep listening; non-integers and negatives are sensor faults.",
+      "goal": "Return Keep listening, Open channel or Check the sensor for the first argument.",
       "starter": "(define n (string->number (car args)))\n(cond\n  ((not (integer? n)) \"Check the sensor\")\n  (else \"Keep listening\"))",
       "solution": "(define n (string->number (car args)))\n(cond\n  ((not (and (integer? n) (>= n 0))) \"Check the sensor\")\n  ((>= n 70) \"Open channel\")\n  (else \"Keep listening\"))",
       "hint": "Guard both integer? and (>= n 0) before comparing with 70.",
@@ -201,7 +201,7 @@
     },
     {
       "id": 3,
-      "title": "Pack the Vault",
+      "title": "Ceiling division",
       "act": "Act I · Foundations",
       "concepts": [
         "lambda",
@@ -209,7 +209,7 @@
         "quotient",
         "ceiling division"
       ],
-      "story": "The vault takes a gap and a pack size. Build a function that makes a packer for a fixed size.",
+      "story": "Implement pack-size allocation. Given a pack size and a gap, return the number of whole packs needed to cover the gap.",
       "goal": "Write (packer size) returning a function that rounds a gap up to whole packs. Call it with both arguments.",
       "starter": "(define (packer size)\n  (lambda (gap) gap))\n((packer (string->number (car args))) (string->number (cadr args)))",
       "solution": "(define (packer size)\n  (lambda (gap) (quotient (+ gap (- size 1)) size)))\n((packer (string->number (car args))) (string->number (cadr args)))",
@@ -240,44 +240,37 @@
     },
     {
       "id": 4,
-      "title": "Laundry Line",
+      "title": "CSV score report",
       "act": "Act II · Data",
       "concepts": [
-        "import",
+        "std/csv",
+        "std/statistics",
         "map",
-        "filter",
-        "unique",
-        "string-join"
+        "records"
       ],
-      "story": "A sign-up sheet arrives with spaces, mixed case, blank rows and duplicate addresses. Return clean addresses in first-appearance order.",
-      "goal": "Normalize addresses with trim and string-downcase, drop blanks, remove duplicates and join with newlines. Empty input gives No addresses left.",
-      "starter": "(import \"std/list\")\n\n(define (normalize address) address)\n(define rows (if (null? args) '() args))\n(string-join rows \"\\n\")",
-      "solution": "(import \"std/list\")\n\n(define (normalize address)\n  (string-downcase (trim address)))\n\n(define rows (if (null? args) '() args))\n(define cleaned (map normalize rows))\n(define nonempty (filter (lambda (s) (not (string=? s \"\"))) cleaned))\n(define contacts (unique nonempty))\n\n(if (null? contacts)\n    \"No addresses left\"\n    (string-join contacts \"\\n\"))",
-      "hint": "Normalize first, then filter blanks, then take unique values, then join.",
+      "story": "Summarize a CSV export with a numeric score column: parse records, map scores to numbers, and report rows, sum, mean and median.",
+      "goal": "Parse the CSV rows and return rows=<n> sum=<n> mean=<n> median=<n>.",
+      "starter": "(import \"std/csv\")\n(import \"std/statistics\")\n\n(define input\n  (if (null? args)\n      \"name,score\\nana,4\\nbo,8\\n\"\n      (car args)))\n(define rows (csv-parse input))\n(define records (csv-rows->records rows))\n(string-append \"rows=\" (number->string (length records)))",
+      "solution": "; Summarize a CSV document with a numeric \"score\" column using std/csv and\n; std/statistics. With no argument a small built-in sample is used.\n; Example: fres examples/csv_summary.fres \"name,score\\nana,4\\nbo,8\\n\"\n(import \"std/csv\")\n(import \"std/statistics\")\n\n(define input\n  (if (null? args)\n      \"name,score\\nana,4\\nbo,8\\n\"\n      (car args)))\n(define rows (csv-parse input))\n(define records (csv-rows->records rows))\n(define scores\n  (map (lambda (record)\n         (string->number (cdr (assoc \"score\" record))))\n       records))\n(string-append\n \"rows=\" (number->string (length records))\n \" sum=\" (number->string (stats-sum scores))\n \" mean=\" (number->string (stats-mean scores))\n \" median=\" (number->string (stats-median scores)))",
+      "hint": "Read the score from each record with (cdr (assoc \"score\" record)), map it to numbers, then use stats-sum, stats-mean and stats-median.",
       "cases": [
         {
           "args": [
-            " Mia@example.org ",
-            "lee@example.org",
-            "   ",
-            "mia@example.org",
-            "Sam@example.org",
-            " LEE@example.org"
+            "name,score\nana,4\nbo,8\n"
           ],
-          "expected": "mia@example.org\nlee@example.org\nsam@example.org"
+          "expected": "rows=2 sum=12 mean=6 median=6"
         },
         {
           "args": [
-            "   ",
-            ""
+            "name,score\nana,2\nbo,4\ncy,9\n"
           ],
-          "expected": "No addresses left"
+          "expected": "rows=3 sum=15 mean=5 median=4"
         }
       ]
     },
     {
       "id": 5,
-      "title": "Shipment Court",
+      "title": "Shipment reconciliation",
       "act": "Act II · Data",
       "concepts": [
         "recursion",
@@ -286,7 +279,7 @@
         "alists",
         "symbols"
       ],
-      "story": "Expected parcel IDs sit before a / separator; scanned IDs sit after it. Report missing IDs, unexpected IDs and repeat scans.",
+      "story": "Reconcile expected parcel IDs against scanned IDs. Report missing IDs, unexpected IDs and repeat scans.",
       "goal": "Split the arguments on / and return a list with missing, unexpected and repeat-scans entries.",
       "starter": "(import \"std/list\")\n\n(define (compare-orders expected scanned)\n  (list (cons 'missing '())\n        (cons 'unexpected '())\n        (list 'repeat-scans 0)))\n\n(compare-orders (list (car args)) (cddr args))",
       "solution": "(import \"std/list\")\n\n(define (compare-orders expected scanned)\n  (define (missing-from other)\n    (lambda (id) (not (member id other))))\n  (list (cons 'missing (filter (missing-from scanned) expected))\n        (cons 'unexpected (filter (missing-from expected) scanned))\n        (list 'repeat-scans (- (length scanned)\n                               (length (unique scanned))))))\n\n(define (split rows expected)\n  (cond\n    ((null? rows) \"Separate the expected IDs and scans with /\")\n    ((string=? (car rows) \"/\")\n     (cond\n       ((null? expected) \"Enter at least one expected ID\")\n       ((member \"/\" (cdr rows)) \"Use only one / separator\")\n       ((not (= (length expected) (length (unique expected))))\n        \"Check the expected list for duplicate IDs\")\n       (else (compare-orders (reverse expected) (cdr rows)))))\n    (else (split (cdr rows) (cons (car rows) expected)))))\n\n(split args '())",
@@ -320,7 +313,7 @@
     },
     {
       "id": 6,
-      "title": "Workflow Choir",
+      "title": "Typed workflow",
       "act": "Act III · Workflows",
       "concepts": [
         "std/ai",
@@ -328,7 +321,7 @@
         "ai-run",
         "inlets"
       ],
-      "story": "A typed workflow adds two to its input. Call it from a script without connecting a model.",
+      "story": "Inspect and run a typed workflow that adds two to its text input without calling a model.",
       "goal": "Use ai-run on the adjustment workflow and return total=<result> for the first argument.",
       "starter": "(import \"std/ai\")\n(define adjustment \"(= x (&) |(+ x 1)|)\")\n(string-append \"total=\" (ai-run adjustment (car args)))",
       "solution": "(import \"std/ai\")\n(define adjustment \"(= x (&) |(+ x 2)|)\")\n(string-append \"total=\" (ai-run adjustment (car args)))",
@@ -350,7 +343,7 @@
     },
     {
       "id": 7,
-      "title": "Million-Hour Watch",
+      "title": "Matrix forecast",
       "act": "Act III · Workflows",
       "concepts": [
         "matrices",
@@ -358,7 +351,7 @@
         "fold-left",
         "exponentiation by squaring"
       ],
-      "story": "A three-state transition matrix advances availability one hour at a time. Compute large step counts without multiplying a million times.",
+      "story": "Advance a three-state transition matrix for a large number of steps using exponentiation by squaring.",
       "goal": "Return the forecast row for the requested whole number of steps; reject negative or non-integer input.",
       "starter": "(define transition '((0.97 0.03 0.00) (0.20 0.70 0.10) (0.50 0.00 0.50)))\n(define steps (string->number (car args)))\n(if (and (integer? steps) (>= steps 0)) '(1 0 0) \"Use a nonnegative whole number of steps\")",
       "solution": "(define transition\n  '((0.97 0.03 0.00)\n    (0.20 0.70 0.10)\n    (0.50 0.00 0.50)))\n\n(define (dot xs ys)\n  (fold-left + 0 (map * xs ys)))\n\n(define (advance row matrix)\n  (map (lambda (column) (dot row column))\n       (apply map list matrix)))\n\n(define (square matrix)\n  (map (lambda (row) (advance row matrix)) matrix))\n\n(define (forecast row matrix n)\n  (cond ((zero? n) row)\n        ((even? n) (forecast row (square matrix) (quotient n 2)))\n        (else (forecast (advance row matrix) matrix (- n 1)))))\n\n(define steps (string->number (car args)))\n(if (and (integer? steps) (>= steps 0))\n    (forecast '(1 0 0) transition steps)\n    \"Use a nonnegative whole number of steps\")",
@@ -386,14 +379,14 @@
     },
     {
       "id": 8,
-      "title": "Review Route",
+      "title": "Review routing",
       "act": "Act IV · Tools",
       "concepts": [
         "cond",
         "string prefix checks",
         "helper functions"
       ],
-      "story": "Changed paths need a reviewer checklist. Route each path to one concrete next step.",
+      "story": "Route changed paths to a concrete review task: booking/, docs/, tests/ or a manual reviewer.",
       "goal": "Return the review task for booking/, docs/, tests/ and unknown paths.",
       "starter": "(define (route path)\n  (cond\n    ((string=? path \"\") #f)\n    (else \"Assign a reviewer and identify a test\")))\n(route (car args))",
       "solution": "(define (route path)\n  (let ((starts? (lambda (prefix)\n                   (let ((n (string-length prefix)))\n                     (and (>= (string-length path) n)\n                          (string=? (substring path 0 n) prefix))))))\n    (cond\n      ((string=? path \"\") #f)\n      ((starts? \"booking/\") \"Test guest counts 24, 25 and 26\")\n      ((starts? \"docs/\") \"Preview the rendered page and follow its links\")\n      ((starts? \"tests/\") \"Run the changed test and its neighboring cases\")\n      (else \"Assign a reviewer and identify a test\"))))\n(route (car args))",

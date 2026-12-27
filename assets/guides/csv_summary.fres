@@ -1,0 +1,21 @@
+; Summarize a CSV document with a numeric "score" column using std/csv and
+; std/statistics. With no argument a small built-in sample is used.
+; Example: fres examples/csv_summary.fres "name,score\nana,4\nbo,8\n"
+(import "std/csv")
+(import "std/statistics")
+
+(define input
+  (if (null? args)
+      "name,score\nana,4\nbo,8\n"
+      (car args)))
+(define rows (csv-parse input))
+(define records (csv-rows->records rows))
+(define scores
+  (map (lambda (record)
+         (string->number (cdr (assoc "score" record))))
+       records))
+(string-append
+ "rows=" (number->string (length records))
+ " sum=" (number->string (stats-sum scores))
+ " mean=" (number->string (stats-mean scores))
+ " median=" (number->string (stats-median scores)))

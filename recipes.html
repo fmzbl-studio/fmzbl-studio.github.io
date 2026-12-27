@@ -12,10 +12,20 @@
     <span class="geo geo-disc"></span>
     <span class="geo geo-arc"></span>
   </div>
-  <div class="geo-group geo-right">
+  <div class="geo-group geo-right-top">
     <span class="geo geo-semicircle"></span>
     <span class="geo geo-ring"></span>
     <span class="geo geo-dot"></span>
+  </div>
+  <div class="geo-group geo-left-low">
+    <span class="geo geo-lens"></span>
+    <span class="geo geo-quarter geo-turn"></span>
+    <span class="geo geo-semicircle geo-side"></span>
+  </div>
+  <div class="geo-group geo-right-low">
+    <span class="geo geo-split"></span>
+    <span class="geo geo-arc geo-turn-back"></span>
+    <span class="geo geo-disc geo-small"></span>
   </div>
 </div>
 
@@ -49,29 +59,32 @@
   </div>
   <div class="kit-grid">
     <details class="recipe" open>
-      <summary><span><small>Script · text and lists</small><strong>Clean a sign-up list</strong></span><em>+</em></summary>
+      <summary><span><small>Script · CSV and statistics</small><strong>Summarize a CSV score column</strong></span><em>+</em></summary>
       <div class="recipe-body">
-        <p>Trim spaces, lowercase addresses, drop blanks and keep first appearances in order.</p>
-        <div class="mini-code">fres --safe clean.fres " Mia@example.org " "lee@example.org" "   "</div>
-        <pre><code>(import "std/list")
+        <p>Parse a CSV document with a numeric score column and print rows, sum, mean and median. With no argument it uses a built-in sample.</p>
+        <div class="mini-code">fres --safe csv_summary.fres $'name,score\nana,4\nbo,8\n'</div>
+        <pre><code>; Summarize a CSV document with a numeric &quot;score&quot; column using std/csv and
+; std/statistics. With no argument a small built-in sample is used.
+; Example: fres examples/csv_summary.fres &quot;name,score\nana,4\nbo,8\n&quot;
+(import &quot;std/csv&quot;)
+(import &quot;std/statistics&quot;)
 
-(define sample
-  '(" Mia@example.org " "lee@example.org" "   "
-    "mia@example.org" "Sam@example.org" " LEE@example.org"))
-
-(define (normalize address)
-  (string-downcase (trim address)))
-
-(define rows (if (null? args) sample args))
-(define cleaned (map normalize rows))
-(define nonempty (filter (lambda (s) (not (string=? s ""))) cleaned))
-(define contacts (unique nonempty))
-
-(if (null? contacts)
-    "No addresses left"
-    (string-join contacts "
-"))</code></pre>
-        <div class="recipe-links"><a href="assets/guides/clean.fres">Download clean.fres ↓</a><a href="fresco-script.html?example=clean#play">Run in browser →</a><a href="wiki-learn.html">Explain it →</a></div>
+(define input
+  (if (null? args)
+      &quot;name,score\nana,4\nbo,8\n&quot;
+      (car args)))
+(define rows (csv-parse input))
+(define records (csv-rows-&gt;records rows))
+(define scores
+  (map (lambda (record)
+         (string-&gt;number (cdr (assoc &quot;score&quot; record))))
+       records))
+(string-append
+ &quot;rows=&quot; (number-&gt;string (length records))
+ &quot; sum=&quot; (number-&gt;string (stats-sum scores))
+ &quot; mean=&quot; (number-&gt;string (stats-mean scores))
+ &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre>
+        <div class="recipe-links"><a href="assets/guides/csv_summary.fres">Download csv_summary.fres ↓</a><a href="wiki-stdlib.html">CSV and statistics modules →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -167,8 +180,8 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
   <div class="try-layout">
     <div>
       <p class="kicker">Try it now</p>
-      <h2>Write a program before you install anything.</h2>
-      <p class="lede">The browser playground loads the real interpreter and runs each example locally in a worker. Change an argument, press Run and follow the result into the terminal course.</p>
+      <h2>Run Fresco Script in the browser.</h2>
+      <p class="lede">The browser playground loads the real interpreter and runs each example locally in a worker. Change an argument, press Run, then continue in the terminal course.</p>
       <ul class="try-links">
         <li><a href="fresco-script.html?example=restock#play"><span><strong>Restock the shelf</strong><small>Whole packs, validation, one order</small></span><em>→</em></a></li>
         <li><a href="fresco-script.html?example=clean#play"><span><strong>Clean a sign-up list</strong><small>Text, imports and first-appearance order</small></span><em>→</em></a></li>
@@ -185,7 +198,7 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
 (packs 23 6)   ; 4 packs
 (packs 17 6)   ; 3 packs</code></pre>
       <div class="code-result"><span>result</span><output>4</output></div>
-      <p class="code-note">One small function, two cases. The same rounding rule travels from this snippet to the restock program and its tests.</p>
+      <p class="code-note">The same rounding rule is used in the restock example and its tests.</p>
     </div>
   </div>
 </section>
@@ -249,7 +262,7 @@ fresco plugin reset commit-check</div></article>
     <article class="keep-card">
       <small>Review &amp; release · every commit</small>
       <h3>Commit Check</h3>
-      <p>Checks a commit title against a literal prefix and length limit in the form, CLI and Scheduler tool. The optional Git adapter catches bad messages before they land.</p>
+      <p>Checks a commit title against a literal prefix and length limit in the form, CLI and Scheduler tool. The optional Git adapter can reject non-compliant messages before they are committed.</p>
       <div class="mini-code">fresco plugin set commit-check prefix APP-
 fresco plugin set commit-check limit 20</div>
       <a href="wiki-example-commit-check.html">Read, install and customize →</a>

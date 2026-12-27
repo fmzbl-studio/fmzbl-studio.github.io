@@ -377,3 +377,32 @@ h2{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:cla
 .mark-stage{padding-bottom:52px}
 .mark-stage button{top:auto;right:0;bottom:0}
 .mark-stage .mark-link{display:block;color:inherit}
+
+/* ---------- More present outer-margin geometry ---------- */
+.margin-geometry{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.geo-group{position:absolute;display:flex;flex-direction:column;gap:clamp(22px,2.8vw,42px);width:clamp(56px,6.4vw,104px)}
+.geo-left{left:clamp(-30px,-1.3vw,-8px);top:9vh}
+.geo-right-top{right:clamp(-34px,-1.4vw,-8px);top:13vh;align-items:flex-end}
+.geo-left-low{left:clamp(-34px,-1.5vw,-10px);top:52vh}
+.geo-right-low{right:clamp(-28px,-1.2vw,-6px);top:66vh;align-items:flex-end}
+.geo{display:block;aspect-ratio:1;opacity:.96}
+.geo-quarter{width:100%;background:var(--coral);border-radius:100% 0 0 0}
+.geo-turn{transform:rotate(180deg);width:74%;background:var(--graphite);border-radius:100% 0 0 0}
+.geo-disc{width:72%;background:var(--graphite);border-radius:50%}
+.geo-small{width:46%}
+.geo-arc{width:100%;border:4px solid var(--graphite);border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(24deg)}
+.geo-turn-back{transform:rotate(198deg);width:78%;border-color:var(--coral);border-right-color:transparent;border-bottom-color:transparent}
+.geo-semicircle{width:100%;aspect-ratio:2/1;background:var(--coral);border-radius:100% 100% 0 0 / 100% 100% 0 0}
+.geo-side{background:var(--graphite);width:80%}
+.geo-ring{width:82%;aspect-ratio:1;border:3px solid var(--coral);border-radius:50%}
+.geo-dot{width:34%;aspect-ratio:1;background:var(--graphite);border-radius:50%}
+.geo-lens{width:100%;aspect-ratio:1;background:radial-gradient(circle at 32% 50%,var(--coral) 0 49%,transparent 50%),radial-gradient(circle at 68% 50%,var(--graphite) 0 49%,transparent 50%)}
+.geo-split{width:84%;aspect-ratio:1;background:linear-gradient(90deg,var(--graphite) 0 50%,var(--coral) 50% 100%);border-radius:50%}
+@media(max-width:1280px){
+  .margin-geometry{display:block}
+  .geo-group{width:clamp(44px,5.2vw,72px);gap:20px}
+  .geo-left-low,.geo-right-low{display:none}
+  .geo-left{top:10vh}
+  .geo-right-top{top:18vh}
+}
+@media(max-width:900px){.margin-geometry{display:none}}

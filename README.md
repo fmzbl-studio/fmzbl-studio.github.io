@@ -22,8 +22,8 @@ documentation, the plugin catalog or the guides under `wiki-src/`.
 ## Learning roadmap and game
 
 `learn.html` is driven by `assets/learn/roadmap.json` and `learn.js`. Stage progress
-and Night Shift drafts live in `localStorage` (`fmzbl.learn.v1`) with JSON
-export/import. The browser game runs real Fresco Script through
+and challenge drafts live in `localStorage` (`fmzbl.learn.v1`) with JSON
+export/import. The browser challenges run real Fresco Script through
 `assets/play/worker.js` and `assets/play/runtime_bg.wasm`.
 
 ## Motion
