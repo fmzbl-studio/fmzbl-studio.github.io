@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco wiki · FMZBL Lab wiki</title>
-<meta name="description" content="Fresco wiki — FMZBL Lab wiki reference.">
+<title>Field guide · FMZBL Lab wiki</title>
+<meta name="description" content="Field guide — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html" aria-current="page">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -52,22 +53,23 @@
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
-<article><h1 id="fresco-wiki">Fresco wiki</h1>
-<p class="lead">Learn how to use Fresco and Fresco Script by taking a software change from the first failing test to a release. Each chapter leaves you with a tool or a file you can use in your own project.</p>
+<article><h1 id="field-guide">Field guide</h1>
+<p class="lead">Fresco and Fresco Script share a project from the first failing test to the release notes. Follow one change through both tools, or look up a command, hook or library.</p>
+<p><a href="wiki-recipes.html">Run six live examples</a> · <a href="wiki-review-route.html#make-it-yours">Customize a review plugin</a> · <a href="handbook.html">Open the handbook</a></p>
 <section><h2 id="choose-your-starting-point">Choose your starting point</h2>
 <div class="cards">
-<a class="card" href="fresco-start.html"><img alt="" src="assets/fresco.svg" width="56"/><small>Workspace</small><h3>Fresco</h3><p>Set up a project, ask an agent to review a change and inspect the evidence.</p></a>
-<a class="card" href="fresco-script.html#play"><img alt="" src="assets/fresco-script.svg" width="56"/><small>Language</small><h3>Fresco Script</h3><p>Run ten editable programs in the browser. Start with stock counts and finish with a desktop panel.</p></a>
+<a class="card" href="fresco-start.html"><img alt="" src="assets/fresco.svg" width="56"/><small>Workspace</small><h3>Fresco</h3><p>A project workspace for agents, review decisions and local tools.</p></a>
+<a class="card" href="fresco-script.html#play"><img alt="" src="assets/fresco-script.svg" width="56"/><small>Language</small><h3>Fresco Script</h3><p>A language for turning a calculation into a command or a desktop panel.</p></a>
 </div>
 </section><section><h2 id="follow-one-fix">Follow one fix</h2>
 <p>A venue has four tables and six chairs at each. Its booking tool accepts 25 guests. Nobody notices the missing chair until the room is set up.</p>
-<ol type="1">
+<ol class="steps" type="1">
 <li><strong><a href="wiki-first-fix.html">Reproduce the booking error</a>.</strong> Compare the broken calculation with a corrected one. Keep the tests.</li>
 <li><strong><a href="wiki-review-route.html">Turn the diff into a review plan</a>.</strong> Give Fresco a new command that assigns a check to every changed file.</li>
 <li><strong><a href="wiki-release-desk.html">Build a release panel</a>.</strong> Record the test evidence, keep track of blockers and decide what still needs attention.</li>
 <li><strong><a href="wiki-release-notes.html">Draft release notes from Git</a>.</strong> Group commits into a Markdown draft that a reviewer can edit.</li>
 </ol>
-<p>Each project includes sample inputs. You can start at any chapter. Work in a practice folder first. These examples run locally without a model once you have <a href="versions.html">the tools</a>.</p>
+<p>Use <strong>Edit and run</strong> beside a supported example to change its code or inputs. The first two calculations work in your browser. Each project includes sample inputs. You can start at any chapter. Work in a practice folder first. These examples run locally without a model once you have <a href="versions.html">the tools</a>.</p>
 </section><section><h2 id="find-a-working-example">Find a working example</h2>
 <table>
 <thead>
@@ -79,9 +81,9 @@
 </thead>
 <tbody>
 <tr>
-<td>Turn meeting notes into tasks</td>
-<td><a href="plugins.html">Meeting notes workshop</a></td>
-<td>A filter that produces Markdown checkboxes</td>
+<td>Check a change title</td>
+<td><a href="plugins.html">Plugin workshop</a></td>
+<td>A rule for commit messages</td>
 </tr>
 <tr>
 <td>Find code affected by a change</td>
@@ -112,6 +114,6 @@
 </table>
 <p>Browse the <a href="wiki-catalog.html">plugin catalog</a> for all 30 examples. For a quick command lookup, open the <a href="handbook.html">handbook</a>. Press <strong>/</strong> to search pages, headings and code.</p>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki-first-fix.html"><small>Next</small>01 · Reproduce the bug</a></nav>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-recipes.html"><small>Next</small>Live examples</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#choose-your-starting-point">Choose your starting point</a><a href="#follow-one-fix">Follow one fix</a><a href="#find-a-working-example">Find a working example</a></aside></div></body></html>

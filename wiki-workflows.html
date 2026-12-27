@@ -3,14 +3,15 @@
 <title>Typed workflows · FMZBL Lab wiki</title>
 <meta name="description" content="Typed workflows — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-workflows.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -63,7 +64,7 @@
 <li><p><code>(ai-run source [input])</code> in <code>std/ai</code> calls <code>(ai/run source input)</code>. <code>OsHost</code> supplies this binding under <code>--safe</code>. It accepts a workflow source string and one text input or <code>#f</code> for no input. Each invocation uses a fresh record and the standard engine limits. The result is text. Only embedded modules are available. Named resources, external module files and model access are unavailable. Literal sources are checked by <code>--typecheck</code>. Dynamic source is parsed when invoked.</p></li>
 <li><p><code>(ai/typecheck value)</code> is a pure host binding registered by the standalone CLI/<code>OsHost</code> (no OS capability is required, including with <code>--safe</code>). <code>value</code> is an AI workflow source string or a proper list of forms (serialized with <code>source_from_value</code>). It parses and resolves the AI workflow source, returning an association list: <code>((ok . #t/#f) (diagnostics . ("..." ...)) (types . ("name : In -&gt; Out  ·  N calls" ...)) (declared . ("name" ...)) (fires . n) (weight . n))</code>.</p></li>
 <li><p><code>(import (std ai))</code> provides <code>(ai-typecheck source)</code>, <code>(ai-typecheck-ok? source)</code>, <code>(ai-typecheck-diagnostics source)</code> and the macro <code>(ai-types FORM ...)</code>. A <code>.fres</code> file can write AI types directly:</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std ai))
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std ai))
 (ai-types
   (_ classify Incident Severity)
   (~ classify (x) "review"))</code></pre></div></li>

@@ -3,14 +3,15 @@
 <title>Core Script API · FMZBL Lab wiki</title>
 <meta name="description" content="Core Script API — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-core.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -79,7 +80,7 @@
 </table>
 <p>The bundled pure Fresco Script wrapper libraries live at <code>fresco-script/src/std/fresco/core.fres</code> (<code>(import (std fresco core))</code>) and <code>fresco-script/src/std/fresco/plugins.fres</code> (<code>(import (std fresco plugins))</code>) once registered by the host module table. The core module provides <code>fresco-core-*</code> procedures, structured result helpers and clear failures when an operation is unknown or not permitted. The plugins module builds session plugin lifecycle helpers on the generic core bindings.</p>
 <section><h2 id="example">Example</h2>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std fresco core))
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std fresco core))
 
 ; Inspect the catalog without any capability.
 (fresco-core-info)
@@ -114,19 +115,10 @@
 
 ; Session recall and kept notes are bounded reads and explicit writes.
 (fresco-core-sessions 10)
-(fresco-core-memory-recall "" "deploy" 4096)
-```
-
-### Session plugin lifecycle from Fresco Script
-
-With `core-read`, `core-write`, `plugins` and `plugins-write`, a Fresco Script
-program can load a plugin into the current run's ephemeral session, inspect
-it, invoke its hook, replace it, unload it or clear the session. The pure
-`std/fresco/plugins` module wraps the generic `fresco/core` operation binding with
-no plugin-specific host code:
-
-``````fres
-(import (std fresco plugins))
+(fresco-core-memory-recall "" "deploy" 4096)</code></pre></div>
+<h3 id="session-plugin-lifecycle-from-fresco-script">Session plugin lifecycle from Fresco Script</h3>
+<p>With <code>core-read</code>, <code>core-write</code>, <code>plugins</code> and <code>plugins-write</code>, a Fresco Script program can load a plugin into the current run's ephemeral session, inspect it, invoke its hook, replace it, unload it or clear the session. The pure <code>std/fresco/plugins</code> module wraps the generic <code>fresco/core</code> operation binding with no plugin-specific host code:</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std fresco plugins))
 
 (define source
   "(plugin \"labels\" (version \"0.1.0\")
@@ -145,320 +137,725 @@ no plugin-specific host code:
         answer
         (plugin-session-output
           (plugin-session-run "labels" "tag" (list "hello")))
-        (plugin-session-unload "labels")))
-```
-
-`plugin-session-load-project` and `plugin-session-update-project` accept a
-list of `(path text)` pairs (or alternating path/text strings) for directory
-projects. `plugin-try` and `plugin-try-project` run a fresh in-memory hook
-without installing. `plugin-session-list`, `plugin-session-enable`,
-`plugin-session-disable`, `plugin-session-clear` and `plugin-ok?` complete the
-API. Session plugins are visible immediately to the running Fresco host, GUI,
-TUI, CLI and Scheduler catalog refresh through the shared session directory.
-
-Low-level form:
-
-``````fres
-(fresco/core "project/list" (list "" 20))
+        (plugin-session-unload "labels")))</code></pre></div>
+<p><code>plugin-session-load-project</code> and <code>plugin-session-update-project</code> accept a list of <code>(path text)</code> pairs (or alternating path/text strings) for directory projects. <code>plugin-try</code> and <code>plugin-try-project</code> run a fresh in-memory hook without installing. <code>plugin-session-list</code>, <code>plugin-session-enable</code>, <code>plugin-session-disable</code>, <code>plugin-session-clear</code> and <code>plugin-ok?</code> complete the API. Session plugins are visible immediately to the running Fresco host, GUI, TUI, CLI and Scheduler catalog refresh through the shared session directory.</p>
+<p>Low-level form:</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(fresco/core "project/list" (list "" 20))
 (fresco/api "operation:project/list")
 (fresco/api "capabilities")
-(fresco/api "granted")
-```
-
-## Capabilities
-
-Existing capabilities are unchanged. The Core API adds world-read and world-write
-flags with explicit domain capabilities. A read operation requires `core-read`
-plus its domain read capability. A write operation requires `core-write` plus
-its domain write capability. Writes are never granted by `read-only`, `config`
-or `portfolio`, and those startup defaults are not widened.
-
-| Capability | Grants |
-| --- | --- |
-| `config-read` | Existing `fresco/get` and Core API `config/*` metadata operations. |
-| `config-runtime` | Existing `fresco/set` process-local overrides. |
-| `config-write` | Existing `fresco/save` persistent settings writes. |
-| `paths` | Existing script, home, project and config path bindings. |
-| `notify` | Existing `fresco/notify` notices. |
-| `ai` | Existing bounded `fresco/ai` evaluation. |
-| `app` | Existing `fresco/app` reviewed inbox calls and Core API `app/state` read-only snapshot. |
-| `plugins` | Existing plugin hook invocation and Core API `plugins/*` read-only inspection, including session plugin listing. |
-| `plugins-write` | Session plugin install, update, enable, disable, unload, clear, run and try operations through the Core API. Every such write also requires `core-write`. |
-| `policy` | Existing Portfolio policy overrides. |
-| `computer` | Existing validated, consented computer control. |
-| `desktop-observe` | Existing desktop observation bindings. |
-| `desktop-control` | Existing desktop control bindings. |
-| `core-read` | All read operations in the Core Script API catalog. |
-| `core-write` | All mutation operations in the catalog; every mutation also needs a domain write capability. |
-| `project` | Read portfolios, projects, Directors, workers, rules, watchers, playbooks, histories, Scheduler state and playbook plans. |
-| `project-write` | Create, activate, fork or rename projects; add_rule or remove_rule rules; remember or forget history facts; connect or disconnect projects; cast playbooks; pause or resume portfolios. |
-| `sessions` | List and inspect stored conversations. |
-| `runs` | List and inspect durable run records; evaluate concept programs offline. |
-| `processes` | List detached process records and bounded log tails. |
-| `processes-write` | Stop, pause or resume a detached process by record id. |
-| `memory` | Recall conversation turns and list kept notes. |
-| `memory-write` | Append or supersede a kept note. |
-| `workspace` | Read context layout, open app tab snapshot and Scheduler state snapshot. |
-| `storage` | Read storage area status and dry-run cleanup plans. |
-| `browser` | Read browser visibility and binary settings without launching. |
-| `telegram` | Read whether and how Telegram is configured without secrets or polling. |
-| `updates` | Read cached update state and the running version. |
-
-`all` includes every capability above. `none` grants nothing. Capability names
-can be combined with `parse_list` using commas or whitespace. `fresco/api` never
-requires a capability because it only returns schema and grant metadata.
-
-## Bindings and operation catalog
-
-`CORE_BINDINGS` in `fresco-project/src/script_core.rs` describes the two host
-bindings:
-
-| Binding | Arity | Schema | Handler |
-| --- | --- | --- | --- |
-| `fresco/api` | 1 | topic text up to 256 bytes | `CoreApi::catalog_topic` |
-| `fresco/core` | 2 | operation text up to 128 bytes plus argument list of at most 12 values | `CoreApi::execute` -&gt; `CoreBackend::execute` |
-
-Every operation below is in `CORE_OPERATIONS` with its name, summary, domain,
-access class, required capability bits and positional argument schema. The
-catalog test asserts every `CoreOp` variant has one entry, every entry names a
-capability, read operations require `core-read`, write operations require
-`core-write`, and both new bindings are registered in `HOST_BINDINGS` with
-matching arity.
-
-### System and configuration
-
-| Operation | Arguments | Access | Required |
-| --- | --- | --- | --- |
-| `system/info` | none | read | `core-read` |
-| `system/context` | none | read | `core-read` |
-| `config/list` | query text (128), limit 0..=500 | read | `core-read`, `config-read` |
-| `config/describe` | key text (256) | read | `core-read`, `config-read` |
-| `config/default` | key text (256) | read | `core-read`, `config-read` |
-| `config/validate` | key text (256), value text (4096) | read (pure) | `core-read`, `config-read` |
-
-`system/info` returns API version, package version, platform and backend name.
-`system/context` returns the explicit context paths. `config/list`,
-`config/describe`, `config/default` and `config/validate` read the compiled
-`fresco_core::config` inventory; they never write configuration. Existing
-`fresco/get`, `fresco/set` and `fresco/save` keep their previous behavior and
-capability requirements.
-
-### Portfolio and Project
-
-| Operation | Arguments | Access | Required |
-| --- | --- | --- | --- |
-| `portfolio/list` | none | read | `core-read`, `project` |
-| `portfolio/pause` | selector text (128) | write | `core-write`, `project-write` |
-| `portfolio/resume` | selector text (128) | write | `core-write`, `project-write` |
-| `project/list` | portfolio selector (128), limit 0..=500 | read | `core-read`, `project` |
-| `project/state` | project selector (128) | read | `core-read`, `project` |
-| `project/directors` | project selector (128), limit 0..=500 | read | `core-read`, `project` |
-| `project/workers` | project selector (128), Director selector (128), limit 0..=500 | read | `core-read`, `project` |
-| `project/rules` | project selector (128), limit 0..=500 | read | `core-read`, `project` |
-| `project/watchers` | project selector (128), limit 0..=500 | read | `core-read`, `project` |
-| `project/playbooks` | project selector (128), limit 0..=500 | read | `core-read`, `project` |
-| `project/playbook-read` | project selector (128), playbook name (128) | read | `core-read`, `project` |
-| `project/history` | project selector (128), query (256), limit 0..=500 | read | `core-read`, `project` |
-| `project/playbook-plan` | project selector (128), Director selector (128), source (64 KiB) | read (pure) | `core-read`, `project` |
-| `project/playbook-cast` | project selector (128), Director selector (128), source (64 KiB) | write | `core-write`, `project-write` |
-| `project/create` | name text (128) | write | `core-write`, `project-write` |
-| `project/activate` | selector text (128) | write | `core-write`, `project-write` |
-| `project/fork` | selector text (128), name text (128) | write | `core-write`, `project-write` |
-| `project/rename` | selector text (128), name text (128) | write | `core-write`, `project-write` |
-| `project/add_rule` | selector (128), rule name (128), Director id (128, empty for project-wide), text (8192) | write | `core-write`, `project-write` |
-| `project/remove_rule` | selector (128), rule name (128) | write | `core-write`, `project-write` |
-| `project/remember` | selector (128), subject (256), verb (128), object (256), text (8192) | write | `core-write`, `project-write` |
-| `project/forget` | selector (128) | write | `core-write`, `project-write` |
-| `project/connect` | from selector (128), to selector (128), flows text (128) | write | `core-write`, `project-write` |
-| `project/disconnect` | from selector (128), to selector (128) | write | `core-write`, `project-write` |
-
-Selectors follow the existing Rust `Registry::resolve` and `Catalog::resolve`
-rules: empty selects the active or open object; a name, id or unique prefix is
-accepted. `project/playbook-plan` runs the same pure planner as the CLI and
-window without touching disk. `project/playbook-cast` calls the same planner and
-then `delivery::apply` with the existing queue host, so Director-scoped effects are
-queued and project-scoped effects use the existing Rust implementation and
-locks. `project/connect` accepts `rule`, `memory`, `signal`, `all` or a comma
-list through `Flow::parse_set`. `project/playbook-read` reads the project playbook
-first when the context has a project, then the project's playbook directory, and
-refuses names with path characters.
-
-### Sessions and memory
-
-| Operation | Arguments | Access | Required |
-| --- | --- | --- | --- |
-| `sessions/list` | limit 0..=500 | read | `core-read`, `sessions` |
-| `sessions/inspect` | session selector (128), limit 0..=500 | read | `core-read`, `sessions` |
-| `memory/recall` | session selector (128), query (512), budget 0..=65536 | read | `core-read`, `memory` |
-| `memory/kept` | session selector (128), limit 0..=500 | read | `core-read`, `memory` |
-| `memory/keep` | session selector (128), text (4096), replace index -1..=1000000 | write | `core-write`, `memory-write` |
-
-The session store is the context root's explicit sessions directory, not the
-process default. `sessions/inspect` limits returned turns and caps total text
-at 64 KiB, setting `truncated` when the cap is reached. `memory/recall` uses the
-existing `fresco_core::recall::relevant` implementation with a clamped character
-budget. `memory/keep` calls `fresco_core::recall::keep`; index `-1` adds a note,
-and a non-negative index supersedes that note.
-
-### Runs and processes
-
-| Operation | Arguments | Access | Required |
-| --- | --- | --- | --- |
-| `runs/list` | limit 0..=500 | read | `core-read`, `runs` |
-| `runs/inspect` | run id 0..=i64::MAX, limit 0..=65536 | read | `core-read`, `runs` |
-| `runs/evaluate` | source (64 KiB), record (64 KiB) | read (pure) | `core-read`, `runs` |
-| `processes/list` | limit 0..=500 | read | `core-read`, `processes` |
-| `processes/inspect` | process id (128), log lines 0..=500 | read | `core-read`, `processes` |
-| `processes/stop` | process id (128) | write | `core-write`, `processes-write` |
-| `processes/pause` | process id (128) | write | `core-write`, `processes-write` |
-| `processes/resume` | process id (128) | write | `core-write`, `processes-write` |
-
-Run records and process records are read from the explicit context directories.
-`sessions/inspect` and `processes/inspect` bound output; process log tails are
-read with `fresco_core::storage::tail_bytes` capped at 32 KiB. Process controls
-look up the record inside the context root and then call the existing
-`fresco_core::processes::{stop_pid, pause_pid, resume_pid}` signal helpers. Ids
-must be single safe path components.
-
-### Workspace, plugins, storage and status surfaces
-
-| Operation | Arguments | Access | Required |
-| --- | --- | --- | --- |
-| `workspace/status` | none | read | `core-read`, `workspace` |
-| `workspace/tabs` | none | read | `core-read`, `workspace` |
-| `workspace/scheduler` | project selector (128), Director selector (128) | read | `core-read`, `workspace` |
-| `plugins/list` | limit 0..=500 | read | `core-read`, `plugins` |
-| `plugins/inspect` | name text (128) | read | `core-read`, `plugins` |
-| `plugins/source` | name text (128) | read | `core-read`, `plugins` |
-| `plugins/check` | source text (64 KiB) | read (pure) | `core-read`, `plugins` |
-| `plugins/session-list` | limit 0..=500 | read | `core-read`, `plugins` |
-| `plugins/session-load` | source text (64 KiB) | write | `core-write`, `plugins-write` |
-| `plugins/session-load-project` | source text (64 KiB), files list of up to 256 alternating path/text strings | write | `core-write`, `plugins-write` |
-| `plugins/session-update` | source text (64 KiB) | write | `core-write`, `plugins-write` |
-| `plugins/session-update-project` | source text (64 KiB), files list of up to 256 alternating path/text strings | write | `core-write`, `plugins-write` |
-| `plugins/session-enable` | name text (128) | write | `core-write`, `plugins-write` |
-| `plugins/session-disable` | name text (128) | write | `core-write`, `plugins-write` |
-| `plugins/session-unload` | name text (128) | write | `core-write`, `plugins-write` |
-| `plugins/session-clear` | none | write | `core-write`, `plugins-write` |
-| `plugins/try` | source text (64 KiB), files list, project boolean, hook text (128), args list of up to 32 strings | write | `core-write`, `plugins-write` |
-| `plugins/run` | name text (128), hook text (128), args list of up to 32 strings | write | `core-write`, `plugins-write` |
-| `storage/status` | limit 0..=500 | read | `core-read`, `storage` |
-| `storage/plan` | limit 0..=500 | read (pure) | `core-read`, `storage` |
-| `browser/status` | none | read | `core-read`, `browser` |
-| `telegram/status` | none | read | `core-read`, `telegram` |
-| `updates/status` | none | read | `core-read`, `updates` |
-| `app/state` | none | read | `core-read`, `app` |
-
-`workspace/status` reports the root layout derived from the explicit context.
-`workspace/tabs` and `app/state` read a window's `state.json` snapshot under the
-context process directory and never send a command. `workspace/scheduler` calls
-the existing `fresco-project::scheduler::state` snapshot and truncates at 64 KiB.
-Plugin operations inspect the layered registry built from the context's project
-and global plugin directories plus the current ephemeral session layer. The
-session layer comes from `FRESCO_PLUGIN_SESSION_DIR` when the host provides one;
-an isolated context uses its own `&lt;context&gt;/sessions/plugin-session` directory
-so tests and embedders never touch user state. Session plugins shadow project,
-global and bundled copies for this run and are never persisted into project or
-global registries. `plugins/check` parses and validates the manifest structure,
-name and at least one hook without installing or compiling the plugin; full
-hook compilation remains with the plugin registry and CLI. The `plugins/session-*`
-operations manage only the ephemeral session layer. Project and global
-mutations remain explicit CLI, app or Rust actions. `plugins/try` compiles and
-runs one hook from a supplied single-file or project bundle with fresh state,
-and `plugins/run` invokes a hook on the effective installed copy with session
-precedence. Both validate manifests, limits, unique names, paths and declared
-capabilities exactly like the registry and CLI.
-`storage/status` and `storage/plan` scan only the explicit context root areas
-with the default policy; cleanup is not exposed. Browser and Telegram status
-are read-only setting checks with no network call and no secret output.
-`updates/status` reads the update state cache file under the context home and
-the running package version without checking the network. `app/state` is a
-snapshot; all mutating app, approval, plugin administration, browser, Telegram
-and update install actions remain on the existing reviewed inbox, CLI or Rust
-paths.
-
-## Safety model
-
-* Rust owns the authoritative operations. The default backend calls existing
-  `fresco-core` and `fresco-project` APIs; it does not bypass locks, approval
-  flows, capability checks, planner typing or transactional writers.
-* Every operation is catalogued with an argument schema. The host validates
-  operation names (up to 128 bytes), argument count (at most 12), text sizes,
-  integer ranges and list shapes before dispatch.
-* Capability checks use the full required bit mask. A denial is audited as
-  `deny fresco/core &lt;operation&gt;: missing capability &lt;names&gt;` and the backend is
-  not called.
-* Write operations are audited on success as `mutation &lt;operation&gt;` and on
-  failure as `mutation failed &lt;operation&gt;: &lt;error&gt;`. Effect records continue to
-  carry the audit lines returned by the host.
-* Read operations are bounded. Limits are clamped or rejected against schema
-  bounds; text output is truncated only where documented and reports a
-  `truncated` flag.
-* The default backend derives all paths from the explicit script `Context`
-  (`home` and optional project) through `CoreRoots`. Tests and embedders can use
-  a private temporary home or project without touching the user's real Fresco
-  state. No operation changes process environment variables or global roots.
-* `project/playbook-plan` is pure. `project/playbook-cast`, `project/*` writes,
-  `portfolio/*` writes, `memory/keep`, `processes/*` controls and
-  `plugins/session-*`/`plugins/try`/`plugins/run` require both `core-write` and
-  the matching domain write capability (`plugins-write` for plugin writes).
-  Safe defaults (`READ_ONLY`, `CONFIG`, `PORTFOLIO`) gain no plugin write
-  authority.
-* Per-call script execution still has the host's cooperative deadline. The
-  default stays two seconds; `run_source_with_timeout` is available for hosts
-  that intentionally grant a longer bounded deadline to scripts performing
-  heavier core queries.
-
-## Backend extension
-
-`CoreBackend` is the service seam:
-
-```rust
-pub trait CoreBackend: Send + Sync {
+(fresco/api "granted")</code></pre></div>
+</section><section><h2 id="capabilities">Capabilities</h2>
+<p>Existing capabilities are unchanged. The Core API adds world-read and world-write flags with explicit domain capabilities. A read operation requires <code>core-read</code> plus its domain read capability. A write operation requires <code>core-write</code> plus its domain write capability. Writes are never granted by <code>read-only</code>, <code>config</code> or <code>portfolio</code>, and those startup defaults are not widened.</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Grants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config-read</code></td>
+<td>Existing <code>fresco/get</code> and Core API <code>config/*</code> metadata operations.</td>
+</tr>
+<tr>
+<td><code>config-runtime</code></td>
+<td>Existing <code>fresco/set</code> process-local overrides.</td>
+</tr>
+<tr>
+<td><code>config-write</code></td>
+<td>Existing <code>fresco/save</code> persistent settings writes.</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>Existing script, home, project and config path bindings.</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>Existing <code>fresco/notify</code> notices.</td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>Existing bounded <code>fresco/ai</code> evaluation.</td>
+</tr>
+<tr>
+<td><code>app</code></td>
+<td>Existing <code>fresco/app</code> reviewed inbox calls and Core API <code>app/state</code> read-only snapshot.</td>
+</tr>
+<tr>
+<td><code>plugins</code></td>
+<td>Existing plugin hook invocation and Core API <code>plugins/*</code> read-only inspection, including session plugin listing.</td>
+</tr>
+<tr>
+<td><code>plugins-write</code></td>
+<td>Session plugin install, update, enable, disable, unload, clear, run and try operations through the Core API. Every such write also requires <code>core-write</code>.</td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td>Existing Portfolio policy overrides.</td>
+</tr>
+<tr>
+<td><code>computer</code></td>
+<td>Existing validated, consented computer control.</td>
+</tr>
+<tr>
+<td><code>desktop-observe</code></td>
+<td>Existing desktop observation bindings.</td>
+</tr>
+<tr>
+<td><code>desktop-control</code></td>
+<td>Existing desktop control bindings.</td>
+</tr>
+<tr>
+<td><code>core-read</code></td>
+<td>All read operations in the Core Script API catalog.</td>
+</tr>
+<tr>
+<td><code>core-write</code></td>
+<td>All mutation operations in the catalog; every mutation also needs a domain write capability.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>Read portfolios, projects, Directors, workers, rules, watchers, playbooks, histories, Scheduler state and playbook plans.</td>
+</tr>
+<tr>
+<td><code>project-write</code></td>
+<td>Create, activate, fork or rename projects; add_rule or remove_rule rules; remember or forget history facts; connect or disconnect projects; cast playbooks; pause or resume portfolios.</td>
+</tr>
+<tr>
+<td><code>sessions</code></td>
+<td>List and inspect stored conversations.</td>
+</tr>
+<tr>
+<td><code>runs</code></td>
+<td>List and inspect durable run records; evaluate concept programs offline.</td>
+</tr>
+<tr>
+<td><code>processes</code></td>
+<td>List detached process records and bounded log tails.</td>
+</tr>
+<tr>
+<td><code>processes-write</code></td>
+<td>Stop, pause or resume a detached process by record id.</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td>Recall conversation turns and list kept notes.</td>
+</tr>
+<tr>
+<td><code>memory-write</code></td>
+<td>Append or supersede a kept note.</td>
+</tr>
+<tr>
+<td><code>workspace</code></td>
+<td>Read context layout, open app tab snapshot and Scheduler state snapshot.</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>Read storage area status and dry-run cleanup plans.</td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td>Read browser visibility and binary settings without launching.</td>
+</tr>
+<tr>
+<td><code>telegram</code></td>
+<td>Read whether and how Telegram is configured without secrets or polling.</td>
+</tr>
+<tr>
+<td><code>updates</code></td>
+<td>Read cached update state and the running version.</td>
+</tr>
+</tbody>
+</table>
+<p><code>all</code> includes every capability above. <code>none</code> grants nothing. Capability names can be combined with <code>parse_list</code> using commas or whitespace. <code>fresco/api</code> never requires a capability because it only returns schema and grant metadata.</p>
+</section><section><h2 id="bindings-and-operation-catalog">Bindings and operation catalog</h2>
+<p><code>CORE_BINDINGS</code> in <code>fresco-project/src/script_core.rs</code> describes the two host bindings:</p>
+<table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Arity</th>
+<th>Schema</th>
+<th>Handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fresco/api</code></td>
+<td>1</td>
+<td>topic text up to 256 bytes</td>
+<td><code>CoreApi::catalog_topic</code></td>
+</tr>
+<tr>
+<td><code>fresco/core</code></td>
+<td>2</td>
+<td>operation text up to 128 bytes plus argument list of at most 12 values</td>
+<td><code>CoreApi::execute</code> -&gt; <code>CoreBackend::execute</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every operation below is in <code>CORE_OPERATIONS</code> with its name, summary, domain, access class, required capability bits and positional argument schema. The catalog test asserts every <code>CoreOp</code> variant has one entry, every entry names a capability, read operations require <code>core-read</code>, write operations require <code>core-write</code>, and both new bindings are registered in <code>HOST_BINDINGS</code> with matching arity.</p>
+<h3 id="system-and-configuration">System and configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Arguments</th>
+<th>Access</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>system/info</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code></td>
+</tr>
+<tr>
+<td><code>system/context</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code></td>
+</tr>
+<tr>
+<td><code>config/list</code></td>
+<td>query text (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>config-read</code></td>
+</tr>
+<tr>
+<td><code>config/describe</code></td>
+<td>key text (256)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>config-read</code></td>
+</tr>
+<tr>
+<td><code>config/default</code></td>
+<td>key text (256)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>config-read</code></td>
+</tr>
+<tr>
+<td><code>config/validate</code></td>
+<td>key text (256), value text (4096)</td>
+<td>read (pure)</td>
+<td><code>core-read</code>, <code>config-read</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>system/info</code> returns API version, package version, platform and backend name. <code>system/context</code> returns the explicit context paths. <code>config/list</code>, <code>config/describe</code>, <code>config/default</code> and <code>config/validate</code> read the compiled <code>fresco_core::config</code> inventory; they never write configuration. Existing <code>fresco/get</code>, <code>fresco/set</code> and <code>fresco/save</code> keep their previous behavior and capability requirements.</p>
+<h3 id="portfolio-and-project">Portfolio and Project</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Arguments</th>
+<th>Access</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>portfolio/list</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>portfolio/pause</code></td>
+<td>selector text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>portfolio/resume</code></td>
+<td>selector text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/list</code></td>
+<td>portfolio selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/state</code></td>
+<td>project selector (128)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/directors</code></td>
+<td>project selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/workers</code></td>
+<td>project selector (128), Director selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/rules</code></td>
+<td>project selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/watchers</code></td>
+<td>project selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/playbooks</code></td>
+<td>project selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/playbook-read</code></td>
+<td>project selector (128), playbook name (128)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/history</code></td>
+<td>project selector (128), query (256), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/playbook-plan</code></td>
+<td>project selector (128), Director selector (128), source (64 KiB)</td>
+<td>read (pure)</td>
+<td><code>core-read</code>, <code>project</code></td>
+</tr>
+<tr>
+<td><code>project/playbook-cast</code></td>
+<td>project selector (128), Director selector (128), source (64 KiB)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/create</code></td>
+<td>name text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/activate</code></td>
+<td>selector text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/fork</code></td>
+<td>selector text (128), name text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/rename</code></td>
+<td>selector text (128), name text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/add_rule</code></td>
+<td>selector (128), rule name (128), Director id (128, empty for project-wide), text (8192)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/remove_rule</code></td>
+<td>selector (128), rule name (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/remember</code></td>
+<td>selector (128), subject (256), verb (128), object (256), text (8192)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/forget</code></td>
+<td>selector (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/connect</code></td>
+<td>from selector (128), to selector (128), flows text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+<tr>
+<td><code>project/disconnect</code></td>
+<td>from selector (128), to selector (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>project-write</code></td>
+</tr>
+</tbody>
+</table>
+<p>Selectors follow the existing Rust <code>Registry::resolve</code> and <code>Catalog::resolve</code> rules: empty selects the active or open object; a name, id or unique prefix is accepted. <code>project/playbook-plan</code> runs the same pure planner as the CLI and window without touching disk. <code>project/playbook-cast</code> calls the same planner and then <code>delivery::apply</code> with the existing queue host, so Director-scoped effects are queued and project-scoped effects use the existing Rust implementation and locks. <code>project/connect</code> accepts <code>rule</code>, <code>memory</code>, <code>signal</code>, <code>all</code> or a comma list through <code>Flow::parse_set</code>. <code>project/playbook-read</code> reads the project playbook first when the context has a project, then the project's playbook directory, and refuses names with path characters.</p>
+<h3 id="sessions-and-memory">Sessions and memory</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Arguments</th>
+<th>Access</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sessions/list</code></td>
+<td>limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>sessions</code></td>
+</tr>
+<tr>
+<td><code>sessions/inspect</code></td>
+<td>session selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>sessions</code></td>
+</tr>
+<tr>
+<td><code>memory/recall</code></td>
+<td>session selector (128), query (512), budget 0..=65536</td>
+<td>read</td>
+<td><code>core-read</code>, <code>memory</code></td>
+</tr>
+<tr>
+<td><code>memory/kept</code></td>
+<td>session selector (128), limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>memory</code></td>
+</tr>
+<tr>
+<td><code>memory/keep</code></td>
+<td>session selector (128), text (4096), replace index -1..=1000000</td>
+<td>write</td>
+<td><code>core-write</code>, <code>memory-write</code></td>
+</tr>
+</tbody>
+</table>
+<p>The session store is the context root's explicit sessions directory, not the process default. <code>sessions/inspect</code> limits returned turns and caps total text at 64 KiB, setting <code>truncated</code> when the cap is reached. <code>memory/recall</code> uses the existing <code>fresco_core::recall::relevant</code> implementation with a clamped character budget. <code>memory/keep</code> calls <code>fresco_core::recall::keep</code>; index <code>-1</code> adds a note, and a non-negative index supersedes that note.</p>
+<h3 id="runs-and-processes">Runs and processes</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Arguments</th>
+<th>Access</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runs/list</code></td>
+<td>limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>runs</code></td>
+</tr>
+<tr>
+<td><code>runs/inspect</code></td>
+<td>run id 0..=i64::MAX, limit 0..=65536</td>
+<td>read</td>
+<td><code>core-read</code>, <code>runs</code></td>
+</tr>
+<tr>
+<td><code>runs/evaluate</code></td>
+<td>source (64 KiB), record (64 KiB)</td>
+<td>read (pure)</td>
+<td><code>core-read</code>, <code>runs</code></td>
+</tr>
+<tr>
+<td><code>processes/list</code></td>
+<td>limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>processes</code></td>
+</tr>
+<tr>
+<td><code>processes/inspect</code></td>
+<td>process id (128), log lines 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>processes</code></td>
+</tr>
+<tr>
+<td><code>processes/stop</code></td>
+<td>process id (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>processes-write</code></td>
+</tr>
+<tr>
+<td><code>processes/pause</code></td>
+<td>process id (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>processes-write</code></td>
+</tr>
+<tr>
+<td><code>processes/resume</code></td>
+<td>process id (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>processes-write</code></td>
+</tr>
+</tbody>
+</table>
+<p>Run records and process records are read from the explicit context directories. <code>sessions/inspect</code> and <code>processes/inspect</code> bound output; process log tails are read with <code>fresco_core::storage::tail_bytes</code> capped at 32 KiB. Process controls look up the record inside the context root and then call the existing <code>fresco_core::processes::{stop_pid, pause_pid, resume_pid}</code> signal helpers. Ids must be single safe path components.</p>
+<h3 id="workspace-plugins-storage-and-status-surfaces">Workspace, plugins, storage and status surfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Arguments</th>
+<th>Access</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workspace/status</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>workspace</code></td>
+</tr>
+<tr>
+<td><code>workspace/tabs</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>workspace</code></td>
+</tr>
+<tr>
+<td><code>workspace/scheduler</code></td>
+<td>project selector (128), Director selector (128)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>workspace</code></td>
+</tr>
+<tr>
+<td><code>plugins/list</code></td>
+<td>limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>plugins</code></td>
+</tr>
+<tr>
+<td><code>plugins/inspect</code></td>
+<td>name text (128)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>plugins</code></td>
+</tr>
+<tr>
+<td><code>plugins/source</code></td>
+<td>name text (128)</td>
+<td>read</td>
+<td><code>core-read</code>, <code>plugins</code></td>
+</tr>
+<tr>
+<td><code>plugins/check</code></td>
+<td>source text (64 KiB)</td>
+<td>read (pure)</td>
+<td><code>core-read</code>, <code>plugins</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-list</code></td>
+<td>limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>plugins</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-load</code></td>
+<td>source text (64 KiB)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-load-project</code></td>
+<td>source text (64 KiB), files list of up to 256 alternating path/text strings</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-update</code></td>
+<td>source text (64 KiB)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-update-project</code></td>
+<td>source text (64 KiB), files list of up to 256 alternating path/text strings</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-enable</code></td>
+<td>name text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-disable</code></td>
+<td>name text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-unload</code></td>
+<td>name text (128)</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/session-clear</code></td>
+<td>none</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/try</code></td>
+<td>source text (64 KiB), files list, project boolean, hook text (128), args list of up to 32 strings</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>plugins/run</code></td>
+<td>name text (128), hook text (128), args list of up to 32 strings</td>
+<td>write</td>
+<td><code>core-write</code>, <code>plugins-write</code></td>
+</tr>
+<tr>
+<td><code>storage/status</code></td>
+<td>limit 0..=500</td>
+<td>read</td>
+<td><code>core-read</code>, <code>storage</code></td>
+</tr>
+<tr>
+<td><code>storage/plan</code></td>
+<td>limit 0..=500</td>
+<td>read (pure)</td>
+<td><code>core-read</code>, <code>storage</code></td>
+</tr>
+<tr>
+<td><code>browser/status</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>browser</code></td>
+</tr>
+<tr>
+<td><code>telegram/status</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>telegram</code></td>
+</tr>
+<tr>
+<td><code>updates/status</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>updates</code></td>
+</tr>
+<tr>
+<td><code>app/state</code></td>
+<td>none</td>
+<td>read</td>
+<td><code>core-read</code>, <code>app</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>workspace/status</code> reports the root layout derived from the explicit context. <code>workspace/tabs</code> and <code>app/state</code> read a window's <code>state.json</code> snapshot under the context process directory and never send a command. <code>workspace/scheduler</code> calls the existing <code>fresco-project::scheduler::state</code> snapshot and truncates at 64 KiB. Plugin operations inspect the layered registry built from the context's project and global plugin directories plus the current ephemeral session layer. The session layer comes from <code>FRESCO_PLUGIN_SESSION_DIR</code> when the host provides one; an isolated context uses its own <code>&lt;context&gt;/sessions/plugin-session</code> directory so tests and embedders never touch user state. Session plugins shadow project, global and bundled copies for this run and are never persisted into project or global registries. <code>plugins/check</code> parses and validates the manifest structure, name and at least one hook without installing or compiling the plugin; full hook compilation remains with the plugin registry and CLI. The <code>plugins/session-*</code> operations manage only the ephemeral session layer. Project and global mutations remain explicit CLI, app or Rust actions. <code>plugins/try</code> compiles and runs one hook from a supplied single-file or project bundle with fresh state, and <code>plugins/run</code> invokes a hook on the effective installed copy with session precedence. Both validate manifests, limits, unique names, paths and declared capabilities exactly like the registry and CLI. <code>storage/status</code> and <code>storage/plan</code> scan only the explicit context root areas with the default policy; cleanup is not exposed. Browser and Telegram status are read-only setting checks with no network call and no secret output. <code>updates/status</code> reads the update state cache file under the context home and the running package version without checking the network. <code>app/state</code> is a snapshot; all mutating app, approval, plugin administration, browser, Telegram and update install actions remain on the existing reviewed inbox, CLI or Rust paths.</p>
+</section><section><h2 id="safety-model">Safety model</h2>
+<ul>
+<li>Rust owns the authoritative operations. The default backend calls existing <code>fresco-core</code> and <code>fresco-project</code> APIs; it does not bypass locks, approval flows, capability checks, planner typing or transactional writers.</li>
+<li>Every operation is catalogued with an argument schema. The host validates operation names (up to 128 bytes), argument count (at most 12), text sizes, integer ranges and list shapes before dispatch.</li>
+<li>Capability checks use the full required bit mask. A denial is audited as <code>deny fresco/core &lt;operation&gt;: missing capability &lt;names&gt;</code> and the backend is not called.</li>
+<li>Write operations are audited on success as <code>mutation &lt;operation&gt;</code> and on failure as <code>mutation failed &lt;operation&gt;: &lt;error&gt;</code>. Effect records continue to carry the audit lines returned by the host.</li>
+<li>Read operations are bounded. Limits are clamped or rejected against schema bounds; text output is truncated only where documented and reports a <code>truncated</code> flag.</li>
+<li>The default backend derives all paths from the explicit script <code>Context</code> (<code>home</code> and optional project) through <code>CoreRoots</code>. Tests and embedders can use a private temporary home or project without touching the user's real Fresco state. No operation changes process environment variables or global roots.</li>
+<li><code>project/playbook-plan</code> is pure. <code>project/playbook-cast</code>, <code>project/*</code> writes, <code>portfolio/*</code> writes, <code>memory/keep</code>, <code>processes/*</code> controls and <code>plugins/session-*</code>/<code>plugins/try</code>/<code>plugins/run</code> require both <code>core-write</code> and the matching domain write capability (<code>plugins-write</code> for plugin writes). Safe defaults (<code>READ_ONLY</code>, <code>CONFIG</code>, <code>PORTFOLIO</code>) gain no plugin write authority.</li>
+<li>Per-call script execution still has the host's cooperative deadline. The default stays two seconds; <code>run_source_with_timeout</code> is available for hosts that intentionally grant a longer bounded deadline to scripts performing heavier core queries.</li>
+</ul>
+</section><section><h2 id="backend-extension">Backend extension</h2>
+<p><code>CoreBackend</code> is the service seam:</p>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>pub trait CoreBackend: Send + Sync {
     fn backend_name(&amp;self) -&gt; &amp;str { "fresco-core" }
     fn execute(&amp;self, op: CoreOp, args: &amp;CoreArgs) -&gt; Result&lt;Value, String&gt;;
-}
-```
-
-`FrescoCoreBackend` is the default implementation over `CoreRoots`. Embedders can
-construct a `Host` with `Host::with_core(context, grants, config_backend,
-core_backend)` or call `CoreApi::execute` directly with their own backend, grant
-set and audit closure. The operation schema, argument validation, capability
-boundary and audit behavior are shared, so a live host or plugin host does not
-need to duplicate them.
-
-Recommended integration for the plugin host and live hosts:
-
-* Add `fresco/api` (arity 1) and `fresco/core` (arity 2) to the plugin binding table,
-  map plugin manifest capabilities to `Capabilities`, and route calls through
-  `CoreApi::execute` with the plugin's audit sink.
-* Register `std/fresco/core` and `std/fresco/plugins` in the embedded module table
-  so `(import (std fresco core))` and `(import (std fresco plugins))` resolve. Both
-  files are pure Fresco Script and depend only on the two host bindings.
-* A live visual host that has richer window, browser or Telegram APIs can
-  provide a `CoreBackend` implementation for those operations; the default
-  backend intentionally exposes only safe snapshots and never bypasses modal
-  confirmation, launch review, effect approval or plugin administration review.
-
-## Limits summary
-
-| Limit | Value |
-| --- | --- |
-| Operation name | 128 bytes |
-| API topic | 256 bytes |
-| Arguments per call | 12 |
-| Generic text argument | 64 KiB maximum (smaller per operation as listed) |
-| Schema limit arguments | 500 rows/items unless noted; 0 selects the documented default |
-| Rules and facts text | 8 KiB |
-| Kept memory note | 4 KiB |
-| Session inspection | 64 KiB total returned text |
-| Process log tail | 32 KiB tail then requested line count |
-| Run record inspection | 64 KiB maximum |
-| Playbook source | 64 KiB |
-| Plugin manifest source | 64 KiB, also bounded by the plugin manifest parser |
-| Session plugin project files | up to 256 alternating path/text entries, each text up to 64 KiB, bundle limits also enforced by the plugin source loader |
-</code></pre></div>
+}</code></pre></div>
+<p><code>FrescoCoreBackend</code> is the default implementation over <code>CoreRoots</code>. Embedders can construct a <code>Host</code> with <code>Host::with_core(context, grants, config_backend, core_backend)</code> or call <code>CoreApi::execute</code> directly with their own backend, grant set and audit closure. The operation schema, argument validation, capability boundary and audit behavior are shared, so a live host or plugin host does not need to duplicate them.</p>
+<p>Recommended integration for the plugin host and live hosts:</p>
+<ul>
+<li>Add <code>fresco/api</code> (arity 1) and <code>fresco/core</code> (arity 2) to the plugin binding table, map plugin manifest capabilities to <code>Capabilities</code>, and route calls through <code>CoreApi::execute</code> with the plugin's audit sink.</li>
+<li>Register <code>std/fresco/core</code> and <code>std/fresco/plugins</code> in the embedded module table so <code>(import (std fresco core))</code> and <code>(import (std fresco plugins))</code> resolve. Both files are pure Fresco Script and depend only on the two host bindings.</li>
+<li>A live visual host that has richer window, browser or Telegram APIs can provide a <code>CoreBackend</code> implementation for those operations; the default backend intentionally exposes only safe snapshots and never bypasses modal confirmation, launch review, effect approval or plugin administration review.</li>
+</ul>
+</section><section><h2 id="limits-summary">Limits summary</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operation name</td>
+<td>128 bytes</td>
+</tr>
+<tr>
+<td>API topic</td>
+<td>256 bytes</td>
+</tr>
+<tr>
+<td>Arguments per call</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Generic text argument</td>
+<td>64 KiB maximum (smaller per operation as listed)</td>
+</tr>
+<tr>
+<td>Schema limit arguments</td>
+<td>500 rows/items unless noted; 0 selects the documented default</td>
+</tr>
+<tr>
+<td>Rules and facts text</td>
+<td>8 KiB</td>
+</tr>
+<tr>
+<td>Kept memory note</td>
+<td>4 KiB</td>
+</tr>
+<tr>
+<td>Session inspection</td>
+<td>64 KiB total returned text</td>
+</tr>
+<tr>
+<td>Process log tail</td>
+<td>32 KiB tail then requested line count</td>
+</tr>
+<tr>
+<td>Run record inspection</td>
+<td>64 KiB maximum</td>
+</tr>
+<tr>
+<td>Playbook source</td>
+<td>64 KiB</td>
+</tr>
+<tr>
+<td>Plugin manifest source</td>
+<td>64 KiB, also bounded by the plugin manifest parser</td>
+</tr>
+<tr>
+<td>Session plugin project files</td>
+<td>up to 256 alternating path/text entries, each text up to 64 KiB, bundle limits also enforced by the plugin source loader</td>
+</tr>
+</tbody>
+</table>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-config-script.html"><small>Previous</small>Script configuration</a><a href="wiki-graphics.html"><small>Next</small>Graphics</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/CORE_SCRIPT_API.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#example">Example</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#example">Example</a><a href="#capabilities">Capabilities</a><a href="#bindings-and-operation-catalog">Bindings and operation catalog</a><a href="#safety-model">Safety model</a><a href="#backend-extension">Backend extension</a><a href="#limits-summary">Limits summary</a></aside></div></body></html>

@@ -1,4 +1,4 @@
-"""Build static wiki pages from authored projects and pinned public sources."""
+"""Build static wiki pages from authored projects and local product checkouts."""
 import json
 import posixpath
 import re
@@ -31,7 +31,7 @@ def expand(match):
     return f'[Download {name}](assets/guides/{name})\n\n```{name}\n{data}\n```'
 
 groups = {
-    'Start here': [('wiki','Wiki home'), ('first-fix','01 · Reproduce the bug'),
+    'Start here': [('wiki','Wiki home'), ('recipes','Live examples'), ('first-fix','01 · Reproduce the bug'),
                    ('review-route','02 · Route the review'), ('release-desk','03 · Build a release panel'),
                    ('release-notes','04 · Draft release notes')],
     'Fresco': [('workspace','Working in Fresco'), ('project','Projects and agents'),
@@ -164,12 +164,15 @@ for key,(group,title) in pages.items():
                 node = nxt
     for el in list(doc.find_all(['p', 'li', 'td'])):
         txt = el.get_text(' ', strip=True)
-        if re.search(r'AGPL|commercial (dual )?license|commercial option|LICENSING|proprietary', txt, re.I):
+        if re.search(r'AGPL|commercial (dual )?license|commercial option|LICENSING|proprietary|BUSYCAPY', txt, re.I):
             if el.name == 'td':
                 s2 = re.sub(r',?\s*AGPL-3\.0-only', '', el.decode_contents())
                 el.clear(); el.append(BeautifulSoup(s2, 'html.parser'))
             else:
                 el.clear(); el.append('Commercial licensing: contact hello@fmzbl.com.')
+    for a in doc.select('a[href^="assets/guides/"]'):
+        if a['href'].endswith(('.fres','.sh')):
+            a['download']=''
     if not doc.h1:
         h=doc.new_tag('h1'); h.string=title; doc.insert(0,h)
     if doc.h1.find_next_sibling() and doc.h1.find_next_sibling().name=='p':
@@ -228,14 +231,16 @@ for key,(doc,original) in docs.items():
             section.append(node.extract())
         section.insert(0,heading.extract())
     fulltitle=doc.h1.get_text(' ',strip=True)
-    index.append([url(key),fulltitle,group,doc.h1.parent.get_text(' ',strip=True)[:250]])
+    index.append([url(key),fulltitle,group,' '.join(node.get_text(' ',strip=True) for node in doc.find_all(recursive=False) if node.name!='section')])
     for section in doc.select('section'):
         if not section.h2: continue
         index.append([url(key)+'#'+section.h2['id'],section.h2.get_text(' ',strip=True),fulltitle,section.get_text(' ',strip=True)])
+    if key == 'wiki':
+        doc.ol['class']='steps'
     for pre in doc.select('pre'):
         if not pre.code:continue
         label=(pre.get('class') or ['Example'])[0]
-        if label.lower() in ('scheme','fres','lisp'): label='fresco-script'
+        if label.lower() in ('scheme','fres','lisp'): label='Fresco Script'
         box=doc.new_tag('div',attrs={'class':'sample'})
         pre.wrap(box)
         bar=doc.new_tag('div',attrs={'class':'bar'})
@@ -256,9 +261,9 @@ for key,(doc,original) in docs.items():
 <title>{escape(fulltitle)} · FMZBL Lab wiki</title>
 <meta name="description" content="{escape(fulltitle)} — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/{url(key)}"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>

@@ -3,14 +3,15 @@
 <title>Reproduce the missing seat · FMZBL Lab wiki</title>
 <meta name="description" content="Reproduce the missing seat — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-first-fix.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html" aria-current="page">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -55,8 +56,8 @@
 <article><h1 id="reproduce-the-missing-seat">Reproduce the missing seat</h1>
 <p class="lead">The bug report says “Four tables for 25 guests.” Your first job is to give the next person a reliable way to see it.</p>
 <section><h2 id="prepare-a-practice-project">Prepare a practice project</h2>
-<p>Use <a href="versions.html">Fresco Script 0.1.0</a> and Git. Create an empty folder for this exercise. The shell examples use Bash. Save <a href="assets/guides/estimate.fres">estimate.fres</a> in the folder and open a terminal there.</p>
-<p><a href="assets/guides/estimate.fres">Download estimate.fres</a></p>
+<p>Select <strong>Edit and run</strong> below and compare 24 and 25 guests with six seats. For the terminal steps, use <a href="fresco-script.html#install">the current Fresco Script build</a> and Git. Create an empty folder for this exercise. The shell examples use Bash. Save <a download="" href="assets/guides/estimate.fres">estimate.fres</a> in the folder and open a terminal there.</p>
+<p><a download="" href="assets/guides/estimate.fres">Download estimate.fres</a></p>
 <div class="sample"><div class="bar">estimate.fres<button type="button">Copy</button></div><pre class="estimate.fres" tabindex="0"><code>(define guests (string-&gt;number (car args)))
 (define seats (string-&gt;number (cadr args)))
 (quotient guests seats)</code></pre></div>
@@ -65,8 +66,8 @@
 fres --safe estimate.fres 25 6</code></pre></div>
 <p>Both commands return 4. Write down the expected result for 25 before changing anything. A change that always adds one table would break the first test.</p>
 </section><section><h2 id="keep-a-failing-case">Keep a failing case</h2>
-<p>Save <a href="assets/guides/tables.fres">tables.fres</a> next to the original. The corrected program adds one less than the capacity before it divides. With six seats, 24 becomes 29 and still needs four tables. 25 becomes 30 and needs five.</p>
-<p><a href="assets/guides/tables.fres">Download tables.fres</a></p>
+<p>Save <a download="" href="assets/guides/tables.fres">tables.fres</a> next to the original. The corrected program adds one less than the capacity before it divides. With six seats, 24 becomes 29 and still needs four tables. 25 becomes 30 and needs five.</p>
+<p><a download="" href="assets/guides/tables.fres">Download tables.fres</a></p>
 <div class="sample"><div class="bar">tables.fres<button type="button">Copy</button></div><pre class="tables.fres" tabindex="0"><code>(define (tables guests seats)
   (if (and (exact-integer? guests) (&gt;= guests 0)
            (exact-integer? seats) (&gt; seats 0))
@@ -76,8 +77,8 @@ fres --safe estimate.fres 25 6</code></pre></div>
 (if (= (length args) 2)
     (apply tables (map string-&gt;number args))
     "Enter the number of guests and the seats per table.")</code></pre></div>
-<p>A small check makes this reusable. Download <a href="assets/guides/check-seats.sh">check-seats.sh</a> to the same folder.</p>
-<p><a href="assets/guides/check-seats.sh">Download check-seats.sh</a></p>
+<p>A small check makes this reusable. Download <a download="" href="assets/guides/check-seats.sh">check-seats.sh</a> to the same folder.</p>
+<p><a download="" href="assets/guides/check-seats.sh">Download check-seats.sh</a></p>
 <div class="sample"><div class="bar">check-seats.sh<button type="button">Copy</button></div><pre class="check-seats.sh" tabindex="0"><code>#!/usr/bin/env bash
 set -eu
 program=${1:-tables.fres}
@@ -111,6 +112,6 @@ git add booking/tables.fres check-seats.sh
 git diff --cached</code></pre></div>
 <p>Leave the change staged for <a href="wiki-review-route.html">the review plugin</a>. For a second opinion, <a href="fresco-start.html#scheduler">ask Scheduler to review the boundary</a> and compare its reasoning with the test output. The model step is optional.</p>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki.html"><small>Previous</small>Wiki home</a><a href="wiki-review-route.html"><small>Next</small>02 · Route the review</a></nav>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-recipes.html"><small>Previous</small>Live examples</a><a href="wiki-review-route.html"><small>Next</small>02 · Route the review</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#prepare-a-practice-project">Prepare a practice project</a><a href="#keep-a-failing-case">Keep a failing case</a><a href="#put-the-fix-under-review">Put the fix under review</a></aside></div></body></html>

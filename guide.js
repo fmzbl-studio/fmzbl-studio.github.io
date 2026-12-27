@@ -26,7 +26,7 @@ const holder = document.createElement('div')
 holder.className = 'chapter-picker'
 holder.append(picker)
 document.querySelector('aside').before(holder)
-picker.onchange = () => { location.hash = picker.value }
+picker.onchange = () => { location.hash = picker.value; markChapter() }
 function markChapter() {
   const current = links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= 80).pop() || links[0]
   if (picker.value !== current.hash) picker.value = current.hash

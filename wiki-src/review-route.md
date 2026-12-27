@@ -2,6 +2,21 @@
 
 Fresco can apply a hook to every line of input. Feed it a list of changed paths and it can prepare a review checklist for your pull request.
 
+## Make it yours
+
+Give the rule a folder and a task. The browser runs the matching expression in Fresco Script on the paths below. No repository access is needed. The exported file adds a Fresco hook around the same rule. It works independently of the longer example later on this page.
+
+<div id="route-builder"></div>
+
+Save the generated file in a practice folder. Use the current Fresco CLI to check the manifest and call it on a path. Change the sample path to match your own rule.
+
+```sh
+fresco plugin check my-review.fres
+fresco plugin try my-review.fres run booking/tables.fres
+```
+
+To review a staged diff with this version, install it with `fresco plugin install my-review.fres` in a project where the name is available. Run `git diff --cached --name-only | fresco plugin pipe my-review run`. A file outside the rule receives a general review task. You can uninstall it with `fresco plugin remove my-review`.
+
 ## Try a single path
 
 Download [review-route.fres](assets/guides/review-route.fres). Run these commands in the folder where you saved it. The path at the end is sample text. The plugin never opens that file.

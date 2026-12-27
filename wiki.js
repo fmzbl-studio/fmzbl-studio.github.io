@@ -15,7 +15,7 @@
   menu.onclick = () => browse(!document.body.classList.contains('nav-open'))
   mobile.addEventListener('change', () => browse(false))
   document.addEventListener('keydown', event => {
-    if (event.key === '/' && event.target !== input && !event.metaKey && !event.ctrlKey) {
+    if (event.key === '/' && !event.target.matches("input,textarea,select") && !event.metaKey && !event.ctrlKey) {
       event.preventDefault()
       if (mobile.matches) browse(true)
       input.focus()
@@ -88,7 +88,7 @@
     else e.target.nextElementSibling?.focus()
   })
 
-  for (const button of document.querySelectorAll('.bar button')) {
+  for (const button of document.querySelectorAll('.bar button:not(.edit-live)')) {
     button.onclick = async () => {
       const code = button.closest('.sample').querySelector('code')
       try {

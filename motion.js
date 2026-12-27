@@ -1,5 +1,12 @@
 (() => {
   const figure = document.querySelector('.mark-stage');
+  const control = figure?.querySelector('#pause');
+  if (control) control.addEventListener('click', () => {
+    const paused = figure.classList.toggle('paused');
+    control.textContent = paused ? '▶' : 'Ⅱ';
+    control.setAttribute('aria-pressed', String(paused));
+    control.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+  });
   const svg = figure?.querySelector('svg');
   if (!figure || !svg) return;
   const discs = [...svg.querySelectorAll('.logo-disc')];

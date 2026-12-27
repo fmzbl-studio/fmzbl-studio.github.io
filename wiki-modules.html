@@ -3,14 +3,15 @@
 <title>Imports and modules · FMZBL Lab wiki</title>
 <meta name="description" content="Imports and modules — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-modules.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -55,665 +56,131 @@
 <article><h1 id="imports-and-modules">Imports and modules</h1>
 <section><h2 id="modules-and-imports">Modules and imports</h2>
 <p>Canonical syntax:</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import "lib/util")          ; string module name
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import "lib/util")          ; string module name
 (import (std list))          ; namespace + name =&gt; std/list
 (import "lib/a" "lib/b")     ; multiple specs in one import
-(include "lib/util.fres")    ; alias; ./ prefix and .fres suffix normalized
-```
-
-Module names are `fresco_script_ai::ModuleName` values: non-empty `/`-separated
-segments of ASCII letters, digits, `-`, `_`; no `.`/`..`/empty/absolute
-segments. Embedded `std/*` is always resolved first and `std/*` never falls
-through to a host resolver; unknown `std/...` is not found. The `std`
-aggregate imports the pure modules (`std/list`, `std/vector`, `std/string`,
-`std/flow`, `std/json`).
-
-Module files contain only top-level `define`, `define-syntax`, `import`,
-`include` forms. Each `define`/`define-syntax` exports its name; duplicate
-names within one module error. Modules are loaded recursively, validated and
-returned in deterministic topological dependency order; top-level definitions
-and macros are evaluated into the shared runtime via `Runtime::eval` before
-the entry hook compiles. `Module::definitions_source()` renders definitions
-for hosts; `Module` carries name, exact source, source content fingerprint,
-direct+transitive dependency fingerprints, exports and definitions.
-
-Errors: invalid entry/import/module, missing module, resolver error, source
-over size (`MAX_MODULE_SOURCE_BYTES = 256 KiB`), distinct module limit
-(`MAX_MODULES = 64`), import cycle with path, duplicate definition.
-`ModuleGraph` caches parsed modules by `(ModuleName, Fingerprint)` and exposes
-`cache_hits()`/`cache_misses()`. `ModuleGraph::load_program_with_reader`
-accepts a custom reader (used by `Program` with a custom engine reader).
-
-### Embedded standard modules
-
-Pure modules in the `std` aggregate (53):
-`std/list`, `std/vector`, `std/string`, `std/char`, `std/math`,
-`std/predicate`, `std/fold`, `std/sort`, `std/zip`, `std/group`, `std/alist`,
-`std/map`, `std/set`, `std/flow`, `std/json`, `std/format`, `std/template`,
-`std/date`, `std/test`, `std/cli`, `std/path`, `std/ansi`, `std/color`,
-`std/bytes`, `std/async`, `std/regex`, `std/csv`, `std/statistics`,
-`std/option`, `std/result`, `std/lazy`, `std/schema`, `std/event`,
-`std/state-machine`, `std/retry`, `std/heap`, `std/deque`, `std/tree`,
-`std/graph`, `std/parser`, `std/sexp`, `std/diff`, `std/prompt`,
-`std/model`, `std/similarity`, `std/agent`, `std/memory`, `std/eval`,
-`std/log`, `std/hash`, `std/id`, `std/schedule`, `std/jsonl`, plus the
-`std/fresco` aggregate (eight modules, including `std/fresco/core` and
-`std/fresco/plugins` host-bound wrappers). The pure UI suite is another twelve
-modules (`std/ui/core`, `std/ui/theme`, `std/ui/a11y`, `std/ui/route`,
-`std/ui/form`, `std/ui/chart`, `std/ui/layout`, `std/ui/widgets`,
-`std/ui/overlays`, `std/ui/navigation`, `std/ui/component`, `std/ui/ascii`)
-combined by the standalone `std/ui` aggregate; import it explicitly with
-`(import (std ui))`. It is not included in the `std` aggregate so that the
-aggregate remains within the 64-module load budget. Host-backed modules
-(require a host registering the matching `os/*` binding names): `std/io`,
-`std/os`, `std/time`, `std/process`, `std/terminal`, `std/http`; plus
-`std/ai`, which uses the `ai/typecheck` and `ai/run` host bindings,
-`std/graphics`, which requires the `graphics/*` bindings from a Fresco host, and
-`std/window`, which requires the `window/*` bindings from a Fresco host. The
-embedded table has 82 module entries; `std` imports the 53 portable modules
-and the `std/fresco` aggregate. Including the twelve pure `std/ui` modules the
-library has 65 pure portable module entries (plus the host-bound
-`std/fresco` wrappers, `std/graphics` and `std/window`) and the standalone
-`std/ui` aggregate.
-
-- `std/list` — list/HOF/grouping helpers: stable merge `sort`, `filter`,
-  `remove`, `partition`, `group-by`, `frequencies`, `chunks`, `sliding-window`,
-  `zip`/`zip-with`/`unzip`/`enumerate`, `take-while`/`drop-while`/`span`/
-  `break`, `find`/`list-index`, `unique`, `delete-first`/`delete-all`,
-  `list-set`/`list-update`, `sum`/`product`/`count`, `flat-map`, `interleave`,
-  `intersperse`, `range-step`, plus prelude list helpers.
-- `std/vector` — immutable helpers: conversions, `vector-map`/`for-each`/
-  `filter`/`fold`/`any`/`every`/`find`/`index`/`count`/`sort`/`reverse`/
-  `range`/`take`/`drop`/`slice`/`set`/`update`/`zip`/`chunks`/`flat-map`/
-  `append`.
-- `std/string` — `string-split`/`lines`/`words`, `string-map`/`for-each`,
-  `string-repeat`, `string-blank?`/`empty?`, `pad-left`/`pad-right`/`center`,
-  `reverse`, `take`/`drop`, `index`/`last-index`/`count`, `capitalize`,
-  `chunk`, `char-list-&gt;string`, `string-&gt;char-list`, `string-prefix?`/
-  `string-suffix?`.
-- `std/char` — char predicates/conversions (`char-letter?`, `char-ascii?`,
-  `char-control?`, `char-printable?`, `char-hex-digit?`, `digit-value`,
-  `hex-digit-value`, `char-&gt;string`, ...).
-- `std/math` — integer helpers (`clamp`, `sign`, `factorial`, `choose`,
-  `permutations`, `pow-mod`, `isqrt`, `prime?`, `primes-up-to`, `fibonacci`,
-  `gcd-pair`/`lcm-pair`, `integer-mean`, `median`, `triangular`).
-- `std/predicate` — predicate combinators and data-shape predicates.
-- `std/fold` — folds, reductions, scans, unfolds, indexed loops, min/max by key.
-- `std/sort` — `sort-by`/`sort-on`, `sorted?`, insertion/merge helpers,
-  `stable-sort`, `vector-sort-by`, `top`/`bottom`, `sort-pairs`.
-- `std/zip` — `zip-longest`, `unzip`/`unzip3`, `interleave-all`, `transpose`,
-  `zip-indexed`.
-- `std/group` — `group-by-key`, `group-adjacent`, `partition-by`,
-  `frequencies-by`, `index-by`, `partition-n`.
-- `std/alist` — `alist-ref`/`put`/`remove`/`keys`/`values`/`map`/`filter`/
-  `merge`/`invert`/`update`/`from-lists`/`to-plist`/`group`/`size`.
-- `std/map` — pure persistent `equal?`-keyed maps over association lists
-  (`map-empty`, `map-put`, `map-get`, `map-remove`, `map-map`, `map-filter`,
-  `map-merge`, `map-fold`, `map-update`, `list-&gt;map`, `map-&gt;alist`).
-- `std/set` — pure persistent sets (`set-empty`, `set-add`, `set-remove`,
-  `set-union`, `set-intersection`, `set-difference`, `set-subset?`,
-  `set-equal?`, `set-map`, `set-filter`, `set-fold`, `list-&gt;set`).
-- `std/flow` — deterministic pipeline/composition helpers listed in §3.
-- `std/ai` — local workflow execution with `ai-run`, checks using
-  `ai-typecheck`, `ai-typecheck-ok?`, `ai-typecheck-diagnostics` and
-  the `(ai-types FORM ...)` macro. The CLI supplies the `ai/run` and
-  `ai/typecheck` bindings without requiring OS capabilities.
-- `std/json` — pure JSON: representation null `'null`, objects
-  `(object (key . value) ...)`, arrays lists, integers only (fractional or
-  exponent numbers diagnose), strings, booleans. API: `json-encode`/
-  `json-stringify`/`json-decode`/`json-parse`, `json-pretty`, `json-object`,
-  `json-object?`, `json-object-ref`, `json-object-set`, `json-object-remove`,
-  `json-object-merge`, `json-object-keys`/`values`/`entries`/`has?`,
-  `json-get`/`json-has?`/`json-get-required`.
-- `std/format` — `format` (`~a ~s ~d ~x ~o ~b ~% ~~`), `format-to-port`,
-  `format-join`, padding, `format-table`.
-- `std/template` — mustache-style `{{key}}` `template-render`/`render-template`,
-  `template-render-html`, `template-escape-html`, `template-placeholders`.
-- `std/date` — pure UTC integer date/time helpers (`leap-year?`,
-  `days-in-month`, `civil-from-days`, `days-from-civil`, `epoch-&gt;parts`,
-  `date-&gt;epoch`, `iso-date-string`, `format-date`, `parse-iso-date`, `add-days`,
-  `days-between`).
-- `std/test` — pure test registry: `define-test` (plain `(define-test "name"
-  ...)` or grouped `(define-test (group name) ...)`), `define-test-skipped`,
-  `assert`, `assert-true`, `assert-false`, `assert-equal`/`assert-eq`,
-  `assert-not-equal`, `assert-error`, `run-tests`, `run-report`,
-  `test-passed?`, `test-exit-code`, `test-count`, `test-group-results`,
-  `clear-tests!`. Results include `name`, `group`, `skipped`, `passed`,
-  `failures` and `assertions`; the summary includes `skipped`, and
-  `run-report` prints `skip - label` entries and adds a skipped count only
-  when tests were skipped. `run-report` returns a formatted string (does not
-  print itself, so it works with no host).
-- `std/cli` — pure argument parser over `args`: `cli-parse` with spec entries
-  `(token kind key alias...)` where kind is `'flag`, `'value` or `'multi`;
-  supports `--name=value`, repeated multi options, `--` terminator; accessors
-  `cli-options`/`cli-positionals`/`cli-option`/`cli-flag?`/`cli-option-list`/
-  `cli-require-option`, `cli-subcommand`/`cli-select-subcommand`,
-  `cli-usage`/`cli-help`. Unknown options/missing values raise errors.
-- `std/path` — pure lexical path helpers and `glob-match?`/`path-match?`
-  (`*` and `?`).
-- `std/ansi` — ANSI SGR/CSI builders, cursor/clear/scroll helpers,
-  `ansi-strip`.
-- `std/color` — named palette, `color-rgb`, `color-hex`, `color-&gt;hex`,
-  `color-mix` (integer 0..100 percent weight), `color-fg`/`bg`, `colorize`,
-  `colorize-bg`, `color-strip`.
-- `std/bytes` — byte-list helpers (integers 0..255), UTF-8 `string-&gt;bytes`/
-  `bytes-&gt;string`, `bytes-&gt;hex`/`hex-&gt;bytes`, `bytes-&gt;base64`/`base64-&gt;bytes`,
-  `base64-encode`/`base64-decode` (strings).
-- `std/async` — deterministic synchronous promises (`promise-resolved`,
-  `promise-rejected`, `promise-then`, `promise-catch`, `promise-finally`,
-  `promise-all`, `promise-run`/`promise-unwrap`), callback/event helpers.
-- `std/regex` — pure regular expression engine with Thompson/Pike NFA
-  simulation (no exponential backtracking). Patterns support literals, `.`,
-  `^`, `$`, character classes (`[abc]`, `[^...]`, ranges, `\d`, `\w`, `\s`
-  and negations), capturing `(...)` and non-capturing `(?:...)` groups,
-  alternation `|`, quantifiers `*`, `+`, `?`, `{n}`, `{n,}`, `{n,m}` with
-  greedy or lazy `?` suffix, word boundaries `\b`/`\B`, and a leading `(?i)`
-  case-insensitive flag. API: `regex-compile` / `regex?`,
-  `regex-match` (returns `(whole group ...)` or `#f`), `regex-match?`,
-  `regex-match-at`, `regex-full-match`, `regex-find` (alist with `start`,
-  `end`, `match`, `groups`), `regex-find-all`, `regex-replace` and
-  `regex-replace-all` (string with `\0`..`\9` group references, or procedure
-  called with the match list), `regex-split` (ignores zero-length matches).
-  Limits: no backreferences, lookaround, named groups, multiline anchors or
-  Unicode property classes; `.` does not match newline; compiled patterns are
-  engine-local values and do not cross the host boundary.
-- `std/csv` — pure RFC4180-style CSV helpers. `csv-parse` parses quoted
-  fields, doubled quotes (`""`), embedded delimiters and newlines, and
-  accepts CRLF, LF or lone CR line endings; `csv-parse-with` takes a delimiter
-  char. `csv-rows-&gt;records`/`csv-parse-records`/`csv-parse-records-with`
-  return association lists keyed by header strings (missing cells become
-  `""`). `csv-quote-field`, `csv-format-row`, `csv-format` (CRLF line endings,
-  no trailing newline) and `csv-format-with` (delimiter char, line ending
-  string) quote fields containing delimiters, quotes or line breaks.
-- `std/statistics` — portable integer statistics that stay inside the host
-  boundary: `stats-sum`, `stats-count`, `stats-min`, `stats-max`,
-  `stats-range`, `stats-mean`, `stats-weighted-mean`, `stats-median`,
-  `stats-percentile` (nearest-rank 0..100), `stats-mode`, `stats-variance`,
-  `stats-sample-variance`, `stats-stddev`, `stats-sample-stddev` (integer
-  square root), `stats-moving-average`, `stats-covariance`, and
-  `stats-summary` (alist). Division is truncated integer division; empty
-  inputs and mismatched lengths raise errors.
-### Extended pure modules
-
-Core abstractions:
-
-- `std/option`: `(some . value)` / `none` option values. Constructors and
-  predicates `option-none`, `option-some`, `option?`, `option-none?`,
-  `option-some?`, `option-unwrap`, `option-unwrap-or`, `option-expect`,
-  `option-map`, `option-map-or`, `option-and-then`/`option-bind`,
-  `option-or-else`, `option-filter`, `option-fold`, `option-contains?`,
-  `option-&gt;list`, `option-&gt;result`, `option-flatten`, `option-collect`,
-  `option-zip`/`option-all`, `option-first-not-none`, `option-from-list`,
-  `option-find`, `option-to-alist`. Errors are raised for malformed options
-  and unwrapping `none`.
-- `std/result`: `(ok . value)` / `(err . error)` values. `result-ok`,
-  `result-err`, predicates, `result-unwrap`, `result-unwrap-error`,
-  `result-unwrap-or`, `result-expect`, `result-map`/`result-map-error`,
-  `result-and-then`/`result-bind`, `result-or-else`/`result-recover`,
-  `result-fold`, `result-join`, `result-to-list`, `result-to-option`,
-  `result-from-option`, `result-both`/`result-map-both`, `result-collect`,
-  `result-partition`, `result-swap`, `result-filter`, `result-zip` and
-  `result-try`. `result-try` catches exceptions and stores
-  `display-to-string` of the raised error so results stay boundary-portable.
-- `std/lazy`: lazy sequences are `'()` or `(head . thunk)` where the thunk
-  returns the next sequence. Constructors `lazy-nil`, `lazy-cons`,
-  `lazy-from-list`/`list-&gt;lazy`, `lazy-range`, `lazy-iterate`, `lazy-repeat`,
-  `lazy-cycle`, `lazy-unfold` (generator returns `#f` or
-  `(value . next-seed)`). Operators `lazy-head`, `lazy-tail`, `lazy-empty?`/
-  `lazy-nil?`, `lazy-map`, `lazy-map-indexed`, `lazy-filter`,
-  `lazy-take`/`lazy-take-list`, `lazy-drop`, `lazy-take-while`,
-  `lazy-drop-while`, `lazy-zip`/`lazy-zip-with`, `lazy-append`,
-  `lazy-concat` (list of streams), `lazy-flat-map` (lazy stream of streams),
-  `lazy-fold`, `lazy-fold-right`, `lazy-for-each`, `lazy-find`, `lazy-any?`,
-  `lazy-every?`, `lazy-nth`, `lazy-scan`, `lazy-force`, `lazy-memoize` and
-  `lazy-to-list`. Infinite sources work with `lazy-take`, `lazy-take-while`
-  and `lazy-nth`; `lazy-to-list` requires a finite stream.
-- `std/schema`: declarative validation and safe coercion. Schema constructors:
-  `schema-any`, `schema-string`, `schema-integer`, `schema-number`,
-  `schema-boolean`, `schema-symbol`, `schema-null`, `schema-literal`,
-  `schema-enum`, `schema-list`, `schema-vector`, `schema-map`, `schema-or`,
-  `schema-optional`, `schema-nullable`, `schema-record`/`schema-object` with
-  `schema-field`, `schema-field-optional` and `schema-field-default`.
-  Option alists support `min-length`/`max-length`/`pattern` for strings (full
-  regex match via `std/regex`), `min`/`max` for numbers, list/vector length
-  bounds, and `allow-extra` for records (strict by default; extras are
-  preserved when allowed). `schema-validate` returns `(ok . normalized)` or
-  `(err . errors)` where each error is `((path . (...)) (code . "...")
-  (message . "..."))`; helpers `schema-error-path`/`code`/`message`,
-  `schema-errors-&gt;string`, `schema-valid?`, `schema-assert`,
-  `schema-coerce`, `schema-assert-coerced`, `schema-describe`, `schema?`,
-  `schema-field?`. Coercion converts numeric strings to integers/numbers,
-  `"true"`/`"false"` to booleans, strings to symbols, symbols/numbers to
-  strings, and recurses through lists/vectors/records (enums/literals are not
-  coerced). Record validation requires an association list.
-- `std/event`: procedure-backed in-memory event bus created by `bus-new`/
-  `bus-create`. `bus-subscribe bus topic handler [once]` returns a numeric id;
-  `bus-once`, `bus-unsubscribe`, `bus-clear!`, `bus-dispatch bus topic
-  [payload]`, `bus-publish`, `bus-has-subscriber?`, `bus-subscriber-count`,
-  `bus-subscriptions`, `bus-topics`. Topics match exact values, `*`, or
-  `prefix/*` segment wildcards (`bus-topic-matches?`). Handlers run
-  synchronously in subscription-id order and receive `(topic payload)`;
-  `bus-dispatch` returns the list of handler results. A `once` handler is
-  removed before invocation. Handler exceptions propagate to the caller.
-- `std/state-machine`: `machine-create initial states transitions
-  [accepting]` returns a validated `(machine initial states transitions
-  accepting)` value or raises on invalid initial/accepting states, duplicate
-  states/transitions or malformed guards/actions. `machine-transition from
-  event to [guard action]`; guards and actions receive `(context state
-  event)`, the action returns the next context. `machine?`,
-  `machine-problems`, accessors, `machine-events`, `machine-transitions-from`,
-  `machine-can?`, `machine-step` and `machine-run`. Outcomes are alists with
-  `ok`, `state`, `context`, `action`, `transition`, `error`
-  (`((code . ...) (message . ...))`) and `machine-run` adds `history` and
-  `accepted?`. `machine-reachable` BFS and `machine-deadlocks` (states with no
-  outgoing transitions, including terminal accepting states) are pure.
-- `std/retry`: `retry-policy max-attempts base-delay [factor max-delay]`
-  (defaults factor 2, max-delay 30000; integer milliseconds), default
-  `retry-default-policy`, accessors, `retry-delay policy attempt` (attempt is
-  1-based, capped), `retry-schedule`, `retry-delay-jittered policy attempt
-  seed` (deterministic non-cryptographic scaling). `retry-run-result policy
-  operation [sleep should-retry?]` invokes `operation` with the 1-based attempt
-  and returns `((ok . bool) (value . v) / (error . message) (attempts . n))`;
-  caught errors are normalised with `display-to-string`. `retry-run` unwraps or
-  raises, plus `retry-attempts`, `retry-result-ok?`/value/error. Circuit
-  breakers are immutable `(breaker state failures opened-at threshold timeout
-  success-threshold successes)` values: `breaker-new [threshold timeout
-  success-threshold]` (defaults 5, 30000, 1), `breaker-state`,
-  `breaker-failures`, `breaker-opened-at`, `breaker-threshold`,
-  `breaker-timeout`, `breaker-snapshot`, `breaker-admit breaker now-ms`
-  returning `(allowed? . updated-breaker)` (open transitions to half-open after
-  timeout), `breaker-allow?`, `breaker-record-success`,
-  `breaker-record-failure`, `breaker-reset`, and `breaker-call breaker now-ms
-  operation [on-rejected]` returning `((ok . bool) (error . ...) (breaker . b)
-  (value . v))`. No sleeping or clock access occurs inside the module.
-
-Data structures and algorithms:
-
-- `std/heap`: persistent binary min-heap represented as a comparator plus
-  vector. `heap-new less?`, `heap-empty`, `heap?`, `heap-comparator`,
-  `heap-size`, `heap-empty?`, `heap-push`, `heap-push-all`, `heap-peek`,
-  `heap-pop` (returns `(min-value . new-heap)`), `heap-from-list`, `heap-merge`
-  (rebuilds using the left comparator), `heap-top-k`, `heap-&gt;list` (ascending),
-  `heap-drain`, `heap-&gt;vector`, `heap-map`. Comparator semantics:
-  `(less? a b)` true means `a` pops first. Empty peek/pop raise errors.
-- `std/deque`: persistent double-ended queue `(deque front back size)`.
-  `deque-empty`, `deque-of`/`list-&gt;deque`, `deque?`, `deque-size`,
-  `deque-empty?`, `deque-push-front`/`back`, `deque-peek-front`/`back`,
-  `deque-pop-front`/`back` (return `(value . new-deque)`), `deque-&gt;list`,
-  `deque-&gt;vector`, `deque-map`, `deque-filter`, `deque-fold`,
-  `deque-reverse`, `deque-append`, `deque-concat`, `deque-contains?`.
-  Operations refill from the opposite list when one side empties.
-- `std/tree`: persistent AVL map `#('tree less? root)` with unique keys and
-  O(log n) height. `tree-new [less?]` (default `&lt;`), `tree?`, `tree-insert`,
-  `tree-delete`, `tree-contains?`, `tree-get [default]`,
-  `tree-get-required`, `tree-fold` (in-order `(f acc key value)`),
-  `tree-entries`, `tree-keys`, `tree-values`, `tree-size`, `tree-height`,
-  `tree-empty?`, `tree-min`/`tree-max` (pair or `#f`), `tree-range low high`
-  (inclusive), `tree-map-values`, `tree-filter`, `tree-merge` (right wins),
-  `tree-from-list`/`list-&gt;tree`, `tree-&gt;alist`. The trie maps string keys to
-  values: `trie-empty`, `trie?`, `trie-put`, `trie-get [default]`,
-  `trie-contains?`, `trie-remove`, `trie-entries`, `trie-keys`,
-  `trie-size`, `trie-empty?`, `trie-from-alist`, `trie-&gt;alist`,
-  `trie-keys-with-prefix` and `trie-longest-prefix` (longest stored key prefix
-  string or `#f`, not the value).
-- `std/graph`: immutable graphs `(graph directed? nodes adj)` with
-  `(neighbor . weight)` adjacency entries and nonnegative integer weights
-  (default 1). Constructors/queries: `graph-new` (undirected),
-  `graph-directed`, `graph?`, `graph-directed?`, `graph-nodes`,
-  `graph-adj`, `graph-has-node?`, `graph-add-node`, `graph-add-edge`,
-  `graph-remove-edge`, `graph-remove-node`, `graph-neighbors`,
-  `graph-neighbor-weights`, `graph-has-edge?`, `graph-edge-weight`,
-  `graph-degree`, `graph-indegree`, `graph-edges` (directed arcs),
-  `graph-reverse`. Algorithms: `graph-bfs`, `graph-dfs`, `graph-reachable`,
-  `graph-reachable?`, `graph-path` (unweighted BFS) returns node list or `#f`,
-  `graph-dijkstra` returns `(node . distance)` alist for reachable nodes,
-  `graph-shortest-path` returns `(path distance)` or `#f`,
-  `graph-topological-sort` (directed only, Kahn; `#f` on cycle),
-  `graph-has-cycle?` (directed or undirected), `graph-connected-components`
-  (undirected components; weak components for directed), `graph-connected?`,
-  `graph-mst` (undirected Kruskal minimum spanning forest as
-  `((edges . ((from to weight) ...)) (weight . n))`) and `graph-mst-weight`.
-  Neighbor order follows insertion order.
-- `std/parser`: parser combinators over strings. A parser is a procedure
-  `(lambda (text position) result)` where results are `(ok value pos)` or
-  `(err pos expected message)`. Result predicates/accessors `parse-result?`,
-  `parse-ok?`, `parse-result-value`, `parse-result-position`,
-  `parse-error-position`/`expected`/`message`, `parse-error-&gt;string` (line and
-  column), `parse-run`, `parse-run-all` (requires EOF), `parse-unwrap`.
-  Primitives `parse-char`, `parse-char-if`, `parse-any-char`, `parse-string`,
-  `parse-satisfy`, `parse-eof`, `parse-fail`, `parse-position`,
-  `parse-whitespace`, `parse-digits`, `parse-integer`, `parse-identifier`.
-  Combinators `parse-map`, `parse-map2`, `parse-bind`, `parse-seq`,
-  `parse-then`, `parse-before`, `parse-choice` (furthest failure wins; ties
-  keep first), `parse-optional`, `parse-many`/`parse-many1` (zero-width
-  repetition raises a parse error at that position), `parse-sep-by`/
-  `parse-sep-by1`, `parse-between`, `parse-label`, `parse-chainl1`,
-  `parse-chainr1`, `parse-lexeme` (trailing whitespace), `parse-token`
-  (leading and trailing whitespace).
-- `std/sexp`: pure S-expression reader/writer for Fresco Script data.
-  `sexp-read`/`sexp-parse`/`sexp-read-one` read exactly one datum with
-  positions in errors; `sexp-read-all`/`sexp-parse-many` read all datums;
-  `sexp-read-result` returns `(ok . datum)` or `(err . message)`;
-  `sexp-write`/`sexp-&gt;string` and `sexp-write-pretty` write readable data;
-  `sexp-atom?` and `sexp-list?` classify. Supported syntax: lists, `[...]`
-  lists, dotted pairs, vectors `#(...)`, strings with `\n \t \r \0 \\ \"` and
-  `\xHEX;` escapes, character literals (single char, `space`, `newline`, `tab`,
-  `return`, `null`, `xHEX`), booleans, numbers via `string-&gt;number`, symbols,
-  `'`, backquote, `,`, `,@`, line comments `;`, nested block comments
-  `#| ... |#`, and datum comments `#;`. The reader never evaluates code. Writer
-  emits full `(quote ...)` forms and escapes strings/newlines.
-- `std/diff`: line-based diff using LCS dynamic programming (O(n*m) time and
-  memory; intended for scripts and moderate files). `diff-text-&gt;lines`,
-  `diff-lines-&gt;text`, `diff-compute old-lines new-lines` returning ops
-  `(kind old-line new-line text)` (`equal`/`delete`/`insert`), `diff-text`,
-  `diff-summary` (`insertions`/`deletions`/`changes`), `diff-ops-&gt;string`,
-  `diff-format-op`, `diff-unified old new`, `diff-unified-with old new context
-  old-label new-label`, `diff-&gt;unified [context]`, `diff-patch-parse`,
-  `diff-patch-apply`, `diff-apply` (restores trailing newline when the old text
-  had one), `diff-apply-lines`, `diff-patch-roundtrip?`. Hunks use standard
-  `---`/`+++`/`@@ -start,count +start,count @@` headers; context defaults to 3;
-  `diff-unified` returns `""` when unchanged. Line splitting drops one trailing
-  newline, so a trailing-newline-only change is not represented; there is no
-  `\ No newline at end of file` marker. Patch application verifies context and
-  deletion lines and raises on mismatches or overlapping hunks.
-
-AI, agent and evaluation modules:
-
-- `std/prompt`: chat messages as alists. `prompt-message role content
-  [extra]`, `prompt-system`, `prompt-user`, `prompt-assistant`, `prompt-tool
-  content tool-call-id [name]`, `prompt-assistant-with-calls`, predicates
-  `prompt-message?`, accessors/field setters, `prompt-validate`/
-  `prompt-valid?`/`prompt-conversation`, conversation helpers
-  `prompt-conversation-add/last/roles/text/tokens`, `prompt-render-message`,
-  `prompt-render`, templates via `std/template` (`prompt-render-template`,
-  `prompt-system-template`, `prompt-user-template`, `prompt-placeholders`),
-  tool definitions/calls (`prompt-tool-definition`, `prompt-tool-call`,
-  `prompt-tool-call-id/name/arguments/function`, `prompt-tool-result-message`),
-  token estimation `prompt-estimate-tokens` (ceil chars/4), `prompt-message-
-  tokens` (+4 overhead and tool calls), `prompt-conversation-tokens`,
-  `prompt-truncate` (keeps system messages, truncating them only if they alone
-  exceed the budget, then keeps newest non-system messages in order),
-  `prompt-fits?`, `prompt-summary`.
-- `std/model`: pure model orchestration without I/O. `model-spec id provider
-  context-window input-cost output-cost [capabilities]` where costs are
-  integer micro-units per 1000 tokens (rounded half up by `model-cost`);
-  accessors and `model-spec-supports?`/`model-spec-estimated-cost`. Usage:
-  `model-usage input output`, `model-usage-add/sum`, accessors, `model-cost-
-  breakdown` (input-cost/output-cost/total-cost), `model-cost`. Requests:
-  `model-request model messages [options-alist]`, predicates/accessors,
-  `model-request-option`, `model-request-with-option`/`with-model`,
-  `model-request-validate`/`valid?`, `model-fits-context?`. Routing:
-  `model-route-all specs requirements` (requirements keys `capability`,
-  `max-cost`, `min-context`, `max-output`; sorted by estimated cost, output
-  cost, id), `model-route`, `model-route-required`, `model-fallback-chain`.
-  Responses: `model-normalize-response raw [provider]` for `canonical`,
-  `openai` and `anthropic` shapes with symbol or string type tags; normalized
-  alist has `content`, `tool-calls`, `finish-reason`, `usage`, `model`, `raw`;
-  accessors `model-response-content/tool-calls/finish-reason/usage/model/raw`,
-  `model-response-ok?`. Execution: `model-call-with-fallback specs request
-  invoke` calls `invoke(spec, request)` in order, catching errors and
-  normalizing them with `display-to-string`, returning `((ok . bool) (spec .
-  spec) (response . value) (attempts . n) (failures . ((id . message) ...)))`
-  plus result accessors.
-- `std/similarity`: list/vector numeric helpers: `similarity-dot`,
-  `similarity-norm-squared`, `similarity-euclidean-squared`,
-  `similarity-euclidean`, `similarity-manhattan`; `similarity-cosine-squared`
-  (exact rational or `#f` for zero norm), `similarity-cosine` (inexact or
-  `#f`), `similarity-normalize`, `similarity-vector-add`/`scale`,
-  `similarity-jaccard` (exact rational). Ranking `similarity-rank query items
-  score` returns stable descending `(item . score)` pairs; `similarity-top-k`;
-  vector candidate forms `similarity-rank-vectors`, `similarity-top-k-vectors`,
-  `similarity-nearest` (candidate is `(id . vector)`).
-  `similarity-cluster items score threshold` builds single-linkage components
-  where `(score a b) &gt;= threshold`; `similarity-cluster-vectors vectors
-  threshold` uses cosine. Text helpers: `similarity-tokenize` (lowercase
-  alphanumeric tokens), `similarity-bow` (`((token . count) ...)`),
-  `similarity-tf-vector`, `similarity-jaccard-text`, `similarity-hash-vector`
-  (deterministic 32-bit FNV feature hashing into dimensions),
-  `similarity-text-cosine`, `similarity-rank-text` (options alist
-  `dimensions`, `limit`).
-- `std/agent`: pure agent structures. Steps `agent-step kind content
-  [options]`, `agent-thought`, `agent-action`, `agent-observation`,
-  `agent-answer`, `agent-error-step`, `agent-plan-step`, accessors; traces are
-  lists of steps with `agent-trace`, `agent-trace-add`/`add-many`,
-  `agent-trace-last`, `agent-trace-filter`, `agent-trace-summary` (steps,
-  per-kind counts, last answer, last kind), `agent-trace-render`. ReAct
-  formatting: `agent-react-format`, `agent-react-format-final`,
-  `agent-react-parse` (returns `((valid? . #t) (sections . ((thought . ...)
-  (action . ...) (action-input . ...) (observation . ...) (final-answer .
-  ...))))` with trimmed section values and continuation lines),
-  `agent-react-&gt;trace`, `agent-react-final?`. Planning: `agent-task id
-  description [options]` with `deps`/`status`/`meta`,
-  accessors/setters, `agent-plan`/`agent-plan-new` (validates duplicate ids,
-  unknown deps, cycles), `agent-plan-tasks`, `agent-plan-task`,
-  `agent-plan-topological` (returns ordered ids or `#f`), `agent-plan-ready`,
-  `agent-plan-blocked`, `agent-plan-update id status [result]` statuses
-  `pending`/`running`/`done`/`failed`/`skipped`, `agent-plan-complete?`,
-  `agent-plan-failed?`, `agent-plan-progress`, `agent-run-plan plan execute`
-  returning `((status . complete|failed|blocked) (plan . plan) (trace . trace)
-  (results . ...))` with normalized error strings.
-  `agent-run-plan/inputs plan execute` passes two arguments to the callback,
-  the task and an association list of direct dependency results in declared
-  order. A saved result of `#f` is present. Dependencies without a saved
-  result are omitted. Both runners stop on the first failure.
-  Tools/decisions:
-  `agent-tool`, predicates/accessors, `agent-tool-supports?`,
-  `agent-select-tools`, `agent-select-tool`, `agent-decision` kinds
-  `act`/`answer`/`plan`, helpers and field accessors.
-- `std/memory`: immutable memory records `(memory-record id content
-  [options])` with `tags` list, `metadata` alist and integer `timestamp`
-  (default 0); predicates/accessors, `memory-empty`, `memory-store` (validates
-  records and unique ids), `memory?`, `memory-size`, `memory-ids`,
-  `memory-records`, `memory-get`/`get-required`, `memory-put` (replace by id or
-  append), `memory-upsert`, `memory-remove`, `memory-clear`, `memory-map`,
-  `memory-fold`, `memory-filter`, `memory-filter-tag`, `memory-all-tags`,
-  `memory-merge`, `memory-recent k` (timestamp descending, newest insertion
-  breaks ties). Lexical search tokenizes lowercase ASCII alphanumeric words:
-  `memory-terms`, `memory-score-record` (content weight 2, tags 3, id 1,
-  metadata 1 per matching term), `memory-search store query [options]` returns
-  `((record . score) ...)` sorted descending stable; options `limit`, `tag`,
-  `min-score` (default 1); `memory-search-records`, `memory-retrieve`,
-  `memory-window store query max-chars` (joins top matching contents with
-  `\n---\n` within the character budget), `memory-snapshot`.
-- `std/eval`: weighted rubrics. `eval-criterion name weight max
-  [description]`, `eval-criterion?` and accessors; `eval-rubric` validates
-  nonempty unique criteria with nonnegative weights and at least one positive
-  weight; `eval-rubric-max`, `eval-rubric?`. `eval-score rubric scores`
-  (scores alist by criterion name, numeric values within `0..max`) returns
-  `((points . ...) (max . ...) (ratio . rational) (percent . floor-integer)
-  (items . ...))`; accessors `eval-points`, `eval-ratio`, `eval-percent`,
-  `eval-pass? result threshold` (0..100), `eval-score-pass?`. Aggregation:
-  `eval-aggregate` methods `sum`, `product`, `mean`, `min`, `max`, `median`,
-  `pass-rate`; `eval-weighted-aggregate`; `eval-compare before after`
-  (`before`/`after`/`delta-points`/`delta-percent`/`direction`);
-  `eval-criterion-compare`, `eval-report` (deterministic text), `eval-pass-
-  rate`, `eval-best`.
-
-Automation and data interchange:
-
-- `std/log`: pure structured logging (no automatic clock; pass a `time`
-  field if needed). Levels `debug`/`info`/`warn` (also `warning`) /`error`/
-  `silent` with values 10/20/30/40/100; `log-level-value`, `log-level?`,
-  `log-level&lt;=?`, `log-level-name`, `log-parse-level`. Loggers are alists
-  `((level . symbol) (fields . alist) (format . text|json|kv))` created with
-  `log-new [options]` (default info/text), `log-with-level`, `log-with-fields`/
-  `log-child`, `log-with-format`, accessors, `log-enabled?` (true when level
-  severity is at or above logger threshold). Entries `(log-entry level message
-  fields)` are alists `((level . ...) (message . "...") (fields . ...))`;
-  `log-make logger level message [fields]` merges fields and returns `#f` when
-  filtered; `log-debug/info/warn/error` wrap it. Formatters `log-format`
-  (`LEVEL message key=value ...` quoting strings with spaces/specials),
-  `log-format-kv`, `log-format-json`, `log-format-entry`, `log-format-line`,
-  `log-json-lines`; `log-filter entries min-level`, `log-rotate entries
-  max-entries` keep the last N entries.
-- `std/hash`: stable non-cryptographic checksums for ids/sharding/
-  deduplication; never use for passwords or signatures. `hash-check-bytes`,
-  `hash-string-&gt;bytes`, `fnv1a-32-bytes`/`-string`, `fnv1a-64-bytes`/`-string`
-  (implemented with two 32-bit halves to stay in fixnum bitwise range),
-  `djb2-bytes`/`-string`, `crc32-bytes`/`-string` (standard IEEE polynomial),
-  `adler32-bytes`/`-string`, `hash-string`/`hash-bytes` (FNV-1a 32),
-  `hash-combine`, `hash-mix`, `hash-mod`, `hash-hex value width`, hex helpers
-  `hash-hex-string`, `hash-fnv1a-32-hex`, `hash-fnv1a-64-hex`,
-  `hash-crc32-hex`, `hash-adler32-hex`, and `hash-verify-checksum checksum
-  text [algorithm]` (`fnv32`, `fnv64`, `crc32`, `adler32`, case-insensitive).
-  String hashes operate on Unicode code points while `*-bytes` operate on
-  0..255 byte lists; `crc32`/`adler32` string variants use code points modulo
-  256 via `hash-string-&gt;bytes`.
-- `std/id`: deterministic non-cryptographic identifiers. `id-uuid-from-bytes`
-  (exactly 16 bytes, sets version 5 and RFC variant bits),
-  `id-deterministic-uuid namespace name` (FNV-1a 64 mixing, UUID version 5
-  shading, not RFC SHA-1 name-based UUIDs), `id-uuid?`, `id-uuid-parse`
-  (16-byte list), `id-uuid-bytes` alias. ULID-shaped ids:
-  `id-ulid-from timestamp-ms seed` (48-bit millisecond timestamp + 80-bit
-  deterministic randomness encoded as 26 Crockford base32 characters),
-  `id-ulid` alias, `id-ulid?`, `id-ulid-timestamp`. Tokens: `id-from-seed
-  seed length [alphabet]` (length 0..256), `id-short`, `id-nano-id`
-  (URL-safe base62 alphabet), `id-base36 value width`, `id-slug` (lowercase
-  ASCII alphanumeric runs joined by single hyphens). All values are ordinary
-  Fresco Script data.
-- `std/schedule`: pure UTC cron-style schedules over `std/date`.
-  `schedule-parse` accepts five fields (minute hour day-of-month month
-  day-of-week) with `*`, lists, ranges, steps, month names `JAN..DEC`,
-  weekday names `SUN..SAT`, and aliases `@yearly`/`@annually`, `@monthly`,
-  `@weekly`, `@daily`/`@midnight`, `@hourly`; weekday `7` normalizes to `0`
-  (Sunday); invalid fields/steps/ranges raise errors. `schedule?`,
-  `schedule-domain`, `schedule-match-parts? schedule minute hour dom month
-  dow` implements standard cron DOM/DOW semantics (when both are restricted,
-  either may match), `schedule-match? schedule epoch-seconds` requires seconds
-  equal to 0, `schedule-next schedule epoch-seconds` returns the next matching
-  minute at or after the epoch, `schedule-next-after` strictly after. The
-  next-time search jumps by day when calendar fields do not match and gives up
-  after scanning roughly 10 years.
-- `std/jsonl`: newline-delimited JSON over `std/json` (integers only, objects
-  `(object (key . value) ...)`). `jsonl-encode`, `jsonl-parse-line`,
-  `jsonl-parse-lines`/`jsonl-parse` (ignores blank lines, raises with line
-  number on malformed JSON), `jsonl-parse-with-errors` returning `((values .
-  (...)) (errors . ((line . n) (error . "...") ...)))`,
-  `jsonl-stringify` (no trailing newline), `jsonl-stringify-lines` (trailing
-  newline when nonempty), `jsonl-append-line`, `jsonl-filter`, `jsonl-map`,
-  `jsonl-fold`, `jsonl-count`.
-- `std/fresco/*` — pure Fresco system library: `std/fresco/text` (normalization,
-  tokens, phrase/word matching), `std/fresco/policy` (typed override values),
-  `std/fresco/routing` (voting and rule tables), `std/fresco/validate` (closed sets,
-  ranges, rows), `std/fresco/prompt` (templates and sections),
-  `std/fresco/orchestrate` (backoff, intervals, retry limits) and
-  `std/fresco/core` (wrappers over the capability-checked `fresco/api` and
-  `fresco/core` Core Script API in a Fresco host), and `std/fresco/plugins`
-  (session plugin lifecycle wrappers over that API).
-- `std/ui/*` - pure Fresco Script plugin UI framework over the native plugin UI
-  tree protocol and the Fresco graphics core. A plugin surface is a validated
-  Fresco Script list `(mount [("refresh" ms)] widget...)`. Supported mounts are
-  `workspace`, `left`, `right`, `top`, `bottom`, `window`, `desktop`, `modal`,
-  `popup`, `notification` and `toast`. Supported host widgets are `heading`,
-  `label`, `strong`, `small`, `code`, `markdown`, `code-block` (optional
-  language label), `section`, `collapsible`, `tabs` with `(tab title ...)`
-  children, `table`, `list` with `(item title [detail])`, `badge` tones
-  `success`/`warning`/`danger`/`info`/`neutral`, `icon` names `check`
-  `alert` `info` `play` `stop` `folder` `file` `refresh` `star` `lock`
-  `spark` `heart` `clock` `wrench` (optional `#rrggbb` color), `image`,
-  `color`, `progress`, `chart`, `row`, `group`, `card`, `columns` (2 to 4
-  children), `button`, `checkbox`, `toggle`, `slider`, `select`, `input`,
-  `multiline`, `copy`, `link` targets `runs`/`settings`/`plugins`/`actions`,
-  `rule`, `native`, `canvas` and `graphics` (width, height, event, neutral
-  graphics scene). Host limits mirrored by `ui/validate` and enforced by
-  `ui/sanitize`: 512 nodes, 12 nesting levels, 256 KiB total strings, 4
-  columns, 8 tabs, tables 1 to 8 columns by up to 256 rows with 256 byte cells,
-  lists up to 128 items, selects up to 64 options of 128 bytes, refresh
-  100 to 3600000 ms, progress 0 to 100, chart 2 to 512 integers, image sides
-  1 to 2048, slider bounds within +/-1000000 with `min &lt; max`, and input values
-  bounded to 16 KiB by `ui/sanitize`. Modules:
-  `std/ui/core` (constructors for all mounts/widgets, `ui/refresh`,
-  `ui/surface`, tree `ui/query`/`ui/find-node`/`ui/map-nodes`/`ui/flatten-tree`,
-  `ui/valid?`/`ui/validate`/`ui/problems`/`ui/sanitize`/`ui/summarize`,
-  event descriptors);
-  `std/ui/theme` (tokens and palettes `dark`/`light`/`high-contrast`, scales,
-  tones, contrast, CSS/ANSI helpers, button/card/badge/input variants and
-  graphics styles);
-  `std/ui/a11y` (role descriptors, states, key chords/intents/keymaps, focus
-  order, live regions and attached semantics validation);
-  `std/ui/route` (`:param` and trailing `*` matching, query parse/stringify,
-  URL encoding, hrefs, routers, dispatch and navigation descriptors);
-  `std/ui/form` (field specs, immutable state, `form/action-*` reducers,
-  `std/schema` validation/coercion, errors, reset/cancel/reset-field and
-  `form/render`);
-  `std/ui/chart` (line/area/bar/scatter/pie neutral graphics scenes with
-  titles, axes, grids, legends and node ids, `chart/widget` for the
-  `graphics` widget, viewport zoom/pan/fit and world/screen transforms,
-  regions, `chart/hit-id`/`chart/hit-test`);
-  `std/ui/layout` (shell/page, vertical/horizontal stacks, grids, responsive
-  columns, cards/panels, toolbars, split panes, tabs, accordions, spacers and
-  overlay mounts);
-  `std/ui/widgets` (stat cards, metric grid, key-value/property sheets,
-  sortable/filterable/paginated data table with selection metadata, progress,
-  sparkline/chart, timeline, log viewer, diff view, empty/error/loading states,
-  callout/banner, tree/file tree, breadcrumbs, pagination, command palette,
-  search/filter bar, nav/sidebar, code viewer with line numbers and markdown
-  panel);
-  `std/ui/overlays` (modal/drawer/confirm/alert/popover/toast/notification
-  descriptors, `overlay/render`/`surface`/`stack` and immutable toast queues);
-  `std/ui/navigation` (sidebar/sections/items, tabs, route-aware nav view,
-  breadcrumb trail and command registry/palette);
-  `std/ui/component` (component definitions, props, immutable instances,
-  reducers with `component/result`, effect/subscription descriptors,
-  lifecycle, registry, keyed lists/key reconciliation, snapshots and traces);
-  and `std/ui/ascii` (pure boxes, tables, progress bars, sparklines, bars,
-  menus, key hints, forms, dialogs, trees and column layout). Import all
-  twelve together with `(import (std ui))`. Every UI constructor returns plain
-  boundary-portable Fresco Script data and requires no host binding; `std/ui/chart`
-  builds neutral scenes matching `std/graphics` serialization without calling
-  `graphics/*` bindings, so charts and UI trees can be built, validated and
-  tested in a zero-authority runtime.
-- `std/graphics` — pure Fresco Script builder and query layer over the Fresco graphics
-  core: arbitrary paths (`g/move-to`, `g/line-to`, `g/quad-to`, `g/cubic-to`,
-  `g/arc-to`, `g/close`), shapes, paints, linear/radial gradients, strokes,
-  filters, clips, masks, typography, inline images, nodes, groups, scenes,
-  bounds, hit tests, queries, serialization, SVG/HTML/PNG/PPM rendering and
-  capability-gated snapshots. It requires a Fresco host registering the
-  `graphics/*` bindings; see the Fresco `docs/GRAPHICS.md` for the full API.
-- `std/window` — pure Fresco Script builder and query layer over the Fresco window
-  core: window specs, scenes and events, capture queries, dialogs, clipboard and
-  notification helpers. It requires a host with `window/*` bindings; see the
-  Fresco `docs/WINDOWS.md` for the full API.
-- `std/os` — wrappers over `os/*` bindings plus path helpers: `read-file`,
-  `read-bytes`, `write-file`, `write-bytes`, `append-file`, `file-exists?`,
-  `file-size`, `path-kind`, `file?`/`directory?`/`symlink?`, `stat`, `list-dir`,
-  `walk-dir`, `mkdir`, `remove-file`, `remove-dir`, `rename`, `chmod`,
-  `read-lines`, `write-lines`, `env-get`/`set`/`remove`/`names`,
-  `current-directory`, `change-directory`, `run`, `run-input`, `now`, `now-ms`,
-  `monotonic-ms`, `sleep-ms`, `random-int`, `random-bytes`, `random-seed`,
-  `tcp-listen`/`accept`/`connect`/`read`/`write`/`set-timeout`/`close`,
-  `http-get`, `http-request`, `terminal-is-tty`, `path-join`, `basename`,
-  `dirname`, `with-file-lines`, `ensure-dir`.
-- `std/io` — `print`/`display`/`println`/`displayln`/`eprint`/`eprintln`/
-  `flush-output`, `read-line`/`read-all`/`read-char`/`read-key`,
-  `terminal-size`/`terminal-raw`/`terminal-is-tty`, `with-terminal-raw`, and
-  ANSI helpers (`ansi-escape`, `ansi-clear`, `ansi-home`, `ansi-move`,
-  `ansi-color`, ...).
-- `std/time` — `time-now`/`now-ms`/`monotonic-ms`/`sleep-ms`,
-  `time-iso-now`, `time-iso-ms-now`, `time-epoch-from-date`,
-  `time-format-now`, `time-since`.
-- `std/process` — `process-run`/`run-input`/`checked`/`lines`/`shell`/
-  `shell-line`/`pipeline`, accessors `process-exit-code`/`stdout`/`stderr`/
-  `ok?`.
-- `std/terminal` — terminal I/O wrappers plus pure `ui-box`, `ui-banner`,
-  `ui-progress-bar`, `ui-table`, `ui-center`, and immutable canvas
-  (`canvas-new`, `canvas-set`/`get`, `canvas-line`, `canvas-rect`,
-  `canvas-text`, `canvas-&gt;string`).
-- `std/http` — plain-HTTP helpers: `url-encode`/`decode`, `http-parse-url`,
-  query/header helpers, `http-parse-request`, `http-response`/
-  `-text`/`-html`/`-json`/`-&gt;string`, path-pattern router
-  (`http-route` + `http-router`/`http-dispatch`, `:name` params, `*`
-  wildcard), `http-request`/`http-fetch`/`http-get-response`/`http-post`, and
-  loopback server helpers `http-listen`, `http-accept-one`, `http-serve`.
-  Requests are alists keyed by symbols (`method`, `path`, `query`, `headers`,
-  `body`, `params`); `params` keys are symbols from `:name` patterns.
-
-`FsResolver` (CLI): root canonicalized; module `&lt;a&gt;/&lt;b&gt;` maps to
-`&lt;root&gt;/a/b.fres`; canonicalizes target and rejects symlink escapes outside
-root, non-regular files and non-UTF-8; size limit configurable via
-`with_max_source_bytes` (default 256 KiB).
-
-</code></pre></div>
+(include "lib/util.fres")    ; alias; ./ prefix and .fres suffix normalized</code></pre></div>
+<p>Module names are <code>fresco_script_ai::ModuleName</code> values: non-empty <code>/</code>-separated segments of ASCII letters, digits, <code>-</code>, <code>_</code>; no <code>.</code>/<code>..</code>/empty/absolute segments. Embedded <code>std/*</code> is always resolved first and <code>std/*</code> never falls through to a host resolver; unknown <code>std/...</code> is not found. The <code>std</code> aggregate imports the pure modules (<code>std/list</code>, <code>std/vector</code>, <code>std/string</code>, <code>std/flow</code>, <code>std/json</code>).</p>
+<p>Module files contain only top-level <code>define</code>, <code>define-syntax</code>, <code>import</code>, <code>include</code> forms. Each <code>define</code>/<code>define-syntax</code> exports its name; duplicate names within one module error. Modules are loaded recursively, validated and returned in deterministic topological dependency order; top-level definitions and macros are evaluated into the shared runtime via <code>Runtime::eval</code> before the entry hook compiles. <code>Module::definitions_source()</code> renders definitions for hosts; <code>Module</code> carries name, exact source, source content fingerprint, direct+transitive dependency fingerprints, exports and definitions.</p>
+<p>Errors: invalid entry/import/module, missing module, resolver error, source over size (<code>MAX_MODULE_SOURCE_BYTES = 256 KiB</code>), distinct module limit (<code>MAX_MODULES = 64</code>), import cycle with path, duplicate definition. <code>ModuleGraph</code> caches parsed modules by <code>(ModuleName, Fingerprint)</code> and exposes <code>cache_hits()</code>/<code>cache_misses()</code>. <code>ModuleGraph::load_program_with_reader</code> accepts a custom reader (used by <code>Program</code> with a custom engine reader).</p>
+<h3 id="extension-namespaces">Extension namespaces</h3>
+<p>Import each integration you use. The path also gives you the prefix for its public functions. String and list paths are equivalent.</p>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (kaos agent) (prefix (fresco plugins) plug/))
+(define result (kaos/agent/answer "Ready"))
+(list (kaos/agent/step-kind result)
+      (plug/session-name '((name . "check"))))
+; =&gt; (answer "check")</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Available modules</th>
+<th>Example binding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kaos workflows</td>
+<td><code>kaos/agent</code>, <code>kaos/model</code>, <code>kaos/prompt</code>, <code>kaos/memory</code>, <code>kaos/eval</code>, <code>kaos/schedule</code>, <code>kaos/ai</code></td>
+<td><code>kaos/agent/answer</code></td>
+</tr>
+<tr>
+<td>Fresco</td>
+<td><code>fresco/core</code>, <code>fresco/plugins</code>, <code>fresco/text</code>, <code>fresco/policy</code>, <code>fresco/routing</code>, <code>fresco/validate</code>, <code>fresco/prompt</code>, <code>fresco/orchestrate</code>, <code>fresco/graphics</code>, <code>fresco/window</code></td>
+<td><code>fresco/plugins/session-name</code></td>
+</tr>
+<tr>
+<td>Host services</td>
+<td><code>host/io</code>, <code>host/os</code>, <code>host/http</code>, <code>host/terminal</code>, <code>host/process</code>, <code>host/time</code></td>
+<td><code>host/os/basename</code></td>
+</tr>
+</tbody>
+</table>
+<p>A prefix belongs to the importing file. For example, <code>(import (prefix "lib/report" report/))</code> exposes a local library's <code>render</code> procedure as <code>report/render</code>. The prefix must end in <code>/</code>. Choose distinct prefixes when exports overlap. Import individual modules with value or procedure definitions. Aggregates and custom syntax transformers require ordinary imports. The bundled <code>kaos/ai/types</code> macro is supported. Host operations still require the corresponding bindings and permissions.</p>
+<p><strong>Migrating existing scripts.</strong> If you relied on <code>(import "std")</code> for <code>agent-answer</code>, import <code>(kaos agent)</code> and call <code>kaos/agent/answer</code>. You can also import <code>"std/agent"</code> explicitly to retain the original spelling. The same applies to model, prompt, memory, evaluation, scheduling and <code>"std/fresco"</code> helpers. Existing explicit paths remain available.</p>
+<h3 id="embedded-standard-modules">Embedded standard modules</h3>
+<p>Modules in the <code>std</code> aggregate include <code>std/list</code>, <code>std/vector</code>, <code>std/string</code>, <code>std/char</code>, <code>std/math</code>, <code>std/predicate</code>, <code>std/fold</code>, <code>std/sort</code>, <code>std/zip</code>, <code>std/group</code>, <code>std/alist</code>, <code>std/map</code>, <code>std/set</code>, <code>std/flow</code>, <code>std/json</code>, <code>std/format</code>, <code>std/template</code>, <code>std/date</code>, <code>std/test</code>, <code>std/cli</code>, <code>std/path</code>, <code>std/ansi</code>, <code>std/color</code>, <code>std/bytes</code>, <code>std/async</code>, <code>std/regex</code>, <code>std/csv</code>, <code>std/statistics</code>, <code>std/option</code>, <code>std/result</code>, <code>std/lazy</code>, <code>std/schema</code>, <code>std/event</code>, <code>std/state-machine</code>, <code>std/retry</code>, <code>std/heap</code>, <code>std/deque</code>, <code>std/tree</code>, <code>std/graph</code>, <code>std/parser</code>, <code>std/sexp</code>, <code>std/diff</code>, <code>std/similarity</code>, <code>std/log</code>, <code>std/hash</code>, <code>std/id</code> and <code>std/jsonl</code>.</p>
+<p>Import <code>std/category/finite</code>, <code>std/category/markov</code> and <code>std/category/routes</code> individually. The pure UI suite is another twelve modules (<code>std/ui/core</code>, <code>std/ui/theme</code>, <code>std/ui/a11y</code>, <code>std/ui/route</code>, <code>std/ui/form</code>, <code>std/ui/chart</code>, <code>std/ui/layout</code>, <code>std/ui/widgets</code>, <code>std/ui/overlays</code>, <code>std/ui/navigation</code>, <code>std/ui/component</code>, <code>std/ui/ascii</code>) combined by the standalone <code>std/ui</code> aggregate; import it explicitly with <code>(import (std ui))</code>. It is not included in the <code>std</code> aggregate so that the aggregate remains within the 64-module load budget. Host-backed modules (require a host registering the matching <code>os/*</code> binding names): <code>std/io</code>, <code>std/os</code>, <code>std/time</code>, <code>std/process</code>, <code>std/terminal</code>, <code>std/http</code>; plus <code>std/ai</code>, which uses the <code>ai/typecheck</code> and <code>ai/run</code> host bindings, <code>std/graphics</code>, which requires the <code>graphics/*</code> bindings from a Fresco host, and <code>std/window</code>, which requires the <code>window/*</code> bindings from a Fresco host.</p>
+<ul>
+<li><code>std/list</code> — list/HOF/grouping helpers: stable merge <code>sort</code>, <code>filter</code>, <code>remove</code>, <code>partition</code>, <code>group-by</code>, <code>frequencies</code>, <code>chunks</code>, <code>sliding-window</code>, <code>zip</code>/<code>zip-with</code>/<code>unzip</code>/<code>enumerate</code>, <code>take-while</code>/<code>drop-while</code>/<code>span</code>/ <code>break</code>, <code>find</code>/<code>list-index</code>, <code>unique</code>, <code>delete-first</code>/<code>delete-all</code>, <code>list-set</code>/<code>list-update</code>, <code>sum</code>/<code>product</code>/<code>count</code>, <code>flat-map</code>, <code>interleave</code>, <code>intersperse</code>, <code>range-step</code>, plus prelude list helpers.</li>
+<li><code>std/vector</code> — immutable helpers: conversions, <code>vector-map</code>/<code>for-each</code>/ <code>filter</code>/<code>fold</code>/<code>any</code>/<code>every</code>/<code>find</code>/<code>index</code>/<code>count</code>/<code>sort</code>/<code>reverse</code>/ <code>range</code>/<code>take</code>/<code>drop</code>/<code>slice</code>/<code>set</code>/<code>update</code>/<code>zip</code>/<code>chunks</code>/<code>flat-map</code>/ <code>append</code>.</li>
+<li><code>std/string</code> — <code>string-split</code>/<code>lines</code>/<code>words</code>, <code>string-map</code>/<code>for-each</code>, <code>string-repeat</code>, <code>string-blank?</code>/<code>empty?</code>, <code>pad-left</code>/<code>pad-right</code>/<code>center</code>, <code>reverse</code>, <code>take</code>/<code>drop</code>, <code>index</code>/<code>last-index</code>/<code>count</code>, <code>capitalize</code>, <code>chunk</code>, <code>char-list-&gt;string</code>, <code>string-&gt;char-list</code>, <code>string-prefix?</code>/ <code>string-suffix?</code>.</li>
+<li><code>std/char</code> — char predicates/conversions (<code>char-letter?</code>, <code>char-ascii?</code>, <code>char-control?</code>, <code>char-printable?</code>, <code>char-hex-digit?</code>, <code>digit-value</code>, <code>hex-digit-value</code>, <code>char-&gt;string</code>, ...).</li>
+<li><code>std/math</code> — integer helpers (<code>clamp</code>, <code>sign</code>, <code>factorial</code>, <code>choose</code>, <code>permutations</code>, <code>pow-mod</code>, <code>isqrt</code>, <code>prime?</code>, <code>primes-up-to</code>, <code>fibonacci</code>, <code>gcd-pair</code>/<code>lcm-pair</code>, <code>integer-mean</code>, <code>median</code>, <code>triangular</code>).</li>
+<li><code>std/predicate</code> — predicate combinators and data-shape predicates.</li>
+<li><code>std/fold</code> — folds, reductions, scans, unfolds, indexed loops, min/max by key.</li>
+<li><code>std/sort</code> — <code>sort-by</code>/<code>sort-on</code>, <code>sorted?</code>, insertion/merge helpers, <code>stable-sort</code>, <code>vector-sort-by</code>, <code>top</code>/<code>bottom</code>, <code>sort-pairs</code>.</li>
+<li><code>std/zip</code> — <code>zip-longest</code>, <code>unzip</code>/<code>unzip3</code>, <code>interleave-all</code>, <code>transpose</code>, <code>zip-indexed</code>.</li>
+<li><code>std/group</code> — <code>group-by-key</code>, <code>group-adjacent</code>, <code>partition-by</code>, <code>frequencies-by</code>, <code>index-by</code>, <code>partition-n</code>.</li>
+<li><code>std/alist</code> — <code>alist-ref</code>/<code>put</code>/<code>remove</code>/<code>keys</code>/<code>values</code>/<code>map</code>/<code>filter</code>/ <code>merge</code>/<code>invert</code>/<code>update</code>/<code>from-lists</code>/<code>to-plist</code>/<code>group</code>/<code>size</code>.</li>
+<li><code>std/map</code> — pure persistent <code>equal?</code>-keyed maps over association lists (<code>map-empty</code>, <code>map-put</code>, <code>map-get</code>, <code>map-remove</code>, <code>map-map</code>, <code>map-filter</code>, <code>map-merge</code>, <code>map-fold</code>, <code>map-update</code>, <code>list-&gt;map</code>, <code>map-&gt;alist</code>).</li>
+<li><code>std/set</code> — pure persistent sets (<code>set-empty</code>, <code>set-add</code>, <code>set-remove</code>, <code>set-union</code>, <code>set-intersection</code>, <code>set-difference</code>, <code>set-subset?</code>, <code>set-equal?</code>, <code>set-map</code>, <code>set-filter</code>, <code>set-fold</code>, <code>list-&gt;set</code>).</li>
+<li><code>std/flow</code> — deterministic pipeline/composition helpers listed in §3.</li>
+<li><code>std/ai</code> — local workflow execution with <code>ai-run</code>, checks using <code>ai-typecheck</code>, <code>ai-typecheck-ok?</code>, <code>ai-typecheck-diagnostics</code> and the <code>(ai-types FORM ...)</code> macro. The CLI supplies the <code>ai/run</code> and <code>ai/typecheck</code> bindings without requiring OS capabilities.</li>
+<li><code>std/json</code> — pure JSON: representation null <code>'null</code>, objects <code>(object (key . value) ...)</code>, arrays lists, integers only (fractional or exponent numbers diagnose), strings, booleans. API: <code>json-encode</code>/ <code>json-stringify</code>/<code>json-decode</code>/<code>json-parse</code>, <code>json-pretty</code>, <code>json-object</code>, <code>json-object?</code>, <code>json-object-ref</code>, <code>json-object-set</code>, <code>json-object-remove</code>, <code>json-object-merge</code>, <code>json-object-keys</code>/<code>values</code>/<code>entries</code>/<code>has?</code>, <code>json-get</code>/<code>json-has?</code>/<code>json-get-required</code>.</li>
+<li><code>std/format</code> — <code>format</code> (<code>~a ~s ~d ~x ~o ~b ~% ~~</code>), <code>format-to-port</code>, <code>format-join</code>, padding, <code>format-table</code>.</li>
+<li><code>std/template</code> — mustache-style <code>{{key}}</code> <code>template-render</code>/<code>render-template</code>, <code>template-render-html</code>, <code>template-escape-html</code>, <code>template-placeholders</code>.</li>
+<li><code>std/date</code> — pure UTC integer date/time helpers (<code>leap-year?</code>, <code>days-in-month</code>, <code>civil-from-days</code>, <code>days-from-civil</code>, <code>epoch-&gt;parts</code>, <code>date-&gt;epoch</code>, <code>iso-date-string</code>, <code>format-date</code>, <code>parse-iso-date</code>, <code>add-days</code>, <code>days-between</code>).</li>
+<li><code>std/test</code> — pure test registry: <code>define-test</code> (plain <code>(define-test "name" ...)</code> or grouped <code>(define-test (group name) ...)</code>), <code>define-test-skipped</code>, <code>assert</code>, <code>assert-true</code>, <code>assert-false</code>, <code>assert-equal</code>/<code>assert-eq</code>, <code>assert-not-equal</code>, <code>assert-error</code>, <code>run-tests</code>, <code>run-report</code>, <code>test-passed?</code>, <code>test-exit-code</code>, <code>test-count</code>, <code>test-group-results</code>, <code>clear-tests!</code>. Results include <code>name</code>, <code>group</code>, <code>skipped</code>, <code>passed</code>, <code>failures</code> and <code>assertions</code>; the summary includes <code>skipped</code>, and <code>run-report</code> prints <code>skip - label</code> entries and adds a skipped count only when tests were skipped. <code>run-report</code> returns a formatted string (does not print itself, so it works with no host).</li>
+<li><code>std/cli</code> — pure argument parser over <code>args</code>: <code>cli-parse</code> with spec entries <code>(token kind key alias...)</code> where kind is <code>'flag</code>, <code>'value</code> or <code>'multi</code>; supports <code>--name=value</code>, repeated multi options, <code>--</code> terminator; accessors <code>cli-options</code>/<code>cli-positionals</code>/<code>cli-option</code>/<code>cli-flag?</code>/<code>cli-option-list</code>/ <code>cli-require-option</code>, <code>cli-subcommand</code>/<code>cli-select-subcommand</code>, <code>cli-usage</code>/<code>cli-help</code>. Unknown options/missing values raise errors.</li>
+<li><code>std/path</code> — pure lexical path helpers and <code>glob-match?</code>/<code>path-match?</code> (<code>*</code> and <code>?</code>).</li>
+<li><code>std/ansi</code> — ANSI SGR/CSI builders, cursor/clear/scroll helpers, <code>ansi-strip</code>.</li>
+<li><code>std/color</code> — named palette, <code>color-rgb</code>, <code>color-hex</code>, <code>color-&gt;hex</code>, <code>color-mix</code> (integer 0..100 percent weight), <code>color-fg</code>/<code>bg</code>, <code>colorize</code>, <code>colorize-bg</code>, <code>color-strip</code>.</li>
+<li><code>std/bytes</code> — byte-list helpers (integers 0..255), UTF-8 <code>string-&gt;bytes</code>/ <code>bytes-&gt;string</code>, <code>bytes-&gt;hex</code>/<code>hex-&gt;bytes</code>, <code>bytes-&gt;base64</code>/<code>base64-&gt;bytes</code>, <code>base64-encode</code>/<code>base64-decode</code> (strings).</li>
+<li><code>std/async</code> — deterministic synchronous promises (<code>promise-resolved</code>, <code>promise-rejected</code>, <code>promise-then</code>, <code>promise-catch</code>, <code>promise-finally</code>, <code>promise-all</code>, <code>promise-run</code>/<code>promise-unwrap</code>), callback/event helpers.</li>
+<li><code>std/regex</code> — pure regular expression engine with Thompson/Pike NFA simulation (no exponential backtracking). Patterns support literals, <code>.</code>, <code>^</code>, <code>$</code>, character classes (<code>[abc]</code>, <code>[^...]</code>, ranges, <code>\d</code>, <code>\w</code>, <code>\s</code> and negations), capturing <code>(...)</code> and non-capturing <code>(?:...)</code> groups, alternation <code>|</code>, quantifiers <code>*</code>, <code>+</code>, <code>?</code>, <code>{n}</code>, <code>{n,}</code>, <code>{n,m}</code> with greedy or lazy <code>?</code> suffix, word boundaries <code>\b</code>/<code>\B</code>, and a leading <code>(?i)</code> case-insensitive flag. API: <code>regex-compile</code> / <code>regex?</code>, <code>regex-match</code> (returns <code>(whole group ...)</code> or <code>#f</code>), <code>regex-match?</code>, <code>regex-match-at</code>, <code>regex-full-match</code>, <code>regex-find</code> (alist with <code>start</code>, <code>end</code>, <code>match</code>, <code>groups</code>), <code>regex-find-all</code>, <code>regex-replace</code> and <code>regex-replace-all</code> (string with <code>\0</code>..<code>\9</code> group references, or procedure called with the match list), <code>regex-split</code> (ignores zero-length matches). Limits: no backreferences, lookaround, named groups, multiline anchors or Unicode property classes; <code>.</code> does not match newline; compiled patterns are engine-local values and do not cross the host boundary.</li>
+<li><code>std/csv</code> — pure RFC4180-style CSV helpers. <code>csv-parse</code> parses quoted fields, doubled quotes (<code>""</code>), embedded delimiters and newlines, and accepts CRLF, LF or lone CR line endings; <code>csv-parse-with</code> takes a delimiter char. <code>csv-rows-&gt;records</code>/<code>csv-parse-records</code>/<code>csv-parse-records-with</code> return association lists keyed by header strings (missing cells become <code>""</code>). <code>csv-quote-field</code>, <code>csv-format-row</code>, <code>csv-format</code> (CRLF line endings, no trailing newline) and <code>csv-format-with</code> (delimiter char, line ending string) quote fields containing delimiters, quotes or line breaks.</li>
+<li><code>std/statistics</code> — portable integer statistics that stay inside the host boundary: <code>stats-sum</code>, <code>stats-count</code>, <code>stats-min</code>, <code>stats-max</code>, <code>stats-range</code>, <code>stats-mean</code>, <code>stats-weighted-mean</code>, <code>stats-median</code>, <code>stats-percentile</code> (nearest-rank 0..100), <code>stats-mode</code>, <code>stats-variance</code>, <code>stats-sample-variance</code>, <code>stats-stddev</code>, <code>stats-sample-stddev</code> (integer square root), <code>stats-moving-average</code>, <code>stats-covariance</code>, and <code>stats-summary</code> (alist). Division is truncated integer division; empty inputs and mismatched lengths raise errors.</li>
+</ul>
+<h3 id="extended-pure-modules">Extended pure modules</h3>
+<p>Core abstractions:</p>
+<ul>
+<li><code>std/option</code>: <code>(some . value)</code> / <code>none</code> option values. Constructors and predicates <code>option-none</code>, <code>option-some</code>, <code>option?</code>, <code>option-none?</code>, <code>option-some?</code>, <code>option-unwrap</code>, <code>option-unwrap-or</code>, <code>option-expect</code>, <code>option-map</code>, <code>option-map-or</code>, <code>option-and-then</code>/<code>option-bind</code>, <code>option-or-else</code>, <code>option-filter</code>, <code>option-fold</code>, <code>option-contains?</code>, <code>option-&gt;list</code>, <code>option-&gt;result</code>, <code>option-flatten</code>, <code>option-collect</code>, <code>option-zip</code>/<code>option-all</code>, <code>option-first-not-none</code>, <code>option-from-list</code>, <code>option-find</code>, <code>option-to-alist</code>. Errors are raised for malformed options and unwrapping <code>none</code>.</li>
+<li><code>std/result</code>: <code>(ok . value)</code> / <code>(err . error)</code> values. <code>result-ok</code>, <code>result-err</code>, predicates, <code>result-unwrap</code>, <code>result-unwrap-error</code>, <code>result-unwrap-or</code>, <code>result-expect</code>, <code>result-map</code>/<code>result-map-error</code>, <code>result-and-then</code>/<code>result-bind</code>, <code>result-or-else</code>/<code>result-recover</code>, <code>result-fold</code>, <code>result-join</code>, <code>result-to-list</code>, <code>result-to-option</code>, <code>result-from-option</code>, <code>result-both</code>/<code>result-map-both</code>, <code>result-collect</code>, <code>result-partition</code>, <code>result-swap</code>, <code>result-filter</code>, <code>result-zip</code> and <code>result-try</code>. <code>result-try</code> catches exceptions and stores <code>display-to-string</code> of the raised error so results stay boundary-portable.</li>
+<li><code>std/lazy</code>: lazy sequences are <code>'()</code> or <code>(head . thunk)</code> where the thunk returns the next sequence. Constructors <code>lazy-nil</code>, <code>lazy-cons</code>, <code>lazy-from-list</code>/<code>list-&gt;lazy</code>, <code>lazy-range</code>, <code>lazy-iterate</code>, <code>lazy-repeat</code>, <code>lazy-cycle</code>, <code>lazy-unfold</code> (generator returns <code>#f</code> or <code>(value . next-seed)</code>). Operators <code>lazy-head</code>, <code>lazy-tail</code>, <code>lazy-empty?</code>/ <code>lazy-nil?</code>, <code>lazy-map</code>, <code>lazy-map-indexed</code>, <code>lazy-filter</code>, <code>lazy-take</code>/<code>lazy-take-list</code>, <code>lazy-drop</code>, <code>lazy-take-while</code>, <code>lazy-drop-while</code>, <code>lazy-zip</code>/<code>lazy-zip-with</code>, <code>lazy-append</code>, <code>lazy-concat</code> (list of streams), <code>lazy-flat-map</code> (lazy stream of streams), <code>lazy-fold</code>, <code>lazy-fold-right</code>, <code>lazy-for-each</code>, <code>lazy-find</code>, <code>lazy-any?</code>, <code>lazy-every?</code>, <code>lazy-nth</code>, <code>lazy-scan</code>, <code>lazy-force</code>, <code>lazy-memoize</code> and <code>lazy-to-list</code>. Infinite sources work with <code>lazy-take</code>, <code>lazy-take-while</code> and <code>lazy-nth</code>; <code>lazy-to-list</code> requires a finite stream.</li>
+<li><code>std/schema</code>: declarative validation and safe coercion. Schema constructors: <code>schema-any</code>, <code>schema-string</code>, <code>schema-integer</code>, <code>schema-number</code>, <code>schema-boolean</code>, <code>schema-symbol</code>, <code>schema-null</code>, <code>schema-literal</code>, <code>schema-enum</code>, <code>schema-list</code>, <code>schema-vector</code>, <code>schema-map</code>, <code>schema-or</code>, <code>schema-optional</code>, <code>schema-nullable</code>, <code>schema-record</code>/<code>schema-object</code> with <code>schema-field</code>, <code>schema-field-optional</code> and <code>schema-field-default</code>. Option alists support <code>min-length</code>/<code>max-length</code>/<code>pattern</code> for strings (full regex match via <code>std/regex</code>), <code>min</code>/<code>max</code> for numbers, list/vector length bounds, and <code>allow-extra</code> for records (strict by default; extras are preserved when allowed). <code>schema-validate</code> returns <code>(ok . normalized)</code> or <code>(err . errors)</code> where each error is <code>((path . (...)) (code . "...") (message . "..."))</code>; helpers <code>schema-error-path</code>/<code>code</code>/<code>message</code>, <code>schema-errors-&gt;string</code>, <code>schema-valid?</code>, <code>schema-assert</code>, <code>schema-coerce</code>, <code>schema-assert-coerced</code>, <code>schema-describe</code>, <code>schema?</code>, <code>schema-field?</code>. Coercion converts numeric strings to integers/numbers, <code>"true"</code>/<code>"false"</code> to booleans, strings to symbols, symbols/numbers to strings, and recurses through lists/vectors/records (enums/literals are not coerced). Record validation requires an association list.</li>
+<li><code>std/event</code>: procedure-backed in-memory event bus created by <code>bus-new</code>/ <code>bus-create</code>. <code>bus-subscribe bus topic handler [once]</code> returns a numeric id; <code>bus-once</code>, <code>bus-unsubscribe</code>, <code>bus-clear!</code>, <code>bus-dispatch bus topic [payload]</code>, <code>bus-publish</code>, <code>bus-has-subscriber?</code>, <code>bus-subscriber-count</code>, <code>bus-subscriptions</code>, <code>bus-topics</code>. Topics match exact values, <code>*</code>, or <code>prefix/*</code> segment wildcards (<code>bus-topic-matches?</code>). Handlers run synchronously in subscription-id order and receive <code>(topic payload)</code>; <code>bus-dispatch</code> returns the list of handler results. A <code>once</code> handler is removed before invocation. Handler exceptions propagate to the caller.</li>
+<li><code>std/state-machine</code>: <code>machine-create initial states transitions [accepting]</code> returns a validated <code>(machine initial states transitions accepting)</code> value or raises on invalid initial/accepting states, duplicate states/transitions or malformed guards/actions. <code>machine-transition from event to [guard action]</code>; guards and actions receive <code>(context state event)</code>, the action returns the next context. <code>machine?</code>, <code>machine-problems</code>, accessors, <code>machine-events</code>, <code>machine-transitions-from</code>, <code>machine-can?</code>, <code>machine-step</code> and <code>machine-run</code>. Outcomes are alists with <code>ok</code>, <code>state</code>, <code>context</code>, <code>action</code>, <code>transition</code>, <code>error</code> (<code>((code . ...) (message . ...))</code>) and <code>machine-run</code> adds <code>history</code> and <code>accepted?</code>. <code>machine-reachable</code> BFS and <code>machine-deadlocks</code> (states with no outgoing transitions, including terminal accepting states) are pure.</li>
+<li><code>std/retry</code>: <code>retry-policy max-attempts base-delay [factor max-delay]</code> (defaults factor 2, max-delay 30000; integer milliseconds), default <code>retry-default-policy</code>, accessors, <code>retry-delay policy attempt</code> (attempt is 1-based, capped), <code>retry-schedule</code>, <code>retry-delay-jittered policy attempt seed</code> (deterministic non-cryptographic scaling). <code>retry-run-result policy operation [sleep should-retry?]</code> invokes <code>operation</code> with the 1-based attempt and returns <code>((ok . bool) (value . v) / (error . message) (attempts . n))</code>; caught errors are normalised with <code>display-to-string</code>. <code>retry-run</code> unwraps or raises, plus <code>retry-attempts</code>, <code>retry-result-ok?</code>/value/error. Circuit breakers are immutable <code>(breaker state failures opened-at threshold timeout success-threshold successes)</code> values: <code>breaker-new [threshold timeout success-threshold]</code> (defaults 5, 30000, 1), <code>breaker-state</code>, <code>breaker-failures</code>, <code>breaker-opened-at</code>, <code>breaker-threshold</code>, <code>breaker-timeout</code>, <code>breaker-snapshot</code>, <code>breaker-admit breaker now-ms</code> returning <code>(allowed? . updated-breaker)</code> (open transitions to half-open after timeout), <code>breaker-allow?</code>, <code>breaker-record-success</code>, <code>breaker-record-failure</code>, <code>breaker-reset</code>, and <code>breaker-call breaker now-ms operation [on-rejected]</code> returning <code>((ok . bool) (error . ...) (breaker . b) (value . v))</code>. No sleeping or clock access occurs inside the module.</li>
+</ul>
+<p>Data structures and algorithms:</p>
+<ul>
+<li><code>std/heap</code>: persistent binary min-heap represented as a comparator plus vector. <code>heap-new less?</code>, <code>heap-empty</code>, <code>heap?</code>, <code>heap-comparator</code>, <code>heap-size</code>, <code>heap-empty?</code>, <code>heap-push</code>, <code>heap-push-all</code>, <code>heap-peek</code>, <code>heap-pop</code> (returns <code>(min-value . new-heap)</code>), <code>heap-from-list</code>, <code>heap-merge</code> (rebuilds using the left comparator), <code>heap-top-k</code>, <code>heap-&gt;list</code> (ascending), <code>heap-drain</code>, <code>heap-&gt;vector</code>, <code>heap-map</code>. Comparator semantics: <code>(less? a b)</code> true means <code>a</code> pops first. Empty peek/pop raise errors.</li>
+<li><code>std/deque</code>: persistent double-ended queue <code>(deque front back size)</code>. <code>deque-empty</code>, <code>deque-of</code>/<code>list-&gt;deque</code>, <code>deque?</code>, <code>deque-size</code>, <code>deque-empty?</code>, <code>deque-push-front</code>/<code>back</code>, <code>deque-peek-front</code>/<code>back</code>, <code>deque-pop-front</code>/<code>back</code> (return <code>(value . new-deque)</code>), <code>deque-&gt;list</code>, <code>deque-&gt;vector</code>, <code>deque-map</code>, <code>deque-filter</code>, <code>deque-fold</code>, <code>deque-reverse</code>, <code>deque-append</code>, <code>deque-concat</code>, <code>deque-contains?</code>. Operations refill from the opposite list when one side empties.</li>
+<li><code>std/tree</code>: persistent AVL map <code>#('tree less? root)</code> with unique keys and O(log n) height. <code>tree-new [less?]</code> (default <code>&lt;</code>), <code>tree?</code>, <code>tree-insert</code>, <code>tree-delete</code>, <code>tree-contains?</code>, <code>tree-get [default]</code>, <code>tree-get-required</code>, <code>tree-fold</code> (in-order <code>(f acc key value)</code>), <code>tree-entries</code>, <code>tree-keys</code>, <code>tree-values</code>, <code>tree-size</code>, <code>tree-height</code>, <code>tree-empty?</code>, <code>tree-min</code>/<code>tree-max</code> (pair or <code>#f</code>), <code>tree-range low high</code> (inclusive), <code>tree-map-values</code>, <code>tree-filter</code>, <code>tree-merge</code> (right wins), <code>tree-from-list</code>/<code>list-&gt;tree</code>, <code>tree-&gt;alist</code>. The trie maps string keys to values: <code>trie-empty</code>, <code>trie?</code>, <code>trie-put</code>, <code>trie-get [default]</code>, <code>trie-contains?</code>, <code>trie-remove</code>, <code>trie-entries</code>, <code>trie-keys</code>, <code>trie-size</code>, <code>trie-empty?</code>, <code>trie-from-alist</code>, <code>trie-&gt;alist</code>, <code>trie-keys-with-prefix</code> and <code>trie-longest-prefix</code> (longest stored key prefix string or <code>#f</code>, not the value).</li>
+<li><code>std/graph</code>: immutable graphs <code>(graph directed? nodes adj)</code> with <code>(neighbor . weight)</code> adjacency entries and nonnegative integer weights (default 1). Constructors/queries: <code>graph-new</code> (undirected), <code>graph-directed</code>, <code>graph?</code>, <code>graph-directed?</code>, <code>graph-nodes</code>, <code>graph-adj</code>, <code>graph-has-node?</code>, <code>graph-add-node</code>, <code>graph-add-edge</code>, <code>graph-remove-edge</code>, <code>graph-remove-node</code>, <code>graph-neighbors</code>, <code>graph-neighbor-weights</code>, <code>graph-has-edge?</code>, <code>graph-edge-weight</code>, <code>graph-degree</code>, <code>graph-indegree</code>, <code>graph-edges</code> (directed arcs), <code>graph-reverse</code>. Algorithms: <code>graph-bfs</code>, <code>graph-dfs</code>, <code>graph-reachable</code>, <code>graph-reachable?</code>, <code>graph-path</code> (unweighted BFS) returns node list or <code>#f</code>, <code>graph-dijkstra</code> returns <code>(node . distance)</code> alist for reachable nodes, <code>graph-shortest-path</code> returns <code>(path distance)</code> or <code>#f</code>, <code>graph-topological-sort</code> (directed only, Kahn; <code>#f</code> on cycle), <code>graph-has-cycle?</code> (directed or undirected), <code>graph-connected-components</code> (undirected components; weak components for directed), <code>graph-connected?</code>, <code>graph-mst</code> (undirected Kruskal minimum spanning forest as <code>((edges . ((from to weight) ...)) (weight . n))</code>) and <code>graph-mst-weight</code>. Neighbor order follows insertion order.</li>
+<li><code>std/parser</code>: parser combinators over strings. A parser is a procedure <code>(lambda (text position) result)</code> where results are <code>(ok value pos)</code> or <code>(err pos expected message)</code>. Result predicates/accessors <code>parse-result?</code>, <code>parse-ok?</code>, <code>parse-result-value</code>, <code>parse-result-position</code>, <code>parse-error-position</code>/<code>expected</code>/<code>message</code>, <code>parse-error-&gt;string</code> (line and column), <code>parse-run</code>, <code>parse-run-all</code> (requires EOF), <code>parse-unwrap</code>. Primitives <code>parse-char</code>, <code>parse-char-if</code>, <code>parse-any-char</code>, <code>parse-string</code>, <code>parse-satisfy</code>, <code>parse-eof</code>, <code>parse-fail</code>, <code>parse-position</code>, <code>parse-whitespace</code>, <code>parse-digits</code>, <code>parse-integer</code>, <code>parse-identifier</code>. Combinators <code>parse-map</code>, <code>parse-map2</code>, <code>parse-bind</code>, <code>parse-seq</code>, <code>parse-then</code>, <code>parse-before</code>, <code>parse-choice</code> (furthest failure wins; ties keep first), <code>parse-optional</code>, <code>parse-many</code>/<code>parse-many1</code> (zero-width repetition raises a parse error at that position), <code>parse-sep-by</code>/ <code>parse-sep-by1</code>, <code>parse-between</code>, <code>parse-label</code>, <code>parse-chainl1</code>, <code>parse-chainr1</code>, <code>parse-lexeme</code> (trailing whitespace), <code>parse-token</code> (leading and trailing whitespace).</li>
+<li><code>std/sexp</code>: pure S-expression reader/writer for Fresco Script data. <code>sexp-read</code>/<code>sexp-parse</code>/<code>sexp-read-one</code> read exactly one datum with positions in errors; <code>sexp-read-all</code>/<code>sexp-parse-many</code> read all datums; <code>sexp-read-result</code> returns <code>(ok . datum)</code> or <code>(err . message)</code>; <code>sexp-write</code>/<code>sexp-&gt;string</code> and <code>sexp-write-pretty</code> write readable data; <code>sexp-atom?</code> and <code>sexp-list?</code> classify. Supported syntax: lists, <code>[...]</code> lists, dotted pairs, vectors <code>#(...)</code>, strings with <code>\n \t \r \0 \\ \"</code> and <code>\xHEX;</code> escapes, character literals (single char, <code>space</code>, <code>newline</code>, <code>tab</code>, <code>return</code>, <code>null</code>, <code>xHEX</code>), booleans, numbers via <code>string-&gt;number</code>, symbols, <code>'</code>, backquote, <code>,</code>, <code>,@</code>, line comments <code>;</code>, nested block comments <code>#| ... |#</code>, and datum comments <code>#;</code>. The reader never evaluates code. Writer emits full <code>(quote ...)</code> forms and escapes strings/newlines.</li>
+<li><code>std/diff</code>: line-based diff using LCS dynamic programming (O(n*m) time and memory; intended for scripts and moderate files). <code>diff-text-&gt;lines</code>, <code>diff-lines-&gt;text</code>, <code>diff-compute old-lines new-lines</code> returning ops <code>(kind old-line new-line text)</code> (<code>equal</code>/<code>delete</code>/<code>insert</code>), <code>diff-text</code>, <code>diff-summary</code> (<code>insertions</code>/<code>deletions</code>/<code>changes</code>), <code>diff-ops-&gt;string</code>, <code>diff-format-op</code>, <code>diff-unified old new</code>, <code>diff-unified-with old new context old-label new-label</code>, <code>diff-&gt;unified [context]</code>, <code>diff-patch-parse</code>, <code>diff-patch-apply</code>, <code>diff-apply</code> (restores trailing newline when the old text had one), <code>diff-apply-lines</code>, <code>diff-patch-roundtrip?</code>. Hunks use standard <code>---</code>/<code>+++</code>/<code>@@ -start,count +start,count @@</code> headers; context defaults to 3; <code>diff-unified</code> returns <code>""</code> when unchanged. Line splitting drops one trailing newline, so a trailing-newline-only change is not represented; there is no <code>\ No newline at end of file</code> marker. Patch application verifies context and deletion lines and raises on mismatches or overlapping hunks.</li>
+</ul>
+<p>AI, agent and evaluation modules:</p>
+<ul>
+<li><code>std/prompt</code>: chat messages as alists. <code>prompt-message role content [extra]</code>, <code>prompt-system</code>, <code>prompt-user</code>, <code>prompt-assistant</code>, <code>prompt-tool content tool-call-id [name]</code>, <code>prompt-assistant-with-calls</code>, predicates <code>prompt-message?</code>, accessors/field setters, <code>prompt-validate</code>/ <code>prompt-valid?</code>/<code>prompt-conversation</code>, conversation helpers <code>prompt-conversation-add/last/roles/text/tokens</code>, <code>prompt-render-message</code>, <code>prompt-render</code>, templates via <code>std/template</code> (<code>prompt-render-template</code>, <code>prompt-system-template</code>, <code>prompt-user-template</code>, <code>prompt-placeholders</code>), tool definitions/calls (<code>prompt-tool-definition</code>, <code>prompt-tool-call</code>, <code>prompt-tool-call-id/name/arguments/function</code>, <code>prompt-tool-result-message</code>), token estimation <code>prompt-estimate-tokens</code> (ceil chars/4), <code>prompt-message- tokens</code> (+4 overhead and tool calls), <code>prompt-conversation-tokens</code>, <code>prompt-truncate</code> (keeps system messages, truncating them only if they alone exceed the budget, then keeps newest non-system messages in order), <code>prompt-fits?</code>, <code>prompt-summary</code>.</li>
+<li><code>std/model</code>: pure model orchestration without I/O. <code>model-spec id provider context-window input-cost output-cost [capabilities]</code> where costs are integer micro-units per 1000 tokens (rounded half up by <code>model-cost</code>); accessors and <code>model-spec-supports?</code>/<code>model-spec-estimated-cost</code>. Usage: <code>model-usage input output</code>, <code>model-usage-add/sum</code>, accessors, <code>model-cost- breakdown</code> (input-cost/output-cost/total-cost), <code>model-cost</code>. Requests: <code>model-request model messages [options-alist]</code>, predicates/accessors, <code>model-request-option</code>, <code>model-request-with-option</code>/<code>with-model</code>, <code>model-request-validate</code>/<code>valid?</code>, <code>model-fits-context?</code>. Routing: <code>model-route-all specs requirements</code> (requirements keys <code>capability</code>, <code>max-cost</code>, <code>min-context</code>, <code>max-output</code>; sorted by estimated cost, output cost, id), <code>model-route</code>, <code>model-route-required</code>, <code>model-fallback-chain</code>. Responses: <code>model-normalize-response raw [provider]</code> for <code>canonical</code>, <code>openai</code> and <code>anthropic</code> shapes with symbol or string type tags; normalized alist has <code>content</code>, <code>tool-calls</code>, <code>finish-reason</code>, <code>usage</code>, <code>model</code>, <code>raw</code>; accessors <code>model-response-content/tool-calls/finish-reason/usage/model/raw</code>, <code>model-response-ok?</code>. Execution: <code>model-call-with-fallback specs request invoke</code> calls <code>invoke(spec, request)</code> in order, catching errors and normalizing them with <code>display-to-string</code>, returning <code>((ok . bool) (spec . spec) (response . value) (attempts . n) (failures . ((id . message) ...)))</code> plus result accessors.</li>
+<li><code>std/similarity</code>: list/vector numeric helpers: <code>similarity-dot</code>, <code>similarity-norm-squared</code>, <code>similarity-euclidean-squared</code>, <code>similarity-euclidean</code>, <code>similarity-manhattan</code>; <code>similarity-cosine-squared</code> (exact rational or <code>#f</code> for zero norm), <code>similarity-cosine</code> (inexact or <code>#f</code>), <code>similarity-normalize</code>, <code>similarity-vector-add</code>/<code>scale</code>, <code>similarity-jaccard</code> (exact rational). Ranking <code>similarity-rank query items score</code> returns stable descending <code>(item . score)</code> pairs; <code>similarity-top-k</code>; vector candidate forms <code>similarity-rank-vectors</code>, <code>similarity-top-k-vectors</code>, <code>similarity-nearest</code> (candidate is <code>(id . vector)</code>). <code>similarity-cluster items score threshold</code> builds single-linkage components where <code>(score a b) &gt;= threshold</code>; <code>similarity-cluster-vectors vectors threshold</code> uses cosine. Text helpers: <code>similarity-tokenize</code> (lowercase alphanumeric tokens), <code>similarity-bow</code> (<code>((token . count) ...)</code>), <code>similarity-tf-vector</code>, <code>similarity-jaccard-text</code>, <code>similarity-hash-vector</code> (deterministic 32-bit FNV feature hashing into dimensions), <code>similarity-text-cosine</code>, <code>similarity-rank-text</code> (options alist <code>dimensions</code>, <code>limit</code>).</li>
+<li><code>std/agent</code>: pure agent structures. Steps <code>agent-step kind content [options]</code>, <code>agent-thought</code>, <code>agent-action</code>, <code>agent-observation</code>, <code>agent-answer</code>, <code>agent-error-step</code>, <code>agent-plan-step</code>, accessors; traces are lists of steps with <code>agent-trace</code>, <code>agent-trace-add</code>/<code>add-many</code>, <code>agent-trace-last</code>, <code>agent-trace-filter</code>, <code>agent-trace-summary</code> (steps, per-kind counts, last answer, last kind), <code>agent-trace-render</code>. ReAct formatting: <code>agent-react-format</code>, <code>agent-react-format-final</code>, <code>agent-react-parse</code> (returns <code>((valid? . #t) (sections . ((thought . ...) (action . ...) (action-input . ...) (observation . ...) (final-answer . ...))))</code> with trimmed section values and continuation lines), <code>agent-react-&gt;trace</code>, <code>agent-react-final?</code>. Planning: <code>agent-task id description [options]</code> with <code>deps</code>/<code>status</code>/<code>meta</code>, accessors/setters, <code>agent-plan</code>/<code>agent-plan-new</code> (validates duplicate ids, unknown deps, cycles), <code>agent-plan-tasks</code>, <code>agent-plan-task</code>, <code>agent-plan-topological</code> (returns ordered ids or <code>#f</code>), <code>agent-plan-ready</code>, <code>agent-plan-blocked</code>, <code>agent-plan-update id status [result]</code> statuses <code>pending</code>/<code>running</code>/<code>done</code>/<code>failed</code>/<code>skipped</code>, <code>agent-plan-complete?</code>, <code>agent-plan-failed?</code>, <code>agent-plan-progress</code>, <code>agent-run-plan plan execute</code> returning <code>((status . complete|failed|blocked) (plan . plan) (trace . trace) (results . ...))</code> with normalized error strings. <code>agent-run-plan/inputs plan execute</code> passes two arguments to the callback, the task and an association list of direct dependency results in declared order. A saved result of <code>#f</code> is present. Dependencies without a saved result are omitted. Both runners stop on the first failure. Tools/decisions: <code>agent-tool</code>, predicates/accessors, <code>agent-tool-supports?</code>, <code>agent-select-tools</code>, <code>agent-select-tool</code>, <code>agent-decision</code> kinds <code>act</code>/<code>answer</code>/<code>plan</code>, helpers and field accessors.</li>
+<li><code>std/memory</code>: immutable memory records <code>(memory-record id content [options])</code> with <code>tags</code> list, <code>metadata</code> alist and integer <code>timestamp</code> (default 0); predicates/accessors, <code>memory-empty</code>, <code>memory-store</code> (validates records and unique ids), <code>memory?</code>, <code>memory-size</code>, <code>memory-ids</code>, <code>memory-records</code>, <code>memory-get</code>/<code>get-required</code>, <code>memory-put</code> (replace by id or append), <code>memory-upsert</code>, <code>memory-remove</code>, <code>memory-clear</code>, <code>memory-map</code>, <code>memory-fold</code>, <code>memory-filter</code>, <code>memory-filter-tag</code>, <code>memory-all-tags</code>, <code>memory-merge</code>, <code>memory-recent k</code> (timestamp descending, newest insertion breaks ties). Lexical search tokenizes lowercase ASCII alphanumeric words: <code>memory-terms</code>, <code>memory-score-record</code> (content weight 2, tags 3, id 1, metadata 1 per matching term), <code>memory-search store query [options]</code> returns <code>((record . score) ...)</code> sorted descending stable; options <code>limit</code>, <code>tag</code>, <code>min-score</code> (default 1); <code>memory-search-records</code>, <code>memory-retrieve</code>, <code>memory-window store query max-chars</code> (joins top matching contents with <code>\n---\n</code> within the character budget), <code>memory-snapshot</code>.</li>
+<li><code>std/eval</code>: weighted rubrics. <code>eval-criterion name weight max [description]</code>, <code>eval-criterion?</code> and accessors; <code>eval-rubric</code> validates nonempty unique criteria with nonnegative weights and at least one positive weight; <code>eval-rubric-max</code>, <code>eval-rubric?</code>. <code>eval-score rubric scores</code> (scores alist by criterion name, numeric values within <code>0..max</code>) returns <code>((points . ...) (max . ...) (ratio . rational) (percent . floor-integer) (items . ...))</code>; accessors <code>eval-points</code>, <code>eval-ratio</code>, <code>eval-percent</code>, <code>eval-pass? result threshold</code> (0..100), <code>eval-score-pass?</code>. Aggregation: <code>eval-aggregate</code> methods <code>sum</code>, <code>product</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>median</code>, <code>pass-rate</code>; <code>eval-weighted-aggregate</code>; <code>eval-compare before after</code> (<code>before</code>/<code>after</code>/<code>delta-points</code>/<code>delta-percent</code>/<code>direction</code>); <code>eval-criterion-compare</code>, <code>eval-report</code> (deterministic text), <code>eval-pass- rate</code>, <code>eval-best</code>.</li>
+</ul>
+<p>Automation and data interchange:</p>
+<ul>
+<li><code>std/log</code>: pure structured logging (no automatic clock; pass a <code>time</code> field if needed). Levels <code>debug</code>/<code>info</code>/<code>warn</code> (also <code>warning</code>) /<code>error</code>/ <code>silent</code> with values 10/20/30/40/100; <code>log-level-value</code>, <code>log-level?</code>, <code>log-level&lt;=?</code>, <code>log-level-name</code>, <code>log-parse-level</code>. Loggers are alists <code>((level . symbol) (fields . alist) (format . text|json|kv))</code> created with <code>log-new [options]</code> (default info/text), <code>log-with-level</code>, <code>log-with-fields</code>/ <code>log-child</code>, <code>log-with-format</code>, accessors, <code>log-enabled?</code> (true when level severity is at or above logger threshold). Entries <code>(log-entry level message fields)</code> are alists <code>((level . ...) (message . "...") (fields . ...))</code>; <code>log-make logger level message [fields]</code> merges fields and returns <code>#f</code> when filtered; <code>log-debug/info/warn/error</code> wrap it. Formatters <code>log-format</code> (<code>LEVEL message key=value ...</code> quoting strings with spaces/specials), <code>log-format-kv</code>, <code>log-format-json</code>, <code>log-format-entry</code>, <code>log-format-line</code>, <code>log-json-lines</code>; <code>log-filter entries min-level</code>, <code>log-rotate entries max-entries</code> keep the last N entries.</li>
+<li><code>std/hash</code>: stable non-cryptographic checksums for ids/sharding/ deduplication; never use for passwords or signatures. <code>hash-check-bytes</code>, <code>hash-string-&gt;bytes</code>, <code>fnv1a-32-bytes</code>/<code>-string</code>, <code>fnv1a-64-bytes</code>/<code>-string</code> (implemented with two 32-bit halves to stay in fixnum bitwise range), <code>djb2-bytes</code>/<code>-string</code>, <code>crc32-bytes</code>/<code>-string</code> (standard IEEE polynomial), <code>adler32-bytes</code>/<code>-string</code>, <code>hash-string</code>/<code>hash-bytes</code> (FNV-1a 32), <code>hash-combine</code>, <code>hash-mix</code>, <code>hash-mod</code>, <code>hash-hex value width</code>, hex helpers <code>hash-hex-string</code>, <code>hash-fnv1a-32-hex</code>, <code>hash-fnv1a-64-hex</code>, <code>hash-crc32-hex</code>, <code>hash-adler32-hex</code>, and <code>hash-verify-checksum checksum text [algorithm]</code> (<code>fnv32</code>, <code>fnv64</code>, <code>crc32</code>, <code>adler32</code>, case-insensitive). String hashes operate on Unicode code points while <code>*-bytes</code> operate on 0..255 byte lists; <code>crc32</code>/<code>adler32</code> string variants use code points modulo 256 via <code>hash-string-&gt;bytes</code>.</li>
+<li><code>std/id</code>: deterministic non-cryptographic identifiers. <code>id-uuid-from-bytes</code> (exactly 16 bytes, sets version 5 and RFC variant bits), <code>id-deterministic-uuid namespace name</code> (FNV-1a 64 mixing, UUID version 5 shading, not RFC SHA-1 name-based UUIDs), <code>id-uuid?</code>, <code>id-uuid-parse</code> (16-byte list), <code>id-uuid-bytes</code> alias. ULID-shaped ids: <code>id-ulid-from timestamp-ms seed</code> (48-bit millisecond timestamp + 80-bit deterministic randomness encoded as 26 Crockford base32 characters), <code>id-ulid</code> alias, <code>id-ulid?</code>, <code>id-ulid-timestamp</code>. Tokens: <code>id-from-seed seed length [alphabet]</code> (length 0..256), <code>id-short</code>, <code>id-nano-id</code> (URL-safe base62 alphabet), <code>id-base36 value width</code>, <code>id-slug</code> (lowercase ASCII alphanumeric runs joined by single hyphens). All values are ordinary Fresco Script data.</li>
+<li><code>std/schedule</code>: pure UTC cron-style schedules over <code>std/date</code>. <code>schedule-parse</code> accepts five fields (minute hour day-of-month month day-of-week) with <code>*</code>, lists, ranges, steps, month names <code>JAN..DEC</code>, weekday names <code>SUN..SAT</code>, and aliases <code>@yearly</code>/<code>@annually</code>, <code>@monthly</code>, <code>@weekly</code>, <code>@daily</code>/<code>@midnight</code>, <code>@hourly</code>; weekday <code>7</code> normalizes to <code>0</code> (Sunday); invalid fields/steps/ranges raise errors. <code>schedule?</code>, <code>schedule-domain</code>, <code>schedule-match-parts? schedule minute hour dom month dow</code> implements standard cron DOM/DOW semantics (when both are restricted, either may match), <code>schedule-match? schedule epoch-seconds</code> requires seconds equal to 0, <code>schedule-next schedule epoch-seconds</code> returns the next matching minute at or after the epoch, <code>schedule-next-after</code> strictly after. The next-time search jumps by day when calendar fields do not match and gives up after scanning roughly 10 years.</li>
+<li><code>std/jsonl</code>: newline-delimited JSON over <code>std/json</code> (integers only, objects <code>(object (key . value) ...)</code>). <code>jsonl-encode</code>, <code>jsonl-parse-line</code>, <code>jsonl-parse-lines</code>/<code>jsonl-parse</code> (ignores blank lines, raises with line number on malformed JSON), <code>jsonl-parse-with-errors</code> returning <code>((values . (...)) (errors . ((line . n) (error . "...") ...)))</code>, <code>jsonl-stringify</code> (no trailing newline), <code>jsonl-stringify-lines</code> (trailing newline when nonempty), <code>jsonl-append-line</code>, <code>jsonl-filter</code>, <code>jsonl-map</code>, <code>jsonl-fold</code>, <code>jsonl-count</code>.</li>
+<li><code>std/fresco/*</code> — pure Fresco system library: <code>std/fresco/text</code> (normalization, tokens, phrase/word matching), <code>std/fresco/policy</code> (typed override values), <code>std/fresco/routing</code> (voting and rule tables), <code>std/fresco/validate</code> (closed sets, ranges, rows), <code>std/fresco/prompt</code> (templates and sections), <code>std/fresco/orchestrate</code> (backoff, intervals, retry limits) and <code>std/fresco/core</code> (wrappers over the capability-checked <code>fresco/api</code> and <code>fresco/core</code> Core Script API in a Fresco host), and <code>std/fresco/plugins</code> (session plugin lifecycle wrappers over that API).</li>
+<li><code>std/ui/*</code> - pure Fresco Script plugin UI framework over the native plugin UI tree protocol and the Fresco graphics core. A plugin surface is a validated Fresco Script list <code>(mount [("refresh" ms)] widget...)</code>. Supported mounts are <code>workspace</code>, <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, <code>window</code>, <code>desktop</code>, <code>modal</code>, <code>popup</code>, <code>notification</code> and <code>toast</code>. Supported host widgets are <code>heading</code>, <code>label</code>, <code>strong</code>, <code>small</code>, <code>code</code>, <code>markdown</code>, <code>code-block</code> (optional language label), <code>section</code>, <code>collapsible</code>, <code>tabs</code> with <code>(tab title ...)</code> children, <code>table</code>, <code>list</code> with <code>(item title [detail])</code>, <code>badge</code> tones <code>success</code>/<code>warning</code>/<code>danger</code>/<code>info</code>/<code>neutral</code>, <code>icon</code> names <code>check</code> <code>alert</code> <code>info</code> <code>play</code> <code>stop</code> <code>folder</code> <code>file</code> <code>refresh</code> <code>star</code> <code>lock</code> <code>spark</code> <code>heart</code> <code>clock</code> <code>wrench</code> (optional <code>#rrggbb</code> color), <code>image</code>, <code>color</code>, <code>progress</code>, <code>chart</code>, <code>row</code>, <code>group</code>, <code>card</code>, <code>columns</code> (2 to 4 children), <code>button</code>, <code>checkbox</code>, <code>toggle</code>, <code>slider</code>, <code>select</code>, <code>input</code>, <code>multiline</code>, <code>copy</code>, <code>link</code> targets <code>runs</code>/<code>settings</code>/<code>plugins</code>/<code>actions</code>, <code>rule</code>, <code>native</code>, <code>canvas</code> and <code>graphics</code> (width, height, event, neutral graphics scene). Host limits mirrored by <code>ui/validate</code> and enforced by <code>ui/sanitize</code>: 512 nodes, 12 nesting levels, 256 KiB total strings, 4 columns, 8 tabs, tables 1 to 8 columns by up to 256 rows with 256 byte cells, lists up to 128 items, selects up to 64 options of 128 bytes, refresh 100 to 3600000 ms, progress 0 to 100, chart 2 to 512 integers, image sides 1 to 2048, slider bounds within +/-1000000 with <code>min &lt; max</code>, and input values bounded to 16 KiB by <code>ui/sanitize</code>. Modules: <code>std/ui/core</code> (constructors for all mounts/widgets, <code>ui/refresh</code>, <code>ui/surface</code>, tree <code>ui/query</code>/<code>ui/find-node</code>/<code>ui/map-nodes</code>/<code>ui/flatten-tree</code>, <code>ui/valid?</code>/<code>ui/validate</code>/<code>ui/problems</code>/<code>ui/sanitize</code>/<code>ui/summarize</code>, event descriptors); <code>std/ui/theme</code> (tokens and palettes <code>dark</code>/<code>light</code>/<code>high-contrast</code>, scales, tones, contrast, CSS/ANSI helpers, button/card/badge/input variants and graphics styles); <code>std/ui/a11y</code> (role descriptors, states, key chords/intents/keymaps, focus order, live regions and attached semantics validation); <code>std/ui/route</code> (<code>:param</code> and trailing <code>*</code> matching, query parse/stringify, URL encoding, hrefs, routers, dispatch and navigation descriptors); <code>std/ui/form</code> (field specs, immutable state, <code>form/action-*</code> reducers, <code>std/schema</code> validation/coercion, errors, reset/cancel/reset-field and <code>form/render</code>); <code>std/ui/chart</code> (line/area/bar/scatter/pie neutral graphics scenes with titles, axes, grids, legends and node ids, <code>chart/widget</code> for the <code>graphics</code> widget, viewport zoom/pan/fit and world/screen transforms, regions, <code>chart/hit-id</code>/<code>chart/hit-test</code>); <code>std/ui/layout</code> (shell/page, vertical/horizontal stacks, grids, responsive columns, cards/panels, toolbars, split panes, tabs, accordions, spacers and overlay mounts); <code>std/ui/widgets</code> (stat cards, metric grid, key-value/property sheets, sortable/filterable/paginated data table with selection metadata, progress, sparkline/chart, timeline, log viewer, diff view, empty/error/loading states, callout/banner, tree/file tree, breadcrumbs, pagination, command palette, search/filter bar, nav/sidebar, code viewer with line numbers and markdown panel); <code>std/ui/overlays</code> (modal/drawer/confirm/alert/popover/toast/notification descriptors, <code>overlay/render</code>/<code>surface</code>/<code>stack</code> and immutable toast queues); <code>std/ui/navigation</code> (sidebar/sections/items, tabs, route-aware nav view, breadcrumb trail and command registry/palette); <code>std/ui/component</code> (component definitions, props, immutable instances, reducers with <code>component/result</code>, effect/subscription descriptors, lifecycle, registry, keyed lists/key reconciliation, snapshots and traces); and <code>std/ui/ascii</code> (pure boxes, tables, progress bars, sparklines, bars, menus, key hints, forms, dialogs, trees and column layout). Import all twelve together with <code>(import (std ui))</code>. Every UI constructor returns plain boundary-portable Fresco Script data and requires no host binding; <code>std/ui/chart</code> builds neutral scenes matching <code>std/graphics</code> serialization without calling <code>graphics/*</code> bindings, so charts and UI trees can be built, validated and tested in a zero-authority runtime.</li>
+<li><code>std/graphics</code> — pure Fresco Script builder and query layer over the Fresco graphics core: arbitrary paths (<code>g/move-to</code>, <code>g/line-to</code>, <code>g/quad-to</code>, <code>g/cubic-to</code>, <code>g/arc-to</code>, <code>g/close</code>), shapes, paints, linear/radial gradients, strokes, filters, clips, masks, typography, inline images, nodes, groups, scenes, bounds, hit tests, queries, serialization, SVG/HTML/PNG/PPM rendering and capability-gated snapshots. It requires a Fresco host registering the <code>graphics/*</code> bindings; see the Fresco <code>docs/GRAPHICS.md</code> for the full API.</li>
+<li><code>std/window</code> — pure Fresco Script builder and query layer over the Fresco window core: window specs, scenes and events, capture queries, dialogs, clipboard and notification helpers. It requires a host with <code>window/*</code> bindings; see the Fresco <code>docs/WINDOWS.md</code> for the full API.</li>
+<li><code>std/os</code> — wrappers over <code>os/*</code> bindings plus path helpers: <code>read-file</code>, <code>read-bytes</code>, <code>write-file</code>, <code>write-bytes</code>, <code>append-file</code>, <code>file-exists?</code>, <code>file-size</code>, <code>path-kind</code>, <code>file?</code>/<code>directory?</code>/<code>symlink?</code>, <code>stat</code>, <code>list-dir</code>, <code>walk-dir</code>, <code>mkdir</code>, <code>remove-file</code>, <code>remove-dir</code>, <code>rename</code>, <code>chmod</code>, <code>read-lines</code>, <code>write-lines</code>, <code>env-get</code>/<code>set</code>/<code>remove</code>/<code>names</code>, <code>current-directory</code>, <code>change-directory</code>, <code>run</code>, <code>run-input</code>, <code>now</code>, <code>now-ms</code>, <code>monotonic-ms</code>, <code>sleep-ms</code>, <code>random-int</code>, <code>random-bytes</code>, <code>random-seed</code>, <code>tcp-listen</code>/<code>accept</code>/<code>connect</code>/<code>read</code>/<code>write</code>/<code>set-timeout</code>/<code>close</code>, <code>http-get</code>, <code>http-request</code>, <code>terminal-is-tty</code>, <code>path-join</code>, <code>basename</code>, <code>dirname</code>, <code>with-file-lines</code>, <code>ensure-dir</code>.</li>
+<li><code>std/io</code> — <code>print</code>/<code>display</code>/<code>println</code>/<code>displayln</code>/<code>eprint</code>/<code>eprintln</code>/ <code>flush-output</code>, <code>read-line</code>/<code>read-all</code>/<code>read-char</code>/<code>read-key</code>, <code>terminal-size</code>/<code>terminal-raw</code>/<code>terminal-is-tty</code>, <code>with-terminal-raw</code>, and ANSI helpers (<code>ansi-escape</code>, <code>ansi-clear</code>, <code>ansi-home</code>, <code>ansi-move</code>, <code>ansi-color</code>, ...).</li>
+<li><code>std/time</code> — <code>time-now</code>/<code>now-ms</code>/<code>monotonic-ms</code>/<code>sleep-ms</code>, <code>time-iso-now</code>, <code>time-iso-ms-now</code>, <code>time-epoch-from-date</code>, <code>time-format-now</code>, <code>time-since</code>.</li>
+<li><code>std/process</code> — <code>process-run</code>/<code>run-input</code>/<code>checked</code>/<code>lines</code>/<code>shell</code>/ <code>shell-line</code>/<code>pipeline</code>, accessors <code>process-exit-code</code>/<code>stdout</code>/<code>stderr</code>/ <code>ok?</code>.</li>
+<li><code>std/terminal</code> — terminal I/O wrappers plus pure <code>ui-box</code>, <code>ui-banner</code>, <code>ui-progress-bar</code>, <code>ui-table</code>, <code>ui-center</code>, and immutable canvas (<code>canvas-new</code>, <code>canvas-set</code>/<code>get</code>, <code>canvas-line</code>, <code>canvas-rect</code>, <code>canvas-text</code>, <code>canvas-&gt;string</code>).</li>
+<li><code>std/http</code> — plain-HTTP helpers: <code>url-encode</code>/<code>decode</code>, <code>http-parse-url</code>, query/header helpers, <code>http-parse-request</code>, <code>http-response</code>/ <code>-text</code>/<code>-html</code>/<code>-json</code>/<code>-&gt;string</code>, path-pattern router (<code>http-route</code> + <code>http-router</code>/<code>http-dispatch</code>, <code>:name</code> params, <code>*</code> wildcard), <code>http-request</code>/<code>http-fetch</code>/<code>http-get-response</code>/<code>http-post</code>, and loopback server helpers <code>http-listen</code>, <code>http-accept-one</code>, <code>http-serve</code>. Requests are alists keyed by symbols (<code>method</code>, <code>path</code>, <code>query</code>, <code>headers</code>, <code>body</code>, <code>params</code>); <code>params</code> keys are symbols from <code>:name</code> patterns.</li>
+</ul>
+<p><code>FsResolver</code> (CLI): root canonicalized; module <code>&lt;a&gt;/&lt;b&gt;</code> maps to <code>&lt;root&gt;/a/b.fres</code>; canonicalizes target and rejects symlink escapes outside root, non-regular files and non-UTF-8; size limit configurable via <code>with_max_source_bytes</code> (default 256 KiB).</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-values.html"><small>Previous</small>Values and forms</a><a href="wiki-stdlib.html"><small>Next</small>Standard library</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

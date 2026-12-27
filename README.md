@@ -1,16 +1,18 @@
 # FMZBL Lab
 
-[FMZBL Lab](https://fmzbl.com/) is operated by FMZBL Lab in Montevideo, Uruguay.
+[FMZBL Lab](https://fmzbl.com/) is based in Montevideo, Uruguay.
 
 ## Learning paths
 
-- [The missing seat](fresco-start.html) follows a booking bug from reproduction through handoff.
+- [The missing seat](wiki-first-fix.html) follows a booking bug through review and release.
+- [Live examples](wiki-recipes.html) run inline. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
 - [Learn Fresco Script](fresco-script.html) combines ten editable programs with a local terminal course.
 - [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
 - [Learning roadmap](learn.html) maps eight stages from first expression to platform builder, with nine browser challenges, saved progress and links to every lesson.
 - [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
+- [Local multiverse](multiverse.html) is an optional small-model chat: after an explicit opt-in download it runs LFM2.5-350M locally through WebAssembly with visible Planner, Reviewer and Tester roles.
 
 ## Wiki build
 
@@ -39,10 +41,16 @@ receipts through the WASM worker.
 without uploading or executing it. `museum.html` runs six debugging exhibits in
 the browser using the same WASM worker.
 
+`multiverse.html` asks before downloading anything. On opt-in it loads the
+wllama 4.1.0 runtime (MIT, jsDelivr) and LFM2.5-350M Q4_K_M (229 MB, LFM Open
+License 1.0, Hugging Face, cached in browser storage), then streams replies
+from Planner, Reviewer and Tester. No prompt or model output leaves the tab.
+
 ## Motion
 
-The landing illustration uses `motion.js` and `motion.css`. Motion pauses with
-the figure button and respects `prefers-reduced-motion`.
+The landing shows the pure FMZBL Lab mark. Only its own disc and dot move,
+resting for most of each cycle. `motion.js` drives hover, click and pause
+states and respects `prefers-reduced-motion`.
 
 ## Browser runtime
 
@@ -58,13 +66,15 @@ see [Fresco Script for browsers](https://github.com/fmzbl-studio/fresco-script/t
 
 ## Licensing
 
-See [LICENSE](LICENSE). For commercial licensing, contact hello@fmzbl.com.
+Commercial licensing: hello@fmzbl.com.
 
 ## Browser checks
 
 With Python Playwright and Chromium installed, run
-`python3 tools/check-site.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
-URL as the first argument to check a deployment.
+`python3 tools/check-site.py`, `python3 tools/check-lab.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
+URL as the first argument to check a deployment. `python3 tools/check-multiverse.py`
+is an optional live check for the local model chat; it downloads the model once
+into a reusable browser profile unless cached already.
 
 The guides also have executable checks:
 

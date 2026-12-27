@@ -16,6 +16,15 @@ class Links(HTMLParser):
         self.links = []
 
     def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if tag == 'a' and 'href' in data and 'download' not in data:
+            link = urlsplit(data['href'])
+            external = link.scheme in ('http', 'https') and link.netloc.lower() not in ('fmzbl.com', 'www.fmzbl.com')
+            if external:
+                assert data.get('target') == '_blank' and 'noopener' in data.get('rel', ''), (path, data)
+            else:
+                assert 'target' not in data, (path, data)
+                assert not data.get('rel'), (path, data)
         for key, value in attrs:
             if key == 'id':
                 assert value not in self.ids, value
@@ -54,10 +63,10 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
             assert page.inner_text('h1') == 'FMZBL Lab'
-            page.click('figure button')
+            page.click('#pause')
             assert page.locator('figure.paused').count() == 1
             page.emulate_media(reduced_motion='reduce')
-            assert not page.locator('figure button').is_visible()
+            assert not page.locator('#pause').is_visible()
             page.emulate_media(reduced_motion='no-preference')
         if name == 'fresco-start.html':
             page.fill('#trial input','APP-42 Round up')

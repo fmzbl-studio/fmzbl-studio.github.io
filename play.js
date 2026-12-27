@@ -38,7 +38,10 @@
     picker.add(new Option(labels[name], name))
     const open = document.createElement('a')
     open.textContent = 'Try it'
-    open.href = '?example=' + encodeURIComponent(name) + '#play'
+    const destination = new URL(location.href)
+    destination.searchParams.set('example', name)
+    destination.hash = 'play'
+    open.href = destination.href
     link.after(open)
   }
   function finish(status, result) {

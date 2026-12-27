@@ -4,51 +4,16 @@
 <title>Recipes and plugins · FMZBL Lab</title>
 <meta name="description" content="Worked Fresco Script examples and 30 Fresco plugins with source, sample input, commands and customization paths.">
 <link rel="canonical" href="https://fmzbl.com/recipes.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
-</head><body>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="margin-geometry" aria-hidden="true">
-  <div class="geo-group geo-left">
-    <span class="geo geo-quarter"></span>
-    <span class="geo geo-disc"></span>
-    <span class="geo geo-arc"></span>
-  </div>
-  <div class="geo-group geo-right-top">
-    <span class="geo geo-semicircle"></span>
-    <span class="geo geo-ring"></span>
-    <span class="geo geo-dot"></span>
-  </div>
-  <div class="geo-group geo-left-low">
-    <span class="geo geo-lens"></span>
-    <span class="geo geo-quarter geo-turn"></span>
-    <span class="geo geo-semicircle geo-side"></span>
-  </div>
-  <div class="geo-group geo-right-low">
-    <span class="geo geo-split"></span>
-    <span class="geo geo-arc geo-turn-back"></span>
-    <span class="geo geo-disc geo-small"></span>
-  </div>
-</div>
-
-<header class="top">
-  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
-  <nav aria-label="Primary">
-    <a href="learn.html">Learn</a>
-    <a href="fresco-start.html">Fresco</a>
-    <a href="fresco-script.html">Fresco Script</a>
-    <a href="plugins.html">Plugins</a>
-    <a href="recipes.html">Recipes</a>
-    <a href="platform.html">Platform</a>
-    <a href="wiki.html">Wiki</a>
-    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-</header>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="learn.html">Learn</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
-<section class="page-hero">
+<section class="design-recipes page-hero">
   <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
   <p class="kicker">Recipes &amp; plugins</p>
   <h1>Worked examples and plugins.</h1>
-  <p class="lede">Three Fresco Script programs, an AI workflow gate and two plugins. Copy the source, run the commands, change the rules. Each links to the full page.</p>
+  <p class="lede">Two scripts, two plugins and a workflow check. Each example includes source, sample input and a way to adapt it.</p>
   <div class="hero-actions"><a class="action" href="#kit">Open the field kit ↓</a><a class="action action-quiet" href="plugins.html">Plugin workshop →</a></div>
 </section>
 <section id="kit" class="section section-wash">
@@ -84,7 +49,7 @@
  &quot; sum=&quot; (number-&gt;string (stats-sum scores))
  &quot; mean=&quot; (number-&gt;string (stats-mean scores))
  &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre>
-        <div class="recipe-links"><a href="assets/guides/csv_summary.fres">Download csv_summary.fres ↓</a><a href="wiki-stdlib.html">CSV and statistics modules →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/csv_summary.fres">Download csv_summary.fres ↓</a><a href="wiki-stdlib.html">CSV and statistics modules →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -150,7 +115,7 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
                 ((starts? "tests/") "Run the changed test and its neighboring cases")
                 (else "Assign a reviewer and identify a test"))))
         (if task (string-append "- [ ] " task " — " path) #f)))))</code></pre>
-        <div class="recipe-links"><a href="assets/guides/review-route.fres">Download review-route.fres ↓</a><a href="wiki-review-route.html">Build and customize it →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/review-route.fres">Download review-route.fres ↓</a><a href="wiki-review-route.html">Build and customize it →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -171,7 +136,7 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
 ## Review manually
 
 - Review the sample venue</code></pre>
-        <div class="recipe-links"><a href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html">Read the full rule →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html">Read the full rule →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -196,7 +161,7 @@ fres --safe release-ai-gate.fres 40</div>
 (if (ai-typecheck-ok? review)
     (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
     &quot;workflow=invalid&quot;)</code></pre>
-        <div class="recipe-links"><a href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres ↓</a><a href="wiki-workflows.html">Typed workflows reference →</a><a href="fresco-script.html#workflow">Workflow lesson →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres ↓</a><a href="wiki-workflows.html">Typed workflows reference →</a><a href="fresco-script.html#workflow">Workflow lesson →</a></div>
       </div>
     </details>
     
@@ -336,6 +301,7 @@ fresco plugin set commit-check limit 20</div>
     <a href="proofs.html">Proof receipts</a>
     <a href="inspect.html">Plugin triage</a>
     <a href="museum.html">Debugging exhibits</a>
+    <a href="multiverse.html">Local multiverse</a>
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>

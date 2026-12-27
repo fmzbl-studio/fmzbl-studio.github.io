@@ -3,14 +3,15 @@
 <title>Fresco plugins · FMZBL Lab wiki</title>
 <meta name="description" content="Fresco plugins — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-plugin-api.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -80,7 +81,7 @@
 </section><section><h2 id="your-first-plugin">Your first plugin</h2>
 <h3 id="write-and-run-one-file">Write and run one file</h3>
 <p>Save this as <code>shout.fres</code>:</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "shout"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "shout"
   (version "0.1.0")
   (hook run (text) (string-upcase text)))</code></pre></div>
 <p>The form gives the plugin the name <code>shout</code> and declares one hook, <code>run</code>, which takes a text argument and returns it in uppercase.</p>
@@ -98,13 +99,13 @@ fresco plugin run shout run 'hello'
 fresco plugin list</code></pre></div>
 <p><code>check</code> prints <code>shout ok</code>. Both <code>try</code> and <code>run</code> print <code>HELLO</code>. <code>install</code> prints nothing when it succeeds. <code>list</code> shows <code>shout</code> as enabled with the <code>run</code> hook in the project registry, alongside the bundled plugins.</p>
 <p><code>fresco plugin new NAME</code> creates a starter <code>NAME.fres</code> with a working hook, which is useful when you want a file to edit instead of typing the form yourself:</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "demo"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "demo"
   (version "0.1.0")
   (hook run (line) line))</code></pre></div>
 <p><code>new</code> refuses to replace an existing file. The name in the <code>(plugin "...")</code> form identifies the installation. Keeping it the same as the filename makes <code>run</code> and <code>update</code> commands easier to follow.</p>
 <h3 id="add-settings-a-page-and-a-tool">Add settings, a page and a tool</h3>
 <p>Replace the file with this <code>greet.fres</code>:</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "greet"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "greet"
   (version "0.1.0")
   (setting greeting "Hello")
   (page "Write a greeting" greet)
@@ -250,12 +251,12 @@ printf 'alpha\nbeta\n' | fresco plugin pipe number-lines run
 fresco plugin emit on-build fresco passed</code></pre></div>
 <p>The first filter prints <code>Investigate: disk full</code>. The second extracts <code>Review logs</code>. The third numbers the lines starting at 1. The last command sends a custom event to every enabled subscriber in installation-name order. The log plugin prints the passed event text. Your build script supplies the event.</p>
 </section><section><h2 id="one-expression-is-a-plugin">One expression is a plugin</h2>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "shout"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "shout"
   (version "0.1.0")
   (hook run (text) (-&gt; text string-upcase)))</code></pre></div>
 <p>The source is the execution plan. A hook takes values and returns a value. The host chooses when to run it and where its result goes. Only declare capabilities for host operations the program actually uses.</p>
 <p>As in Fresco Script AI, <code>-&gt;</code> passes each result forward. In a Fresco Script hook each stage is a unary procedure. For example, the number-lines plugin routes one line through the record, converts its zero-based ID to a line number and renders it. The append happens once.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "number-lines"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "number-lines"
   (version "0.1.0")
   (capability record-write)
   (hook run (line)
@@ -263,7 +264,7 @@ fresco plugin emit on-build fresco passed</code></pre></div>
     (string-append (-&gt; line fresco/append one-based number-&gt;string) " " line)))</code></pre></div>
 </section><section><h2 id="write-a-plugin-by-hand">Write a plugin by hand</h2>
 <p>The <a href="wiki-commit.html">workshop</a> builds a Git commit title checker step by step. This is the finished file. Run <code>fresco plugin new commit-check</code> in a working directory and replace the contents of <code>commit-check.fres</code> with this form. The workshop explains the language, settings, tests and optional Git integration in detail.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "commit-check"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "commit-check"
   (version "0.1.0")
   (setting prefix "")
   (setting limit "72")
@@ -478,7 +479,7 @@ fresco plugin update commit-check.fres</code></pre></div>
 </table>
 <h3 id="fresco-script-programming-model">Fresco Script programming model</h3>
 <p>The language supports general recursion, closures and higher-order functions. This gives plugins a Turing-complete programming model. Each real invocation has finite resources. For a large queue, store a cursor and process a bounded batch on each tick. Keep helper definitions local to the hook.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "repeat"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "repeat"
   (version "0.1.0")
   (hook run (n)
     (define (repeat f count x)
@@ -823,7 +824,7 @@ fresco plugin update commit-check.fres</code></pre></div>
 </section><section><h2 id="advanced-examples">Advanced examples</h2>
 <h3 id="build-a-client-workflow">Build a client workflow</h3>
 <p>Start with a piece of work someone does repeatedly. This example collects finished jobs from an existing script, shows a form for manual entry and lets Scheduler read the count. A scheduled hook drafts a report for review.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "handoff"
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "handoff"
   (version "0.1.0")
   (api 1)
   (setting team "Support")
@@ -866,7 +867,7 @@ fresco plugin approve handoff ID
 fresco plugin deliver handoff ID reports</code></pre></div>
 <p>Use <code>fresco plugin reject handoff ID</code> to decline a pending request. Connector names become uppercase with hyphens mapped to underscores after the FRESCO_CONNECTOR_ prefix. Delivery sends a UTF-8 text POST with the action ID as Idempotency-Key, a 15-second timeout and no redirects. Deduplicate IDs at the receiver. A request moves from approved through sending to delivered or uncertain. If delivery is uncertain or a crash leaves sending behind, automatic retries are disabled and there is no retry command that reopens the action; reconcile with the destination before arranging any external recovery. The <code>fresco-revision</code> reserved connector cannot be delivered and <code>fresco-app</code> operations run through <strong>Run reviewed operation</strong> in the app.</p>
 <p>For app control, declare app and supply an operation from the app's operation catalog. The work-requests example uses this expression inside a hook.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(fresco/app
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(fresco/app
   (string-append "{\"op\":\"run.start\",\"source\":"
                  (fresco/json (fresco/say prompt)) "}"))</code></pre></div>
 <p>The inner conversion quotes the prompt for Fresco Script AI. The outer one quotes the result for JSON. Review the operation and select <strong>Run reviewed operation</strong> in Plugins. Normal app confirmations still apply. The fresco-app connector is reserved. Plugin management operations cannot be proposed recursively. An operation can start work that uses a model or incurs cost. Available operations depend on the app build. New native widgets, internal events and operations outside the catalog require a host change.</p>

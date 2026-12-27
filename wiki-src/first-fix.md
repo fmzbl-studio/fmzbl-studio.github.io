@@ -4,7 +4,7 @@ The bug report says “Four tables for 25 guests.” Your first job is to give t
 
 ## Prepare a practice project
 
-Use [Fresco Script 0.1.0](versions.html) and Git. Create an empty folder for this exercise. The shell examples use Bash. Save [estimate.fres](assets/guides/estimate.fres) in the folder and open a terminal there.
+Select **Edit and run** below and compare 24 and 25 guests with six seats. For the terminal steps, use [the current Fresco Script build](fresco-script.html#install) and Git. Create an empty folder for this exercise. The shell examples use Bash. Save [estimate.fres](assets/guides/estimate.fres) in the folder and open a terminal there.
 
 {{source:estimate.fres}}
 

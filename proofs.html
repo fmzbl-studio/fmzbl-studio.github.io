@@ -4,47 +4,12 @@
 <title>Proof receipts · FMZBL Lab</title>
 <meta name="description" content="Runnable proof receipts for Fresco Script claims: exact source hashes, inputs, outputs, browser WebAssembly execution and CLI verification.">
 <link rel="canonical" href="https://fmzbl.com/proofs.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="proofs.css">
-<script defer src="proofs.js"></script></head><body>
+<script defer src="proofs.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="margin-geometry" aria-hidden="true">
-  <div class="geo-group geo-left">
-    <span class="geo geo-quarter"></span>
-    <span class="geo geo-disc"></span>
-    <span class="geo geo-arc"></span>
-  </div>
-  <div class="geo-group geo-right-top">
-    <span class="geo geo-semicircle"></span>
-    <span class="geo geo-ring"></span>
-    <span class="geo geo-dot"></span>
-  </div>
-  <div class="geo-group geo-left-low">
-    <span class="geo geo-lens"></span>
-    <span class="geo geo-quarter geo-turn"></span>
-    <span class="geo geo-semicircle geo-side"></span>
-  </div>
-  <div class="geo-group geo-right-low">
-    <span class="geo geo-split"></span>
-    <span class="geo geo-arc geo-turn-back"></span>
-    <span class="geo geo-disc geo-small"></span>
-  </div>
-</div>
-
-<header class="top">
-  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
-  <nav aria-label="Primary">
-    <a href="learn.html" aria-current="page">Learn</a>
-    <a href="fresco-start.html">Fresco</a>
-    <a href="fresco-script.html">Fresco Script</a>
-    <a href="plugins.html">Plugins</a>
-    <a href="recipes.html">Recipes</a>
-    <a href="platform.html">Platform</a>
-    <a href="wiki.html">Wiki</a>
-    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-</header>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="learn.html">Learn</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
-<section class="page-hero">
+<section class="design-proofs page-hero">
   <p class="kicker">Proof receipts</p>
   <h1>Claims with runnable receipts.</h1>
   <p class="lede">Each receipt pairs a real Fresco Script file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>fres</code> command.</p>
@@ -197,6 +162,7 @@ bo,8
     <a href="proofs.html">Proof receipts</a>
     <a href="inspect.html">Plugin triage</a>
     <a href="museum.html">Debugging exhibits</a>
+    <a href="multiverse.html">Local multiverse</a>
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>

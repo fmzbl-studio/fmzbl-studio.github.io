@@ -11,11 +11,9 @@
 <link rel="stylesheet" href="playground.css">
 <script defer src="guide.js"></script>
 <script defer src="play.js"></script>
-</head>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head>
 <body>
-<header><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a>
-<a href="fresco-start.html">Fresco</a><a href="#install">Install</a><a href="handbook.html">Handbook</a><a href="wiki.html">Wiki</a></nav></header>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="learn.html">Learn</a><a href="fresco-script.html#play" aria-current="page">Playground</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 <main>
 <div class="hero">
 <div><p class="eyebrow">Language course · 0.1.0</p>
@@ -333,38 +331,12 @@ fres --safe --ai-tree review.fres</code></pre></div>
 <p class="eyebrow">12 / Install</p>
 <h2>Install fres and run the same file locally</h2>
 <p>Open Terminal on macOS or Linux, or PowerShell on Windows. Try <code>fres --version</code>. If a version appears, skip to <a href="#terminal">your first local run</a>. Fresco Script works independently of the desktop app.</p>
-<h3>Choose a release</h3>
-<p>In the <a href="https://github.com/fmzbl-studio/fresco-script/releases/tag/v0.1.0" target="_blank" rel="noopener">0.1.0 release assets</a>, download the executable for your system and the matching <code>.sha256</code> file to Downloads. All names begin with <code>fres-0.1.0-</code>.</p>
-<ul><li>Apple Silicon Macs use <code>aarch64-apple-darwin</code>. Intel Macs use <code>x86_64-apple-darwin</code>.</li>
-<li>On Linux, run <code>uname -m</code>. For x86_64 use <code>x86_64-unknown-linux-musl</code> or the GNU build with compatible glibc. For ARM64 with glibc use <code>aarch64-unknown-linux-gnu</code>.</li>
-<li>Windows on 64-bit Intel or AMD uses <code>x86_64-pc-windows-msvc.exe</code>.</li></ul>
-<details><summary>macOS and Linux</summary>
-<p>Replace the file name in the second line with your download. Linux users can replace <code>shasum -a 256</code> with <code>sha256sum</code>.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cd ~/Downloads
-file=fres-0.1.0-aarch64-apple-darwin
-shasum -a 256 -c &quot;$file.sha256&quot;</code></pre></div>
-<p>Continue only if the check prints <code>OK</code>. This installs the command in your own account. To keep it on your path, add the export line to <code>~/.zshrc</code> for zsh or <code>~/.bashrc</code> for Bash.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>mkdir -p &quot;$HOME/.local/bin&quot;
-install -m 755 &quot;$file&quot; &quot;$HOME/.local/bin/fres&quot;
-export PATH=&quot;$HOME/.local/bin:$PATH&quot;
-fres --version</code></pre></div></details>
-<details><summary>Windows</summary>
-<p>Paste the block in PowerShell to verify the file and install it for this session. To keep the command available in new windows, add the value of <code>$bin</code> to your user Path under Environment Variables.</p>
-<div class="sample"><div class="bar">PowerShell</div><pre tabindex="0"><code>cd &quot;$HOME\Downloads&quot;
-$file = &quot;fres-0.1.0-x86_64-pc-windows-msvc.exe&quot;
-$expected = ((Get-Content &quot;$file.sha256&quot;) -split &#x27;\s+&#x27;)[0]
-if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) {
-  throw &quot;Checksum mismatch&quot;
-}
-$bin = &quot;$HOME\bin&quot;
-New-Item -ItemType Directory -Force $bin | Out-Null
-Copy-Item $file &quot;$bin\fres.exe&quot;
-$env:Path = &quot;$bin;$env:Path&quot;
-fres --version</code></pre></div></details>
-<details><summary>Compile from source</summary>
+<h3>Build the current runner</h3>
+<p>The <a href="versions.html">archived binaries</a> were published before the switch to <code>fres</code> and <code>.fres</code> files. For this course, use the current source.</p>
+
 <p>Install Git, <a href="https://rustup.rs/" target="_blank" rel="noopener">stable Rust</a> and your platform’s build tools. Use Xcode Command Line Tools on macOS, build-essential on Debian or Ubuntu, or C++ Build Tools on Windows. This command builds the tagged release.</p>
-<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cargo install --git https://github.com/fmzbl-studio/fresco-script.git --tag v0.1.0 --locked --bin fres</code></pre></div>
-<p>To build the current branch on macOS or Linux, review the <a href="install/fresco-script.sh">shell installer</a>.</p></details>
+<div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fres</code></pre></div>
+<p>To build the current branch on macOS or Linux, review the <a href="install/fresco-script.sh">shell installer</a>.</p>
 <h3 id="terminal">Your first local run</h3>
 <p>Download <a href="assets/guides/restock.fres" download>restock.fres</a> into Downloads and open that directory in your terminal. The first command compiles without running. The second should order four packs for a total of 41 units.</p>
 <div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cd ~/Downloads

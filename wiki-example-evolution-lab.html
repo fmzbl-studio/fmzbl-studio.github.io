@@ -3,14 +3,15 @@
 <title>Evolution Lab · FMZBL Lab wiki</title>
 <meta name="description" content="Evolution Lab — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-example-evolution-lab.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -65,7 +66,7 @@ fresco plugin actions evolution-lab
 <p><code>evolve 1</code> proposes version 0.2.0 with an updated <code>lib/helpers.fres</code>, a new <code>lib/generation.fres</code>, and <code>notes/scratch.txt</code> removed. Rollback restores every file of version 0.1.0.</p>
 <section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/evolution-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/evolution-lab/plugin.fres">Open evolution-lab/plugin.fres</a></p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Evolution Lab: a complete multi-file plugin showcase.
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Evolution Lab: a complete multi-file plugin showcase.
 ; It combines lib modules, rich UI widgets and canvas primitives, inline
 ; images, table/list layout, knowledge and storage reads, the computer binding,
 ; and a reviewed self-evolution proposal for the whole project bundle.

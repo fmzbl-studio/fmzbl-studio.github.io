@@ -3,14 +3,15 @@
 <title>The missing seat · a first project in Fresco · FMZBL Lab wiki</title>
 <meta name="description" content="The missing seat · a first project in Fresco — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-workspace.html"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages"><h2>Start here</h2>
 <a href="wiki.html">Wiki home</a>
+<a href="wiki-recipes.html">Live examples</a>
 <a href="wiki-first-fix.html">01 · Reproduce the bug</a>
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
@@ -74,8 +75,8 @@ sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev lib
 cat install-fresco.sh</code></pre></div>
 <p>After reading it, run <code>sh install-fresco.sh</code>. Allow time for a full build.</p>
 <h3 id="windows-x64">Windows x64</h3>
-<p>For the quickest install, download <code>fresco-installer-&lt;version&gt;-x86_64-pc-windows-msvc.exe</code> and its <code>.sha256</code> file from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/releases/latest">latest Fresco release</a>. Run the installer to install Fresco and <code>fres</code> for the current user; it creates Desktop and Start Menu shortcuts with the Fresco icon, adds the install folder to your user <code>Path</code>, and registers an uninstaller in Windows Settings. No administrator rights or separate Rust setup are required. Use <code>fresco-installer.exe --dry-run</code> to see the exact plan before installing.</p>
-<p>To build from source instead, install <a target="_blank" rel="noopener" href="https://git-scm.com/downloads/win">Git</a> and the <a target="_blank" rel="noopener" href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> including Desktop development with C++ and a Windows SDK. In a new PowerShell window, download and inspect the source installer.</p>
+<p>The original 0.1.0 release contains a Windows executable but no bundled installer. Use the PowerShell build below to get the current desktop and runner together.</p>
+<p>Install <a target="_blank" rel="noopener" href="https://git-scm.com/downloads/win">Git</a> and the <a target="_blank" rel="noopener" href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> including Desktop development with C++ and a Windows SDK. In a new PowerShell window, download and inspect the source installer.</p>
 <div class="sample"><div class="bar">powershell<button type="button">Copy</button></div><pre class="powershell" tabindex="0"><code>Invoke-WebRequest https://fmzbl.com/install/fresco.ps1 -OutFile install-fresco.ps1
 Get-Content .\install-fresco.ps1</code></pre></div>
 <p>Run <code>.\install-fresco.ps1</code> if your system permits local scripts.</p>
@@ -133,7 +134,7 @@ OK</code></pre></div>
 </section><section><h2 id="part-4-a-first-look-at-fresco-script">Part 4: A first look at Fresco Script</h2>
 <h3 id="reproduce-the-bug">Reproduce the bug</h3>
 <p>Open <strong>Scripts → New .fres</strong> or a text editor. Save these three expressions as <code>estimate.fres</code> inside your practice folder.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define guests (string-&gt;number (car args)))
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define guests (string-&gt;number (car args)))
 (define seats (string-&gt;number (cadr args)))
 (quotient guests seats)</code></pre></div>
 <p>The first two lines convert text arguments to numbers. The last expression counts complete groups. Try two adjacent bookings.</p>
@@ -143,7 +144,7 @@ fresco script run estimate.fres 25 6</code></pre></div>
 <p>The check accepts three expressions. Both runs print <code>4</code>. The second booking needs five tables. A program can be valid Fresco Script and still calculate the wrong answer.</p>
 <h3 id="repair-the-calculation">Repair the calculation</h3>
 <p>Replace only the last line. Save this version as <code>round.fres</code>.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(quotient (+ guests (- seats 1)) seats)</code></pre></div>
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(quotient (+ guests (- seats 1)) seats)</code></pre></div>
 <p>For six seats, adding five takes 24 to 29 and 25 to 30. Dividing by six now produces four tables for the first group and five for the second.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco script run round.fres 24 6
 fresco script run round.fres 25 6
@@ -151,7 +152,7 @@ fres --safe round.fres 25 6</code></pre></div>
 <p>Expect <code>4</code>, <code>5</code> and <code>5</code>. The last command uses the standalone interpreter. In the desktop editor you can also enter <code>25 6</code> in <strong>Optional run arguments</strong> and select <strong>Run</strong>.</p>
 <h3 id="check-bad-input-before-dividing">Check bad input before dividing</h3>
 <p>The repaired expression still assumes two valid numbers. Save this more complete version as <code>tables.fres</code> or <a href="assets/guides/tables.fres">download the reference</a>.</p>
-<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define (tables guests seats)
+<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define (tables guests seats)
   (if (and (exact-integer? guests) (&gt;= guests 0)
            (exact-integer? seats) (&gt; seats 0))
       (quotient (+ guests (- seats 1)) seats)
