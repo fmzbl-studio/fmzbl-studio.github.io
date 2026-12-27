@@ -116,7 +116,7 @@ for key,(group,title) in pages.items():
             text+='\n\n## Plugin source\n\n[All files and license]('+github(P,folder,'tree')+') · [Open '+manifest+']('+github(P,manifest)+')\n\n```fres\n'+read(P,manifest).rstrip()+'\n```\n'
     else:
         text=re.sub(r'(?m)^\{\{source:([\w.-]+)\}\}$',expand,(root/'wiki-src'/(key+'.md')).read_text())
-    text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'fmzbl lab', text, flags=re.I)
+    text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'FMZBL Lab', text, flags=re.I)
     rendered=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--no-highlight','--wrap=none'],input=text,text=True)
     doc=BeautifulSoup(rendered,'html.parser')
     if not doc.h1:
@@ -126,7 +126,7 @@ for key,(group,title) in pages.items():
     if key.startswith('example-'):
         note=doc.new_tag('p',attrs={'class':'note'})
         note.append('Run these examples from the ')
-        a=doc.new_tag('a',href='wiki-catalog.html#set-up-the-examples')
+        a=doc.new_tag('a',href='wiki-catalog.html#set-up-the-examples',attrs={'data-local':'1'})
         a.string='plugin catalog checkout'
         note.append(a); note.append('. The complete manifest is at the end of this page.')
         doc.h1.insert_after(note)
@@ -148,6 +148,9 @@ for key,(doc,original) in docs.items():
     if original:
         repo,path=original
         for a in doc.select('a[href],img[src]'):
+            if a.has_attr('data-local'):
+                del a['data-local']
+                continue
             attr='href' if a.name=='a' else 'src'
             link=urlsplit(a[attr])
             if link.scheme or link.netloc:
@@ -198,10 +201,10 @@ for key,(doc,original) in docs.items():
     origin=f'<a href="{github(*original)}">Source · main</a>' if original else '<a href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a>'
     output=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(fulltitle)} · fmzbl lab wiki</title>
+<title>{escape(fulltitle)} · FMZBL Lab wiki</title>
 <link rel="canonical" href="https://fmzbl.com/{url(key)}"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
 <nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
@@ -210,9 +213,19 @@ for key,(doc,original) in docs.items():
 <main><div class="crumbs"><a href="wiki.html">Wiki</a> / {group}</div>
 <article>{doc}</article>
 <nav class="pager" aria-label="Continue reading">{pager}</nav>
-<footer>{origin}<a href="index.html#company">fmzbl lab · BUSYCAPY SAS</a></footer></main>
+<footer>{origin}<a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
 <aside class="toc"><h2>On this page</h2>{''.join(toc) if toc else '<a href="#'+doc.h1.get('id','')+'">'+escape(title)+'</a>'}</aside></div></body></html>'''
-    output=re.sub(r'<a (?=[^>]*href=)', '<a target="_blank" rel="noopener" ',output)
+    def external_link(match):
+        tag=match.group(0)
+        href=re.search(r'href="([^"]*)"', tag)
+        if not href:
+            return tag
+        parsed=urlsplit(href.group(1))
+        external=parsed.scheme in ('http','https') and parsed.netloc.lower() not in ('fmzbl.com','www.fmzbl.com')
+        if external and 'target=' not in tag:
+            return tag.replace('<a ', '<a target="_blank" rel="noopener" ', 1)
+        return tag
+    output=re.sub(r'<a\b[^>]*>', external_link, output)
     (root/url(key)).write_text(output)
 (root/'wiki-index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':')))
 print(len(pages),'pages,',len(index),'search records')

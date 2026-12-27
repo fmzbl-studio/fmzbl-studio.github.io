@@ -1,50 +1,660 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>fmzbl lab — Fresco &amp; Fresco Script</title>
-<meta name="description" content="fmzbl lab builds software for engineering teams. Explore Fresco, Fresco Script and practical guides to coding agents and automation.">
-<link rel="canonical" href="https://fmzbl.com/"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab3">
+<title>FMZBL Lab — Fresco, Fresco Script &amp; the working wiki</title>
+<meta name="description" content="FMZBL Lab builds Fresco, Fresco Script and a public wiki of guides, reference and plugins. Operated by BUSYCAPY SAS in Montevideo, Uruguay.">
+<link rel="canonical" href="https://fmzbl.com/"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
 <link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script></head><body>
-<header><a class="studio" href="./" target="_blank" rel="noopener"><img width="36" height="36" src="assets/mark.svg" alt="">fmzbl lab</a>
-<nav><a href="wiki.html" target="_blank" rel="noopener">Wiki</a><a href="#learn" target="_blank" rel="noopener">Learn</a><a href="#company" target="_blank" rel="noopener">Company</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
-<main>
-<section class="hero">
-<div><h1>fmzbl lab</h1>
-<p>We build software for engineering teams. Our work includes <a href="fresco-start.html" target="_blank" rel="noopener">Fresco</a>, a workspace for coding agents, and <a href="fresco-script.html" target="_blank" rel="noopener">Fresco Script</a>, a language for automation.</p>
-<div class="links"><a class="action" href="wiki.html" target="_blank" rel="noopener">Explore the wiki ↗</a><a href="fresco-start.html#install" target="_blank" rel="noopener">Install Fresco ↗</a></div></div>
-<figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 188" role="img" aria-label="A coral semicircle, overlapping disc and the FMZBL spiral">
-  <path transform="translate(98 82) rotate(0) scale(3.038461538) translate(-26 -26)" fill="none" stroke="#212225" stroke-width="1.5" stroke-linecap="round" d="M30.25 26 C30.4375 26.55632 30.51402 27.18791 30.44617 27.84166 C30.37832 28.49542 30.16563 29.17061 29.8007 29.8007 C29.43577 30.43079 28.91848 31.01488 28.27218 31.48553 C27.62588 31.95619 26.85085 32.3125 26 32.5 C25.14915 32.6875 24.22316 32.70545 23.2973 32.5249 C22.37144 32.34434 21.44666 31.96488 20.60831 31.39169 C19.76996 30.8185 19.0191 30.05163 18.43574 29.13322 C17.85237 28.21481 17.4375 27.14537 17.25 26 M39.25 26 C39.4375 27.73442 39.27977 29.54364 38.76109 31.28581 C38.2424 33.02799 37.36263 34.70153 36.16466 36.16466 C34.96669 37.62779 33.45106 38.87896 31.71633 39.80045 C29.98161 40.72194 28.02895 41.3125 26 41.5 C23.97105 41.6875 21.86743 41.47121 19.85315 40.83981 C17.83887 40.20842 15.91574 39.16188 14.24435 37.75565 C12.57296 36.34942 11.15502 34.5842 10.12082 32.57737 C9.08662 30.57054 8.4375 28.32347 8.25 26 M48.25 26 C48.4375 28.91252 48.04552 31.89937 47.076 34.72997 C46.10648 37.56056 44.55963 40.23245 42.52862 42.52862 C40.49761 44.82479 37.98363 46.74303 35.16048 48.11537 C32.33734 49.4877 29.20704 50.3125 26 50.5"/>
-  <path fill="#ef7c7c" transform="translate(98 83) rotate(0)" d="M-79 0a79 79 0 0 1 158 0Z"/>
-  <circle class="disc" cx="163" cy="76" r="57" fill="#212225"/>
-  <clipPath id="overlap"><circle class="disc" cx="163" cy="76" r="57"/></clipPath><g clip-path="url(#overlap)"><path fill="#f8f9f8" transform="translate(98 83) rotate(0)" d="M-79 0a79 79 0 0 1 158 0Z"/></g>
-  <circle class="dot" cx="263" cy="40" r="13" fill="#ef7c7c"/>
-</svg>
-<button type="button" aria-label="Pause animation">Ⅱ</button></figure>
+<a class="skip" href="#main">Skip to content</a>
+<div class="margin-geometry" aria-hidden="true">
+  <div class="geo-group geo-left">
+    <span class="geo geo-quarter"></span>
+    <span class="geo geo-disc"></span>
+    <span class="geo geo-arc"></span>
+  </div>
+  <div class="geo-group geo-right">
+    <span class="geo geo-semicircle"></span>
+    <span class="geo geo-ring"></span>
+    <span class="geo geo-dot"></span>
+  </div>
+</div>
+
+<header class="top">
+  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+  <nav aria-label="Primary">
+    <a href="fresco-start.html">Fresco</a>
+    <a href="fresco-script.html">Fresco Script</a>
+    <a href="plugins.html">Plugins</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker">FMZBL Lab · Montevideo, Uruguay</p>
+    <h1 id="hero-title">FMZBL Lab</h1>
+    <p class="hero-lede">We build software for engineering teams. <a href="fresco-start.html">Fresco</a> is a workspace for coding agents, <a href="fresco-script.html">Fresco Script</a> is the language that automates it, and this site is the public field guide: lessons, reference, plugins and a searchable wiki that all link to one another.</p>
+    <div class="hero-actions">
+      <a class="action" href="wiki.html">Open the wiki →</a>
+      <a class="action action-quiet" href="fresco-start.html">Start the missing seat ↗</a>
+      <a class="text-link" href="#map">See the whole map ↓</a>
+    </div>
+    <ul class="hero-facts" aria-label="What is inside">
+      <li><a href="wiki.html"><strong>59</strong><span>wiki pages</span></a></li>
+      <li><a href="wiki-catalog.html"><strong>30</strong><span>plugin examples</span></a></li>
+      <li><a href="fresco-script.html#play"><strong>10</strong><span>browser programs</span></a></li>
+      <li><a href="#learn"><strong>5</strong><span>guided steps</span></a></li>
+    </ul>
+  </div>
+  <figure class="mark-stage">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 188" role="img" aria-label="The FMZBL Lab mark: a coral semicircle, overlapping graphite disc and the FMZBL spiral">
+      <defs>
+        <radialGradient id="motion-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ef7c7c" stop-opacity=".38"/>
+          <stop offset="55%" stop-color="#ef7c7c" stop-opacity=".16"/>
+          <stop offset="100%" stop-color="#ef7c7c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="motion-halo" cx="104" cy="78" r="108" fill="url(#motion-glow)" aria-hidden="true"/>
+      <g class="motion-orbit" aria-hidden="true">
+        <circle cx="145" cy="94" r="94" fill="none" stroke="#212225" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="2 11"/>
+        <circle cx="145" cy="94" r="86" fill="none" stroke="#ef7c7c" stroke-opacity=".72" stroke-width="2" stroke-linecap="round" stroke-dasharray="74 466"/>
+      </g>
+      <path transform="translate(98 82) rotate(0) scale(3.038461538) translate(-26 -26)" fill="none" stroke="#212225" stroke-width="1.5" stroke-linecap="round" d="M30.25 26 C30.4375 26.55632 30.51402 27.18791 30.44617 27.84166 C30.37832 28.49542 30.16563 29.17061 29.8007 29.8007 C29.43577 30.43079 28.91848 31.01488 28.27218 31.48553 C27.62588 31.95619 26.85085 32.3125 26 32.5 C25.14915 32.6875 24.22316 32.70545 23.2973 32.5249 C22.37144 32.34434 21.44666 31.96488 20.60831 31.39169 C19.76996 30.8185 19.0191 30.05163 18.43574 29.13322 C17.85237 28.21481 17.4375 27.14537 17.25 26 M39.25 26 C39.4375 27.73442 39.27977 29.54364 38.76109 31.28581 C38.2424 33.02799 37.36263 34.70153 36.16466 36.16466 C34.96669 37.62779 33.45106 38.87896 31.71633 39.80045 C29.98161 40.72194 28.02895 41.3125 26 41.5 C23.97105 41.6875 21.86743 41.47121 19.85315 40.83981 C17.83887 40.20842 15.91574 39.16188 14.24435 37.75565 C12.57296 36.34942 11.15502 34.5842 10.12082 32.57737 C9.08662 30.57054 8.4375 28.32347 8.25 26 M48.25 26 C48.4375 28.91252 48.04552 31.89937 47.076 34.72997 C46.10648 37.56056 44.55963 40.23245 42.52862 42.52862 C40.49761 44.82479 37.98363 46.74303 35.16048 48.11537 C32.33734 49.4877 29.20704 50.3125 26 50.5"/>
+      <path fill="#ef7c7c" transform="translate(98 83) rotate(0)" d="M-79 0a79 79 0 0 1 158 0Z"/>
+      <circle class="disc" cx="163" cy="76" r="57" fill="#212225"/>
+      <clipPath id="overlap"><circle class="disc" cx="163" cy="76" r="57"/></clipPath><g clip-path="url(#overlap)"><path fill="#f8f9f8" transform="translate(98 83) rotate(0)" d="M-79 0a79 79 0 0 1 158 0Z"/></g>
+      <circle class="dot" cx="263" cy="40" r="13" fill="#ef7c7c"/>
+      <g class="motion-satellite" aria-hidden="true"><circle cx="239" cy="94" r="6" fill="#ef7c7c"/></g>
+    </svg>
+    <button type="button" aria-label="Pause animation">Ⅱ</button>
+    <figcaption class="mark-caption"><span>FMZBL Lab mark</span><span>52-unit geometry</span></figcaption>
+  </figure>
 </section>
-<section id="tools" aria-label="Products">
-<article><img src="assets/fresco.svg" width="112" alt=""><small>01 &nbsp; / &nbsp; Desktop and terminal</small><h2>Fresco</h2>
-<p>Investigate a bug with a coding agent. See which files it reads, review the patch and run the tests yourself. Start with a seating plan that leaves one guest standing.</p>
-<div class="links"><a href="fresco-start.html" target="_blank" rel="noopener">Work through a bug →</a><a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Source ↗</a></div></article>
-<article><img src="assets/fresco-script.svg" width="112" alt=""><small>02 &nbsp; / &nbsp; Language</small><h2>Fresco Script</h2>
-<p>Write a short program to turn a list of orders into a report. Run the code in your browser, then take it to the command line or call it from Fresco.</p>
-<div class="links"><a href="fresco-script.html#play" target="_blank" rel="noopener">Open the playground →</a><a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Source ↗</a></div></article>
+
+<section class="band band-dark" id="tools" aria-label="Products">
+  <div class="section-head light">
+    <p class="kicker">Three ways in</p>
+    <h2>Products that share one language.</h2>
+    <p class="lede">Every product links back to the same runtime, grammar and capability model. Start with a desktop workspace, a standalone script or the plugin catalog.</p>
+  </div>
+  <div class="product-grid">
+    <article>
+      <img src="assets/fresco.svg" width="96" alt="">
+      <small>01 / Desktop &amp; terminal</small>
+      <h3>Fresco</h3>
+      <p>A workspace for coding agents. Ask Scheduler to review a change, watch every file read, run a plugin panel and measure the result in the same project.</p>
+      <ul class="feature-list">
+        <li>Guided workshop: the missing seat</li>
+        <li>Plugins, panels, projects and runs</li>
+        <li>Built-in Fresco Script runtime</li>
+      </ul>
+      <div class="links">
+        <a href="fresco-start.html">Start the workshop →</a>
+        <a href="wiki-workspace.html">Workspace reference →</a>
+        <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </article>
+    <article>
+      <img src="assets/fresco-script.svg" width="96" alt="">
+      <small>02 / Language &amp; runtime</small>
+      <h3>Fresco Script</h3>
+      <p>A Scheme-based language for automation, typed AI workflows and desktop panels. Run programs in your browser, from the <code>fres</code> command or from Rust.</p>
+      <ul class="feature-list">
+        <li>Ten editable browser programs</li>
+        <li>Typed workflows and AI checks</li>
+        <li>.Modules, OS host and embedding</li>
+      </ul>
+      <div class="links">
+        <a href="fresco-script.html#play">Open the playground →</a>
+        <a href="wiki-cli.html">Command reference →</a>
+        <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </article>
+    <article>
+      <img src="assets/mark-white.svg" width="74" alt="">
+      <small>03 / Hooks &amp; catalog</small>
+      <h3>Fresco Plugins</h3>
+      <p>Small, capability-checked tools written in Fresco Script. Each catalog entry ships its source, sample input and expected output so you can inspect before installing.</p>
+      <ul class="feature-list">
+        <li>30 working plugin examples</li>
+        <li>Review, desk and operations tools</li>
+        <li>Panels, tools, hooks and rewrites</li>
+      </ul>
+      <div class="links">
+        <a href="plugins.html">Read the workshop →</a>
+        <a href="wiki-catalog.html">Browse the catalog →</a>
+        <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </article>
+  </div>
 </section>
-<section id="learn"><small>Learn by doing</small><h2>From bug report to release</h2>
-<a href="wiki-first-fix.html" target="_blank" rel="noopener"><small>01 / Test</small>Reproduce the missing seat <span>↗</span></a>
-<a href="wiki-review-route.html" target="_blank" rel="noopener"><small>02 / Plugin</small>Turn changed files into a review plan <span>↗</span></a>
-<a href="wiki-release-desk.html" target="_blank" rel="noopener"><small>03 / Panel</small>Track evidence and blockers in Fresco <span>↗</span></a>
-<a href="wiki-release-notes.html" target="_blank" rel="noopener"><small>04 / Script</small>Draft release notes from Git <span>↗</span></a>
-<a href="wiki-catalog.html" target="_blank" rel="noopener"><small>05 / Library</small>Explore 30 more plugins <span>↗</span></a>
+
+<section id="powers" class="section">
+  <div class="section-head">
+    <p class="kicker">The superpower</p>
+    <h2>One small language that reaches everywhere.</h2>
+    <p class="lede">Fresco Script is a real Scheme with a typed workflow layer. The same readable file can clean data, enforce a rule, draw a panel, remember state and embed in Rust. Learn the forms once.</p>
+  </div>
+  <div class="powers-grid">
+    <article class="power">
+      <i class="power-mark disc" aria-hidden="true"></i>
+      <h3>One language, every surface</h3>
+      <p>Scripts, typed AI workflows, plugins, configuration, panels and tests share one reader and runtime.</p>
+      <span class="power-tags">CLI · plugins · workflow · UI</span>
+      <div class="links"><a href="wiki-values.html">Values and forms →</a><a href="wiki-workflows.html">Typed workflows →</a></div>
+    </article>
+    <article class="power">
+      <i class="power-mark arc" aria-hidden="true"></i>
+      <h3>Capabilities, not surprises</h3>
+      <p>A script starts with no authority. Files, processes, network and terminal are explicit grants you can test with <code>--safe</code>.</p>
+      <span class="power-tags">--safe · --allow · audits</span>
+      <div class="links"><a href="wiki-limits.html">Runtime limits →</a><a href="wiki-cli.html">CLI flags →</a></div>
+    </article>
+    <article class="power">
+      <i class="power-mark quarter" aria-hidden="true"></i>
+      <h3>Plugins that remember</h3>
+      <p>Settings, persistent state, pages, tools and hooks turn a short script into a tool you keep in every project.</p>
+      <span class="power-tags">state · settings · panels</span>
+      <div class="links"><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-panels.html">Native panels →</a></div>
+    </article>
+    <article class="power">
+      <i class="power-mark lens" aria-hidden="true"></i>
+      <h3>Workflows you can inspect</h3>
+      <p>Type, category and cost checks run offline. Print the tree and prompt floors before any model is called.</p>
+      <span class="power-tags">--typecheck · --ai-tree · cost</span>
+      <div class="links"><a href="wiki-workflows.html">Workflow reference →</a><a href="fresco-script.html#workflow">Course chapter →</a></div>
+    </article>
+    <article class="power">
+      <i class="power-mark split" aria-hidden="true"></i>
+      <h3>Browser, terminal and Rust</h3>
+      <p>The same engine runs editable playground programs, the standalone <code>fres</code> runner and hosts that embed the crate.</p>
+      <span class="power-tags">WebAssembly · fres · cargo</span>
+      <div class="links"><a href="fresco-script.html#play">Open playground →</a><a href="wiki-embedding.html">Embed in Rust →</a></div>
+    </article>
+    <article class="power">
+      <i class="power-mark semicircle" aria-hidden="true"></i>
+      <h3>Data in, decisions out</h3>
+      <p>Strings, lists, JSON, CSV, regex, templates, statistics and HTTP live in the portable standard library.</p>
+      <span class="power-tags">53 portable modules · std/*</span>
+      <div class="links"><a href="wiki-stdlib.html">Standard library →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+    </article>
+  </div>
 </section>
-<section class="resources" id="company">
-<div><small>Company</small><h2>Working with us</h2></div>
-<div><p>We work with teams to integrate software and AI into their existing tools. That can mean automating a release check, connecting an internal application to a new service or helping a team maintain the code.</p>
-<p>For project inquiries or commercial licensing, write to <a href="mailto:hello@fmzbl.com" target="_blank" rel="noopener">hello@fmzbl.com</a>.</p></div>
-</section></main>
-<footer id="licensing"><div><strong>fmzbl lab</strong><p>Operated by BUSYCAPY SAS · Montevideo, Uruguay</p></div>
-<div><a href="handbook.html" target="_blank" rel="noopener">Handbook</a> · <a href="versions.html" target="_blank" rel="noopener">Releases</a> · <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
-<p>Fresco, Fresco Script and Fresco Plugins are available under <a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/LICENSING.md" target="_blank" rel="noopener">AGPL-3.0-only</a> or a separate written agreement with BUSYCAPY SAS.</p></div></footer>
+
+<section id="map" class="section">
+  <div class="section-head">
+    <p class="kicker">The map</p>
+    <h2>One lab, many doors.</h2>
+    <p class="lede">This is not a brochure with one button. Every reference page, guide and plugin is connected by shared navigation, search and cross-links. Pick the region you need.</p>
+  </div>
+  <div class="regions">
+    <article class="region">
+      <div class="region-top"><span>01</span><i class="geo-mark quarter" aria-hidden="true"></i></div>
+      <h3>Start here</h3>
+      <p>Follow one change from a failing test to reviewed release notes, in four short projects.</p>
+      <ul>
+        <li><a href="wiki-first-fix.html">Reproduce the missing seat</a></li>
+        <li><a href="wiki-review-route.html">Turn a diff into a review plan</a></li>
+        <li><a href="wiki-release-desk.html">Build a release review panel</a></li>
+        <li><a href="wiki-release-notes.html">Draft release notes from Git</a></li>
+        <li><a href="wiki.html">Open the wiki home <span>→</span></a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <div class="region-top"><span>02</span><i class="geo-mark disc" aria-hidden="true"></i></div>
+      <h3>Fresco workspace</h3>
+      <p>How the desktop and terminal workspace organises projects, agents, panels, runs and configuration.</p>
+      <ul>
+        <li><a href="wiki-workspace.html">The missing seat · first project</a></li>
+        <li><a href="wiki-project.html">Projects and agents</a></li>
+        <li><a href="wiki-panels.html">Building a native panel</a></li>
+        <li><a href="wiki-portfolio.html">Portfolio and director</a></li>
+        <li><a href="wiki-settings.html">Settings and configuration</a></li>
+        <li><a href="wiki-storage.html">Storage and memory</a></li>
+        <li><a href="wiki-runs.html">Detached runs</a></li>
+        <li><a href="wiki-updates.html">Updates and releases</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <div class="region-top"><span>03</span><i class="geo-mark arc" aria-hidden="true"></i></div>
+      <h3>Fresco Script</h3>
+      <p>The language from first expression to typed workflows, standard library and Rust embedding.</p>
+      <ul>
+        <li><a href="wiki-learn.html">First program: plan a room</a></li>
+        <li><a href="wiki-cli.html">Command line</a></li>
+        <li><a href="wiki-values.html">Values and forms</a></li>
+        <li><a href="wiki-modules.html">Imports and modules</a></li>
+        <li><a href="wiki-stdlib.html">Standard library</a></li>
+        <li><a href="wiki-cookbook.html">Cookbook</a></li>
+        <li><a href="wiki-workflows.html">Typed AI workflows</a></li>
+        <li><a href="wiki-embedding.html">Embed in Rust</a></li>
+        <li><a href="wiki-limits.html">Runtime limits</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <div class="region-top"><span>04</span><i class="geo-mark split" aria-hidden="true"></i></div>
+      <h3>Extend Fresco</h3>
+      <p>Write plugins and configuration in the same language, then connect them to panels, storage and the core API.</p>
+      <ul>
+        <li><a href="wiki-catalog.html">Plugin catalog</a></li>
+        <li><a href="wiki-commit.html">Commit title workshop</a></li>
+        <li><a href="wiki-plugin-api.html">Plugin API</a></li>
+        <li><a href="wiki-framework.html">Hooks and events</a></li>
+        <li><a href="wiki-panels.html">Native panels</a></li>
+        <li><a href="wiki-config-script.html">Script configuration</a></li>
+        <li><a href="wiki-core.html">Core Script API</a></li>
+        <li><a href="wiki-graphics.html">Graphics core</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <div class="region-top"><span>05</span><i class="geo-mark lens" aria-hidden="true"></i></div>
+      <h3>Live corners</h3>
+      <p>Pages with something to run, tune or download. No account or model is needed for the first steps.</p>
+      <ul>
+        <li><a href="fresco-script.html#play">Browser playground</a></li>
+        <li><a href="fresco-start.html">The missing seat workshop</a></li>
+        <li><a href="plugins.html">Meeting notes plugin workshop</a></li>
+        <li><a href="signal.html">Lunar signal receiver</a></li>
+        <li><a href="handbook.html">Command handbook</a></li>
+        <li><a href="versions.html">Releases and checksums</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <div class="region-top"><span>06</span><i class="geo-mark semicircle" aria-hidden="true"></i></div>
+      <h3>Open source</h3>
+      <p>Read the code, open an issue or build your own host. Each repository ships with its documentation and tests.</p>
+      <ul>
+        <li><a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a></li>
+        <li><a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a></li>
+        <li><a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a></li>
+        <li><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">FMZBL Lab on GitHub ↗</a></li>
+        <li><a href="versions.html">Release artifacts</a></li>
+        <li><a href="#company">Licensing and contact</a></li>
+      </ul>
+    </article>
+  </div>
+  <div class="section-foot">
+    <a class="action" href="wiki.html">Search all 59 wiki pages →</a>
+    <span class="foot-note">The wiki has full-text search and previous / next links across every reference page.</span>
+  </div>
+</section>
+
+<section id="learn" class="section section-wash">
+  <div class="section-head">
+    <p class="kicker">The trail</p>
+    <h2>From bug report to release.</h2>
+    <p class="lede">Five short projects build on one venue booking bug. Each step produces a file or tool you keep, using Fresco Script, Fresco plugins and the desktop workspace.</p>
+  </div>
+  <div class="trail">
+    <a class="step" href="wiki-first-fix.html">
+      <span class="step-no">01</span><small>Test · Fresco Script</small>
+      <h3>Reproduce the missing seat</h3>
+      <p>Turn 25 guests at four tables into a repeatable failing case and a check script that catches the regression.</p>
+      <span class="step-meta">estimate.fres · tables.fres · check-seats.sh</span>
+      <span class="step-go">Open guide →</span>
+    </a>
+    <a class="step" href="wiki-review-route.html">
+      <span class="step-no">02</span><small>Plugin · Git</small>
+      <h3>Turn changed files into a review plan</h3>
+      <p>Read a list of staged paths and assign a human checklist to every changed file with one compact plugin.</p>
+      <span class="step-meta">review-route.fres · pipeline hook</span>
+      <span class="step-go">Open guide →</span>
+    </a>
+    <a class="step" href="wiki-release-desk.html">
+      <span class="step-no">03</span><small>Panel · Fresco desktop</small>
+      <h3>Build a release review panel</h3>
+      <p>Track candidate builds, evidence, blockers and a handoff summary in a persistent six-slot interface.</p>
+      <span class="step-meta">release-desk.fres · capability state</span>
+      <span class="step-go">Open guide →</span>
+    </a>
+    <a class="step" href="wiki-release-notes.html">
+      <span class="step-no">04</span><small>Script · Git stream</small>
+      <h3>Draft release notes from Git history</h3>
+      <p>Group commit subjects into breaking changes, fixes, features and review notes with a terminal-capable script.</p>
+      <span class="step-meta">release-notes.fres · --allow terminal</span>
+      <span class="step-go">Open guide →</span>
+    </a>
+    <a class="step" href="wiki-catalog.html">
+      <span class="step-no">05</span><small>Library · 30 plugins</small>
+      <h3>Explore the plugin catalog</h3>
+      <p>Browse working examples by family, read the complete manifest and adapt one for your next project.</p>
+      <span class="step-meta">Code review · operations · files · interfaces</span>
+      <span class="step-go">Open catalog →</span>
+    </a>
+  </div>
+  <div class="section-foot">
+    <a class="action" href="fresco-start.html">Take the full desktop workshop →</a>
+    <a class="text-link" href="wiki.html">All wiki guides →</a>
+  </div>
+</section>
+
+<section id="kit" class="section section-wash">
+  <div class="section-head">
+    <p class="kicker">The field kit</p>
+    <h2>Usable examples, not screenshots.</h2>
+    <p class="lede">Open a recipe, copy the real source and run it. Each file is small enough to read in one sitting and designed to be edited for your own rules.</p>
+  </div>
+  <div class="kit-grid">
+    <details class="recipe" open>
+      <summary><span><small>Script · text and lists</small><strong>Clean a sign-up list</strong></span><em>+</em></summary>
+      <div class="recipe-body">
+        <p>Trim spaces, lowercase addresses, drop blanks and keep first appearances in order.</p>
+        <div class="mini-code">fres --safe clean.fres " Mia@example.org " "lee@example.org" "   "</div>
+        <pre><code>(import "std/list")
+
+(define sample
+  '(" Mia@example.org " "lee@example.org" "   "
+    "mia@example.org" "Sam@example.org" " LEE@example.org"))
+
+(define (normalize address)
+  (string-downcase (trim address)))
+
+(define rows (if (null? args) sample args))
+(define cleaned (map normalize rows))
+(define nonempty (filter (lambda (s) (not (string=? s ""))) cleaned))
+(define contacts (unique nonempty))
+
+(if (null? contacts)
+    "No addresses left"
+    (string-join contacts "
+"))</code></pre>
+        <div class="recipe-links"><a href="assets/guides/clean.fres">Download clean.fres ↓</a><a href="fresco-script.html?example=clean#play">Run in browser →</a><a href="wiki-learn.html">Explain it →</a></div>
+      </div>
+    </details>
+    <details class="recipe" open>
+      <summary><span><small>Plugin · policy in a hook</small><strong>Commit Check</strong></span><em>+</em></summary>
+      <div class="recipe-body">
+        <p>Enforce a literal prefix and a positive character limit on Git titles. The form, CLI and Scheduler tool all call the same hook.</p>
+        <div class="mini-code">fresco plugin install commit-check/manifest.fres
+fresco plugin set commit-check prefix APP-
+fresco plugin set commit-check limit 20
+fresco plugin run commit-check check 'APP-42 Fix login'</div>
+        <pre><code>(plugin "commit-check"
+  (version "0.1.0")
+  (setting prefix "")
+  (setting limit "72")
+  (page "Check a commit title" check)
+  (tool check "Check one Git title against the project rules. Returns OK or a reason.")
+  (hook check (title)
+    (let ((prefix (fresco/setting "prefix"))
+          (limit (string->number (fresco/setting "limit")))
+          (size (string-length title)))
+      (cond
+        ((not (and (integer? limit) (> limit 0))) "Set a positive integer limit")
+        ((>= (string-length prefix) limit) "Shorten the prefix or raise the limit")
+        ((= size 0) "Write a title")
+        ((> size limit) (string-append "Over limit by " (number->string (- size limit))))
+        ((or (&lt; size (string-length prefix))
+             (not (string=? (substring title 0 (string-length prefix)) prefix)))
+         (string-append "Start with " prefix))
+        (else "OK")))))</code></pre>
+        <div class="recipe-links"><a href="wiki-example-commit-check.html">Full source and fixture →</a><a href="wiki-commit.html">Step-by-step workshop →</a><a href="wiki-plugin-api.html">Customize the hook →</a></div>
+      </div>
+    </details>
+    <details class="recipe">
+      <summary><span><small>Plugin · Git review aid</small><strong>Review Route</strong></span><em>+</em></summary>
+      <div class="recipe-body">
+        <p>Read changed paths line by line and print a Markdown checklist. Add a branch for each new folder in your project, then pipe staged files into it.</p>
+        <div class="mini-code">fresco plugin install assets/guides/review-route.fres
+git diff --cached --name-only | fresco plugin pipe review-route run</div>
+        <pre><code>(plugin "review-route"
+  (version "0.1.0")
+  (hook run (path)
+    (let ((starts? (lambda (prefix)
+                     (let ((n (string-length prefix)))
+                       (and (>= (string-length path) n)
+                            (string=? (substring path 0 n) prefix))))))
+      (let ((task
+              (cond
+                ((string=? path "") #f)
+                ((starts? "booking/") "Test guest counts 24, 25 and 26")
+                ((starts? "migrations/") "Review forward and rollback steps")
+                ((starts? "docs/") "Preview the rendered page and follow its links")
+                ((starts? "tests/") "Run the changed test and its neighboring cases")
+                (else "Assign a reviewer and identify a test"))))
+        (if task (string-append "- [ ] " task " — " path) #f)))))</code></pre>
+        <div class="recipe-links"><a href="assets/guides/review-route.fres">Download review-route.fres ↓</a><a href="wiki-review-route.html">Build and customize it →</a></div>
+      </div>
+    </details>
+    <details class="recipe">
+      <summary><span><small>Script · Git stream</small><strong>Release notes from history</strong></span><em>+</em></summary>
+      <div class="recipe-body">
+        <p>Pipe one Git subject per line into a script that groups breaking changes, fixes, features and review notes.</p>
+        <div class="mini-code">git log --format=%s v1.0..HEAD | fres --allow terminal release-notes.fres v1.4.1</div>
+        <pre><code># v1.4.1
+
+## Breaking changes
+
+- feat(api)!: rename seats to capacity
+
+## Fixes
+
+- fix(seating): count a partial table
+
+## Review manually
+
+- Review the sample venue</code></pre>
+        <div class="recipe-links"><a href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html">Read the full rule →</a></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="try" class="section">
+  <div class="try-layout">
+    <div>
+      <p class="kicker">Try it now</p>
+      <h2>Write a program before you install anything.</h2>
+      <p class="lede">The browser playground loads the real interpreter and runs each example locally in a worker. Change an argument, press Run and follow the result into the terminal course.</p>
+      <ul class="try-links">
+        <li><a href="fresco-script.html?example=restock#play"><span><strong>Restock the shelf</strong><small>Whole packs, validation, one order</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=clean#play"><span><strong>Clean a sign-up list</strong><small>Text, imports and first-appearance order</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=workflow#play"><span><strong>Trace a typed workflow</strong><small>Inspect prompts and branches offline</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=forecast#play"><span><strong>Skip ahead a million hours</strong><small>Matrices, recursion and state</small></span><em>→</em></a></li>
+      </ul>
+      <div class="links"><a href="fresco-script.html">Read the full Fresco Script course →</a><a href="wiki-learn.html">Wiki version →</a></div>
+    </div>
+    <div class="code-card" aria-label="Fresco Script example">
+      <div class="code-bar"><span>fresco script</span><span>packs.fres</span></div>
+      <pre><code>(define (packs gap pack)
+  (quotient (+ gap (- pack 1)) pack))
+
+(packs 23 6)   ; 4 packs
+(packs 17 6)   ; 3 packs</code></pre>
+      <div class="code-result"><span>result</span><output>4</output></div>
+      <p class="code-note">One small function, two cases. The same rounding rule travels from this snippet to the restock program and its tests.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark" id="catalog" aria-label="Plugin catalog">
+  <div class="section-head light">
+    <p class="kicker">Plugin catalog</p>
+    <h2>Small tools that change a working day.</h2>
+    <p class="lede">Thirty examples, each with full source and a sample to try. These are the tools people reach for first; every card opens the page and its complete manifest.</p>
+  </div>
+  <div class="plugin-grid">
+    <a class="plugin" href="wiki-example-commit-check.html"><small>Code review</small><h3>Commit Check</h3><p>Reject a commit title that misses the team's prefix or length before it lands.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-change-impact.html"><small>Code review</small><h3>Change Impact</h3><p>Trace which Cargo workspace packages a changed file can affect.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-release-desk.html"><small>Release</small><h3>Release Desk</h3><p>Track candidate builds, evidence, blockers and a shareable handoff.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-incident-desk.html"><small>Operations</small><h3>Incident Desk</h3><p>Keep open issues, ownership and next actions close to the project.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-cell-studio.html"><small>Interfaces</small><h3>Cell Studio</h3><p>Explore all 256 elementary cellular automata with live canvas drawing.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-desktop-demo.html"><small>Interfaces</small><h3>Desktop demo</h3><p>Scripted desktop automation over the audited computer binding.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-route-lab.html"><small>Interfaces</small><h3>Route Lab</h3><p>Find the shortest round trip on a small grid with a bounded search.</p><span>Read source →</span></a>
+    <a class="plugin" href="wiki-example-invoice-review.html"><small>Files</small><h3>Invoice review</h3><p>Read a compact invoice list, flag problems and return a review summary.</p><span>Read source →</span></a>
+  </div>
+
+  <div class="plugin-index" aria-label="All plugin examples">
+    <div>
+      <h3>Code review and releases</h3>
+      <a href="wiki-example-commit-check.html">Commit Check</a><a href="wiki-example-change-impact.html">Change Impact</a><a href="wiki-example-test-shards.html">Test Shards</a><a href="wiki-example-patch-review.html">Patch Review</a><a href="wiki-example-changelog-draft.html">Changelog Draft</a><a href="wiki-example-release-desk.html">Release Desk</a><a href="wiki-example-case-reducer.html">Case Reducer</a><a href="wiki-example-workflow-lint.html">Workflow Lint</a>
+    </div>
+    <div>
+      <h3>Operations and handoffs</h3>
+      <a href="wiki-example-incident-desk.html">Incident Desk</a><a href="wiki-example-log-alerts.html">log-alerts</a><a href="wiki-example-log-summary.html">Log Summary</a><a href="wiki-example-task-list.html">task-list</a><a href="wiki-example-work-requests.html">Work requests</a><a href="wiki-example-shift-report.html">Shift report</a><a href="wiki-example-fast-smart-reply.html">Fast Smart Reply</a><a href="wiki-example-notes-audit.html">Notes Audit</a>
+    </div>
+    <div>
+      <h3>Files and business data</h3>
+      <a href="wiki-example-invoice-review.html">Invoice review</a><a href="wiki-example-csv-report.html">CSV Report</a><a href="wiki-example-json-inspect.html">JSON Inspect</a><a href="wiki-example-number-lines.html">number-lines</a><a href="wiki-example-template-lab.html">Template Lab</a><a href="wiki-example-guide.html">Guide</a><a href="wiki-example-demo-project.html">Demo Project</a>
+    </div>
+    <div>
+      <h3>Interfaces and experiments</h3>
+      <a href="wiki-example-desktop-demo.html">Desktop demo</a><a href="wiki-example-cell-studio.html">Cell Studio</a><a href="wiki-example-agent-map.html">Agent Map</a><a href="wiki-example-credit-budget.html">credit-budget</a><a href="wiki-example-route-lab.html">Route Lab</a><a href="wiki-example-evolution-lab.html">Evolution Lab</a><a href="wiki-example-learn-limit.html">Learn Limit</a>
+    </div>
+  </div>
+
+  <div class="section-foot light">
+    <a class="action" href="wiki-catalog.html">Browse all 30 plugins →</a>
+    <a class="text-link" href="plugins.html">Build one in the workshop →</a>
+    <a class="text-link" href="wiki-plugin-api.html">Plugin API reference →</a>
+  </div>
+</section>
+
+<section id="keep" class="section">
+  <div class="section-head">
+    <p class="kicker">Plugins that stay</p>
+    <h2>Learn a tool once. Keep it in every project.</h2>
+    <p class="lede">A Fresco plugin is a readable source file with settings, state and hooks. Try it, install it, tune it to your rules and update it later. Nothing is hidden in a binary.</p>
+  </div>
+  <div class="flow-grid">
+    <article class="flow-step"><span>01</span><h3>Try it</h3><p>Run a hook with sample input before touching a project registry.</p><div class="mini-code">fresco plugin try assets/guides/review-route.fres run booking/tables.fres</div></article>
+    <article class="flow-step"><span>02</span><h3>Install it</h3><p>Keep it in the project, session or global scope, then call it from the app or terminal.</p><div class="mini-code">fresco plugin install assets/guides/review-route.fres</div></article>
+    <article class="flow-step"><span>03</span><h3>Tune it</h3><p>Settings change behavior without editing the hook; edit the source when your rule changes.</p><div class="mini-code">fresco plugin set commit-check prefix APP-
+fresco plugin set commit-check limit 20</div></article>
+    <article class="flow-step"><span>04</span><h3>Keep it</h3><p>Update, back up and roll back reviewed changes as your conventions evolve.</p><div class="mini-code">fresco plugin update review-route.fres
+fresco plugin previous review-route</div></article>
+  </div>
+  <div class="keep-grid">
+    <article class="keep-card">
+      <small>Repository rule · every commit</small>
+      <h3>Commit Check</h3>
+      <p>Keep titles clear in every terminal, form and Scheduler tool. Change the prefix and limit per project, or add the optional Git adapter to catch bad messages before they land.</p>
+      <div class="mini-code">fresco plugin run commit-check check 'APP-42 Fix login'</div>
+      <a href="wiki-example-commit-check.html">Read, install and customize →</a>
+    </article>
+    <article class="keep-card">
+      <small>Release record · persistent state</small>
+      <h3>Release Desk</h3>
+      <p>Keep up to six candidate builds, four checks and four blockers in project state. Change the checklist rows or team name to match how your team ships.</p>
+      <div class="mini-code">fresco plugin set release-desk team Platform</div>
+      <a href="wiki-example-release-desk.html">Open the source and guide →</a>
+    </article>
+    <article class="keep-card">
+      <small>Change safety · graph trace</small>
+      <h3>Change Impact</h3>
+      <p>Start from a changed Cargo package and trace every consumer that may need tests, or feed the same hook its own two-column graph.</p>
+      <div class="mini-code">fres "catalog/change-impact/cargo-impact.fres" fresco-plugin</div>
+      <a href="wiki-example-change-impact.html">Read the algorithm →</a>
+    </article>
+  </div>
+</section>
+
+<section id="geometry" class="section geometry-section">
+  <div class="section-head">
+    <p class="kicker">Geometry</p>
+    <h2>Built from a few honest shapes.</h2>
+    <p class="lede">The FMZBL Lab mark is a coral crown, a graphite disc and spiral turns around a shared axis. Those circles, arcs and quarters recur in the margins and section headers, kept clear of the reading.</p>
+  </div>
+  <div class="geometry-grid" aria-hidden="true">
+    <div class="geo-tile geo-tile-coral">
+      <div class="shape-crown"></div>
+      <span>01 / Coral crown</span>
+    </div>
+    <div class="geo-tile geo-tile-paper">
+      <div class="shape-disc"></div>
+      <div class="shape-cut"></div>
+      <span>02 / Graphite disc</span>
+    </div>
+    <div class="geo-tile geo-tile-ink">
+      <div class="shape-quarters"><i></i><i></i><i></i></div>
+      <span>03 / Quarter turns</span>
+    </div>
+  </div>
+  <div class="section-foot">
+    <a class="text-link" href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <span class="foot-note">The mark stays still; only the orbit and glow around it move.</span>
+  </div>
+</section>
+
+<section id="install" class="section install-section">
+  <div class="cta">
+    <div>
+      <p class="kicker">Take the lab home</p>
+      <h2>Install Fresco and Fresco Script.</h2>
+      <p>One installer builds the desktop workspace and the standalone <code>fres</code> runner from current source, adds a launcher and puts both commands on your path.</p>
+      <div class="links">
+        <a class="action" href="fresco-start.html#install">Full install walkthrough →</a>
+        <a class="text-link" href="versions.html">Release files and checksums →</a>
+        <a class="text-link" href="handbook.html">Command handbook →</a>
+      </div>
+    </div>
+    <div class="cta-terminal">
+      <div class="code-bar"><span>terminal</span><span>Linux · macOS · Windows</span></div>
+      <pre><code>curl -fsSL https://fmzbl.com/install/fresco.sh | sh
+fresco --version
+fres --version</code></pre>
+      <p>Prefer a ready-built binary? <a href="versions.html">Pick your platform</a> or read the <a href="install/fresco.sh">shell installer</a> first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section company" id="company">
+  <div class="company-copy">
+    <p class="kicker">The company</p>
+    <h2>Working with us.</h2>
+    <p>FMZBL Lab is operated by BUSYCAPY SAS in Montevideo, Uruguay. We work with teams to integrate software and AI into their existing tools: automating a release check, connecting an internal application to a new service, or helping a team maintain the code.</p>
+    <p>For project inquiries or commercial licensing, write to <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>.</p>
+    <div class="links">
+      <a class="text-link" href="handbook.html">Handbook →</a>
+      <a class="text-link" href="wiki.html">Wiki →</a>
+      <a class="text-link" href="versions.html">Releases →</a>
+      <a class="text-link" href="mailto:hello@fmzbl.com?subject=Release-check%20assessment">Request a release-check assessment →</a>
+    </div>
+  </div>
+  <div class="license-card">
+    <span class="license-tag">Open source · AGPL-3.0-only</span>
+    <p>Fresco, Fresco Script and Fresco Plugins are available under AGPL-3.0-only or a separate written agreement with BUSYCAPY SAS. The website source, docs and examples are public.</p>
+    <a class="text-link" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/LICENSING.md" target="_blank" rel="noopener">Read the licensing guide ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="licensing">
+  <div class="footer-brand">
+    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <p>Operated by BUSYCAPY SAS<br>Montevideo, Uruguay</p>
+    <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
+  </div>
+  <nav aria-label="Learn">
+    <h2>Learn</h2>
+    <a href="fresco-start.html">The missing seat</a>
+    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="plugins.html">Plugin workshop</a>
+    <a href="signal.html">Lunar receiver</a>
+    <a href="#learn">Guided trail</a>
+  </nav>
+  <nav aria-label="Reference">
+    <h2>Reference</h2>
+    <a href="wiki.html">Wiki home</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="wiki-catalog.html">Plugin catalog</a>
+    <a href="wiki-cli.html">CLI reference</a>
+  </nav>
+  <nav aria-label="Source">
+    <h2>Source</h2>
+    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
+    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+  </nav>
+</footer>
 <script>
 const button = document.querySelector('figure button')
 button.onclick = () => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn Fresco Script · fmzbl lab</title>
+<title>Learn Fresco Script · FMZBL Lab</title>
 <meta name="description" content="Learn Scheme with ten editable Fresco Script programs. Solve an inventory problem, inspect a typed workflow and build a native Fresco panel.">
 <link rel="canonical" href="https://fmzbl.com/fresco-script.html">
 <link rel="icon" href="assets/fresco-script.svg">
@@ -13,34 +13,34 @@
 <script defer src="play.js"></script>
 </head>
 <body>
-<header><a class="brand" href="index.html" target="_blank" rel="noopener"><img src="assets/mark.svg" width="36" height="36" alt="">fmzbl lab</a>
-<nav><a href="fresco-start.html" target="_blank" rel="noopener">Fresco</a><a href="#install" target="_blank" rel="noopener">Install</a><a href="handbook.html" target="_blank" rel="noopener">Handbook</a><a href="wiki.html" target="_blank" rel="noopener">Wiki</a></nav></header>
+<header><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a>
+<nav><a href="fresco-start.html">Fresco</a><a href="#install">Install</a><a href="handbook.html">Handbook</a><a href="wiki.html">Wiki</a></nav></header>
 <main>
 <div class="hero">
 <div><p class="eyebrow">Language course · 0.1.0</p>
 <h1>Fresco Script</h1>
 <p>Start with a shop that needs more notebooks. Learn Scheme by editing ten working programs, then turn the same arithmetic into a desktop app.</p>
-<p><a href="#play" target="_blank" rel="noopener">Run the first example ↓</a> · <a href="#install" target="_blank" rel="noopener">Install the CLI</a></p></div>
+<p><a href="#play">Run the first example ↓</a> · <a href="#install">Install the CLI</a></p></div>
 <img src="assets/fresco-script.svg" width="160" height="160" alt="">
 </div>
 <div class="layout">
 <aside aria-label="Course chapters">
-<a href="#play" target="_blank" rel="noopener"><span>00</span> Playground</a>
-<a href="#first" target="_blank" rel="noopener"><span>01</span> Expressions</a>
-<a href="#amounts" target="_blank" rel="noopener"><span>02</span> Validation</a>
-<a href="#restock" target="_blank" rel="noopener"><span>03</span> Whole packs</a>
-<a href="#functions" target="_blank" rel="noopener"><span>04</span> Functions</a>
-<a href="#clean" target="_blank" rel="noopener"><span>05</span> Text</a>
-<a href="#agenda" target="_blank" rel="noopener"><span>06</span> Recursion</a>
-<a href="#dispatch" target="_blank" rel="noopener"><span>07</span> Comparison</a>
-<a href="#workflow" target="_blank" rel="noopener"><span>08</span> Workflows</a>
-<a href="#agents" target="_blank" rel="noopener"><span>09</span> Planning</a>
-<a href="#try" target="_blank" rel="noopener"><span>10</span> Experiment</a>
-<a href="#forecast" target="_blank" rel="noopener"><span>11</span> Matrices</a>
-<a href="#install" target="_blank" rel="noopener"><span>12</span> Install</a>
-<a href="#seating" target="_blank" rel="noopener"><span>13</span> Desktop panel</a>
-<a href="#snapshot" target="_blank" rel="noopener"><span>14</span> Live state</a>
-<a href="#next" target="_blank" rel="noopener"><span>15</span> Debugging</a>
+<a href="#play"><span>00</span> Playground</a>
+<a href="#first"><span>01</span> Expressions</a>
+<a href="#amounts"><span>02</span> Validation</a>
+<a href="#restock"><span>03</span> Whole packs</a>
+<a href="#functions"><span>04</span> Functions</a>
+<a href="#clean"><span>05</span> Text</a>
+<a href="#agenda"><span>06</span> Recursion</a>
+<a href="#dispatch"><span>07</span> Comparison</a>
+<a href="#workflow"><span>08</span> Workflows</a>
+<a href="#agents"><span>09</span> Planning</a>
+<a href="#try"><span>10</span> Experiment</a>
+<a href="#forecast"><span>11</span> Matrices</a>
+<a href="#install"><span>12</span> Install</a>
+<a href="#seating"><span>13</span> Desktop panel</a>
+<a href="#snapshot"><span>14</span> Live state</a>
+<a href="#next"><span>15</span> Debugging</a>
 </aside>
 <article>
 <section id="play">
@@ -57,8 +57,8 @@
 <div class="readout"><span id="status">Ready</span><pre id="result" role="status" tabindex="0">The final value appears here.</pre></div>
 </div>
 
-<noscript>The editor needs JavaScript and WebAssembly. Download the source files below and use the <a href="#install" target="_blank" rel="noopener">terminal instructions</a> to follow along.</noscript>
-<p><a id="lesson" href="#restock" target="_blank" rel="noopener">Read the walkthrough ↓</a></p>
+<noscript>The editor needs JavaScript and WebAssembly. Download the source files below and use the <a href="#install">terminal instructions</a> to follow along.</noscript>
+<p><a id="lesson" href="#restock">Read the walkthrough ↓</a></p>
 <p>Choose <strong>Exact fit</strong> and run again. What changes at 34 notebooks? Try 33. If you can explain why one missing notebook changes the order by a whole pack, you’ve found the key rule.</p>
 <details><summary>How the editor handles your work</summary>
 <ul><li>Open <strong>Edit</strong> to change the code. Press Ctrl or ⌘ + Enter to run. The last expression becomes the result. Each run starts fresh.</li>
@@ -69,8 +69,8 @@
 <section id="first">
 <p class="eyebrow">01 / Expressions</p>
 <h2>Read a program from the inside out</h2>
-<p><a data-example="double" href="?example=double#play" target="_blank" rel="noopener">Load Double a number</a>. Leave <strong>Arguments</strong> at <code>21</code>. Run the two lines below, then change the 2 in the first line to 3 and predict the new result.</p>
-<div class="sample"><div class="bar">double.fres<a href="assets/guides/double.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(define (double n) (* 2 n))
+<p><a data-example="double" href="?example=double#play">Load Double a number</a>. Leave <strong>Arguments</strong> at <code>21</code>. Run the two lines below, then change the 2 in the first line to 3 and predict the new result.</p>
+<div class="sample"><div class="bar">double.fres<a href="assets/guides/double.fres" download>Download</a></div><pre tabindex="0"><code>(define (double n) (* 2 n))
 (double (string-&gt;number (car args)))</code></pre></div>
 <p>The first line names a function and its input <code>n</code>. In Scheme the operation comes first, so <code>(* 2 n)</code> multiplies 2 by that input. A definition gives the calculation a name. The second line calls it.</p>
 <ol><li><code>args</code> is a list of strings. <code>(car args)</code> takes the first string, <code>"21"</code>.</li>
@@ -81,8 +81,8 @@
 <section id="amounts">
 <p class="eyebrow">02 / Validation</p>
 <h2>Keep every line of an invoice</h2>
-<p>A customer owes 120 cents for paper and 80 for binding. <a data-example="total" href="?example=total#play" target="_blank" rel="noopener">Run Total an invoice</a> once for <code>200</code>. Choose <strong>Invalid amount</strong>. Returning 200 again would silently drop an item.</p>
-<div class="sample"><div class="bar">total.fres<a href="assets/guides/total.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(define (cents? n)
+<p>A customer owes 120 cents for paper and 80 for binding. <a data-example="total" href="?example=total#play">Run Total an invoice</a> once for <code>200</code>. Choose <strong>Invalid amount</strong>. Returning 200 again would silently drop an item.</p>
+<div class="sample"><div class="bar">total.fres<a href="assets/guides/total.fres" download>Download</a></div><pre tabindex="0"><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 
 (define amounts (map string-&gt;number args))
@@ -99,10 +99,10 @@
 <section id="restock">
 <p class="eyebrow">03 / Whole packs</p>
 <h2>Find the smallest order that works</h2>
-<p><a data-example="restock" href="?example=restock#play" target="_blank" rel="noopener">Return to the shelf</a> and select <strong>Original inputs</strong>. The gap is 23. Three packs add 18, leaving five missing. Four add 24, leaving one spare.</p>
+<p><a data-example="restock" href="?example=restock#play">Return to the shelf</a> and select <strong>Original inputs</strong>. The gap is 23. Three packs add 18, leaving five missing. Four add 24, leaving one spare.</p>
 <div class="sample"><div class="bar">Fresco Script</div><pre tabindex="0"><code>(quotient (+ 23 5) 6)</code></pre></div>
 <p><code>quotient</code> takes the whole part of a division. Adding five first rounds any partial pack up. An exact gap of six still buys one pack because 11 divided by six has a whole part of one. The formula assumes a nonnegative gap and a positive pack size.</p>
-<div class="sample"><div class="bar">restock.fres<a href="assets/guides/restock.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(define (count? n)
+<div class="sample"><div class="bar">restock.fres<a href="assets/guides/restock.fres" download>Download</a></div><pre tabindex="0"><code>(define (count? n)
   (and (exact-integer? n) (&gt;= n 0)))
 
 (define (restock item stock target pack)
@@ -135,7 +135,7 @@
 <section id="functions">
 <p class="eyebrow">04 / Functions</p>
 <h2>Make a counter for each supplier</h2>
-<p>One supplier uses packs of six, another packs of eight. Paste this into <a data-example="double" href="?example=double#play" target="_blank" rel="noopener">the Double editor</a> in place of both lines. This version provides all its own inputs.</p>
+<p>One supplier uses packs of six, another packs of eight. Paste this into <a data-example="double" href="?example=double#play">the Double editor</a> in place of both lines. This version provides all its own inputs.</p>
 <div class="sample"><div class="bar">Fresco Script</div><pre tabindex="0"><code>(define (pack-counter size)
   (lambda (gap)
     (quotient (+ gap (- size 1)) size)))
@@ -148,8 +148,8 @@
 <section id="clean">
 <p class="eyebrow">05 / Text</p>
 <h2>Make a guest list from messy sign-ups</h2>
-<p><a data-example="clean" href="?example=clean#play" target="_blank" rel="noopener">Run Clean sign-ups</a> with an empty field. Six rows become three addresses, in order of first appearance. Empty input chooses the sample. Two quoted spaces, <code>"  "</code>, supply one blank row instead.</p>
-<div class="sample"><div class="bar">clean.fres<a href="assets/guides/clean.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(import &quot;std/list&quot;)
+<p><a data-example="clean" href="?example=clean#play">Run Clean sign-ups</a> with an empty field. Six rows become three addresses, in order of first appearance. Empty input chooses the sample. Two quoted spaces, <code>"  "</code>, supply one blank row instead.</p>
+<div class="sample"><div class="bar">clean.fres<a href="assets/guides/clean.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/list&quot;)
 
 (define sample
   &#x27;(&quot; Mia@example.org &quot; &quot;lee@example.org&quot; &quot;   &quot;
@@ -172,8 +172,8 @@
 <section id="agenda">
 <p class="eyebrow">06 / Recursion</p>
 <h2>Locate the first late session</h2>
-<p><a data-example="agenda" href="?example=agenda#play" target="_blank" rel="noopener">Plan a workshop</a> with <code>45 5 15 20 10 5</code>. The first number is the budget. The next five are session lengths. After the first three sessions you have five minutes left.</p>
-<div class="sample"><div class="bar">agenda.fres<a href="assets/guides/agenda.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(define (minutes? n)
+<p><a data-example="agenda" href="?example=agenda#play">Plan a workshop</a> with <code>45 5 15 20 10 5</code>. The first number is the budget. The next five are session lengths. After the first three sessions you have five minutes left.</p>
+<div class="sample"><div class="bar">agenda.fres<a href="assets/guides/agenda.fres" download>Download</a></div><pre tabindex="0"><code>(define (minutes? n)
   (and (integer? n) (exact? n) (&gt; n 0)))
 
 (define times (map string-&gt;number args))
@@ -198,8 +198,8 @@
 <section id="dispatch">
 <p class="eyebrow">07 / Comparison</p>
 <h2>Catch a duplicated shipment</h2>
-<p>Three labels went out and three came back. <a data-example="dispatch" href="?example=dispatch#play" target="_blank" rel="noopener">Run Check shipments</a> to find out why the counts alone mislead. A slash surrounded by spaces separates the expected IDs from scans.</p>
-<div class="sample"><div class="bar">dispatch.fres<a href="assets/guides/dispatch.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(import &quot;std/list&quot;)
+<p>Three labels went out and three came back. <a data-example="dispatch" href="?example=dispatch#play">Run Check shipments</a> to find out why the counts alone mislead. A slash surrounded by spaces separates the expected IDs from scans.</p>
+<div class="sample"><div class="bar">dispatch.fres<a href="assets/guides/dispatch.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/list&quot;)
 
 (define (compare-orders expected scanned)
   (define (missing-from other)
@@ -228,14 +228,14 @@
 <section id="workflow">
 <p class="eyebrow">08 / Workflows</p>
 <h2>Trace a value through a workflow</h2>
-<p>Fresco Script supports Scheme and a typed workflow notation. <a data-example="workflow" href="?example=workflow#play" target="_blank" rel="noopener">Run Apply an adjustment</a> to call a local workflow from Scheme. Start with 40 and look for <code>total=42</code>.</p>
-<div class="sample"><div class="bar">workflow.fres<a href="assets/guides/workflow.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(import &quot;std/ai&quot;)
+<p>Fresco Script supports Scheme and a typed workflow notation. <a data-example="workflow" href="?example=workflow#play">Run Apply an adjustment</a> to call a local workflow from Scheme. Start with 40 and look for <code>total=42</code>.</p>
+<div class="sample"><div class="bar">workflow.fres<a href="assets/guides/workflow.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/ai&quot;)
 (define adjustment &quot;(= x (&amp;) |(+ x 2)|)&quot;)
 (string-append &quot;total=&quot; (ai-run adjustment (car args)))</code></pre></div>
 <p><code>(&amp;)</code> takes the workflow input. The expression binds that input to <code>x</code> and evaluates <code>(+ x 2)</code> between the bars. <code>ai-run</code> hands the result back to the surrounding script as text. Try changing the adjustment to <code>(+ x 5)</code>.</p>
 <h3>Inspect a review before connecting a model</h3>
-<p>In workflow notation <code>s"…"</code> carries text and <code>p"…"</code> requests a model response. Choose <a data-example="review" href="?example=review#play" target="_blank" rel="noopener">Inspect a review</a>, then <strong>Inspect</strong>. Trace the two arrows from their first prompt to their second.</p>
-<div class="sample"><div class="bar">review.fres<a href="assets/guides/review.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>([p&quot;Compare the two reviews and list unresolved risks.&quot;]
+<p>In workflow notation <code>s"…"</code> carries text and <code>p"…"</code> requests a model response. Choose <a data-example="review" href="?example=review#play">Inspect a review</a>, then <strong>Inspect</strong>. Trace the two arrows from their first prompt to their second.</p>
+<div class="sample"><div class="bar">review.fres<a href="assets/guides/review.fres" download>Download</a></div><pre tabindex="0"><code>([p&quot;Compare the two reviews and list unresolved risks.&quot;]
  (-&gt; p&quot;Inspect the change for missing tests.&quot;
      p&quot;Propose the smallest regression test.&quot;)
  (-&gt; p&quot;Inspect the change for compatibility risks.&quot;
@@ -247,8 +247,8 @@ fres --safe --ai-tree review.fres</code></pre></div>
 <section id="agents">
 <p class="eyebrow">09 / Planning</p>
 <h2>Which tasks can start now?</h2>
-<p><a data-example="plan" href="?example=plan#play" target="_blank" rel="noopener">Plan a release</a> and look for <code>("builder" 2 complete)</code>. There are three tasks. The test review and API review can start independently. The report depends on both.</p>
-<div class="sample"><div class="bar">plan.fres<a href="assets/guides/plan.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(import &quot;std/agent&quot;)
+<p><a data-example="plan" href="?example=plan#play">Plan a release</a> and look for <code>("builder" 2 complete)</code>. There are three tasks. The test review and API review can start independently. The report depends on both.</p>
+<div class="sample"><div class="bar">plan.fres<a href="assets/guides/plan.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/agent&quot;)
 (import &quot;std/model&quot;)
 
 (define registry
@@ -298,8 +298,8 @@ fres --safe --ai-tree review.fres</code></pre></div>
 <section id="forecast">
 <p class="eyebrow">11 / Matrices</p>
 <h2>Skip ahead a million hours</h2>
-<p><a data-example="forecast" href="?example=forecast#play" target="_blank" rel="noopener">Open Forecast availability</a>. Set the input to 2. The last value, <code>0.003</code>, is the 0.30% from the experiment. Each row describes where one state can move, and every row sums to one.</p>
-<div class="sample"><div class="bar">forecast.fres<a href="assets/guides/forecast.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>; Rows represent the current state. Columns represent the next state.
+<p><a data-example="forecast" href="?example=forecast#play">Open Forecast availability</a>. Set the input to 2. The last value, <code>0.003</code>, is the 0.30% from the experiment. Each row describes where one state can move, and every row sums to one.</p>
+<div class="sample"><div class="bar">forecast.fres<a href="assets/guides/forecast.fres" download>Download</a></div><pre tabindex="0"><code>; Rows represent the current state. Columns represent the next state.
 ; State order is healthy, degraded, offline.
 (define transition
   &#x27;((0.97 0.03 0.00)
@@ -331,7 +331,7 @@ fres --safe --ai-tree review.fres</code></pre></div>
 <section id="install">
 <p class="eyebrow">12 / Install</p>
 <h2>Run the same file in a terminal</h2>
-<p>Open Terminal on macOS or Linux, or PowerShell on Windows. Try <code>fres --version</code>. If a version appears, skip to <a href="#terminal" target="_blank" rel="noopener">your first local run</a>. Fresco Script works independently of the desktop app.</p>
+<p>Open Terminal on macOS or Linux, or PowerShell on Windows. Try <code>fres --version</code>. If a version appears, skip to <a href="#terminal">your first local run</a>. Fresco Script works independently of the desktop app.</p>
 <h3>Choose a release</h3>
 <p>In the <a href="https://github.com/fmzbl-studio/fresco-script/releases/tag/v0.1.0" target="_blank" rel="noopener">0.1.0 release assets</a>, download the executable for your system and the matching <code>.sha256</code> file to Downloads. All names begin with <code>fres-0.1.0-</code>.</p>
 <ul><li>Apple Silicon Macs use <code>aarch64-apple-darwin</code>. Intel Macs use <code>x86_64-apple-darwin</code>.</li>
@@ -363,9 +363,9 @@ fres --version</code></pre></div></details>
 <details><summary>Compile from source</summary>
 <p>Install Git, <a href="https://rustup.rs/" target="_blank" rel="noopener">stable Rust</a> and your platform’s build tools. Use Xcode Command Line Tools on macOS, build-essential on Debian or Ubuntu, or C++ Build Tools on Windows. This command builds the tagged release.</p>
 <div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cargo install --git https://github.com/fmzbl-studio/fresco-script.git --tag v0.1.0 --locked --bin fres</code></pre></div>
-<p>To build the current branch on macOS or Linux, review the <a href="install/fresco-script.sh" target="_blank" rel="noopener">shell installer</a>.</p></details>
+<p>To build the current branch on macOS or Linux, review the <a href="install/fresco-script.sh">shell installer</a>.</p></details>
 <h3 id="terminal">Your first local run</h3>
-<p>Download <a href="assets/guides/restock.fres" download target="_blank" rel="noopener">restock.fres</a> into Downloads and open that directory in your terminal. The first command compiles without running. The second should order four packs for a total of 41 units.</p>
+<p>Download <a href="assets/guides/restock.fres" download>restock.fres</a> into Downloads and open that directory in your terminal. The first command compiles without running. The second should order four packs for a total of 41 units.</p>
 <div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>cd ~/Downloads
 fres --safe --check restock.fres
 fres --safe restock.fres &quot;A5 notebooks&quot; 17 40 6</code></pre></div>
@@ -374,8 +374,8 @@ fres --safe restock.fres &quot;A5 notebooks&quot; 17 40 6</code></pre></div>
 <section id="seating">
 <p class="eyebrow">13 / Desktop panel</p>
 <h2>Turn the pack rule into a seating plan</h2>
-<p>Tables are another kind of pack. Six seats per table and 25 guests means five tables, with five seats to spare. Give the host a text box and a copy button inside <a href="fresco-start.html#workspace" target="_blank" rel="noopener">a Fresco workspace</a>. The next two lessons use the desktop plugin host.</p>
-<figure><a href="assets/guides/seating.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/seating.png" alt="Seating panel beside the task board, showing five tables for 25 guests."></a><figcaption>Keep the calculation next to the work it informs.</figcaption></figure>
+<p>Tables are another kind of pack. Six seats per table and 25 guests means five tables, with five seats to spare. Give the host a text box and a copy button inside <a href="fresco-start.html#workspace">a Fresco workspace</a>. The next two lessons use the desktop plugin host.</p>
+<figure><a href="assets/guides/seating.png"><img loading="lazy" src="assets/guides/seating.png" alt="Seating panel beside the task board, showing five tables for 25 guests."></a><figcaption>Keep the calculation next to the work it informs.</figcaption></figure>
 <h3>Start with a single event</h3>
 <p>In <strong>Scripts → New .fres</strong> paste this small panel, save as <code>guest-count.fres</code>, then open <strong>Activity → Plugins → Project → Choose .fres file…</strong>. Select the file, review its id and install it.</p>
 <div class="sample"><div class="bar">guest-count.fres</div><pre><code>(plugin "guest-count"
@@ -393,7 +393,7 @@ fres --safe restock.fres &quot;A5 notebooks&quot; 17 40 6</code></pre></div>
 <p>Open <strong>Guest count</strong>, enter <code>25</code> and select <strong>Calculate</strong>. The input sends the event name <code>calculate</code> and the text you typed to <code>ui</code>. The returned list draws a fresh panel with the label <code>Guests: 25</code>. Try a word. The label echoes that too.</p>
 <h3>Validate the room size</h3>
 <p>Download and install this second file the same way. Open <strong>Seating</strong> and enter 25. Check the table count, then use <strong>Copy plan</strong>. In <strong>Plugins → Installed → seating → Configuration</strong> set <code>seats</code> to 8 and save settings. Refresh the panel and recalculate. You should see four tables and seven spare seats.</p>
-<div class="sample"><div class="bar">seating.fres<a href="assets/guides/seating.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>(plugin &quot;seating&quot;
+<div class="sample"><div class="bar">seating.fres<a href="assets/guides/seating.fres" download>Download</a></div><pre tabindex="0"><code>(plugin &quot;seating&quot;
   (version &quot;0.1.0&quot;)
   (setting seats &quot;6&quot;)
   (page &quot;Seating&quot; ui)
@@ -427,8 +427,8 @@ fres --safe restock.fres &quot;A5 notebooks&quot; 17 40 6</code></pre></div>
 <section id="snapshot">
 <p class="eyebrow">14 / Live state</p>
 <h2>Build a handoff from window state</h2>
-<p>What changes when the window supplies the data? Follow the <a href="fresco-start.html#handoff" target="_blank" rel="noopener">handoff exercise</a> with the source below. Review the <code>observe</code> permission before installing. This panel reads two activity counters and a confirmation flag.</p>
-<div class="sample"><div class="bar">handoff.fres<a href="assets/guides/handoff.fres" download target="_blank" rel="noopener">Download</a></div><pre tabindex="0"><code>; Read a small set of window counters. No transcript or task content is copied.
+<p>What changes when the window supplies the data? Follow the <a href="fresco-start.html#handoff">handoff exercise</a> with the source below. Review the <code>observe</code> permission before installing. This panel reads two activity counters and a confirmation flag.</p>
+<div class="sample"><div class="bar">handoff.fres<a href="assets/guides/handoff.fres" download>Download</a></div><pre tabindex="0"><code>; Read a small set of window counters. No transcript or task content is copied.
 (plugin &quot;handoff&quot;
   (version &quot;0.1.0&quot;)
   (capability observe)
@@ -461,7 +461,7 @@ fres --safe restock.fres &quot;A5 notebooks&quot; 17 40 6</code></pre></div>
 <section id="next">
 <p class="eyebrow">15 / Debugging</p>
 <h2>Leave a repeatable test</h2>
-<p>Download <a href="assets/guides/total.fres" download target="_blank" rel="noopener">total.fres</a>. In its folder, check the syntax, try a normal case, then supply malformed input. The final command prints source and dependency provenance that a teammate can compare against their copy.</p>
+<p>Download <a href="assets/guides/total.fres" download>total.fres</a>. In its folder, check the syntax, try a normal case, then supply malformed input. The final command prints source and dependency provenance that a teammate can compare against their copy.</p>
 <div class="sample"><div class="bar">Terminal</div><pre tabindex="0"><code>fres --safe --check total.fres
 fres --safe total.fres 120 80
 fres --safe total.fres 120 bad 80
@@ -469,11 +469,11 @@ fres --fingerprint total.fres</code></pre></div>
 <ul><li><strong>Unexpected EOF.</strong> Look for a missing closing quote or parenthesis. In the browser, Reset restores the example.</li>
 <li><strong>Wrong output.</strong> Return an intermediate value such as <code>amounts</code>. Compare what you supplied with what the program actually parsed.</li>
 <li><strong>Stopped after five seconds.</strong> Reduce the input and check that every recursive step moves closer to its exit.</li></ul>
-<p>Ready for another build? <a href="signal.html" target="_blank" rel="noopener">Scan a lunar transmission</a>, explore the <a href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/COOKBOOK.md" target="_blank" rel="noopener">cookbook</a>, or look up a procedure in the <a href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md" target="_blank" rel="noopener">language reference</a>.</p>
+<p>Ready for another build? <a href="signal.html">Scan a lunar transmission</a>, explore the <a href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/COOKBOOK.md" target="_blank" rel="noopener">cookbook</a>, or look up a procedure in the <a href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md" target="_blank" rel="noopener">language reference</a>.</p>
 </section>
 </article>
 </div>
 </main>
-<footer><a href="index.html" target="_blank" rel="noopener">fmzbl lab</a><a href="#quickstart" target="_blank" rel="noopener">Back to top ↑</a><a href="https://github.com/fmzbl-studio/fresco-script/blob/main/LICENSING.md" target="_blank" rel="noopener">Licensing · BUSYCAPY SAS</a></footer>
+<footer><a href="index.html">FMZBL Lab</a><a href="#quickstart">Back to top ↑</a><a href="https://github.com/fmzbl-studio/fresco-script/blob/main/LICENSING.md" target="_blank" rel="noopener">Licensing · BUSYCAPY SAS</a></footer>
 </body>
 </html>

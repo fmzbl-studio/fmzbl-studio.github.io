@@ -65,8 +65,6 @@
     if (!matches.length) results.textContent = 'No matching pages. Try a shorter term.'
     for (const match of matches.sort((a,b) => b.score-a.score).slice(0,18)) {
       const a = document.createElement('a')
-      a.target = '_blank'
-      a.rel = 'noopener'
       a.href = match.url
       a.textContent = match.title
       const group = document.createElement('small')

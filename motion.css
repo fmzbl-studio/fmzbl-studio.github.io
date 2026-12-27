@@ -1,51 +1,49 @@
-/* Motion is attached only to the existing landing illustration pieces. */
+/* The FMZBL Lab mark stays perfectly still. Only ambient geometry around it drifts. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero figure svg .motion-spiral,
-  .hero figure svg .motion-coral,
-  .hero figure svg .motion-disc {
+  .mark-stage.motion-ready svg .motion-orbit,
+  .mark-stage.motion-ready svg .motion-satellite,
+  .mark-stage.motion-ready svg .motion-halo {
+    will-change: transform, opacity;
+  }
+
+  .mark-stage.motion-ready svg .motion-orbit {
     transform-box: view-box;
-    transform-origin: 98px 83px;
-    will-change: transform;
+    transform-origin: 145px 94px;
+    animation: fmzbl-orbit 48s linear infinite;
   }
 
-  .hero figure svg .motion-spiral,
-  .hero figure svg .motion-coral {
-    animation: fmzbl-orbit 20s cubic-bezier(.45, 0, .25, 1) infinite;
+  .mark-stage.motion-ready svg .motion-satellite {
+    transform-box: view-box;
+    transform-origin: 145px 94px;
+    animation: fmzbl-satellite 32s linear infinite;
   }
 
-  .hero figure svg .motion-disc {
-    animation: fmzbl-disc 20s cubic-bezier(.45, 0, .25, 1) infinite;
+  .mark-stage.motion-ready svg .motion-halo {
+    animation: fmzbl-glow 12s ease-in-out infinite;
   }
 
-  .hero figure svg .motion-hidden-dot {
-    display: none;
-  }
-
-  .hero figure.paused svg .motion-spiral,
-  .hero figure.paused svg .motion-coral,
-  .hero figure.paused svg .motion-disc {
+  .mark-stage.paused svg .motion-orbit,
+  .mark-stage.paused svg .motion-satellite,
+  .mark-stage.paused svg .motion-halo {
     animation-play-state: paused;
   }
 
   @keyframes fmzbl-orbit {
-    0%, 9%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-    24% { transform: translate(12px, -5px) rotate(72deg) scale(1.08); }
-    43% { transform: translate(-8px, 5px) rotate(168deg) scale(.96); }
-    62% { transform: translate(7px, 8px) rotate(252deg) scale(1.1); }
-    81% { transform: translate(-4px, -3px) rotate(324deg) scale(1.03); }
-    91% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    to { transform: rotate(360deg); }
   }
 
-  @keyframes fmzbl-disc {
-    0%, 9%, 100% { transform: translate(0, 0) scale(1); }
-    24% { transform: translate(-52px, -4px) scale(.92); }
-    43% { transform: translate(-14px, 39px) scale(.82); }
-    62% { transform: translate(53px, 17px) scale(.96); }
-    81% { transform: translate(29px, -28px) scale(1.08); }
-    91% { transform: translate(0, 0) scale(1); }
+  @keyframes fmzbl-satellite {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fmzbl-glow {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero figure svg .motion-hidden-dot { display: none; }
+  .mark-stage svg .motion-orbit,
+  .mark-stage svg .motion-satellite,
+  .mark-stage svg .motion-halo { display: none; }
 }

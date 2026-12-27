@@ -39,8 +39,6 @@
     const open = document.createElement('a')
     open.textContent = 'Try it'
     open.href = '?example=' + encodeURIComponent(name) + '#play'
-    open.target = '_blank'
-    open.rel = 'noopener'
     link.after(open)
   }
   function finish(status, result) {

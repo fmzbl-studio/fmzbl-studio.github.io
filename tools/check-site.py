@@ -53,7 +53,7 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            assert page.inner_text('h1') == 'fmzbl lab'
+            assert page.inner_text('h1') == 'FMZBL Lab'
             page.click('figure button')
             assert page.locator('figure.paused').count() == 1
             page.emulate_media(reduced_motion='reduce')
