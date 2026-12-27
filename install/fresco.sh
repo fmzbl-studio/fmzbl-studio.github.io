@@ -32,7 +32,7 @@ case "$(uname -s)" in
     ICON_DIR="$DATA/icons/hicolor/512x512/apps"
     mkdir -p "$ICON_DIR" "$DATA/applications"
     if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://fmzbl.com/assets/app/fresco-icon.png -o "$ICON_DIR/fresco.png" 2>/dev/null || true
+      curl -fsSL https://fmzbl-studio.github.io/assets/app/fresco-icon.png -o "$ICON_DIR/fresco.png" 2>/dev/null || true
     fi
     DESKTOP="$DATA/applications/fresco.desktop"
     cat > "$DESKTOP" <<DESKTOP_EOF
@@ -63,7 +63,7 @@ DESKTOP_EOF
     mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
     ICON="$APP/Contents/Resources/fresco.png"
     if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://fmzbl.com/assets/app/fresco-icon.png -o "$ICON" 2>/dev/null || true
+      curl -fsSL https://fmzbl-studio.github.io/assets/app/fresco-icon.png -o "$ICON" 2>/dev/null || true
     fi
     if [ -f "$ICON" ] && command -v sips >/dev/null 2>&1 && command -v iconutil >/dev/null 2>&1; then
       ICONSET="$(mktemp -d)/AppIcon.iconset"
