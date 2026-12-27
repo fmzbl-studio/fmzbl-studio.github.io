@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Fresco Script · FMZBL Lab</title>
-<meta name="description" content="Learn Scheme with ten editable Fresco Script programs. Solve an inventory problem, inspect a typed workflow and build a native Fresco panel.">
+<meta name="description" content="Learn Fresco Script with ten editable programs. Solve an inventory problem, inspect a typed workflow and build a native Fresco panel.">
 <link rel="canonical" href="https://fmzbl.com/fresco-script.html">
 <link rel="icon" href="assets/fresco-script.svg">
 <link rel="stylesheet" href="lab.css">
@@ -14,12 +14,13 @@
 </head>
 <body>
 <header><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a>
-<nav><a href="fresco-start.html">Fresco</a><a href="#install">Install</a><a href="handbook.html">Handbook</a><a href="wiki.html">Wiki</a></nav></header>
+<nav><a href="learn.html">Learn</a>
+<a href="fresco-start.html">Fresco</a><a href="#install">Install</a><a href="handbook.html">Handbook</a><a href="wiki.html">Wiki</a></nav></header>
 <main>
 <div class="hero">
 <div><p class="eyebrow">Language course · 0.1.0</p>
 <h1>Fresco Script</h1>
-<p>Start with a shop that needs more notebooks. Learn Scheme by editing ten working programs, then turn the same arithmetic into a desktop app.</p>
+<p>Start with a shop that needs more notebooks. Learn Fresco Script by editing ten working programs, then turn the same arithmetic into a desktop app.</p>
 <p><a href="#play">Run the first example ↓</a> · <a href="#install">Install the CLI</a></p></div>
 <img src="assets/fresco-script.svg" width="160" height="160" alt="">
 </div>
@@ -72,7 +73,7 @@
 <p><a data-example="double" href="?example=double#play">Load Double a number</a>. Leave <strong>Arguments</strong> at <code>21</code>. Run the two lines below, then change the 2 in the first line to 3 and predict the new result.</p>
 <div class="sample"><div class="bar">double.fres<a href="assets/guides/double.fres" download>Download</a></div><pre tabindex="0"><code>(define (double n) (* 2 n))
 (double (string-&gt;number (car args)))</code></pre></div>
-<p>The first line names a function and its input <code>n</code>. In Scheme the operation comes first, so <code>(* 2 n)</code> multiplies 2 by that input. A definition gives the calculation a name. The second line calls it.</p>
+<p>The first line names a function and its input <code>n</code>. In Fresco Script the operation comes first, so <code>(* 2 n)</code> multiplies 2 by that input. A definition gives the calculation a name. The second line calls it.</p>
 <ol><li><code>args</code> is a list of strings. <code>(car args)</code> takes the first string, <code>"21"</code>.</li>
 <li><code>string-&gt;number</code> turns it into the number <code>21</code>.</li>
 <li><code>double</code> returns <code>42</code>. With your edit, it returns <code>63</code>.</li></ol>
@@ -228,7 +229,7 @@
 <section id="workflow">
 <p class="eyebrow">08 / Workflows</p>
 <h2>Trace a value through a workflow</h2>
-<p>Fresco Script supports Scheme and a typed workflow notation. <a data-example="workflow" href="?example=workflow#play">Run Apply an adjustment</a> to call a local workflow from Scheme. Start with 40 and look for <code>total=42</code>.</p>
+<p>Fresco Script supports ordinary expressions and a typed workflow notation. <a data-example="workflow" href="?example=workflow#play">Run Apply an adjustment</a> to call a local workflow from a program. Start with 40 and look for <code>total=42</code>.</p>
 <div class="sample"><div class="bar">workflow.fres<a href="assets/guides/workflow.fres" download>Download</a></div><pre tabindex="0"><code>(import &quot;std/ai&quot;)
 (define adjustment &quot;(= x (&amp;) |(+ x 2)|)&quot;)
 (string-append &quot;total=&quot; (ai-run adjustment (car args)))</code></pre></div>

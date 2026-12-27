@@ -85,7 +85,7 @@ Look for `[x] Retest` in the copy widget. Refresh the desktop page after a termi
 
 The team name is a setting shared across all candidates. Change it any time with `fresco plugin set fix-review team Platform`. To change the checks themselves, make a separate practice copy named `booking-review.fres`. Give it a new identity and strip label by replacing the first five declarations.
 
-```scheme
+```fres
 (plugin "booking-review"
   (version "0.1.0")
   (setting team "Booking")
@@ -95,7 +95,7 @@ The team name is a setting shared across all candidates. Change it any time with
 
 In the `checks` list insert this row immediately before the rollback row.
 
-```scheme
+```fres
 ("print" "Printed plan" "Venue, date and confirmed seat count")
 ```
 

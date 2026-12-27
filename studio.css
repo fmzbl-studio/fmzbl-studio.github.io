@@ -83,8 +83,8 @@ h2{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:cla
 .hero-facts a{display:flex;flex-direction:column;gap:2px;padding:16px 12px 0 0;font-size:13px;line-height:1.35;color:#414446}
 .hero-facts a:hover{color:var(--action)}
 .hero-facts strong{display:block;color:var(--ink);font:400 clamp(24px,2.6vw,38px)/1 var(--mono);letter-spacing:-.03em}
-.mark-stage{position:relative;margin:0;min-width:0;padding:0 0 46px}
-.mark-stage svg{width:100%;overflow:visible}
+.mark-stage{position:relative;margin:0;min-width:0;padding:0 0 46px;isolation:isolate}
+.mark-stage svg{width:100%;overflow:visible;pointer-events:auto}
 .mark-stage button{position:absolute;right:0;top:0;width:42px;height:42px;border:1px solid rgba(33,34,37,.36);border-radius:50%;background:transparent;cursor:pointer;transition:background-color .28s}
 .mark-stage button{background:var(--paper)}
 .mark-stage button:hover{background:var(--coral)}
@@ -325,3 +325,50 @@ h2{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:cla
 @media(max-width:600px){
   .powers-grid,.keep-grid,.flow-grid,.plugin-index{grid-template-columns:1fr}
 }
+
+/* ---------- Sub-page hero and path portals ---------- */
+.page-hero{width:min(89%,1410px);margin:auto;padding:clamp(54px,7vw,110px) 0 clamp(34px,4vw,58px);border-bottom:1px solid var(--rule)}
+.page-hero h1{font-size:clamp(46px,8.4vw,128px);line-height:.86;letter-spacing:-.07em;font-weight:500;margin:0 0 24px;max-width:15ch}
+.page-hero .lede{max-width:52ch}
+.path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.path-card{background:var(--paper);padding:clamp(24px,3vw,40px);min-height:290px;display:flex;flex-direction:column;min-width:0;transition:background-color .28s,color .28s}
+.path-no{font:13px/1 var(--mono);color:var(--action);margin-bottom:44px}
+.path-card h3{font-size:clamp(30px,3.1vw,46px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:0 0 14px}
+.path-card p{font-size:16px;line-height:1.52;color:#484b4d;margin:0;max-width:44ch}
+.path-meta{font:10px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#66696b;margin-top:22px}
+.path-go{margin-top:auto;padding-top:20px;font-size:15px;color:var(--action)}
+.path-card:hover{background:var(--graphite);color:var(--paper)}
+.path-card:hover p,.path-card:hover .path-meta{color:#c8cac7}
+.path-card:hover .path-no,.path-card:hover .path-go{color:var(--coral)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.trail-compact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.trail-compact a{background:var(--paper);padding:22px;display:flex;flex-direction:column;min-width:0;min-height:180px;transition:background-color .28s,color .28s}
+.trail-compact a span{font:13px/1 var(--mono);color:var(--action);margin-bottom:28px}
+.trail-compact a strong{font-size:clamp(19px,1.6vw,24px);line-height:1.14;letter-spacing:-.03em;font-weight:500;margin-bottom:12px}
+.trail-compact a small{font:10px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#66696b;margin-top:auto}
+.trail-compact a:hover{background:var(--graphite);color:var(--paper)}
+.trail-compact a:hover span{color:var(--coral)}
+.trail-compact a:hover small{color:#c8cac7}
+@media(max-width:1040px){
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trail-compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .path-grid,.why-grid,.trail-compact{grid-template-columns:1fr}
+  .path-card{min-height:0}
+  .path-no{margin-bottom:26px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .path-card:hover,.trail-compact a:hover{transform:translateY(-2px)}
+}
+
+/* ---------- Clickable cards, mark and breadcrumb links ---------- */
+.mark-link{display:block;color:inherit;text-decoration:none}
+.product-grid article{position:relative}
+.article-primary{display:block;color:inherit;text-decoration:none}
+.article-primary::after{content:"";position:absolute;inset:0;z-index:0}
+.product-grid article .links{position:relative;z-index:1}
+.product-grid article:hover .article-primary h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.back-link{margin:0 0 22px;font:11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.back-link a{color:#55585a;text-decoration:underline;text-underline-offset:4px}
+.back-link a:hover{color:var(--action)}

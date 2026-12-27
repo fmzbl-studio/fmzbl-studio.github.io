@@ -47,7 +47,7 @@ This is a line-based review aid. Git may quote unusual paths. A rename, generate
 
 Suppose the booking team adds a payment service. Put these clauses before the general booking rule. The more specific prefix must come first.
 
-```scheme
+```fres
 ((starts? "booking/payments/") "Check duplicate charges and failed refunds")
 ((starts? "design/") "Check keyboard navigation and narrow screens")
 ```

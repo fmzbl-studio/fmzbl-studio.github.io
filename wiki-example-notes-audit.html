@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notes Audit · FMZBL Lab wiki</title>
+<meta name="description" content="Notes Audit — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-example-notes-audit.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,12 +43,13 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="notes-audit">Notes Audit</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Audit pasted Markdown notes for broken wiki links, orphan notes and tag counts. Separate notes with a header line of the form <code>--- note: path/to/note.md ---</code>.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check notes-audit
@@ -57,7 +59,7 @@ fresco plugin install notes-audit</code></pre></div>
 <p>The plugin reads only supplied text. It has no capabilities, does not scan the filesystem, stores nothing and calls no model. <code>input.txt</code> and <code>expected.txt</code> hold the sample audit. Directory project layout: <code>plugin.fres</code> imports <code>lib/notes.fres</code> and <code>lib/report.fres</code>.</p>
 <section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/notes-audit">All files and license</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/notes-audit/plugin.fres">Open notes-audit/plugin.fres</a></p>
-<div class="sample"><div class="bar">fres<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Audit pasted Markdown notes for links, orphans and tags.
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Audit pasted Markdown notes for links, orphans and tags.
 (import "lib/notes")
 (import "lib/report")
 (plugin "notes-audit"
@@ -72,6 +74,6 @@ fresco plugin install notes-audit</code></pre></div>
               "No notes found. Separate notes with '--- note: path ---' headers."
               (notes-audit-report parsed))))))</code></pre></div>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki-example-fast-smart-reply.html"><small>Previous</small>Fast Smart Reply</a><a href="wiki-example-invoice-review.html"><small>Next</small>Invoice review</a></nav>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-fast-smart-reply.html"><small>Previous</small>Reply Routing Preview</a><a href="wiki-example-invoice-review.html"><small>Next</small>Invoice review</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/notes-audit/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#plugin-source">Plugin source</a></aside></div></body></html>

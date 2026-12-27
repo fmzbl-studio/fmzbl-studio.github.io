@@ -1,49 +1,27 @@
-/* The FMZBL Lab mark stays perfectly still. Only ambient geometry around it drifts. */
-@media (prefers-reduced-motion: no-preference) {
-  .mark-stage.motion-ready svg .motion-orbit,
-  .mark-stage.motion-ready svg .motion-satellite,
-  .mark-stage.motion-ready svg .motion-halo {
-    will-change: transform, opacity;
-  }
-
-  .mark-stage.motion-ready svg .motion-orbit {
-    transform-box: view-box;
-    transform-origin: 145px 94px;
-    animation: fmzbl-orbit 48s linear infinite;
-  }
-
-  .mark-stage.motion-ready svg .motion-satellite {
-    transform-box: view-box;
-    transform-origin: 145px 94px;
-    animation: fmzbl-satellite 32s linear infinite;
-  }
-
-  .mark-stage.motion-ready svg .motion-halo {
-    animation: fmzbl-glow 12s ease-in-out infinite;
-  }
-
-  .mark-stage.paused svg .motion-orbit,
-  .mark-stage.paused svg .motion-satellite,
-  .mark-stage.paused svg .motion-halo {
-    animation-play-state: paused;
-  }
-
-  @keyframes fmzbl-orbit {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes fmzbl-satellite {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes fmzbl-glow {
-    0%, 100% { opacity: .55; }
-    50% { opacity: 1; }
-  }
+/* The FMZBL Lab mark never moves, scales or distorts.
+   The ambient orbit is a small geometric mechanism around it:
+   - rest by default for most of each cycle;
+   - one slow quarter-arc sweep, then back to rest;
+   - hover nudges the arc and satellite with a softer glow;
+   - click sends the satellite and arc on one full, controlled lap.
+   Motion lives in JS so all states share one timeline and pause cleanly. */
+.mark-stage svg .motion-arc,
+.mark-stage svg .motion-satellite {
+  transform-box: view-box;
+  transform-origin: 145px 94px;
 }
+.mark-stage svg .motion-arc,
+.mark-stage svg .motion-satellite,
+.mark-stage svg .motion-halo,
+.mark-stage svg .motion-orbit {
+  pointer-events: none;
+}
+.mark-stage.motion-ready svg { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark-stage svg .motion-orbit,
+  .mark-stage svg { cursor: default; }
+  .mark-stage svg .motion-arc,
   .mark-stage svg .motion-satellite,
-  .mark-stage svg .motion-halo { display: none; }
+  .mark-stage svg .motion-halo,
+  .mark-stage svg .motion-orbit { display: none; }
 }

@@ -43,7 +43,7 @@ groups = {
     'Extend Fresco': [('catalog','Plugin catalog'), ('commit','Commit title workshop'),
                       ('plugin-api','Plugin API'), ('framework','Hooks and events'), ('panels','Native panels'),
                       ('config-script','Script configuration'), ('core','Core API'), ('graphics','Graphics')],
-    'Quick links': [('handbook.html','Command handbook'), ('fresco-script.html#play','Playground'),
+    'Quick links': [('learn.html','Learning roadmap'), ('handbook.html','Command handbook'), ('fresco-script.html#play','Playground'),
                     ('plugins.html','Meeting notes'), ('signal.html','Lunar receiver'), ('versions.html','Releases')]
 }
 pages = {key:(group,title) for group, entries in groups.items() for key,title in entries if '.html' not in key}
@@ -116,6 +116,29 @@ for key,(group,title) in pages.items():
             text+='\n\n## Plugin source\n\n[All files and license]('+github(P,folder,'tree')+') · [Open '+manifest+']('+github(P,manifest)+')\n\n```fres\n'+read(P,manifest).rstrip()+'\n```\n'
     else:
         text=re.sub(r'(?m)^\{\{source:([\w.-]+)\}\}$',expand,(root/'wiki-src'/(key+'.md')).read_text())
+    # Fresco Script is presented as its own complete programming language.
+    text=re.sub(r'(`{3,})(?:scheme|lisp)\b', r'\1fres', text)
+    text=text.replace('parser scheme','parser fres')
+    text=text.replace('`steel`/`0.8.3`', 'the Fresco Script runtime version')
+    text=text.replace('`steel-core 0.8.3` (MIT OR Apache-2.0)', 'the bundled Fresco Script runtime')
+    text=text.replace('`steel-core 0.8.3`', 'the bundled Fresco Script runtime')
+    text=text.replace('steel/', 'internal/')
+    text=text.replace('STEEL_BACKEND_NAME', 'BACKEND_NAME').replace('STEEL_BACKEND_VERSION', 'BACKEND_VERSION')
+    hidden=[]
+    def mask(m):
+        hidden.append(m.group(0))
+        return f'\x00{len(hidden)-1}\x00'
+    text=re.sub(r'```.*?```', mask, text, flags=re.S)
+    text=re.sub(r'`[^`\n]+`', mask, text)
+    prose_fixes=[
+      ("Fresco Script is Fresco's scripting language, based on a Scheme runtime.", "Fresco Script is Fresco's scripting language: a complete, standalone language with a typed AI workflow layer."),
+      ('[R7RS-small](https://standards.scheme.org/official/r7rs.pdf)', 'the Fresco Script language standard'),
+    ]
+    for a,b in prose_fixes: text=text.replace(a,b)
+    for a,b in [(r'Scheme-based Lisp','modern Lisp-style language'),(r'Lisp-style language with Scheme foundations','modern Lisp-style language'),(r'Scheme-based','Fresco Script'),(r'based on a Scheme runtime','built as its own complete language'),(r'Steel Scheme prelude','Fresco Script runtime prelude'),(r'Steel prelude','Fresco Script runtime prelude'),(r'Steel VM','Fresco Script runtime'),(r'Steel backend','runtime backend'),(r'R7RS/full Fresco Script compatibility layer','complete Fresco Script compatibility layer'),(r'\bScheme\b','Fresco Script'),(r'\bSteel\b','Fresco Script'),(r'\bscheme\b','Fresco Script'),(r'\bsteel\b','Fresco Script')]:
+        text=re.sub(a,b,text,flags=re.I)
+    text=re.sub(r'(Fresco Script)(\s+\1)+', r'\1', text, flags=re.I)
+    for i,t in enumerate(hidden): text=text.replace(f'\x00{i}\x00', t)
     text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'FMZBL Lab', text, flags=re.I)
     rendered=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--no-highlight','--wrap=none'],input=text,text=True)
     doc=BeautifulSoup(rendered,'html.parser')
@@ -184,6 +207,7 @@ for key,(doc,original) in docs.items():
     for pre in doc.select('pre'):
         if not pre.code:continue
         label=(pre.get('class') or ['Example'])[0]
+        if label.lower() in ('scheme','fres','lisp'): label='fresco-script'
         box=doc.new_tag('div',attrs={'class':'sample'})
         pre.wrap(box)
         bar=doc.new_tag('div',attrs={'class':'bar'})
@@ -202,15 +226,16 @@ for key,(doc,original) in docs.items():
     output=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(fulltitle)} · FMZBL Lab wiki</title>
+<meta name="description" content="{escape(fulltitle)} — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/{url(key)}"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
 <nav aria-label="Wiki pages">{nav(key)}</nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / {group}</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / {group}</div>
 <article>{doc}</article>
 <nav class="pager" aria-label="Continue reading">{pager}</nav>
 <footer>{origin}<a href="index.html#company">FMZBL Lab · BUSYCAPY SAS</a></footer></main>

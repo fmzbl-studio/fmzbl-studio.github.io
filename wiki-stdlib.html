@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Standard library · FMZBL Lab wiki</title>
+<meta name="description" content="Standard library — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-stdlib.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,20 +43,21 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
 <article><h1 id="standard-library">Standard library</h1>
 <section><h2 id="fresco-script-runtime-prelude-and-standard-modules">Fresco Script runtime, prelude and standard modules</h2>
-<p>Fresco Script runs the full safe Steel Scheme prelude rather than a hand-picked subset. Safe built-in modules provide hash tables, sets, lists, strings, symbols, immutable/mutable vectors, streams, transducers, numbers, equality, ordering, JSON, syntax utilities, result/option values, bytevectors, ports, meta operations and the reader. <code>base.fres</code> completes the R7RS/full Fresco Script compatibility layer (numeric tower helpers, <code>read</code>/<code>write</code>/ports wrappers, <code>call/cc</code>/<code>dynamic-wind</code>, <code>values</code>/multiple values, exceptions, local syntax, <code>define-library</code>, promises/streams compatibility, list/vector/string/character helpers). Preloaded Fresco Script modules are <code>std/list</code>, <code>std/vector</code>, <code>std/string</code> and <code>std/flow</code>; all other <code>std/*</code> modules resolve through imports.</p>
-<p>The sandbox removes ambient authority from Steel: <code>steel/process</code>, <code>steel/time</code>, <code>steel/random</code>, <code>steel/filesystem</code> and <code>steel/threads</code> are registered empty, and dynamic evaluation, loader, environment, module introspection, FFI/dylib and related names are replaced with explicit error stubs under both their normal and <code>#%prim.</code> names. <code>require-builtin</code> cannot recover them. Pure in-memory ports and standard output/error display work; filesystem/network/process/clock/random/environment/thread effects require explicit <code>os/*</code> host bindings.</p>
+<p>Fresco Script runs the full safe Fresco Script runtime prelude rather than a hand-picked subset. Safe built-in modules provide hash tables, sets, lists, strings, symbols, immutable/mutable vectors, streams, transducers, numbers, equality, ordering, JSON, syntax utilities, result/option values, bytevectors, ports, meta operations and the reader. <code>base.fres</code> completes the R7RS/full Fresco Script compatibility layer (numeric tower helpers, <code>read</code>/<code>write</code>/ports wrappers, <code>call/cc</code>/<code>dynamic-wind</code>, <code>values</code>/multiple values, exceptions, local syntax, <code>define-library</code>, promises/streams compatibility, list/vector/string/character helpers). Preloaded Fresco Script modules are <code>std/list</code>, <code>std/vector</code>, <code>std/string</code> and <code>std/flow</code>; all other <code>std/*</code> modules resolve through imports.</p>
+<p>The sandbox removes ambient authority from Fresco Script: <code>internal/process</code>, <code>internal/time</code>, <code>internal/random</code>, <code>internal/filesystem</code> and <code>internal/threads</code> are registered empty, and dynamic evaluation, loader, environment, module introspection, FFI/dylib and related names are replaced with explicit error stubs under both their normal and <code>#%prim.</code> names. <code>require-builtin</code> cannot recover them. Pure in-memory ports and standard output/error display work; filesystem/network/process/clock/random/environment/thread effects require explicit <code>os/*</code> host bindings.</p>
 </section><section><h2 id="versioning-fingerprints-and-revisions-fresco_scriptversion">Versioning, fingerprints and revisions (<code>fresco_script::version</code>)</h2>
 <ul>
 <li><code>Version { major, minor, patch, prerelease: Option&lt;String&gt;, build: Option&lt;String&gt; }</code>: <code>new</code>, <code>parse</code>, <code>FromStr</code>, <code>Display</code>, <code>Eq</code>/<code>Ord</code> by SemVer precedence (pre-release identifiers: numeric &lt; alphanumeric, fewer identifiers lower; build metadata ignored in precedence/equality), <code>is_prerelease</code>, <code>is_stable</code>, <code>same_precedence</code>, <code>compatible_with</code> (caret-style, pre-release rules), <code>change_from</code> (<code>ChangeKind::{None,Build,Prerelease,Patch,Minor,Major}</code> with <code>is_breaking</code>), <code>validate_successor_of</code>, <code>validate_progression</code>. <code>VersionError</code> for parsing/progression errors.</li>
-<li><code>PACKAGE_VERSION</code> (<code>0.1.0</code>), <code>STDLIB_VERSION</code> (<code>0.1.0</code>), <code>LANGUAGE_NAME</code>, <code>PROVENANCE_SCHEMA_VERSION</code>, <code>STEEL_BACKEND_NAME</code>, <code>STEEL_BACKEND_VERSION</code>.</li>
+<li><code>PACKAGE_VERSION</code> (<code>0.1.0</code>), <code>STDLIB_VERSION</code> (<code>0.1.0</code>), <code>LANGUAGE_NAME</code>, <code>PROVENANCE_SCHEMA_VERSION</code>, <code>BACKEND_NAME</code>, <code>BACKEND_VERSION</code>.</li>
 <li><code>Fingerprint(u64)</code>: <code>from_raw</code>, <code>of(text)</code>, <code>raw</code>, <code>ks_id()</code>, <code>learned_id()</code>, <code>parse_id</code>, <code>Display</code> (<code>ks-...</code>). <code>fnv1a64</code>/<code>learned_function_id</code> derive from <code>fresco_script_ai::learned_function_id</code> (same FNV-1a 64 algorithm and constants; no reimplementation). Known vectors: <code>""</code> → <code>cbf29ce484222325</code>, <code>"a"</code> → <code>af63dc4c8601ec8c</code>, <code>"foobar"</code> → <code>85944171f73967e8</code>. <code>ai::stem_id(text)</code> returns <code>ks-...</code>; <code>ai::learned_id</code> returns <code>lf-...</code>.</li>
 <li><code>source_fingerprint(text)</code>, <code>canonical_source(text)</code> (read_all + write joined by newlines), <code>canonical_source_fingerprint</code>, <code>canonical_dependency_fingerprint( source, &amp;BTreeMap&lt;String, Fingerprint&gt;)</code> (sorted dependencies).</li>
 <li><code>Provenance { schema_version, language, language_version, engine, engine_version, source, dependencies }</code>: <code>new</code>, <code>for_source</code>, deterministic <code>render</code>/<code>parse</code>, <code>fingerprint</code>.</li>

@@ -105,7 +105,7 @@ pre{padding:15px;font-size:13px}
 fresco plugin new signal
 </code></pre></div>
 <p>Look for a new file called <code>signal.fres</code>. Open it in your text editor or in Fresco's <strong>Scripts</strong> view. Replace the template with this code and save it.</p>
-<div class="sample"><div class="tools">signal.fres<button type="button" aria-live="polite">Copy</button></div><pre tabindex="0"><code class="language-scheme">(plugin &quot;signal&quot;
+<div class="sample"><div class="tools">signal.fres<button type="button" aria-live="polite">Copy</button></div><pre tabindex="0"><code class="language-fres">(plugin &quot;signal&quot;
   (version &quot;0.1.0&quot;)
   (hook run (reading)
     (let ((power (string-&gt;number reading)))
@@ -138,7 +138,7 @@ fres --safe --eval '(&gt;= 70 70)'
 <p>After the version, look for <code>#t</code>, which means true. The operation comes first inside the parentheses. Here you're asking whether 70 is greater than or equal to 70. Change the first number to 69 and you'll see <code>#f</code> for false.</p>
 <h3>Turn the comparison into a log</h3>
 <p>Save this as a plain text file called <code>scan.fres</code> in the same folder.</p>
-<div class="sample"><div class="tools">scan.fres<button type="button" aria-live="polite">Copy</button></div><pre tabindex="0"><code class="language-scheme">(define (classify reading)
+<div class="sample"><div class="tools">scan.fres<button type="button" aria-live="polite">Copy</button></div><pre tabindex="0"><code class="language-fres">(define (classify reading)
   (let ((power (string-&gt;number reading)))
     (cond
       ((not power) &quot;Check the sensor&quot;)

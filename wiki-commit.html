@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Build a plugin you can use on your next commit · FMZBL Lab wiki</title>
+<meta name="description" content="Build a plugin you can use on your next commit — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-commit.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,12 +43,13 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
 <article><h1 id="build-a-plugin-you-can-use-on-your-next-commit">Build a plugin you can use on your next commit</h1>
 <p class="lead">A practical guide to Fresco Script, from the first line of code to a team rollout. You do not need to know Fresco internals or Fresco Script beforehand; each step shows the exact file and command. For a shorter first look, read <a href="wiki-plugin-api.html">Plugins</a>. For installation scopes, events and host integration, read the <a href="wiki-framework.html">framework guide</a>. The <a href="wiki-plugin-api.html#api-reference">API reference</a> lists every declaration, host procedure and management operation. This workshop uses plugin API 1.</p>
 <section><h2 id="what-you-will-build">What you will build</h2>
@@ -128,7 +130,7 @@ printf 'build\ntest\n' | fresco plugin pipe number-lines run</code></pre></div>
 <p>You should see <code>Fix login</code>. The file is already a valid package. No compilation toolchain or dependency manifest is required from the author.</p>
 <h3 id="2-make-the-first-decision">2. Make the first decision</h3>
 <p>Replace the file contents with the following and save it.</p>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "commit-check"
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "commit-check"
   (version "0.1.0")
   (hook check (title)
     (if (&gt; (string-length title) 72)
@@ -140,7 +142,7 @@ fresco plugin try commit-check.fres check 'Fix login'</code></pre></div>
 <p>Here the first <code>check</code> is a CLI command that validates the package. In the second command, <code>check</code> is the hook name you chose. A successful validation does not prove the rules are right. For example, try an empty title. This first version accepts it.</p>
 <h3 id="3-give-the-user-control">3. Give the user control</h3>
 <p>Replace the <strong>entire file</strong> with the version below. It adds a form, a tool description, two editable settings and useful feedback.</p>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "commit-check"
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "commit-check"
   (version "0.1.0")
   (setting prefix "")
   (setting limit "72")

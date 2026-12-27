@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runtime limits · FMZBL Lab wiki</title>
+<meta name="description" content="Runtime limits — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-limits.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,22 +43,23 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
 <article><h1 id="runtime-limits">Runtime limits</h1>
 <section><h2 id="limits-and-backend-notes">Limits and backend notes</h2>
 <ul>
 <li>Cooperative hook deadline defaults to 2 seconds for embedded/plugin runtimes and 30 seconds for the standalone CLI (<code>--timeout SECS</code> or <code>FRESCO_SCRIPT_TIMEOUT</code>), configurable through <code>Runtime</code>/<code>Program</code> timeout methods. <code>Runtime::eval</code> is unbounded by the hook watchdog (host-controlled); <code>Runtime::eval_value</code> / REPL calls are watchdog-bounded; OS host process timeout is separate. No instruction budget or memory quota; blocked host callbacks are not interruptible until they return.</li>
 <li>Proper tail calls are supported; deep non-tail recursion is bounded by the VM stack. The watchdog stops at interpreter safepoints, not blocked callbacks or memory use; use process/OS isolation for untrusted code.</li>
-<li>The Steel backend provides immutable strings and pairs (so <code>string-set!</code>, <code>string-fill!</code>, <code>string-copy!</code> and pair mutation report clear diagnostics); vectors and bytevectors are mutable. Steel 0.8.3 macro hygiene has a known VM-level limitation when a macro template references a free identifier shadowed by an enclosing lexical scope.</li>
+<li>The runtime backend provides immutable strings and pairs (so <code>string-set!</code>, <code>string-fill!</code>, <code>string-copy!</code> and pair mutation report clear diagnostics); vectors and bytevectors are mutable. Fresco Script 0.8.3 macro hygiene has a known VM-level limitation when a macro template references a free identifier shadowed by an enclosing lexical scope.</li>
 <li>Ports, closures, continuations, hash tables, streams and other VM objects are internal to Fresco Script and are not boundary values; vectors and bytevectors cross as snapshots. Records cross as tagged vector snapshots.</li>
 <li><code>std/json</code> numbers are integers only; <code>std/http</code> is plain <code>http://</code> (no TLS) over one request per connection; <code>std/async</code> is deterministic/synchronous (no threads/timers); <code>std/test</code>/<code>std/map</code>/<code>std/set</code> are pure Fresco Script; <code>std/regex</code> matches Pike/Thompson NFA patterns without backreferences, lookaround, named groups, multiline anchors or Unicode property classes; <code>std/statistics</code> returns truncated integers and integer square roots.</li>
 <li>Extended pure modules stay deterministic and boundary-portable: <code>std/lazy</code> streams are thunk pairs (call <code>lazy-to-list</code> only on finite streams), <code>std/sexp</code> never evaluates code and reports line/column errors, <code>std/diff</code> is O(n*m) line LCS without a no-newline marker, <code>std/parser</code> returns result values rather than raising, <code>std/schema</code> pattern constraints use full-match regexes and record validation is strict unless <code>allow-extra</code> is set, <code>std/model</code> normalizers accept canonical/OpenAI/Anthropic alist shapes and never perform network I/O, <code>std/similarity</code> keeps exact rationals for squared/dot/Jaccard operations while cosine/Euclidean helpers may be inexact, <code>std/schedule</code> operates at minute precision in UTC with a bounded ten-year search, <code>std/hash</code>/<code>std/id</code> are explicitly non-cryptographic, and caught errors in <code>std/result</code>/<code>std/retry</code>/<code>std/model</code>/<code>std/agent</code>/ <code>std/sexp</code> are converted with <code>display-to-string</code> so they cross the host boundary as strings.</li>
-<li>Dependencies: <code>steel-core 0.8.3</code> (MIT OR Apache-2.0) and the bundled workspace crate <code>fresco-script-ai</code> (AGPL-3.0-only) in <code>engine/</code>.</li>
+<li>Dependencies: the bundled Fresco Script runtime and the bundled workspace crate <code>fresco-script-ai</code> (AGPL-3.0-only) in <code>engine/</code>.</li>
 </ul>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-embedding.html"><small>Previous</small>Embed in Rust</a><a href="wiki-catalog.html"><small>Next</small>Plugin catalog</a></nav>

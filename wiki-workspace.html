@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The missing seat · a first project in Fresco · FMZBL Lab wiki</title>
+<meta name="description" content="The missing seat · a first project in Fresco — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-workspace.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,12 +43,13 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
 <article><h1 id="the-missing-seat--a-first-project-in-fresco">The missing seat · a first project in Fresco</h1>
 <p class="lead">A venue seats six people at each table. Its booking program reserves four tables for 24 guests. Add one guest and it still reserves four. In this workshop you'll reproduce the bug, repair the program, then leave a test another person can run.</p>
 <p>Fresco is the workspace. Fresco Script is the language you'll use to write the booking rule. A plugin gives Fresco a reusable action such as checking your change title. Scheduler can review the fix if you connect a model. The rest of this workshop works offline once you have the tools and example files.</p>
@@ -128,7 +130,7 @@ OK</code></pre></div>
 </section><section><h2 id="part-4-a-first-look-at-fresco-script">Part 4: A first look at Fresco Script</h2>
 <h3 id="reproduce-the-bug">Reproduce the bug</h3>
 <p>Open <strong>Scripts → New .fres</strong> or a text editor. Save these three expressions as <code>estimate.fres</code> inside your practice folder.</p>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define guests (string-&gt;number (car args)))
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define guests (string-&gt;number (car args)))
 (define seats (string-&gt;number (cadr args)))
 (quotient guests seats)</code></pre></div>
 <p>The first two lines convert text arguments to numbers. The last expression counts complete groups. Try two adjacent bookings.</p>
@@ -138,7 +140,7 @@ fresco script run estimate.fres 25 6</code></pre></div>
 <p>The check accepts three expressions. Both runs print <code>4</code>. The second booking needs five tables. A program can be valid Fresco Script and still calculate the wrong answer.</p>
 <h3 id="repair-the-calculation">Repair the calculation</h3>
 <p>Replace only the last line. Save this version as <code>round.fres</code>.</p>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(quotient (+ guests (- seats 1)) seats)</code></pre></div>
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(quotient (+ guests (- seats 1)) seats)</code></pre></div>
 <p>For six seats, adding five takes 24 to 29 and 25 to 30. Dividing by six now produces four tables for the first group and five for the second.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco script run round.fres 24 6
 fresco script run round.fres 25 6
@@ -146,7 +148,7 @@ fres --safe round.fres 25 6</code></pre></div>
 <p>Expect <code>4</code>, <code>5</code> and <code>5</code>. The last command uses the standalone interpreter. In the desktop editor you can also enter <code>25 6</code> in <strong>Optional run arguments</strong> and select <strong>Run</strong>.</p>
 <h3 id="check-bad-input-before-dividing">Check bad input before dividing</h3>
 <p>The repaired expression still assumes two valid numbers. Save this more complete version as <code>tables.fres</code> or <a href="https://fmzbl.com/assets/guides/tables.fres">download the reference</a>.</p>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define (tables guests seats)
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(define (tables guests seats)
   (if (and (exact-integer? guests) (&gt;= guests 0)
            (exact-integer? seats) (&gt; seats 0))
       (quotient (+ guests (- seats 1)) seats)

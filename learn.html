@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning roadmap and browser game · FMZBL Lab</title>
+<meta name="description" content="A staged roadmap from first Fresco Script expression to platform builder, with a real WebAssembly game and progress saved in your browser.">
+<link rel="canonical" href="https://fmzbl.com/learn.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="learn.css">
+<script defer src="learn.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="margin-geometry" aria-hidden="true">
+  <div class="geo-group geo-left">
+    <span class="geo geo-quarter"></span>
+    <span class="geo geo-disc"></span>
+    <span class="geo geo-arc"></span>
+  </div>
+  <div class="geo-group geo-right">
+    <span class="geo geo-semicircle"></span>
+    <span class="geo geo-ring"></span>
+    <span class="geo geo-dot"></span>
+  </div>
+</div>
+
+<header class="top">
+  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+  <nav aria-label="Primary">
+    <a href="learn.html" aria-current="page">Learn</a>
+    <a href="fresco-start.html">Fresco</a>
+    <a href="fresco-script.html">Fresco Script</a>
+    <a href="plugins.html">Plugins</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="platform.html">Platform</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero learn-hero">
+  <p class="kicker">Learning roadmap</p>
+  <h1>From first expression to platform builder.</h1>
+  <p class="lede">Eight stages for Fresco and Fresco Script. Start with one expression in the browser, build local tools, then ship a plugin or panel in Fresco. Every stage links to existing lessons and leaves one artifact.</p>
+  <div class="hero-actions">
+    <a class="action" href="#crown">Play Night Shift · Relay 26 ↓</a>
+    <a class="action action-quiet" href="fresco-script.html#play">Open the playground →</a>
+    <a class="text-link" href="wiki.html">Read the wiki →</a>
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="notebook" aria-label="Your progress">
+    <div>
+      <p class="kicker">Lab notebook</p>
+      <h2 id="progress-title">Your progress</h2>
+      <p class="notebook-note">Progress stays in this browser. No account is needed. Export a copy to move between machines.</p>
+    </div>
+    <div class="notebook-meter">
+      <div class="progress-line"><strong id="stage-count">0 of 8</strong><span>stages complete</span></div>
+      <progress id="stage-progress" max="8" value="0">0 of 8</progress>
+      <div class="stamps" id="stamps" aria-live="polite"></div>
+      <div class="notebook-actions">
+        <button type="button" class="small-btn" id="export-progress">Export progress</button>
+        <label class="small-btn file-btn">Import progress<input type="file" id="import-progress" accept="application/json,.json" hidden></label>
+        <button type="button" class="small-btn ghost" id="reset-progress">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="learn-section" id="stage-map">
+  <div class="section-head">
+    <p class="kicker">The route</p>
+    <h2>Eight stages, one artifact each.</h2>
+    <p class="lede">Work through the stages in order or start where you are. Each one ends with a small artifact and a stamp; the references open in the wiki.</p>
+  </div>
+  <div class="stages">
+<article class="stage" data-stage="0">
+      <div class="stage-head"><span class="stage-no">STAGE 0</span><span class="stage-time">30 min</span></div>
+      <h3>Bench tour</h3>
+      <p class="stage-outcome">Know what Fresco, Fresco Script, plugins and the playground do; run an example and change its input.</p>
+      <p class="stage-project"><strong>Project:</strong> Run Double a number and change 21 to 0.</p>
+      <div class="stage-links"><a href="fresco-script.html?example=double#play">Double a number in the playground →</a><a href="platform.html">Platform map →</a><a href="wiki.html">Wiki home →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Visitor</span><button class="stage-done" type="button" data-stage="0" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="1">
+      <div class="stage-head"><span class="stage-no">STAGE 1</span><span class="stage-time">3–4 h</span></div>
+      <h3>First forms</h3>
+      <p class="stage-outcome">Read nested expressions; define functions; handle strings, lists, conditionals and bad input.</p>
+      <p class="stage-project"><strong>Project:</strong> Save and run tables.fres; explain why 25 guests need five tables.</p>
+      <div class="stage-links"><a href="fresco-script.html#first">Learn Fresco Script · first forms →</a><a href="wiki-learn.html">Wiki: plan a room →</a><a href="wiki-values.html">Values and forms →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Room Planner</span><button class="stage-done" type="button" data-stage="1" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="2">
+      <div class="stage-head"><span class="stage-no">STAGE 2</span><span class="stage-time">6–8 h</span></div>
+      <h3>Data and reasoning</h3>
+      <p class="stage-outcome">Use map, filter, folds, sorting, recursion and edge cases to transform real input.</p>
+      <p class="stage-project"><strong>Project:</strong> Build a sign-up cleaner and a shipment checker.</p>
+      <div class="stage-links"><a href="fresco-script.html#clean">Clean sign-ups →</a><a href="fresco-script.html#dispatch">Check shipments →</a><a href="wiki-stdlib.html">Standard library →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · List Wrangler</span><button class="stage-done" type="button" data-stage="2" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="3">
+      <div class="stage-head"><span class="stage-no">STAGE 3</span><span class="stage-time">6–10 h</span></div>
+      <h3>Local tools</h3>
+      <p class="stage-outcome">Install fres; run files, arguments, the REPL, typecheck and tests from the terminal.</p>
+      <p class="stage-project"><strong>Project:</strong> Write a tested CLI that reads a file, validates it and exits with a useful message.</p>
+      <div class="stage-links"><a href="wiki-cli.html">Command line →</a><a href="wiki-modules.html">Imports and modules →</a><a href="wiki-limits.html">Runtime limits →</a><a href="handbook.html">Command handbook →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Toolsmith</span><button class="stage-done" type="button" data-stage="3" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="4">
+      <div class="stage-head"><span class="stage-no">STAGE 4</span><span class="stage-time">8–12 h</span></div>
+      <h3>Workflows and AI</h3>
+      <p class="stage-outcome">Inspect typed workflows, inlets, prompts and model boundaries before spending tokens.</p>
+      <p class="stage-project"><strong>Project:</strong> Adapt the review workflow and trace both branches offline.</p>
+      <div class="stage-links"><a href="fresco-script.html#workflow">Typed workflow lesson →</a><a href="fresco-script.html#agents">Plan a release →</a><a href="wiki-workflows.html">Typed workflows reference →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Flow Reader</span><button class="stage-done" type="button" data-stage="4" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="5">
+      <div class="stage-head"><span class="stage-no">STAGE 5</span><span class="stage-time">8–12 h</span></div>
+      <h3>Fresco workspace</h3>
+      <p class="stage-outcome">Run a project in Fresco; manage plugins, agents, Scheduler, evidence, storage and handoff.</p>
+      <p class="stage-project"><strong>Project:</strong> Complete The missing seat including the evidence and handoff steps.</p>
+      <div class="stage-links"><a href="fresco-start.html">The missing seat workshop →</a><a href="wiki-workspace.html">Workspace guide →</a><a href="wiki-project.html">Projects and agents →</a><a href="wiki-panels.html">Native panels →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Workspace Operator</span><button class="stage-done" type="button" data-stage="5" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="6">
+      <div class="stage-head"><span class="stage-no">STAGE 6</span><span class="stage-time">12–16 h</span></div>
+      <h3>Plugins and panels</h3>
+      <p class="stage-outcome">Turn a rule into a scoped plugin with hooks, a panel, settings and persistent state.</p>
+      <p class="stage-project"><strong>Project:</strong> Extend Meeting notes into a project plugin, then build a small stateful desk.</p>
+      <div class="stage-links"><a href="plugins.html">Plugin workshop →</a><a href="wiki-commit.html">Commit title workshop →</a><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-framework.html">Hooks and events →</a><a href="signal.html">Lunar receiver →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Plugin Builder</span><button class="stage-done" type="button" data-stage="6" aria-pressed="false">Mark complete</button></div>
+    </article>
+<article class="stage" data-stage="7">
+      <div class="stage-head"><span class="stage-no">STAGE 7</span><span class="stage-time">16–24 h</span></div>
+      <h3>Platform builder</h3>
+      <p class="stage-outcome">Choose the right surface, define permissions, handle failure, document and maintain the result.</p>
+      <p class="stage-project"><strong>Project:</strong> Capstone: Release Desk for a recurring task, with tests, operator notes and rollback.</p>
+      <div class="stage-links"><a href="wiki-release-desk.html">Release Desk guide →</a><a href="wiki-release-notes.html">Release notes guide →</a><a href="wiki-embedding.html">Embed in Rust →</a><a href="wiki-storage.html">Storage and memory →</a></div>
+      <div class="stage-foot"><span class="stamp">Stamp · Platform Architect</span><button class="stage-done" type="button" data-stage="7" aria-pressed="false">Mark complete</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="crown-lab" id="crown" aria-labelledby="crown-title">
+  <div class="crown-head">
+    <div>
+      <p class="kicker">Browser game · real WebAssembly runtime</p>
+      <h2 id="crown-title">Night Shift at Relay 26</h2>
+      <p class="lede">The FMZBL Lab mark is the machine: a graphite plinth and 26 coral relay teeth. Solve shifts by writing real Fresco Script that passes the bench checks. Every run happens in your browser; nothing is sent to a server.</p>
+    </div>
+    <div class="crown-art" aria-hidden="true">
+      <svg id="crown-svg" viewBox="0 0 240 240" role="img" aria-label="26 relays around the graphite disc"></svg>
+      <p id="crown-count">0 of 26 relays lit</p>
+    </div>
+  </div>
+  <div class="crown-shell">
+    <div class="shift-panel">
+      <div class="shift-bar" id="shift-list" role="tablist" aria-label="Shifts"></div>
+      <div class="incident-card" id="shift-card">
+        <p class="kicker" id="shift-act">Shift</p>
+        <h3 id="shift-title">Loading shift…</h3>
+        <p id="shift-story"></p>
+        <p class="shift-goal" id="shift-goal"></p>
+        <div class="concept-row" id="shift-concepts"></div>
+        <details class="shift-hint"><summary>Show hint</summary><p id="shift-hint"></p></details>
+        <div class="bench" id="bench" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="console-card">
+      <div class="code-bar"><span id="console-label">shift.fres</span><span>Fresco Script</span></div>
+      <textarea id="game-source" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Fresco Script editor"></textarea>
+      <div class="console-actions">
+        <button type="button" class="action" id="run-shift">▶ Run bench</button>
+        <button type="button" class="small-btn" id="reset-shift">Reset</button>
+        <button type="button" class="small-btn" id="download-shift">Download .fres</button>
+      </div>
+      <div class="game-status"><span id="game-status" role="status" aria-live="polite">Ready</span><pre id="game-result" tabindex="0">Edit the program and run the bench.</pre></div>
+      <div class="shift-win" id="shift-win" hidden>
+        <p><strong>Relay clamped.</strong> <span id="shift-learned"></span></p>
+        <div class="console-actions"><button type="button" class="action" id="next-shift">Next shift →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="section-head">
+    <p class="kicker">Keep going</p>
+    <h2>Take the shift into Fresco.</h2>
+    <p class="lede">The browser runner has two local bindings, <code>ai/run</code> and <code>ai/typecheck</code>. The terminal and Fresco add files, plugins, panels, state and the full standard library.</p>
+  </div>
+  <div class="next-grid">
+    <a href="recipes.html"><small>Recipes</small><strong>Install a plugin you keep</strong><span>Commit Check, Release Desk and Change Impact with real source.</span></a>
+    <a href="fresco-start.html"><small>Workshop</small><strong>Open Fresco desktop</strong><span>Run a project, save a plugin rule and review a change with Scheduler.</span></a>
+    <a href="wiki-cli.html"><small>Terminal</small><strong>Use the fres command</strong><span>Files, arguments, REPL, typecheck and tests outside the browser.</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="licensing">
+  <div class="footer-brand">
+    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <p>Operated by BUSYCAPY SAS<br>Montevideo, Uruguay</p>
+    <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
+  </div>
+  <nav aria-label="Learn">
+    <h2>Learn</h2>
+    <a href="fresco-start.html">The missing seat</a>
+    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="plugins.html">Plugin workshop</a>
+    <a href="signal.html">Lunar receiver</a>
+    <a href="learn.html">Learning roadmap</a>
+  </nav>
+  <nav aria-label="Reference">
+    <h2>Reference</h2>
+    <a href="wiki.html">Wiki home</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="versions.html">Releases</a>
+    <a href="wiki-catalog.html">Plugin catalog</a>
+    <a href="wiki-cli.html">CLI reference</a>
+  </nav>
+  <nav aria-label="Source">
+    <h2>Source</h2>
+    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
+    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
+    <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+  </nav>
+</footer>
+</body></html>

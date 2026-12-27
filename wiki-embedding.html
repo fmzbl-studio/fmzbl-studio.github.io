@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Embed in Rust · FMZBL Lab wiki</title>
+<meta name="description" content="Embed in Rust — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-embedding.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,12 +43,13 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
 <article><h1 id="embed-in-rust">Embed in Rust</h1>
 <section><h2 id="rust-embedding-api">Rust embedding API</h2>
 <h3 id="value-read_all-write"><code>Value</code>, <code>read_all</code>, <code>write</code></h3>
@@ -64,14 +66,14 @@
     fn backend_name(&amp;self) -&gt; &amp;str { "custom" }
     fn backend_version(&amp;self) -&gt; &amp;str { "unknown" }
 }</code></pre></div>
-<p>Contract: private VM, sandboxed documented surface (no ambient IO), lexical scope/closures/proper tail calls/quotations/host errors, cooperative call deadline, data-only argument conversion, optional reader override, optional <code>eval</code> for top-level library definitions/macros, optional <code>eval_value</code> returning the final value (or <code>None</code> for void, used by the REPL/<code>--eval</code>), backend identity for provenance. Steel implementation overrides <code>read_source</code> default inherited, implements <code>eval</code> without the hook watchdog (host-controlled loading; document limits), evaluates <code>eval_value</code> under the watchdog, reports <code>steel</code>/<code>0.8.3</code>.</p>
+<p>Contract: private VM, sandboxed documented surface (no ambient IO), lexical scope/closures/proper tail calls/quotations/host errors, cooperative call deadline, data-only argument conversion, optional reader override, optional <code>eval</code> for top-level library definitions/macros, optional <code>eval_value</code> returning the final value (or <code>None</code> for void, used by the REPL/<code>--eval</code>), backend identity for provenance. Fresco Script implementation overrides <code>read_source</code> default inherited, implements <code>eval</code> without the hook watchdog (host-controlled loading; document limits), evaluates <code>eval_value</code> under the watchdog, reports the Fresco Script runtime version.</p>
 <h3 id="hostdispatch"><code>HostDispatch</code></h3>
 <div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>pub trait HostDispatch {
     fn apply(&amp;self, name: &amp;str, args: &amp;[Value]) -&gt; Option&lt;Result&lt;Value, String&gt;&gt;;
 }</code></pre></div>
 <p><code>args</code> are converted data (never source). Validate and authorize every effect. <code>Some(Ok(v))</code> success; <code>Some(Err(msg))</code> Fresco Script runtime error (catchable with handler); <code>None</code> only for unknown binding (<code>unknown host binding</code>). Named bindings are registered by explicit name/arity 0-3 pairs at <code>Runtime::new</code>; duplicate names/other arities error. Bindings run outside the cooperative watchdog; a blocked callback cannot be interrupted.</p>
 <h3 id="runtime"><code>Runtime</code></h3>
-<p><code>new(host: Arc&lt;dyn HostDispatch + Send + Sync&gt;, bindings: &amp;[(&amp;'static str, usize)])</code>, <code>new_with_timeout(host, bindings, Duration)</code>, <code>new_with_timeout_ms(host, bindings, ms)</code>, <code>with_engine(impl Engine + 'static)</code>, <code>read_source</code>, <code>define</code> (validates non-empty body, non-empty identifier names without whitespace/ delimiters/control chars, unique params), <code>call</code>, <code>eval</code>, <code>eval_value</code>, <code>set_timeout</code>, <code>set_timeout_ms</code>, <code>with_timeout</code>, <code>with_timeout_ms</code>, <code>timeout</code>, <code>backend_name</code>, <code>backend_version</code>. Default timeout is <code>runtime::DEFAULT_HOOK_TIMEOUT</code> (2 s). Zero or overflow deadlines are rejected; a custom engine that does not override <code>set_timeout</code> returns an unsupported diagnostic. The Steel backend stores the configured deadline under a mutex, sends each computed deadline to the per-VM watchdog and reports <code>Some(timeout)</code>; timeout errors name the configured duration (for example <code>procedure exceeded the 2 second deadline</code> or <code>... 150 ms deadline</code>).</p>
+<p><code>new(host: Arc&lt;dyn HostDispatch + Send + Sync&gt;, bindings: &amp;[(&amp;'static str, usize)])</code>, <code>new_with_timeout(host, bindings, Duration)</code>, <code>new_with_timeout_ms(host, bindings, ms)</code>, <code>with_engine(impl Engine + 'static)</code>, <code>read_source</code>, <code>define</code> (validates non-empty body, non-empty identifier names without whitespace/ delimiters/control chars, unique params), <code>call</code>, <code>eval</code>, <code>eval_value</code>, <code>set_timeout</code>, <code>set_timeout_ms</code>, <code>with_timeout</code>, <code>with_timeout_ms</code>, <code>timeout</code>, <code>backend_name</code>, <code>backend_version</code>. Default timeout is <code>runtime::DEFAULT_HOOK_TIMEOUT</code> (2 s). Zero or overflow deadlines are rejected; a custom engine that does not override <code>set_timeout</code> returns an unsupported diagnostic. The runtime backend stores the configured deadline under a mutex, sends each computed deadline to the per-VM watchdog and reports <code>Some(timeout)</code>; timeout errors name the configured duration (for example <code>procedure exceeded the 2 second deadline</code> or <code>... 150 ms deadline</code>).</p>
 <h3 id="program"><code>Program</code></h3>
 <p><code>compile(source)</code> (embedded std only, empty host), <code>with_resolver(source, runtime, resolver)</code> (embedded std + host resolver, evaluates modules, defines entry hook slot 0 with <code>args</code>, records provenance), <code>compile_with_resolver(source, resolver)</code>, <code>with_runtime(source, runtime)</code> (embedded std), <code>run(&amp;[String])</code>, <code>source()</code>, <code>modules()</code>, <code>provenance()</code>, <code>set_timeout(Duration)</code>, <code>set_timeout_ms(ms)</code>, <code>with_timeout_ms(ms)</code>, <code>with_timeout(Duration)</code>, <code>timeout() -&gt; Option&lt;Duration&gt;</code>. <code>Program: Debug</code> (source/module count/provenance). Repeated <code>run</code> calls get a fresh entry frame; host/module definitions persist in the runtime.</p>
 <h3 id="oshost-fresco_scriptos_host"><code>OsHost</code> (<code>fresco_script::os_host</code>)</h3>

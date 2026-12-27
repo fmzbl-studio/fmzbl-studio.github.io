@@ -9,6 +9,7 @@
 - [Meeting notes](plugins.html) and [lunar signals](signal.html) exercise the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and a working-example catalog from the Fresco repositories, with search across every page.
+- [Learning roadmap](learn.html) maps eight stages from first expression to platform builder, with a WebAssembly game, saved progress and links to every lesson.
 
 ## Wiki build
 
@@ -17,6 +18,13 @@ The script reads the local checkouts beside this repository (`../fresco`,
 `../fresco-script` and `../fresco-plugins`) and needs Python BeautifulSoup and
 Pandoc (`bs4`, `pandoc`) on `PATH`. Run it after changing the source
 documentation, the plugin catalog or the guides under `wiki-src/`.
+
+## Learning roadmap and game
+
+`learn.html` is driven by `assets/learn/roadmap.json` and `learn.js`. Stage progress
+and Night Shift drafts live in `localStorage` (`fmzbl.learn.v1`) with JSON
+export/import. The browser game runs real Fresco Script through
+`assets/play/worker.js` and `assets/play/runtime_bg.wasm`.
 
 ## Motion
 

@@ -67,7 +67,7 @@ The table at the top controls both order and membership. Each subject gets one h
 
 Suppose the team uses `hotfix:` for urgent patches and `ops:` for deployment changes. Inside `groups`, replace the single Fixes row with these two rows.
 
-```scheme
+```fres
 ("Fixes" "fix" "revert" "hotfix")
 ("Deployment" "ops" "deploy")
 ```

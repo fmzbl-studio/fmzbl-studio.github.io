@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fresco Script configuration: fresco.fres and config.fres · FMZBL Lab wiki</title>
+<meta name="description" content="Fresco Script configuration: fresco.fres and config.fres — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-config-script.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,12 +43,13 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
 <article><h1 id="fresco-script-configuration-frescofres-and-configfres">Fresco Script configuration: <code>fresco.fres</code> and <code>config.fres</code></h1>
 <p class="lead">Fresco has a programmable configuration layer written in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/FRESCO_SCRIPT.md">Fresco Script</a>. The two entry points are:</p>
 <ul>
@@ -76,7 +78,7 @@
 <li>Existing environment-only and transport variables are outside this API; the settings API accepts only the known persistent keys in <code>fresco config list</code>.</li>
 </ul>
 </section><section><h2 id="writing-a-configuration-script">Writing a configuration script</h2>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; ~/.fresco/fresco.fres
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; ~/.fresco/fresco.fres
 (define (machine-model)
   (if (fresco/project)
       "ollama:qwen3:4b"
@@ -87,7 +89,7 @@
 (fresco/notify (string-append "Fresco ready in " (fresco/home)))
 ```
 
-``````scheme
+``````fres
 ; &lt;project&gt;/.bundle/config.fres
 ; Project defaults override the global init for this project only.
 (fresco/set "FRESCO_MODEL" "ollama:qwen3:14b")
@@ -152,7 +154,7 @@ the bundled script supplies declarative policy defaults. A user's
 `fresco.fres` or a project's `config.fres` is the user-facing entry point that
 overrides those defaults:
 
-``````scheme
+``````fres
 ; &lt;project&gt;/.bundle/config.fres
 ; Give builds in this project more time before the host's hard turn wall.
 (define (seconds text) (string-&gt;number text))

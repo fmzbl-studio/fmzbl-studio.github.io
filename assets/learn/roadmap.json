@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "0",
+      "title": "Bench tour",
+      "time": "30 min",
+      "prerequisite": "None",
+      "outcome": "Know what Fresco, Fresco Script, plugins and the playground do; run an example and change its input.",
+      "project": "Run Double a number and change 21 to 0.",
+      "stamp": "Visitor",
+      "links": [
+        "fresco-script.html?example=double#play",
+        "platform.html",
+        "wiki.html"
+      ]
+    },
+    {
+      "id": "1",
+      "title": "First forms",
+      "time": "3–4 h",
+      "prerequisite": "Stage 0",
+      "outcome": "Read nested expressions; define functions; handle strings, lists, conditionals and bad input.",
+      "project": "Save and run tables.fres; explain why 25 guests need five tables.",
+      "stamp": "Room Planner",
+      "links": [
+        "fresco-script.html#first",
+        "wiki-learn.html",
+        "wiki-values.html"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Data and reasoning",
+      "time": "6–8 h",
+      "prerequisite": "Stage 1",
+      "outcome": "Use map, filter, folds, sorting, recursion and edge cases to transform real input.",
+      "project": "Build a sign-up cleaner and a shipment checker.",
+      "stamp": "List Wrangler",
+      "links": [
+        "fresco-script.html#clean",
+        "fresco-script.html#dispatch",
+        "wiki-stdlib.html",
+        "wiki-cookbook.html"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Local tools",
+      "time": "6–10 h",
+      "prerequisite": "Stage 2",
+      "outcome": "Install fres; run files, arguments, the REPL, typecheck and tests from the terminal.",
+      "project": "Write a tested CLI that reads a file, validates it and exits with a useful message.",
+      "stamp": "Toolsmith",
+      "links": [
+        "wiki-cli.html",
+        "wiki-modules.html",
+        "wiki-limits.html",
+        "handbook.html"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Workflows and AI",
+      "time": "8–12 h",
+      "prerequisite": "Stage 3",
+      "outcome": "Inspect typed workflows, inlets, prompts and model boundaries before spending tokens.",
+      "project": "Adapt the review workflow and trace both branches offline.",
+      "stamp": "Flow Reader",
+      "links": [
+        "fresco-script.html#workflow",
+        "fresco-script.html#agents",
+        "wiki-workflows.html"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Fresco workspace",
+      "time": "8–12 h",
+      "prerequisite": "Stage 3",
+      "outcome": "Run a project in Fresco; manage plugins, agents, Scheduler, evidence, storage and handoff.",
+      "project": "Complete The missing seat including the evidence and handoff steps.",
+      "stamp": "Workspace Operator",
+      "links": [
+        "fresco-start.html",
+        "wiki-workspace.html",
+        "wiki-project.html",
+        "wiki-panels.html"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Plugins and panels",
+      "time": "12–16 h",
+      "prerequisite": "Stages 4–5",
+      "outcome": "Turn a rule into a scoped plugin with hooks, a panel, settings and persistent state.",
+      "project": "Extend Meeting notes into a project plugin, then build a small stateful desk.",
+      "stamp": "Plugin Builder",
+      "links": [
+        "plugins.html",
+        "wiki-commit.html",
+        "wiki-plugin-api.html",
+        "wiki-framework.html",
+        "signal.html"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Platform builder",
+      "time": "16–24 h",
+      "prerequisite": "Stage 6",
+      "outcome": "Choose the right surface, define permissions, handle failure, document and maintain the result.",
+      "project": "Capstone: Release Desk for a recurring task, with tests, operator notes and rollback.",
+      "stamp": "Platform Architect",
+      "links": [
+        "wiki-release-desk.html",
+        "wiki-release-notes.html",
+        "wiki-embedding.html",
+        "wiki-storage.html"
+      ]
+    }
+  ],
+  "shifts": [
+    {
+      "id": 1,
+      "title": "Wake the Disc",
+      "act": "Act I · Foundations",
+      "concepts": [
+        "define",
+        "function call",
+        "string->number",
+        "args"
+      ],
+      "story": "Relay 26 is dark. The first tooth wakes when the interpreter returns twice the reading from the first argument.",
+      "goal": "Write (double n) and return twice the number in the first argument.",
+      "starter": "(define (double n) n)\n(double (string->number (car args)))",
+      "solution": "(define (double n) (* 2 n))\n(double (string->number (car args)))",
+      "hint": "Replace n with (* 2 n) inside the function body.",
+      "cases": [
+        {
+          "args": [
+            "21"
+          ],
+          "expected": "42"
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "expected": "0"
+        },
+        {
+          "args": [
+            "-5"
+          ],
+          "expected": "-10"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Gate 26",
+      "act": "Act I · Foundations",
+      "concepts": [
+        "let",
+        "cond",
+        "and",
+        "integer guards"
+      ],
+      "story": "The receiver reads a level. Whole numbers from 70 upward open the channel; lower values keep listening; anything non-integer or negative is a sensor fault.",
+      "goal": "Read the first argument and return Keep listening, Open channel or Check the sensor.",
+      "starter": "(define n (string->number (car args)))\n(cond\n  ((not (integer? n)) \"Check the sensor\")\n  (else \"Keep listening\"))",
+      "solution": "(define n (string->number (car args)))\n(cond\n  ((not (and (integer? n) (>= n 0))) \"Check the sensor\")\n  ((>= n 70) \"Open channel\")\n  (else \"Keep listening\"))",
+      "hint": "Guard both integer? and (>= n 0) before comparing with 70.",
+      "cases": [
+        {
+          "args": [
+            "69"
+          ],
+          "expected": "Keep listening"
+        },
+        {
+          "args": [
+            "70"
+          ],
+          "expected": "Open channel"
+        },
+        {
+          "args": [
+            "static"
+          ],
+          "expected": "Check the sensor"
+        },
+        {
+          "args": [
+            "-1"
+          ],
+          "expected": "Check the sensor"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Pack the Vault",
+      "act": "Act I · Foundations",
+      "concepts": [
+        "lambda",
+        "closures",
+        "quotient",
+        "ceiling division"
+      ],
+      "story": "The vault takes a gap and a pack size. Build a function that makes a packer for a fixed size.",
+      "goal": "Write (packer size) returning a function that rounds a gap up to whole packs. Call it with both arguments.",
+      "starter": "(define (packer size)\n  (lambda (gap) gap))\n((packer (string->number (car args))) (string->number (cadr args)))",
+      "solution": "(define (packer size)\n  (lambda (gap) (quotient (+ gap (- size 1)) size)))\n((packer (string->number (car args))) (string->number (cadr args)))",
+      "hint": "Ceiling division: (quotient (+ gap (- size 1)) size).",
+      "cases": [
+        {
+          "args": [
+            "6",
+            "23"
+          ],
+          "expected": "4"
+        },
+        {
+          "args": [
+            "8",
+            "17"
+          ],
+          "expected": "3"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Laundry Line",
+      "act": "Act II · Data",
+      "concepts": [
+        "import",
+        "map",
+        "filter",
+        "unique",
+        "string-join"
+      ],
+      "story": "A sign-up sheet arrives with spaces, mixed case, blank rows and duplicate addresses. Return clean addresses in first-appearance order.",
+      "goal": "Normalize addresses with trim and string-downcase, drop blanks, remove duplicates and join with newlines. Empty input gives No addresses left.",
+      "starter": "(import \"std/list\")\n\n(define (normalize address) address)\n(define rows (if (null? args) '() args))\n(string-join rows \"\\n\")",
+      "solution": "(import \"std/list\")\n\n(define (normalize address)\n  (string-downcase (trim address)))\n\n(define rows (if (null? args) '() args))\n(define cleaned (map normalize rows))\n(define nonempty (filter (lambda (s) (not (string=? s \"\"))) cleaned))\n(define contacts (unique nonempty))\n\n(if (null? contacts)\n    \"No addresses left\"\n    (string-join contacts \"\\n\"))",
+      "hint": "Normalize first, then filter blanks, then take unique values, then join.",
+      "cases": [
+        {
+          "args": [
+            " Mia@example.org ",
+            "lee@example.org",
+            "   ",
+            "mia@example.org",
+            "Sam@example.org",
+            " LEE@example.org"
+          ],
+          "expected": "mia@example.org\nlee@example.org\nsam@example.org"
+        },
+        {
+          "args": [
+            "   ",
+            ""
+          ],
+          "expected": "No addresses left"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Shipment Court",
+      "act": "Act II · Data",
+      "concepts": [
+        "recursion",
+        "lists",
+        "member",
+        "alists",
+        "symbols"
+      ],
+      "story": "Expected parcel IDs sit before a / separator; scanned IDs sit after it. Report missing IDs, unexpected IDs and repeat scans.",
+      "goal": "Split the arguments on / and return a list with missing, unexpected and repeat-scans entries.",
+      "starter": "(import \"std/list\")\n\n(define (compare-orders expected scanned)\n  (list (cons 'missing '())\n        (cons 'unexpected '())\n        (list 'repeat-scans 0)))\n\n(compare-orders (list (car args)) (cddr args))",
+      "solution": "(import \"std/list\")\n\n(define (compare-orders expected scanned)\n  (define (missing-from other)\n    (lambda (id) (not (member id other))))\n  (list (cons 'missing (filter (missing-from scanned) expected))\n        (cons 'unexpected (filter (missing-from expected) scanned))\n        (list 'repeat-scans (- (length scanned)\n                               (length (unique scanned))))))\n\n(define (split rows expected)\n  (cond\n    ((null? rows) \"Separate the expected IDs and scans with /\")\n    ((string=? (car rows) \"/\")\n     (cond\n       ((null? expected) \"Enter at least one expected ID\")\n       ((member \"/\" (cdr rows)) \"Use only one / separator\")\n       ((not (= (length expected) (length (unique expected))))\n        \"Check the expected list for duplicate IDs\")\n       (else (compare-orders (reverse expected) (cdr rows)))))\n    (else (split (cdr rows) (cons (car rows) expected)))))\n\n(split args '())",
+      "hint": "Use split recursively until it finds \"/\"; compare-orders filters expected and scanned against each other.",
+      "cases": [
+        {
+          "args": [
+            "A17",
+            "B03",
+            "C21",
+            "/",
+            "A17",
+            "A17",
+            "D09"
+          ],
+          "expected": "((missing \"B03\" \"C21\") (unexpected \"D09\") (repeat-scans 1))"
+        },
+        {
+          "args": [
+            "A17",
+            "B03",
+            "C21",
+            "/",
+            "C21",
+            "A17",
+            "B03"
+          ],
+          "expected": "((missing) (unexpected) (repeat-scans 0))"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Workflow Choir",
+      "act": "Act III · Workflows",
+      "concepts": [
+        "std/ai",
+        "typed workflow",
+        "ai-run",
+        "inlets"
+      ],
+      "story": "A typed workflow adds two to its input. Call it from a script without connecting a model.",
+      "goal": "Use ai-run on the adjustment workflow and return total=<result> for the first argument.",
+      "starter": "(import \"std/ai\")\n(define adjustment \"(= x (&) |(+ x 1)|)\")\n(string-append \"total=\" (ai-run adjustment (car args)))",
+      "solution": "(import \"std/ai\")\n(define adjustment \"(= x (&) |(+ x 2)|)\")\n(string-append \"total=\" (ai-run adjustment (car args)))",
+      "hint": "Change the + 1 inside the adjustment string to + 2.",
+      "cases": [
+        {
+          "args": [
+            "40"
+          ],
+          "expected": "total=42"
+        },
+        {
+          "args": [
+            "8"
+          ],
+          "expected": "total=10"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Million-Hour Watch",
+      "act": "Act III · Workflows",
+      "concepts": [
+        "matrices",
+        "recursion",
+        "fold-left",
+        "exponentiation by squaring"
+      ],
+      "story": "A three-state transition matrix advances availability one hour at a time. Compute large step counts without multiplying a million times.",
+      "goal": "Return the forecast row for the requested whole number of steps; reject negative or non-integer input.",
+      "starter": "(define transition '((0.97 0.03 0.00) (0.20 0.70 0.10) (0.50 0.00 0.50)))\n(define steps (string->number (car args)))\n(if (and (integer? steps) (>= steps 0)) '(1 0 0) \"Use a nonnegative whole number of steps\")",
+      "solution": "(define transition\n  '((0.97 0.03 0.00)\n    (0.20 0.70 0.10)\n    (0.50 0.00 0.50)))\n\n(define (dot xs ys)\n  (fold-left + 0 (map * xs ys)))\n\n(define (advance row matrix)\n  (map (lambda (column) (dot row column))\n       (apply map list matrix)))\n\n(define (square matrix)\n  (map (lambda (row) (advance row matrix)) matrix))\n\n(define (forecast row matrix n)\n  (cond ((zero? n) row)\n        ((even? n) (forecast row (square matrix) (quotient n 2)))\n        (else (forecast (advance row matrix) matrix (- n 1)))))\n\n(define steps (string->number (car args)))\n(if (and (integer? steps) (>= steps 0))\n    (forecast '(1 0 0) transition steps)\n    \"Use a nonnegative whole number of steps\")",
+      "hint": "An even step count squares the matrix and halves the steps; an odd count advances one hour.",
+      "cases": [
+        {
+          "args": [
+            "0"
+          ],
+          "expected": "(1 0 0)"
+        },
+        {
+          "args": [
+            "1"
+          ],
+          "expected": "(0.97 0.03 0.0)"
+        },
+        {
+          "args": [
+            "-1"
+          ],
+          "expected": "Use a nonnegative whole number of steps"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Review Route",
+      "act": "Act IV · Tools",
+      "concepts": [
+        "cond",
+        "string prefix checks",
+        "helper functions"
+      ],
+      "story": "Changed paths need a reviewer checklist. Route each path to one concrete next step.",
+      "goal": "Return the review task for booking/, docs/, tests/ and unknown paths.",
+      "starter": "(define (route path)\n  (cond\n    ((string=? path \"\") #f)\n    (else \"Assign a reviewer and identify a test\")))\n(route (car args))",
+      "solution": "(define (route path)\n  (let ((starts? (lambda (prefix)\n                   (let ((n (string-length prefix)))\n                     (and (>= (string-length path) n)\n                          (string=? (substring path 0 n) prefix))))))\n    (cond\n      ((string=? path \"\") #f)\n      ((starts? \"booking/\") \"Test guest counts 24, 25 and 26\")\n      ((starts? \"docs/\") \"Preview the rendered page and follow its links\")\n      ((starts? \"tests/\") \"Run the changed test and its neighboring cases\")\n      (else \"Assign a reviewer and identify a test\"))))\n(route (car args))",
+      "hint": "Define starts? to compare the first characters of path with each prefix.",
+      "cases": [
+        {
+          "args": [
+            "booking/tables.fres"
+          ],
+          "expected": "Test guest counts 24, 25 and 26"
+        },
+        {
+          "args": [
+            "docs/setup.md"
+          ],
+          "expected": "Preview the rendered page and follow its links"
+        },
+        {
+          "args": [
+            "src/app.rs"
+          ],
+          "expected": "Assign a reviewer and identify a test"
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fresco Script cookbook · FMZBL Lab wiki</title>
+<meta name="description" content="Fresco Script cookbook — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cookbook.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -42,18 +43,19 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
+<a href="learn.html">Learning roadmap</a>
 <a href="handbook.html">Command handbook</a>
 <a href="fresco-script.html#play">Playground</a>
 <a href="plugins.html">Meeting notes</a>
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
 <article><h1 id="fresco-script-cookbook">Fresco Script cookbook</h1>
 <p class="lead">New to programming? Start with the <a href="wiki-learn.html">Getting Started tutorial</a> first, then use this document as a reference.</p>
 <p>Practical recipes for the standalone runtime and embedded library. Every snippet can be saved as a <code>.fres</code> file and run with <code>fres FILE.fres [ARGS...]</code>, or tested inline with <code>fres --eval '...'</code>.</p>
 <section><h2 id="run-a-workflow-inside-a-script">Run a workflow inside a script</h2>
 <p>Save this as <code>total.fres</code>. Run <code>fres --safe total.fres 40</code> to print <code>{"total":42}</code>. Run <code>fres --typecheck total.fres</code> to inspect the workflow without running the entry point.</p>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std ai))
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import (std ai))
 (string-append s"""{"total":"""
                (ai-run "(= x (&amp;) |(+ x 2)|)" (car args))
                "}")</code></pre></div>
@@ -64,7 +66,7 @@ fres --eval '(list (car args) (+ 1 2))' hello
 fres --eval '(import "std/json") (json-pretty (json-parse "{\"ok\":true}"))'</code></pre></div>
 <p>REPL commands: <code>:help</code>, <code>:load FILE</code>, <code>:eval EXPR</code>, <code>:quit</code>. Errors print and keep the session alive. <code>--safe</code> / <code>--allow</code> / <code>--timeout</code> apply to <code>--repl</code> and <code>--eval</code> just like to files.</p>
 </section><section><h2 id="command-line-tools-with-stdcli">Command-line tools with <code>std/cli</code></h2>
-<div class="sample"><div class="bar">scheme<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/cli")
+<div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(import "std/cli")
 
 (define specs
   '((--verbose flag verbose)
@@ -84,7 +86,7 @@ subcommands. Malformed options raise a catchable error.
 
 ## JSON data processing
 
-``````scheme
+``````fres
 (import "std/os")
 (import "std/json")
 
@@ -100,7 +102,7 @@ are rejected rather than silently rounded.
 
 ## HTTP server and router
 
-``````scheme
+``````fres
 (import "std/http")
 (import "std/json")
 
@@ -128,7 +130,7 @@ The client helper `http-request` / `http-get-response` supports plain
 
 ## Testing scripts with `std/test`
 
-``````scheme
+``````fres
 (import "std/test")
 
 (define-test "addition"
@@ -155,7 +157,7 @@ sandboxed embedded runtimes too.
 
 ## Regular expressions with `std/regex`
 
-``````scheme
+``````fres
 (import "std/regex")
 
 (define log-line "GET /items/42 status=200 latency=17ms")
@@ -190,7 +192,7 @@ property classes are not supported. `regex-split` ignores zero-length matches.
 
 ## CSV with `std/csv`
 
-``````scheme
+``````fres
 (import "std/csv")
 
 (define document "name,note\nAna,\"hello, world\"\nBo,\"line 1\nline 2\"\n")
@@ -214,7 +216,7 @@ and malformed unterminated quotes raise a catchable error.
 
 ## Statistics with `std/statistics`
 
-``````scheme
+``````fres
 (import "std/statistics")
 
 (stats-summary '(2 4 4 4 5 5 7 9))
@@ -233,7 +235,7 @@ zero weights, mismatched lengths and out-of-range percentiles raise errors.
 
 ## Persistent maps and sets
 
-``````scheme
+``````fres
 (import "std/map")
 (import "std/set")
 
@@ -247,7 +249,7 @@ for raw association lists (`alist-put`, `alist-ref`, `alist-merge`, ...).
 
 ## Unicode, bytes and binary files
 
-``````scheme
+``````fres
 (import "std/os")
 (import "std/bytes")
 
@@ -262,7 +264,7 @@ access. Byte lists contain integers 0..255.
 
 ## Patterns, records and multiple values
 
-``````scheme
+``````fres
 (import "std/list")
 
 (define-record-type point
@@ -286,7 +288,7 @@ and `try ... catch ... finally` handle errors.
 
 ## Dates, time and formatting
 
-``````scheme
+``````fres
 (import "std/date")
 (import "std/time")
 
@@ -305,7 +307,7 @@ graphics scenes. Import everything explicitly with `(import (std ui))`, or
 import a single module such as `std/ui/form` or `std/ui/chart`. Trees are
 plain Fresco Script lists and work with zero host authority.
 
-``````scheme
+``````fres
 (import (std ui))
 
 ; Native surface with refresh, layout and widgets
@@ -333,7 +335,7 @@ columns, 8 tabs, tables up to 8 columns by 256 rows (256 byte cells), lists up
 to 128 items, selects up to 64 options, refresh 100 to 3600000 ms, chart 2 to
 512 integers, image sides up to 2048 and sliders within +/-1000000.
 
-``````scheme
+``````fres
 (import (std ui))
 
 ; Schema-driven form state
@@ -383,7 +385,7 @@ render functions in a host that registers `graphics/*` bindings.
 
 ## Terminal UI and colors
 
-``````scheme
+``````fres
 (import "std/terminal")
 
 (print (ui-box "FRESCO" '("status: ready") 24))
@@ -399,7 +401,7 @@ on error; `terminal-read-key` reads single keys.
 
 ## Processes and fixtures for tests
 
-``````scheme
+``````fres
 (import "std/process")
 
 (process-checked "echo" '("hello"))          ; =&gt; "hello\n"
@@ -413,7 +415,7 @@ timeouts and bounded captured output.
 
 ## Options, results and lazy streams
 
-``````scheme
+``````fres
 (import "std/option")
 (import "std/result")
 (import "std/lazy")
@@ -439,7 +441,7 @@ streams while `lazy-flat-map` flattens a lazy stream of streams.
 
 ## Validation and coercion with `std/schema`
 
-``````scheme
+``````fres
 (import "std/schema")
 
 (define user-schema
@@ -466,7 +468,7 @@ String `pattern` options use full regex matching via `std/regex`. Use
 
 ## Events, state machines and retries
 
-``````scheme
+``````fres
 (import "std/event")
 (import "std/state-machine")
 (import "std/retry")
@@ -502,7 +504,7 @@ there is no clock authority. Circuit breakers are immutable values:
 
 ## Priority queue, deque, trees and tries
 
-``````scheme
+``````fres
 (import "std/heap")
 (import "std/deque")
 (import "std/tree")
@@ -529,7 +531,7 @@ height; the trie maps string keys and supports prefix queries.
 
 ## Graph algorithms
 
-``````scheme
+``````fres
 (import "std/graph")
 
 (define g
@@ -553,7 +555,7 @@ components for directed graphs. Neighbor order follows insertion order.
 
 ## Parsing, S-expressions and diffs
 
-``````scheme
+``````fres
 (import "std/parser")
 (import "std/sexp")
 (import "std/diff")
@@ -587,7 +589,7 @@ context, parses patches and verifies context on apply.
 
 ## Prompts, models, agents and memory
 
-``````scheme
+``````fres
 (import "std/prompt")
 (import "std/model")
 (import "std/agent")
@@ -617,8 +619,8 @@ context, parses patches and verifies context on apply.
 (define store
   (memory-put (memory-empty)
               (memory-record 'doc1 "Parser combinators in Fresco Script"
-                             '((tags . (parser scheme)) (timestamp . 1)))))
-(memory-search store "parser scheme")
+                             '((tags . (parser fres)) (timestamp . 1)))))
+(memory-search store "parser fres")
 (memory-window store "parser" 120)
 ```
 
@@ -637,7 +639,7 @@ Save this as `handoff.fres`. The producer returns a number. The consumer
 receives that result by name, so it can run without a global variable,
 a file or a model.
 
-```scheme
+```fres
 (import "std/agent")
 (define plan
   (agent-plan
@@ -661,7 +663,7 @@ to see the execution order and any error that stopped the plan.
 
 ## Rubrics, structured logs, ids and schedules
 
-``````scheme
+``````fres
 (import "std/eval")
 (import "std/log")
 (import "std/hash")
@@ -729,7 +731,7 @@ Call it from Fresco Script through the pure `ai/typecheck` binding or the
 host-backed `std/ai` wrappers (works in the standalone CLI even with
 `--safe`; direct `(ai/typecheck source)` needs no import):
 
-```lisp
+```fres
 (import (std ai))
 (ai-typecheck-ok? "(~ below (value limit) |([less] value limit)|)")
 (ai-typecheck "(_ f A B) (~ f () (.))")
@@ -739,7 +741,7 @@ The report is an association list with `ok`, `diagnostics`, `types`,
 `declared`, `fires` and `weight`. A Fresco Script `.fres` file can also declare
 typed AI workflow regions directly and be checked together with its compilation:
 
-```lisp
+```fres
 (import (std ai))
 
 (ai-types
