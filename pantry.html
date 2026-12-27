@@ -21,6 +21,14 @@
 <label>Increase June’s daily estimate by
 <select id="buffer"><option value="0">0%</option><option value="10">10%</option><option value="25">25%</option><option value="50">50%</option><option value="100">100%</option></select></label>
 <div id="comparison" aria-live="polite"></div>
+<div id="reversal" hidden>
+<h2>What could change the result?</h2>
+<p id="change-question"></p>
+<button id="change-run" type="button">Find the smallest change</button>
+<div id="change-result" role="status"></div>
+<button id="change-check" type="button" hidden>Save this calculation for Cedron Lab</button>
+<p>This is a hypothetical test. We keep shipments fixed and allow requests to rise independently at each site. Both plans can cover some extra requests before either gains an advantage. The records do not show whether any of these requests existed.</p>
+</div>
 <details><summary>See the records and assumptions</summary>
 <p>We matched site IDs and programs under sponsor 01530 in the <a href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2">Texas Department of Agriculture’s 2024 summer meal claims</a>. We included sites with positive June lunch counts and service days that also reported 22 lunch days in July.</p>
 <p>We assumed the July schedule was known, each site started empty and each box supplied 12 lunches. We applied the selected increase to each June daily average, rounded up, then used Orbit to calculate whole boxes for 22 days. The initial supply covers the original estimates at 0%. Change the box count to test supply limits. The planner holds surplus beyond the adjusted estimate in reserve. The equal split uses only shipped boxes and assigns leftover boxes in ascending site ID order.</p>

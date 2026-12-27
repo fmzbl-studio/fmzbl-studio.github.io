@@ -16,7 +16,7 @@ export function compare(records,rows,{size}){
   const entries=records.map(([id,total,daysOpen,july],i)=>{
     const planned=rows[i].send
     const even=equal+Number(i<boxes%records.length)
-    return {id,total,daysOpen,july,planned,even,
+    return {id,total,daysOpen,july,planned,even,share:shares[i],
       gap:Math.max(0,july-planned*size),
       shareGap:Math.max(0,july-shares[i]*size),
       evenGap:Math.max(0,july-even*size),

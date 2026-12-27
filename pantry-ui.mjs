@@ -1,3 +1,4 @@
+import {clearReversal,offerReversal} from './pantry-reversal-ui.mjs'
 import {coverage,coverageProof} from './pantry-coverage.mjs'
 import {program,allocate,receipt} from './pantry.mjs'
 import {scenario,compare} from './pantry-history.mjs'
@@ -23,6 +24,7 @@ form.onsubmit=e=>e.preventDefault()
 form.oninput=update
 let worker, module, timer
 function update(){
+  clearReversal()
   worker?.terminate()
   clearTimeout(timer)
   el('print').disabled=true
@@ -142,6 +144,7 @@ function compareCoverage(input,rows){
 }
 function showComparison(rows,input){
   const result=compare(records,rows,input)
+  offerReversal(result,input.size)
   const number=n=>n.toLocaleString('en-US')
   const heading=document.createElement('h2')
   heading.textContent=`The plan falls short at ${result.short} of ${records.length} sites`
