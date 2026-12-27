@@ -41,3 +41,4 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 #history ul{padding-left:1.3em}
 #history li,#results p{margin:12px 0}
 #results table{margin-top:16px}
+#floor{accent-color:var(--action)}#floor-label{font-weight:bold}#tradeoff{overflow-wrap:anywhere}#main [hidden]{display:none}

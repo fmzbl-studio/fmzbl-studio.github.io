@@ -42,7 +42,21 @@
 <div id="sites"></div>
 <button type="button" id="add">+ Add pantry</button>
 </form>
-<section aria-live="polite"><h2 id="summary"></h2><p id="next"></p><div id="plan"></div></section>
+<section aria-live="polite"><h2 id="summary"></h2><p id="next"></p></section>
+<details id="alternatives" hidden>
+<summary>Could more sites reach the target?</summary>
+<p>Reserve a minimum for everyone. Then complete the sites needing the fewest extra boxes first, in row order for ties. Any boxes left go toward the next site. This favors smaller gaps and can leave larger sites with less.</p>
+<label>Minimum days for every site <output id="floor-label" for="floor"></output>
+<input type="range" min="0" step="1" id="floor"></label>
+<div id="tradeoff" aria-live="polite"></div>
+<button type="button" id="proof">Download comparison check (.cedr)</button>
+<p id="proof-help">Run <code>cedr --safe coverage.cedr</code> in Cedron Lab to check the minimum and the maximum number of sites covered. The recipient checker accepts the original loading list only.</p>
+<details><summary>How the comparison is verified</summary>
+<p>Each site needs a minimum shipment and a full shipment. The difference is the cost of bringing that site up to target. A site already at target costs zero.</p>
+<p>For any number of sites, the cheapest way to reach that count is to pay the smallest costs first. The file checks the proposed shipments and verifies that even the cheapest way to finish one more site exceeds the available boxes. It uses row numbers instead of names.</p></details>
+</details>
+<h2 id="original" hidden>Original loading list</h2>
+<div id="plan"></div>
 <button id="print" disabled>Print loading list</button>
 <button id="save" disabled>Download calculation (.cedr)</button>
 <p>Share this file with the recipient and tell them their row number. They can use the checker above. To verify your own export in Cedron, run <code>cedr --safe pantry.cedr</code> in the Cedron Lab terminal. A result of <code>#t</code> confirms the box counts and the order of priority for the inputs in the file. Check those inputs against your inventory. The file uses row numbers to keep names private.</p>

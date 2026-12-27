@@ -1,3 +1,4 @@
+import {coverage,coverageProof} from './pantry-coverage.mjs'
 import {program,allocate,receipt} from './pantry.mjs'
 import {scenario,compare} from './pantry-history.mjs'
 let records
@@ -28,6 +29,7 @@ function update(){
   el('save').disabled=true
   el('comparison').replaceChildren()
   el('observations').replaceChildren()
+  el('alternatives').hidden=el('original').hidden=true
   el('plan').replaceChildren()
   el('next').textContent=''
   el('source').textContent=el('answer').textContent=''
@@ -83,18 +85,60 @@ function update(){
           (s.need>s.send?count(s.need-s.send)+' short':'Estimate covered')
         el('plan').append(row)
       }
+      if(gap>0)compareCoverage(input,rows)
       el('print').disabled=false
       el('save').disabled=false
-      el('save').onclick=()=>{
-        const a=document.createElement('a')
-        a.href=URL.createObjectURL(new Blob([receipt(input,rows)],{type:'text/plain'}))
-        a.download='pantry.cedr'
-        a.click()
-        setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-      }
+      el('save').onclick=()=>download('pantry.cedr',receipt(input,rows))
     } catch(e){summary.textContent=e.message}
   }
   job.postMessage({source,module,args:[]})
+}
+function download(filename,text){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}))
+  a.download=filename
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function compareCoverage(input,rows){
+  const slider=el('floor'), output=el('tradeoff'), panel=el('alternatives')
+  panel.hidden=false
+  panel.ontoggle=()=>{el('original').hidden=panel.hidden||!panel.open}
+  el('original').hidden=!panel.open
+  slider.max=input.days
+  if(!slider.dataset.chosen){
+    slider.value=Math.min(...rows.map(s=>Math.floor(s.units/s.daily)))
+  }
+  slider.oninput=()=>{slider.dataset.chosen='yes';render()}
+  function render(){
+    const floor=slider.valueAsNumber
+    el('floor-label').textContent=floor
+    const option=coverage(input,rows,floor)
+    output.replaceChildren()
+    function line(text){
+      const p=document.createElement('p')
+      p.textContent=text
+      output.append(p)
+    }
+    el('proof').hidden=el('proof-help').hidden=Boolean(option.missing)
+    if(option.missing){
+      line(`The minimum alone needs ${option.minimum} boxes. You are short by ${option.missing}.`)
+      return
+    }
+    const full=rows.filter(s=>s.send===s.need).length
+    line(`At most ${option.completed} of ${rows.length} sites can reach the ${input.days}-day target, compared with ${full} in the original plan. Covering one more site requires ${option.extra} additional ${option.extra===1?'box':'boxes'}.`)
+    const changed=option.sites.filter(s=>s.send!==s.original)
+    if(!changed.length)line('Shipments stay the same.')
+    else{
+      line('Only changed shipments appear below. The loading list stays unchanged.')
+      for(const s of changed){
+        const days=Math.floor(100*(s.stock+s.send*input.size)/s.daily)/100
+        line(`${s.name} · ${s.original} to ${s.send} boxes · ${days} days of supply`)
+      }
+    }
+    el('proof').onclick=()=>download('coverage.cedr',coverageProof(input,floor,option))
+  }
+  render()
 }
 function showComparison(rows,input){
   const result=compare(records,rows,input)
