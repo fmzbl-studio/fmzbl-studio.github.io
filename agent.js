@@ -294,7 +294,7 @@ function renderUsage(runDelta = lastRunStats) {
   if (usageRun) usageRun.textContent = runDelta ? `${runDelta.promptTokens} in · ${runDelta.completionTokens} out` : '0 in · 0 out'
   if (usageTotal) usageTotal.textContent = `${stats.totalTokens || 0} tokens`
   if (usageCost) usageCost.textContent = '$0.00 local'
-  if (usageSpeed) usageSpeed.textContent = stats.lastTokensPerSecond ? `${stats.lastTokensPerSecond} tok/s` : '—'
+  if (usageSpeed) usageSpeed.textContent = stats.lastTokensPerSecond ? `${stats.lastTokensPerSecond} tok/s` : '-'
 }
 
 function applyFullMode(enabled, { scroll = false } = {}) {

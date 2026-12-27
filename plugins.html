@@ -18,20 +18,19 @@
 .support-page .hero::after{display:none}
 .support-page .hero>div{max-width:min(920px,100%)}
 .support-page .hero h1{font-size:clamp(50px,7.4vw,112px);line-height:.94;letter-spacing:-.065em;margin:0 0 28px;max-width:13ch}
-.support-page .hero p:not(.eyebrow){max-width:60ch;font-size:clamp(19px,1.7vw,25px);line-height:1.4}
+.support-page .hero p{max-width:60ch;font-size:clamp(19px,1.7vw,25px);line-height:1.4}
 .support-page .hero .actions{margin-top:34px}
 .support-page .hero .under{text-decoration:none;border-bottom:1px solid;line-height:1.65}
 .agent-rules{width:min(89%,1440px);margin:0 auto;padding:clamp(8px,1vw,18px) 0 clamp(60px,7vw,100px)}
 .agent-rules ol.bites{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
 .agent-rules .bite{border-bottom:1px solid var(--rule);transition:background .2s}
 .agent-rules .bite[open]{background:rgba(23,23,21,.028)}
-.agent-rules .bite summary{padding:26px 46px 26px 6px;gap:clamp(14px,2.4vw,34px)}
+.agent-rules .bite summary{padding:26px 6px;gap:0}
 .agent-rules .bite-body{padding:0 clamp(0px,1vw,10px) 36px 6px;max-width:1000px}
 .agent-rules .bite-body>p{max-width:68ch;margin-bottom:22px;font-size:16px;line-height:1.65}
-.agent-rules .num{min-width:3em}
 .agent-rules .bite-title{font-size:clamp(26px,2.7vw,44px)}
-.agent-rules .plus{right:14px}
 .agent-rules .bite-more{gap:10px 26px;margin-top:28px!important;padding-top:18px;border-top:1px solid var(--rule)}
+.agent-rules .bite-more>span{font:11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--action);min-width:100%}
 .agent-rules .bite-body .sample{max-width:820px}
 .agent-rules .bite-body .sample pre{font-size:clamp(12px,1vw,14px)}
 .agent-rules .bite-body table{max-width:680px}
@@ -42,13 +41,10 @@
 @media(max-width:760px){
  .support-page .hero{padding:44px 0 44px}
  .support-page .hero h1{font-size:clamp(42px,12.5vw,76px);max-width:15ch}
- .support-page .hero p:not(.eyebrow){font-size:19px}
- .agent-rules .bite summary{padding:20px 38px 20px 2px;gap:10px}
- .agent-rules .num{min-width:2.2em}
+ .support-page .hero p{font-size:19px}
+ .agent-rules .bite summary{padding:20px 2px}
  .agent-rules .bite-title{font-size:clamp(23px,6vw,30px)}
- .agent-rules .plus{right:2px}
  .agent-rules .bite-body{padding:0 0 28px 2px}
- .agent-rules .bite-note{display:none}
 }
 </style>
 </head>
@@ -59,7 +55,6 @@
 <main id="main" class="support-page">
 <section class="hero" aria-label="Fresco plugins">
   <div>
-    <p class="eyebrow">Fresco / Plugins</p>
     <h1>Plugins are Fresco, programmed.</h1>
     <p>Fresco's behaviour is programmable. A plugin is a Fresco Script program: rules, tools and native panels, versioned with the project and enforced wherever the project does its work. This workshop takes one of them, a commit title guard, from the first line to a working plugin.</p>
     <div class="actions"><a class="solid" href="#the-idea">Read the idea <span aria-hidden="true">↓</span></a><a class="under" href="wiki-catalog.html">Browse the plugin catalog</a><a class="under" href="inspect.html">Inspect a plugin</a></div>
@@ -69,7 +64,7 @@
 <section class="agent-rules" aria-label="Workshop chapters">
   <ol class="bites">
     <li><details class="bite" id="the-idea" open>
-      <summary><span class="num">01</span><span class="bite-title">Why plugins</span><span class="bite-note">Programmable Fresco</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Why plugins</span></summary>
       <div class="bite-body">
         <p>Fresco plugins are written in <a href="fresco-script.html">Fresco Script</a>, the same language as automations, typed AI workflows and visual apps. One file can add a native panel, a tool an agent or a person can call, and hooks that react to project events, all checked and installed from the terminal.</p>
         <p>A plugin lives in its own source with a version number and settings, so a team shares it like code instead of copying a habit from person to person.</p>
@@ -78,7 +73,7 @@
     </details></li>
 
     <li><details class="bite" id="design">
-      <summary><span class="num">02</span><span class="bite-title">Define the rule</span><span class="bite-note">Input and output</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Define the rule</span></summary>
       <div class="bite-body">
         <p>Our team requires commit titles to start with <code>APP-</code> and fit within 20 characters. The plugin receives one title and returns <code>OK</code> or a concrete correction. These are the exact results to build.</p>
         <table>
@@ -95,7 +90,7 @@
     </details></li>
 
     <li><details class="bite" id="hook">
-      <summary><span class="num">03</span><span class="bite-title">Write the plugin</span><span class="bite-note">The manifest</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Write the plugin</span></summary>
       <div class="bite-body">
         <p>Open a terminal in an empty folder and create a plugin named <code>title-guard</code>. Then replace the starter file with the source below.</p>
         <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin new title-guard</code></pre></div>
@@ -135,7 +130,7 @@
     </details></li>
 
     <li><details class="bite" id="test">
-      <summary><span class="num">04</span><span class="bite-title">Test locally</span><span class="bite-note">No install yet</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Test locally</span></summary>
       <div class="bite-body">
         <p>Check the manifest, then run the hook on valid and invalid titles. These commands leave the project registry unchanged.</p>
         <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check title-guard.fres
@@ -149,7 +144,7 @@ fresco plugin try title-guard.fres check "APP-42 Round seats up"</code></pre></d
     </details></li>
 
     <li><details class="bite" id="pipe">
-      <summary><span class="num">05</span><span class="bite-title">Install and run</span><span class="bite-note">Project and Git history</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Install and run</span></summary>
       <div class="bite-body">
         <p>Install the plugin in the current project. If <code>title-guard</code> already exists there, use a new practice project so you do not overwrite it. Then call the installed plugin by name.</p>
         <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin install title-guard.fres
@@ -164,7 +159,7 @@ fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
     </details></li>
 
     <li><details class="bite" id="update">
-      <summary><span class="num">06</span><span class="bite-title">Tune the rule</span><span class="bite-note">Settings and versions</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Tune the rule</span></summary>
       <div class="bite-body">
         <p>Project settings override the manifest defaults. Change the prefix and limit for a different repository, then rerun the same hook.</p>
         <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin set title-guard prefix REL-
@@ -181,7 +176,7 @@ fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
     </details></li>
 
     <li><details class="bite" id="cleanup">
-      <summary><span class="num">07</span><span class="bite-title">Keep or remove</span><span class="bite-note">Project maintenance</span><i class="plus" aria-hidden="true"></i></summary>
+      <summary><span class="bite-title">Keep or remove</span></summary>
       <div class="bite-body">
         <p>Disable the plugin temporarily or bring it back without reinstalling.</p>
         <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin disable title-guard

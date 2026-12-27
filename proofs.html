@@ -10,24 +10,22 @@
 
 <main id="main">
 <section class="design-proofs page-hero">
-  <p class="kicker">Proof receipts</p>
   <h1>Test Fresco Script examples.</h1>
   <p class="lede">Each receipt pairs a real Fresco Script file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>fres</code> command.</p>
   <div class="hero-actions">
-    <a class="action" href="recipes.html">Browse recipes →</a>
-    <a class="action action-quiet" href="handbook.html">Command handbook →</a>
-    <a class="text-link" href="fresco-script.html#play">Open the playground →</a>
+    <a class="action" href="recipes.html">Browse recipes</a>
+    <a class="action action-quiet" href="handbook.html">Command handbook</a>
+    <a class="text-link" href="fresco-script.html#play">Open the playground</a>
   </div>
 </section>
 <section class="section">
   <div class="section-head">
-    <p class="kicker">Receipts</p>
     <h2>Expected and actual results.</h2>
     <p class="lede">Browser runs use the bundled WebAssembly runtime in a disposable worker with a five-second limit. Local verification uses the <code>fres --safe</code> command shown on each receipt.</p>
   </div>
   <div class="proof-grid">
     <article class="proof-card" data-proof="invoice-validation">
-      <div class="proof-head"><span>Invoice validation</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <div class="proof-head"><span>Invoice validation</span></div>
       <p class="proof-claim">One invalid line rejects the whole invoice batch.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>120 80</code></dd></div>
@@ -35,7 +33,7 @@
         <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/total.fres 120 80</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show Fresco Script source · total.fres</summary><pre><code>(define (cents? n)
+      <details class="proof-source"><summary>Show source: total.fres</summary><pre><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 
 (define amounts (map string-&gt;number args))
@@ -45,10 +43,10 @@
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="invoice-rejection">
-      <div class="proof-head"><span>Invoice rejection</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <div class="proof-head"><span>Invoice rejection</span></div>
       <p class="proof-claim">A malformed amount returns a validation message instead of a partial total.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>120 bad 80</code></dd></div>
@@ -56,7 +54,7 @@
         <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/total.fres 120 bad 80</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show Fresco Script source · total.fres</summary><pre><code>(define (cents? n)
+      <details class="proof-source"><summary>Show source: total.fres</summary><pre><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 
 (define amounts (map string-&gt;number args))
@@ -66,10 +64,10 @@
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source ↓</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="csv-summary">
-      <div class="proof-head"><span>CSV summary</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <div class="proof-head"><span>CSV summary</span></div>
       <p class="proof-claim">A CSV score column produces row count, sum, mean and median.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>name,score
@@ -80,7 +78,7 @@ bo,8
         <div><dt>Source SHA-256</dt><dd><code class="hash">74cc72798de4e6b803e108271e558cfe964c7ba53ad849f4d20991d2728843d7</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/csv_summary.fres</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show Fresco Script source · csv_summary.fres</summary><pre><code>; Summarize a CSV document with a numeric &quot;score&quot; column using std/csv and
+      <details class="proof-source"><summary>Show source: csv_summary.fres</summary><pre><code>; Summarize a CSV document with a numeric &quot;score&quot; column using std/csv and
 ; std/statistics. With no argument a small built-in sample is used.
 ; Example: fres examples/csv_summary.fres &quot;name,score\nana,4\nbo,8\n&quot;
 (import &quot;std/csv&quot;)
@@ -101,10 +99,10 @@ bo,8
  &quot; sum=&quot; (number-&gt;string (stats-sum scores))
  &quot; mean=&quot; (number-&gt;string (stats-mean scores))
  &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.fres" download>Download source ↓</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.fres" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="ai-workflow-gate">
-      <div class="proof-head"><span>AI workflow gate</span><span class="proof-runtime">browser WebAssembly + fres CLI</span></div>
+      <div class="proof-head"><span>AI workflow gate</span></div>
       <p class="proof-claim">A typed review workflow typechecks offline; ai-run executes the deterministic local body.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>40</code></dd></div>
@@ -112,7 +110,7 @@ bo,8
         <div><dt>Source SHA-256</dt><dd><code class="hash">a63ef377779dd2fd14e9c8cc06ad88cbd8d62fde028b52931a9b3bc90e5557a9</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/release-ai-gate.fres 40</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show Fresco Script source · release-ai-gate.fres</summary><pre><code>; Validate a two-branch AI review workflow offline, then run a deterministic
+      <details class="proof-source"><summary>Show source: release-ai-gate.fres</summary><pre><code>; Validate a two-branch AI review workflow offline, then run a deterministic
 ; local workflow. No model is called; ai-run evaluates only its local body.
 (import (std ai))
 
@@ -128,11 +126,11 @@ bo,8
 (if (ai-typecheck-ok? review)
     (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
     &quot;workflow=invalid&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source ↓</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article>
     <article class="proof-card" data-proof="orbit">
-      <div class="proof-head"><span>Symbolic discovery</span><span class="proof-runtime">Browser and current source build</span></div>
+      <div class="proof-head"><span>Symbolic discovery</span></div>
       <p class="proof-claim">Orbit finds a power that fits three examples and predicts the result for 5.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd>Three pairs in the source</dd></div>
@@ -140,16 +138,16 @@ bo,8
         <div><dt>Source SHA-256</dt><dd><code class="hash">02e941c0d0e9f2a3406e47a828165d88be48c754a0a3bf194d4b9946455eb431</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/orbit.fres</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show Fresco Script source · orbit.fres</summary><pre><code>(import "std/orbit")
+      <details class="proof-source"><summary>Show source: orbit.fres</summary><pre><code>(import "std/orbit")
 (orbit-predict '((2 4) (3 9) (4 16)) 5)
 </code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.fres" download>Download source ↓</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.fres" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article>
   </div>
   <div class="section-foot">
     <span class="foot-note">Each result covers the input shown. For a plugin, confirm with <code>fresco plugin check</code>.</span>
-    <a class="text-link" href="inspect.html">Inspect a plugin before installing →</a>
+    <a class="text-link" href="inspect.html">Inspect a plugin before installing</a>
   </div>
 </section>
 </main>

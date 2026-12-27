@@ -4,85 +4,80 @@
 <title>Platform map · FMZBL Lab</title>
 <meta name="description" content="Every capability, region and guide in the FMZBL Lab platform: language features, wiki index and plugin lifecycle.">
 <link rel="canonical" href="https://fmzbl.com/platform.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
-<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page">
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css">
+<style>
+.power .links{margin-top:auto;padding-top:20px}
+.region h3{margin-top:6px}
+.region>p{max-width:40ch}
+</style>
+</head><body class="support-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
 <section class="design-platform page-hero">
   <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
-  <p class="kicker">The platform</p>
   <h1>Tools and integrations</h1>
   <p class="lede">Fresco hosts coding agents and plugins. Fresco Script defines the rules they use. Fresco Lite brings the language and project editor to your browser.</p>
-  <div class="hero-actions"><a class="action" href="recipes.html">Browse recipes →</a><a class="action action-quiet" href="wiki.html">Open the wiki →</a></div>
+  <div class="hero-actions"><a class="action" href="recipes.html">Browse recipes</a><a class="action action-quiet" href="wiki.html">Open the wiki</a></div>
 </section>
 <section id="powers" class="section">
   <div class="section-head">
-    <p class="kicker">Capabilities</p>
-    <h2>One language for scripts, workflows and panels.</h2>
+      <h2>One language for scripts, workflows and panels.</h2>
     <p class="lede">A Fresco Script file can clean data, enforce a rule, draw a panel, remember state and embed in Rust. Each card links to the reference page that explains the mechanism.</p>
   </div>
   <div class="powers-grid">
     <article class="power">
-      <i class="power-mark disc" aria-hidden="true"></i>
       <h3>One language, every surface</h3>
       <p>Scripts, typed AI workflows, plugins, configuration, panels and tests share one reader and runtime.</p>
       <span class="power-tags">CLI · plugins · workflow · UI</span>
-      <div class="links"><a href="wiki-values.html">Values and forms →</a><a href="wiki-workflows.html">Typed workflows →</a></div>
+      <div class="links"><a href="wiki-values.html">Values and forms</a><a href="wiki-workflows.html">Typed workflows</a></div>
     </article>
     <article class="power">
-      <i class="power-mark arc" aria-hidden="true"></i>
       <h3>Host permissions</h3>
       <p>Embedded scripts start without host permissions. Use <code>fres --safe</code> to disable OS access in the terminal.</p>
       <span class="power-tags">--safe · --allow · audits</span>
-      <div class="links"><a href="wiki-limits.html">Runtime limits →</a><a href="wiki-cli.html">CLI flags →</a></div>
+      <div class="links"><a href="wiki-limits.html">Runtime limits</a><a href="wiki-cli.html">CLI flags</a></div>
     </article>
     <article class="power">
-      <i class="power-mark quarter" aria-hidden="true"></i>
       <h3>Plugins that remember</h3>
       <p>Settings, persistent state, pages, tools and hooks turn a short script into a tool you keep in every project.</p>
       <span class="power-tags">state · settings · panels</span>
-      <div class="links"><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-panels.html">Native panels →</a></div>
+      <div class="links"><a href="wiki-plugin-api.html">Plugin API</a><a href="wiki-panels.html">Native panels</a></div>
     </article>
     <article class="power">
-      <i class="power-mark lens" aria-hidden="true"></i>
       <h3>Workflows you can inspect</h3>
       <p>Type, category and cost checks run offline. Print the tree and prompt floors before any model is called.</p>
       <span class="power-tags">--typecheck · --ai-tree · cost</span>
-      <div class="links"><a href="wiki-workflows.html">Workflow reference →</a><a href="fresco-script.html#workflow">Course chapter →</a></div>
+      <div class="links"><a href="wiki-workflows.html">Workflow reference</a><a href="fresco-script.html#workflow">Course chapter</a></div>
     </article>
     <article class="power">
-      <i class="power-mark split" aria-hidden="true"></i>
       <h3>Browser, terminal and Rust</h3>
       <p>The same engine runs editable playground programs, the standalone <code>fres</code> runner and hosts that embed the crate.</p>
       <span class="power-tags">WebAssembly · fres · cargo</span>
-      <div class="links"><a href="fresco-script.html#play">Open playground →</a><a href="wiki-embedding.html">Embed in Rust →</a></div>
+      <div class="links"><a href="fresco-script.html#play">Open playground</a><a href="wiki-embedding.html">Embed in Rust</a></div>
     </article>
     <article class="power">
-      <i class="power-mark quarter" aria-hidden="true"></i>
       <h3>Symbolic work with Orbit</h3>
       <p>Build and transform S-expressions with unknown values, solve supported constraints and inspect rewrites without evaluating arbitrary calls.</p>
       <span class="power-tags">symbolic forms · constraints · rewrites</span>
-      <div class="links"><a href="wiki-orbit.html">Orbit reference →</a><a href="handbook.html#orbit">Run the example →</a></div>
+      <div class="links"><a href="wiki-orbit.html">Orbit reference</a><a href="handbook.html#orbit">Run the example</a></div>
     </article>
     <article class="power">
-      <i class="power-mark semicircle" aria-hidden="true"></i>
       <h3>Data in, decisions out</h3>
       <p>Strings, lists, JSON, CSV, regex, templates, statistics and HTTP live in the portable standard library.</p>
       <span class="power-tags">53 portable modules · std/*</span>
-      <div class="links"><a href="wiki-stdlib.html">Standard library →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+      <div class="links"><a href="wiki-stdlib.html">Standard library</a><a href="wiki-cookbook.html">Cookbook</a></div>
     </article>
   </div>
 </section>
 <section id="map" class="section">
   <div class="section-head">
-    <p class="kicker">The map</p>
-    <h2>Product directory</h2>
+      <h2>Product directory</h2>
     <p class="lede">Choose a product, a guide or a reference. The documentation index lists the full manuals.</p>
   </div>
   <div class="regions">
     <article class="region">
-      <div class="region-top"><span>01</span><i class="geo-mark quarter" aria-hidden="true"></i></div>
       <h3>Start here</h3>
       <p>Follow one change from a failing test to reviewed release notes, in four short projects.</p>
       <ul>
@@ -94,11 +89,10 @@
         <li><a href="wiki-review-route.html">Turn a diff into a review plan</a></li>
         <li><a href="wiki-release-desk.html">Build a release review panel</a></li>
         <li><a href="wiki-release-notes.html">Draft release notes from Git</a></li>
-        <li><a href="wiki.html">Open the wiki home <span>→</span></a></li>
+        <li><a href="wiki.html">Open the wiki home</a></li>
       </ul>
     </article>
     <article class="region">
-      <div class="region-top"><span>02</span><i class="geo-mark disc" aria-hidden="true"></i></div>
       <h3>Fresco workspace</h3>
       <p>How the desktop and terminal workspace organises projects, agents, panels, runs and configuration.</p>
       <ul>
@@ -113,7 +107,6 @@
       </ul>
     </article>
     <article class="region">
-      <div class="region-top"><span>03</span><i class="geo-mark arc" aria-hidden="true"></i></div>
       <h3>Fresco Script</h3>
       <p>The language from first expression to typed workflows, standard library and Rust embedding.</p>
       <ul>
@@ -132,7 +125,6 @@
       </ul>
     </article>
     <article class="region">
-      <div class="region-top"><span>04</span><i class="geo-mark split" aria-hidden="true"></i></div>
       <h3>Extend Fresco</h3>
       <p>Write plugins and configuration in the same language, then connect them to panels, storage and the core API.</p>
       <ul>
@@ -147,7 +139,6 @@
       </ul>
     </article>
     <article class="region">
-      <div class="region-top"><span>05</span><i class="geo-mark lens" aria-hidden="true"></i></div>
       <h3>Interactive tools</h3>
       <p>Pages with something to run, tune or download. No account or model is needed for the first steps.</p>
       <ul>
@@ -162,7 +153,6 @@
       </ul>
     </article>
     <article class="region">
-      <div class="region-top"><span>06</span><i class="geo-mark semicircle" aria-hidden="true"></i></div>
       <h3>Open source</h3>
       <p>Read the code, open an issue or build your own host. Each repository ships with its documentation and tests.</p>
       <ul>
@@ -176,8 +166,7 @@
     </article>
   </div>
   <div class="section-foot">
-    <a class="action" href="wiki.html">Search all 59 wiki pages →</a>
-    <span class="foot-note">The wiki has full-text search and previous / next links across every reference page.</span>
+    <a class="action" href="wiki.html">Search all 59 wiki pages</a>
   </div>
 </section>
 </main>

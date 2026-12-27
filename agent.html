@@ -12,19 +12,18 @@
 
 <main id="main">
 <section class="design-agent page-hero">
-  <p class="kicker"><a href="lite.html">Fresco Lite</a> / Project editor</p>
   <h1>Fresco Lite</h1>
   <p class="lede">Edit a file and run it to see the result beside the source. The sample project works without an AI model. For file imports, templates and review tools, switch to Full sandbox.</p>
   <div class="hero-actions">
     <a class="action" href="#workspace">Open workspace ↓</a>
     <a class="action action-quiet" href="#explore" id="hero-full">Full sandbox</a>
-    <a class="text-link" href="multiverse.html">Full-page chat →</a>
+    <a class="text-link" href="multiverse.html">Full-page chat</a>
   </div>
 </section>
 
 <section class="fl-section" id="workspace" aria-labelledby="workspace-title">
   <div class="fl-head">
-    <div><p class="kicker">Workspace</p><h2 id="workspace-title">Project files</h2></div>
+    <div><h2 id="workspace-title">Project files</h2></div>
     <p class="fl-head-note">Project files persist in this browser. Connect a local folder to read and write files you choose; the agent writes only inside that folder and the visible editor.</p>
   </div>
   <div class="fl-app" id="lite-app">
@@ -139,7 +138,7 @@
             <div><span>RUN TOKENS</span><strong id="usage-run">0 in · 0 out</strong></div>
             <div><span>SESSION</span><strong id="usage-total">0 tokens</strong></div>
             <div><span>COST</span><strong id="usage-cost">$0.00 local</strong></div>
-            <div><span>SPEED</span><strong id="usage-speed">—</strong></div>
+            <div><span>SPEED</span><strong id="usage-speed">-</strong></div>
           </div>
           <div class="fl-activity-wrap">
             <div class="fl-pane-head"><span>ACTIVITY</span><span id="activity-count">0 tools</span></div>
@@ -176,12 +175,11 @@
 
 <section class="fl-section fl-about" id="explore" aria-labelledby="explore-title">
   <div class="fl-head">
-    <div><p class="kicker">Capabilities</p><h2 id="explore-title">What runs in your browser</h2></div>
+    <div><h2 id="explore-title">What runs in your browser</h2></div>
     <p class="fl-head-note">The agent uses real tools on the same workspace you edit: model generation, file writes, WebAssembly execution, workflow inspection, preview rendering and project review.</p>
   </div>
   <div class="fl-full-note">
     <div>
-      <p class="kicker">Workspace modes</p>
       <h3>When to use Full sandbox</h3>
       <p>Full sandbox adds model selection up to Qwen2.5-1.5B (986 MB), file import/export, templates, editor view controls, workflow tree previews, Fix error and Review modes, live token accounting and a persistent run ledger. Local inference is shown at <strong>$0.00</strong> with token counts for every run.</p>
     </div>
