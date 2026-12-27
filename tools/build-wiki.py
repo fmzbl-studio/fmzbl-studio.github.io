@@ -1,4 +1,4 @@
-"""Build static wiki pages from authored projects and pinned public sources."""
+"""Build static wiki pages from authored projects and local product checkouts."""
 import json
 import posixpath
 import re
@@ -31,7 +31,7 @@ def expand(match):
     return f'[Download {name}](assets/guides/{name})\n\n```{name}\n{data}\n```'
 
 groups = {
-    'Start here': [('wiki','Wiki home'), ('first-fix','01 · Reproduce the bug'),
+    'Start here': [('wiki','Wiki home'), ('recipes','Live examples'), ('first-fix','01 · Reproduce the bug'),
                    ('review-route','02 · Route the review'), ('release-desk','03 · Build a release panel'),
                    ('release-notes','04 · Draft release notes')],
     'Fresco': [('workspace','Working in Fresco'), ('project','Projects and agents'),
@@ -117,59 +117,12 @@ for key,(group,title) in pages.items():
             text+='\n\n## Plugin source\n\n[All files]('+github(P,folder,'tree')+') · [Open '+manifest+']('+github(P,manifest)+')\n\n```fres\n'+read(P,manifest).rstrip()+'\n```\n'
     else:
         text=re.sub(r'(?m)^\{\{source:([\w.-]+)\}\}$',expand,(root/'wiki-src'/(key+'.md')).read_text())
-    # Fresco Script is presented as its own complete programming language.
-    text=re.sub(r'(`{3,})(?:scheme|lisp)\b', r'\1fres', text)
-    text=text.replace('parser scheme','parser fres')
-    text=text.replace('`steel`/`0.8.3`', 'the Fresco Script runtime version')
-    text=text.replace('`steel-core 0.8.3` (MIT OR Apache-2.0)', 'the bundled Fresco Script runtime')
-    text=text.replace('`steel-core 0.8.3`', 'the bundled Fresco Script runtime')
-    text=text.replace('steel/', 'internal/')
-    text=text.replace('STEEL_BACKEND_NAME', 'BACKEND_NAME').replace('STEEL_BACKEND_VERSION', 'BACKEND_VERSION')
-    hidden=[]
-    def mask(m):
-        hidden.append(m.group(0))
-        return f'\x00{len(hidden)-1}\x00'
-    text=re.sub(r'```.*?```', mask, text, flags=re.S)
-    text=re.sub(r'`[^`\n]+`', mask, text)
-    prose_fixes=[
-      ("Fresco Script is Fresco's scripting language, based on a Scheme runtime.", "Fresco Script is Fresco's scripting language: a complete, standalone language with a typed AI workflow layer."),
-      ('[R7RS-small](https://standards.scheme.org/official/r7rs.pdf)', 'the Fresco Script language standard'),
-    ]
-    for a,b in prose_fixes: text=text.replace(a,b)
-    for a,b in [(r'Scheme-based Lisp','modern Lisp-style language'),(r'Lisp-style language with Scheme foundations','modern Lisp-style language'),(r'Scheme-based','Fresco Script'),(r'based on a Scheme runtime','built as its own complete language'),(r'Steel Scheme prelude','Fresco Script runtime prelude'),(r'Steel prelude','Fresco Script runtime prelude'),(r'Steel VM','Fresco Script runtime'),(r'Steel backend','runtime backend'),(r'R7RS/full Fresco Script compatibility layer','complete Fresco Script compatibility layer'),(r'\bScheme\b','Fresco Script'),(r'\bSteel\b','Fresco Script'),(r'\bscheme\b','Fresco Script'),(r'\bsteel\b','Fresco Script')]:
-        text=re.sub(a,b,text,flags=re.I)
-    text=re.sub(r'(Fresco Script)(\s+\1)+', r'\1', text, flags=re.I)
-    for i,t in enumerate(hidden): text=text.replace(f'\x00{i}\x00', t)
-    text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'FMZBL Lab', text, flags=re.I)
-    for a,b in [('Learn Fresco Script by planning a room','Learn Fresco Script with a practical booking scenario'),
-                ('Double a number','Function basics'),('Clean sign-ups','Normalize contacts'),
-                ('Plan a workshop','Check agenda timing'),('Check shipments','Reconcile shipments'),
-                ('Skip ahead a million hours','Compute long-horizon forecasts'),
-                ('Why does the outage take two hours?','Model service recovery with a transition matrix')]:
-        text=text.replace(a,b)
-    text=re.sub(r'(?:is\s+)?operated by BUSYCAPY SAS', 'is based in Montevideo, Uruguay', text, flags=re.I)
-    text=text.replace('BUSYCAPY SAS','FMZBL Lab')
-    text=re.sub(r'FMZBL Lab(\s*·\s*FMZBL Lab)+', 'FMZBL Lab', text)
+    text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'fmzbl lab', text, flags=re.I)
     rendered=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--no-highlight','--wrap=none'],input=text,text=True)
     doc=BeautifulSoup(rendered,'html.parser')
-    # Do not publish license details on site pages; point commercial questions to contact.
-    for h in list(doc.find_all('h2')):
-        if h.get('id') == 'license' or h.get_text(strip=True).lower() in ('license', 'licensing'):
-            node = h
-            while node is not None:
-                nxt = node.find_next_sibling()
-                if node is not h and node.name == 'h2':
-                    break
-                node.decompose()
-                node = nxt
-    for el in list(doc.find_all(['p', 'li', 'td'])):
-        txt = el.get_text(' ', strip=True)
-        if re.search(r'AGPL|commercial (dual )?license|commercial option|LICENSING|proprietary', txt, re.I):
-            if el.name == 'td':
-                s2 = re.sub(r',?\s*AGPL-3\.0-only', '', el.decode_contents())
-                el.clear(); el.append(BeautifulSoup(s2, 'html.parser'))
-            else:
-                el.clear(); el.append('Commercial licensing: contact hello@fmzbl.com.')
+    for a in doc.select('a[href^="assets/guides/"]'):
+        if a['href'].endswith(('.fres','.sh')):
+            a['download']=''
     if not doc.h1:
         h=doc.new_tag('h1'); h.string=title; doc.insert(0,h)
     if doc.h1.find_next_sibling() and doc.h1.find_next_sibling().name=='p':
@@ -228,14 +181,16 @@ for key,(doc,original) in docs.items():
             section.append(node.extract())
         section.insert(0,heading.extract())
     fulltitle=doc.h1.get_text(' ',strip=True)
-    index.append([url(key),fulltitle,group,doc.h1.parent.get_text(' ',strip=True)[:250]])
+    index.append([url(key),fulltitle,group,' '.join(node.get_text(' ',strip=True) for node in doc.find_all(recursive=False) if node.name!='section')])
     for section in doc.select('section'):
         if not section.h2: continue
         index.append([url(key)+'#'+section.h2['id'],section.h2.get_text(' ',strip=True),fulltitle,section.get_text(' ',strip=True)])
+    if key == 'wiki':
+        doc.ol['class']='steps'
     for pre in doc.select('pre'):
         if not pre.code:continue
         label=(pre.get('class') or ['Example'])[0]
-        if label.lower() in ('scheme','fres','lisp'): label='fresco-script'
+        if label.lower() in ('scheme','fres','lisp'): label='Fresco Script'
         box=doc.new_tag('div',attrs={'class':'sample'})
         pre.wrap(box)
         bar=doc.new_tag('div',attrs={'class':'bar'})
@@ -253,12 +208,12 @@ for key,(doc,original) in docs.items():
     origin=f'<a href="{github(*original)}">Source · main</a>' if original else '<a href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a>'
     output=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(fulltitle)} · FMZBL Lab wiki</title>
-<meta name="description" content="{escape(fulltitle)} — FMZBL Lab wiki reference.">
+<title>{escape(fulltitle)} · fmzbl lab wiki</title>
+<meta name="description" content="{escape(fulltitle)} — fmzbl lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/{url(key)}"><link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="versions.html">Releases</a></nav>
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a href="learn.html">Learn</a><a href="wiki.html" aria-current="page">Wiki</a><a href="fresco-script.html#play">Playground</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
@@ -266,25 +221,15 @@ for key,(doc,original) in docs.items():
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / {group}</div>
 <article>{doc}</article>
 <nav class="pager" aria-label="Continue reading">{pager}</nav>
-<footer>{origin}<a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer>{origin}<a href="index.html#company">fmzbl lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2>{''.join(toc) if toc else '<a href="#'+doc.h1.get('id','')+'">'+escape(title)+'</a>'}</aside></div></body></html>'''
     def external_link(match):
         tag=match.group(0)
-        href=re.search(r'href="([^"]*)"', tag)
-        if not href:
+        if 'class="skip"' in tag or re.search(r'\sdownload(?:=|\s|>)', tag):
             return tag
-        parsed=urlsplit(href.group(1))
-        if parsed.scheme in ('http','https') and parsed.netloc.lower() in ('fmzbl.com','www.fmzbl.com'):
-            path=parsed.path.lstrip('/') or './'
-            relative=path + (('?'+parsed.query) if parsed.query else '') + (('#'+parsed.fragment) if parsed.fragment else '')
-            tag=re.sub(r'href="[^"]*"', 'href="'+relative+'"', tag, count=1)
-            tag=re.sub(r'\s+target="[^"]*"', '', tag)
-            tag=re.sub(r'\s+rel="[^"]*"', '', tag)
-            return tag
-        external=parsed.scheme in ('http','https')
-        if external and 'target=' not in tag:
-            return tag.replace('<a ', '<a target="_blank" rel="noopener" ', 1)
-        return tag
+        tag=re.sub(r'\s+target="[^"]*"', '', tag)
+        tag=re.sub(r'\s+rel="[^"]*"', '', tag)
+        return tag.replace('<a ', '<a target="_blank" rel="noopener" ', 1)
     output=re.sub(r'<a\b[^>]*>', external_link, output)
     (root/url(key)).write_text(output)
 (root/'wiki-index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':')))

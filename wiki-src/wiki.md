@@ -1,12 +1,14 @@
-# Fresco wiki
+# Field guide
 
-Learn how to use Fresco and Fresco Script by taking a software change from the first failing test to a release. Each chapter leaves you with a tool or a file you can use in your own project.
+Fresco and Fresco Script share a project from the first failing test to the release notes. Follow one change through both tools, or look up a command, hook or library.
+
+[Run six live examples](wiki-recipes.html) · [Customize a review plugin](wiki-review-route.html#make-it-yours) · [Open the handbook](handbook.html)
 
 ## Choose your starting point
 
 <div class="cards">
-<a class="card" href="fresco-start.html"><img src="assets/fresco.svg" width="56" alt=""><small>Workspace</small><h3>Fresco</h3><p>Set up a project, ask an agent to review a change and inspect the evidence.</p></a>
-<a class="card" href="fresco-script.html#play"><img src="assets/fresco-script.svg" width="56" alt=""><small>Language</small><h3>Fresco Script</h3><p>Run ten editable programs in the browser. Start with stock counts and finish with a desktop panel.</p></a>
+<a class="card" href="fresco-start.html"><img src="assets/fresco.svg" width="56" alt=""><small>Workspace</small><h3>Fresco</h3><p>A project workspace for agents, review decisions and local tools.</p></a>
+<a class="card" href="fresco-script.html#play"><img src="assets/fresco-script.svg" width="56" alt=""><small>Language</small><h3>Fresco Script</h3><p>A language for turning a calculation into a command or a desktop panel.</p></a>
 </div>
 
 ## Follow one fix
@@ -18,13 +20,13 @@ A venue has four tables and six chairs at each. Its booking tool accepts 25 gues
 3. **[Build a release panel](wiki-release-desk.html).** Record the test evidence, keep track of blockers and decide what still needs attention.
 4. **[Draft release notes from Git](wiki-release-notes.html).** Group commits into a Markdown draft that a reviewer can edit.
 
-Each project includes sample inputs. You can start at any chapter. Work in a practice folder first. These examples run locally without a model once you have [the tools](versions.html).
+Use **Edit and run** beside a supported example to change its code or inputs. The first two calculations work in your browser. Each project includes sample inputs. You can start at any chapter. Work in a practice folder first. These examples run locally without a model once you have [the tools](versions.html).
 
 ## Find a working example
 
 | What you want to do | Try this | What you keep |
 | --- | --- | --- |
-| Turn meeting notes into tasks | [Meeting notes workshop](plugins.html) | A filter that produces Markdown checkboxes |
+| Check a change title | [Plugin workshop](plugins.html) | A rule for commit messages |
 | Find code affected by a change | [Change Impact](wiki-example-change-impact.html) | A dependency trace and a Cargo helper |
 | Split tests across workers | [Test Shards](wiki-example-test-shards.html) | A command for dividing a test run |
 | Keep a record of open issues | [Incident Desk](wiki-example-incident-desk.html) | A reusable plugin with a local interface |

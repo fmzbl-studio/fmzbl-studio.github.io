@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live examples · fmzbl lab wiki</title>
+<meta name="description" content="Live examples — fmzbl lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-recipes.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a target="_blank" rel="noopener" class="brand" href="index.html"><img src="assets/mark.svg" alt="">fmzbl lab</a>
+<nav><a target="_blank" rel="noopener" href="learn.html">Learn</a><a target="_blank" rel="noopener" href="wiki.html" aria-current="page">Wiki</a><a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a><a target="_blank" rel="noopener" href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><input type="search" placeholder="Search wiki   /" aria-label="Search wiki"><div class="results" aria-live="polite" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a target="_blank" rel="noopener" href="wiki.html">Wiki home</a>
+<a target="_blank" rel="noopener" href="wiki-recipes.html" aria-current="page">Live examples</a>
+<a target="_blank" rel="noopener" href="wiki-first-fix.html">01 · Reproduce the bug</a>
+<a target="_blank" rel="noopener" href="wiki-review-route.html">02 · Route the review</a>
+<a target="_blank" rel="noopener" href="wiki-release-desk.html">03 · Build a release panel</a>
+<a target="_blank" rel="noopener" href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-workspace.html">Working in Fresco</a>
+<a target="_blank" rel="noopener" href="wiki-project.html">Projects and agents</a>
+<a target="_blank" rel="noopener" href="wiki-portfolio.html">Portfolio</a>
+<a target="_blank" rel="noopener" href="wiki-settings.html">Settings</a>
+<a target="_blank" rel="noopener" href="wiki-runs.html">Detached runs</a>
+<a target="_blank" rel="noopener" href="wiki-storage.html">Storage</a>
+<a target="_blank" rel="noopener" href="wiki-updates.html">Updates</a>
+<h2>Fresco Script</h2>
+<a target="_blank" rel="noopener" href="wiki-learn.html">Your first program</a>
+<a target="_blank" rel="noopener" href="wiki-cli.html">Command line</a>
+<a target="_blank" rel="noopener" href="wiki-values.html">Values and forms</a>
+<a target="_blank" rel="noopener" href="wiki-modules.html">Imports and modules</a>
+<a target="_blank" rel="noopener" href="wiki-stdlib.html">Standard library</a>
+<a target="_blank" rel="noopener" href="wiki-cookbook.html">Cookbook</a>
+<a target="_blank" rel="noopener" href="wiki-workflows.html">Typed workflows</a>
+<a target="_blank" rel="noopener" href="wiki-embedding.html">Embed in Rust</a>
+<a target="_blank" rel="noopener" href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Fresco</h2>
+<a target="_blank" rel="noopener" href="wiki-catalog.html">Plugin catalog</a>
+<a target="_blank" rel="noopener" href="wiki-commit.html">Commit title workshop</a>
+<a target="_blank" rel="noopener" href="wiki-plugin-api.html">Plugin API</a>
+<a target="_blank" rel="noopener" href="wiki-framework.html">Hooks and events</a>
+<a target="_blank" rel="noopener" href="wiki-panels.html">Native panels</a>
+<a target="_blank" rel="noopener" href="wiki-config-script.html">Script configuration</a>
+<a target="_blank" rel="noopener" href="wiki-core.html">Core API</a>
+<a target="_blank" rel="noopener" href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a target="_blank" rel="noopener" href="learn.html">Learning roadmap</a>
+<a target="_blank" rel="noopener" href="handbook.html">Command handbook</a>
+<a target="_blank" rel="noopener" href="fresco-script.html#play">Playground</a>
+<a target="_blank" rel="noopener" href="plugins.html">Plugin workshop</a>
+<a target="_blank" rel="noopener" href="proofs.html">Proof receipts</a>
+<a target="_blank" rel="noopener" href="inspect.html">Plugin triage</a>
+<a target="_blank" rel="noopener" href="museum.html">Debugging exhibits</a>
+<a target="_blank" rel="noopener" href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a target="_blank" rel="noopener" href="wiki.html">Wiki</a> / Start here</div>
+<article><h1 id="live-examples">Live examples</h1>
+<p class="lead">These programs run in this page. Select <strong>Edit and run</strong> beside a listing to change its input, edit its source or save your version as a <code>.fres</code> file. Each run starts fresh. Double quotes keep spaces inside an argument.</p>
+<section><h2 id="normalize-guest-contacts">Normalize guest contacts</h2>
+<p>A workshop has registrations from two forms. Some names are repeated with different capitalization. The program trims whitespace, folds case and keeps the first occurrence of each address.</p>
+<p><a download="" href="assets/guides/clean.fres">Download clean.fres</a></p>
+<div class="sample"><div class="bar">clean.fres<button type="button">Copy</button></div><pre class="clean.fres" tabindex="0"><code>(import "std/list")
+
+(define sample
+  '(" Mia@example.org " "lee@example.org" "   "
+    "mia@example.org" "Sam@example.org" " LEE@example.org"))
+
+(define (normalize address)
+  (string-downcase (trim address)))
+
+(define rows (if (null? args) sample args))
+(define cleaned (map normalize rows))
+(define nonempty (filter (lambda (s) (not (string=? s ""))) cleaned))
+(define contacts (unique nonempty))
+
+(if (null? contacts)
+    "No addresses left"
+    (string-join contacts "\n"))</code></pre></div>
+<p>Try <code>" Sky@example.org " sky@example.org " "</code>. You should get one address. To keep the case of each entry, replace <code>(string-downcase (trim address))</code> with <code>(trim address)</code>. Now the same two entries are distinct. Decide which behavior fits your list.</p>
+</section><section><h2 id="plan-the-room">Plan the room</h2>
+<p>The number of whole tables is only part of the answer. The last guest may still need a table. The two inputs are guest count and capacity.</p>
+<p><a download="" href="assets/guides/tables.fres">Download tables.fres</a></p>
+<div class="sample"><div class="bar">tables.fres<button type="button">Copy</button></div><pre class="tables.fres" tabindex="0"><code>(define (tables guests seats)
+  (if (and (exact-integer? guests) (&gt;= guests 0)
+           (exact-integer? seats) (&gt; seats 0))
+      (quotient (+ guests (- seats 1)) seats)
+      "Enter a whole guest count of zero or more and a positive whole seat count."))
+
+(if (= (length args) 2)
+    (apply tables (map string-&gt;number args))
+    "Enter the number of guests and the seats per table.")</code></pre></div>
+<p>Use <code>24 6</code> and <code>25 6</code>. If you need a spare table for equipment, add one to the result of the quotient inside the valid branch. Check what should happen for zero bookings. <a target="_blank" rel="noopener" href="wiki-first-fix.html">Keep these checks in a project</a>.</p>
+</section><section><h2 id="reserve-enough-materials">Reserve enough materials</h2>
+<p>The venue has 17 notebooks and needs 40. Packs contain six. The last pack means an extra notebook will be left over.</p>
+<p><a download="" href="assets/guides/restock.fres">Download restock.fres</a></p>
+<div class="sample"><div class="bar">restock.fres<button type="button">Copy</button></div><pre class="restock.fres" tabindex="0"><code>(define (count? n)
+  (and (exact-integer? n) (&gt;= n 0)))
+
+(define (restock item stock target pack)
+  (cond
+    ((or (string=? item "")
+         (not (count? stock))
+         (not (count? target))
+         (not (count? pack))
+         (= pack 0))
+     "Enter an item, two whole counts of zero or more, and a positive pack size.")
+    ((&gt;= stock target)
+     (string-append item ": no order needed."))
+    (else
+     (let* ((gap (- target stock))
+            (packs (quotient (+ gap (- pack 1)) pack))
+            (after (+ stock (* packs pack))))
+       (string-append item ": order "
+                      (number-&gt;string packs)
+                      (if (= packs 1) " pack" " packs")
+                      " for a total of "
+                      (number-&gt;string after)
+                      (if (= after 1) " unit." " units."))))))
+
+(if (= (length args) 4)
+    (apply restock (car args) (map string-&gt;number (cdr args)))
+    "Usage: restock.fres ITEM STOCK TARGET PACK")</code></pre></div>
+<p>Change the first argument to <code>"Name badges"</code>, followed by <code>40 55 10</code>. A good order covers all 55 people and leaves five badges. For a smaller order, try <code>40 50 10</code>.</p>
+</section><section><h2 id="fit-the-agenda">Fit the agenda</h2>
+<p>The first number is the meeting length in minutes. The remaining numbers are the sessions in their planned order. The result names the first session that no longer fits and the total time over budget.</p>
+<p><a download="" href="assets/guides/agenda.fres">Download agenda.fres</a></p>
+<div class="sample"><div class="bar">agenda.fres<button type="button">Copy</button></div><pre class="agenda.fres" tabindex="0"><code>(define (minutes? n)
+  (and (integer? n) (exact? n) (&gt; n 0)))
+
+(define times (map string-&gt;number args))
+
+(define (fit available topics position)
+  (cond
+    ((null? topics) (list 'minutes-left available))
+    ((&gt; (car topics) available)
+     (list 'first-overrun position
+           'minutes-short (- (fold-left + 0 topics) available)))
+    (else (fit (- available (car topics))
+               (cdr topics)
+               (+ position 1)))))
+
+(if (and (&gt;= (length times) 2)
+         (= (length times) (length (filter minutes? times))))
+    (fit (car times) (cdr times) 1)
+    "Enter a duration and at least one topic in positive whole minutes")</code></pre></div>
+<p>The original plan is ten minutes too long. Move the last five minutes to a follow-up email. You still need to save another five. Try <code>45 5 10 15 15</code> to see the exact fit.</p>
+</section><section><h2 id="check-the-delivery">Check the delivery</h2>
+<p>A courier returns three scans for three parcels. The counts match, but do the IDs? Put expected IDs before the slash and actual scans after it.</p>
+<p><a download="" href="assets/guides/dispatch.fres">Download dispatch.fres</a></p>
+<div class="sample"><div class="bar">dispatch.fres<button type="button">Copy</button></div><pre class="dispatch.fres" tabindex="0"><code>(import "std/list")
+
+(define (compare-orders expected scanned)
+  (define (missing-from other)
+    (lambda (id) (not (member id other))))
+  (list (cons 'missing (filter (missing-from scanned) expected))
+        (cons 'unexpected (filter (missing-from expected) scanned))
+        (list 'repeat-scans (- (length scanned)
+                               (length (unique scanned))))))
+
+(define (split rows expected)
+  (cond
+    ((null? rows) "Separate the expected IDs and scans with /")
+    ((string=? (car rows) "/")
+     (cond
+       ((null? expected) "Enter at least one expected ID")
+       ((member "/" (cdr rows)) "Use only one / separator")
+       ((not (= (length expected) (length (unique expected))))
+        "Check the expected list for duplicate IDs")
+       (else (compare-orders (reverse expected) (cdr rows)))))
+    (else (split (cdr rows) (cons (car rows) expected)))))
+
+(split args '())</code></pre></div>
+<p>Use <code>A17 B03 C21 / C21 A17 B03</code> to confirm that order is irrelevant. Now replace the last ID with <code>C21</code>. The duplicate conceals a missing parcel.</p>
+</section><section><h2 id="total-the-invoice">Total the invoice</h2>
+<p>Each input is an amount in cents. When one entry cannot be parsed, the program rejects the whole batch so that a partial total cannot be mistaken for a final amount.</p>
+<p><a download="" href="assets/guides/total.fres">Download total.fres</a></p>
+<div class="sample"><div class="bar">total.fres<button type="button">Copy</button></div><pre class="total.fres" tabindex="0"><code>(define (cents? n)
+  (and (integer? n) (&gt;= n 0)))
+
+(define amounts (map string-&gt;number args))
+(define valid (filter cents? amounts))
+
+(if (and (pair? amounts)
+         (= (length valid) (length amounts)))
+    (fold-left + 0 valid)
+    "Enter one or more nonnegative amounts in cents")</code></pre></div>
+<p>Try <code>1250 300 75</code> and then <code>1250 pending 75</code>. To run a saved copy locally, use <code>fres --safe total.fres 1250 300 75</code>. For larger imports, see <a target="_blank" rel="noopener" href="wiki-cookbook.html#csv-with-stdcsv">the CSV examples</a>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a target="_blank" rel="noopener" href="wiki.html"><small>Previous</small>Wiki home</a><a target="_blank" rel="noopener" href="wiki-first-fix.html"><small>Next</small>01 · Reproduce the bug</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/tree/main/wiki-src">Edit this guide</a><a target="_blank" rel="noopener" href="index.html#company">fmzbl lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a target="_blank" rel="noopener" href="#normalize-guest-contacts">Normalize guest contacts</a><a target="_blank" rel="noopener" href="#plan-the-room">Plan the room</a><a target="_blank" rel="noopener" href="#reserve-enough-materials">Reserve enough materials</a><a target="_blank" rel="noopener" href="#fit-the-agenda">Fit the agenda</a><a target="_blank" rel="noopener" href="#check-the-delivery">Check the delivery</a><a target="_blank" rel="noopener" href="#total-the-invoice">Total the invoice</a></aside></div></body></html>

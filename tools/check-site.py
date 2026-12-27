@@ -10,12 +10,17 @@ base = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8000').rstrip('/
 pages = sorted(root.glob('*.html'))
 
 class Links(HTMLParser):
-    def __init__(self):
+    def __init__(self, path):
         super().__init__()
+        self.path = path
         self.ids = set()
         self.links = []
 
     def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if (tag == 'a' and 'href' in data and 'download' not in data
+                and 'skip' not in data.get('class', '').split()):
+            assert data.get('target') == '_blank' and 'noopener' in data.get('rel', '').split(), (self.path, data)
         for key, value in attrs:
             if key == 'id':
                 assert value not in self.ids, value
@@ -25,7 +30,7 @@ class Links(HTMLParser):
 
 docs = {}
 for path in pages:
-    info = Links()
+    info = Links(path)
     info.feed(path.read_text())
     docs[path.name] = info
 for name, doc in docs.items():
@@ -53,11 +58,11 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            assert page.inner_text('h1') == 'FMZBL Lab'
-            page.click('figure button')
+            assert page.inner_text('h1') == 'fmzbl lab'
+            page.click('#pause')
             assert page.locator('figure.paused').count() == 1
             page.emulate_media(reduced_motion='reduce')
-            assert not page.locator('figure button').is_visible()
+            assert not page.locator('#pause').is_visible()
             page.emulate_media(reduced_motion='no-preference')
         if name == 'fresco-start.html':
             page.fill('#trial input','APP-42 Round up')

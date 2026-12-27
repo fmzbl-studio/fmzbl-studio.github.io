@@ -1,10 +1,11 @@
-# FMZBL Lab
+# fmzbl lab
 
-[FMZBL Lab](https://fmzbl.com/) is operated by FMZBL Lab in Montevideo, Uruguay.
+[fmzbl lab](https://fmzbl.com/) is based in Montevideo, Uruguay.
 
 ## Learning paths
 
-- [The missing seat](fresco-start.html) follows a booking bug from reproduction through handoff.
+- [The missing seat](wiki-first-fix.html) follows a booking bug through review and release.
+- [Live examples](wiki-recipes.html) run inline. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
 - [Learn Fresco Script](fresco-script.html) combines ten editable programs with a local terminal course.
 - [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
@@ -41,8 +42,9 @@ the browser using the same WASM worker.
 
 ## Motion
 
-The landing illustration uses `motion.js` and `motion.css`. Motion pauses with
-the figure button and respects `prefers-reduced-motion`.
+The landing mosaic uses the arcs, circles and spiral from the lab mark.
+`motion.js` handles rearranging and pausing the tiles, respects
+`prefers-reduced-motion` and stops when the figure leaves the viewport.
 
 ## Browser runtime
 
@@ -63,7 +65,7 @@ See [LICENSE](LICENSE). For commercial licensing, contact hello@fmzbl.com.
 ## Browser checks
 
 With Python Playwright and Chromium installed, run
-`python3 tools/check-site.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
+`python3 tools/check-site.py`, `python3 tools/check-lab.py` and `python3 tools/check-playground.py` against the local preview. Pass a site
 URL as the first argument to check a deployment.
 
 The guides also have executable checks:

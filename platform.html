@@ -1,55 +1,20 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Platform map · FMZBL Lab</title>
-<meta name="description" content="Every capability, region and guide in the FMZBL Lab platform: language features, wiki index and plugin lifecycle.">
+<title>Platform map · fmzbl lab</title>
+<meta name="description" content="Every capability, region and guide in the fmzbl lab platform: language features, wiki index and plugin lifecycle.">
 <link rel="canonical" href="https://fmzbl.com/platform.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
-</head><body>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="margin-geometry" aria-hidden="true">
-  <div class="geo-group geo-left">
-    <span class="geo geo-quarter"></span>
-    <span class="geo geo-disc"></span>
-    <span class="geo geo-arc"></span>
-  </div>
-  <div class="geo-group geo-right-top">
-    <span class="geo geo-semicircle"></span>
-    <span class="geo geo-ring"></span>
-    <span class="geo geo-dot"></span>
-  </div>
-  <div class="geo-group geo-left-low">
-    <span class="geo geo-lens"></span>
-    <span class="geo geo-quarter geo-turn"></span>
-    <span class="geo geo-semicircle geo-side"></span>
-  </div>
-  <div class="geo-group geo-right-low">
-    <span class="geo geo-split"></span>
-    <span class="geo geo-arc geo-turn-back"></span>
-    <span class="geo geo-disc geo-small"></span>
-  </div>
-</div>
-
-<header class="top">
-  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
-  <nav aria-label="Primary">
-    <a href="learn.html">Learn</a>
-    <a href="fresco-start.html">Fresco</a>
-    <a href="fresco-script.html">Fresco Script</a>
-    <a href="plugins.html">Plugins</a>
-    <a href="recipes.html">Recipes</a>
-    <a href="platform.html">Platform</a>
-    <a href="wiki.html">Wiki</a>
-    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-</header>
+<header class="labnav"><a class="lab-brand" href="index.html" target="_blank" rel="noopener"><img src="assets/mark.svg" width="36" height="36" alt="">fmzbl lab</a><nav aria-label="Primary"><a href="wiki.html" target="_blank" rel="noopener">Wiki</a><a href="learn.html" target="_blank" rel="noopener">Learn</a><a href="fresco-script.html#play" target="_blank" rel="noopener">Playground</a><a href="versions.html" target="_blank" rel="noopener">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
-<section class="page-hero">
-  <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
+<section class="design-platform page-hero">
+  <p class="back-link"><a href="index.html" target="_blank" rel="noopener">← fmzbl lab home</a></p>
   <p class="kicker">The platform</p>
   <h1>The whole lab, connected.</h1>
   <p class="lede">The map of every page, the language capabilities and the plugin lifecycle. Every card links to the page that explains it.</p>
-  <div class="hero-actions"><a class="action" href="recipes.html">Browse recipes →</a><a class="action action-quiet" href="wiki.html">Open the wiki →</a></div>
+  <div class="hero-actions"><a class="action" href="recipes.html" target="_blank" rel="noopener">Browse recipes →</a><a class="action action-quiet" href="wiki.html" target="_blank" rel="noopener">Open the wiki →</a></div>
 </section>
 <section id="powers" class="section">
   <div class="section-head">
@@ -63,42 +28,42 @@
       <h3>One language, every surface</h3>
       <p>Scripts, typed AI workflows, plugins, configuration, panels and tests share one reader and runtime.</p>
       <span class="power-tags">CLI · plugins · workflow · UI</span>
-      <div class="links"><a href="wiki-values.html">Values and forms →</a><a href="wiki-workflows.html">Typed workflows →</a></div>
+      <div class="links"><a href="wiki-values.html" target="_blank" rel="noopener">Values and forms →</a><a href="wiki-workflows.html" target="_blank" rel="noopener">Typed workflows →</a></div>
     </article>
     <article class="power">
       <i class="power-mark arc" aria-hidden="true"></i>
       <h3>Capabilities, not surprises</h3>
       <p>A script starts with no authority. Files, processes, network and terminal are explicit grants you can test with <code>--safe</code>.</p>
       <span class="power-tags">--safe · --allow · audits</span>
-      <div class="links"><a href="wiki-limits.html">Runtime limits →</a><a href="wiki-cli.html">CLI flags →</a></div>
+      <div class="links"><a href="wiki-limits.html" target="_blank" rel="noopener">Runtime limits →</a><a href="wiki-cli.html" target="_blank" rel="noopener">CLI flags →</a></div>
     </article>
     <article class="power">
       <i class="power-mark quarter" aria-hidden="true"></i>
       <h3>Plugins that remember</h3>
       <p>Settings, persistent state, pages, tools and hooks turn a short script into a tool you keep in every project.</p>
       <span class="power-tags">state · settings · panels</span>
-      <div class="links"><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-panels.html">Native panels →</a></div>
+      <div class="links"><a href="wiki-plugin-api.html" target="_blank" rel="noopener">Plugin API →</a><a href="wiki-panels.html" target="_blank" rel="noopener">Native panels →</a></div>
     </article>
     <article class="power">
       <i class="power-mark lens" aria-hidden="true"></i>
       <h3>Workflows you can inspect</h3>
       <p>Type, category and cost checks run offline. Print the tree and prompt floors before any model is called.</p>
       <span class="power-tags">--typecheck · --ai-tree · cost</span>
-      <div class="links"><a href="wiki-workflows.html">Workflow reference →</a><a href="fresco-script.html#workflow">Course chapter →</a></div>
+      <div class="links"><a href="wiki-workflows.html" target="_blank" rel="noopener">Workflow reference →</a><a href="fresco-script.html#workflow" target="_blank" rel="noopener">Course chapter →</a></div>
     </article>
     <article class="power">
       <i class="power-mark split" aria-hidden="true"></i>
       <h3>Browser, terminal and Rust</h3>
       <p>The same engine runs editable playground programs, the standalone <code>fres</code> runner and hosts that embed the crate.</p>
       <span class="power-tags">WebAssembly · fres · cargo</span>
-      <div class="links"><a href="fresco-script.html#play">Open playground →</a><a href="wiki-embedding.html">Embed in Rust →</a></div>
+      <div class="links"><a href="fresco-script.html#play" target="_blank" rel="noopener">Open playground →</a><a href="wiki-embedding.html" target="_blank" rel="noopener">Embed in Rust →</a></div>
     </article>
     <article class="power">
       <i class="power-mark semicircle" aria-hidden="true"></i>
       <h3>Data in, decisions out</h3>
       <p>Strings, lists, JSON, CSV, regex, templates, statistics and HTTP live in the portable standard library.</p>
       <span class="power-tags">53 portable modules · std/*</span>
-      <div class="links"><a href="wiki-stdlib.html">Standard library →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+      <div class="links"><a href="wiki-stdlib.html" target="_blank" rel="noopener">Standard library →</a><a href="wiki-cookbook.html" target="_blank" rel="noopener">Cookbook →</a></div>
     </article>
   </div>
 </section>
@@ -114,11 +79,11 @@
       <h3>Start here</h3>
       <p>Follow one change from a failing test to reviewed release notes, in four short projects.</p>
       <ul>
-        <li><a href="wiki-first-fix.html">Reproduce the missing seat</a></li>
-        <li><a href="wiki-review-route.html">Turn a diff into a review plan</a></li>
-        <li><a href="wiki-release-desk.html">Build a release review panel</a></li>
-        <li><a href="wiki-release-notes.html">Draft release notes from Git</a></li>
-        <li><a href="wiki.html">Open the wiki home <span>→</span></a></li>
+        <li><a href="wiki-first-fix.html" target="_blank" rel="noopener">Reproduce the missing seat</a></li>
+        <li><a href="wiki-review-route.html" target="_blank" rel="noopener">Turn a diff into a review plan</a></li>
+        <li><a href="wiki-release-desk.html" target="_blank" rel="noopener">Build a release review panel</a></li>
+        <li><a href="wiki-release-notes.html" target="_blank" rel="noopener">Draft release notes from Git</a></li>
+        <li><a href="wiki.html" target="_blank" rel="noopener">Open the wiki home <span>→</span></a></li>
       </ul>
     </article>
     <article class="region">
@@ -126,14 +91,14 @@
       <h3>Fresco workspace</h3>
       <p>How the desktop and terminal workspace organises projects, agents, panels, runs and configuration.</p>
       <ul>
-        <li><a href="wiki-workspace.html">The missing seat · first project</a></li>
-        <li><a href="wiki-project.html">Projects and agents</a></li>
-        <li><a href="wiki-panels.html">Building a native panel</a></li>
-        <li><a href="wiki-portfolio.html">Portfolio and director</a></li>
-        <li><a href="wiki-settings.html">Settings and configuration</a></li>
-        <li><a href="wiki-storage.html">Storage and memory</a></li>
-        <li><a href="wiki-runs.html">Detached runs</a></li>
-        <li><a href="wiki-updates.html">Updates and releases</a></li>
+        <li><a href="wiki-workspace.html" target="_blank" rel="noopener">The missing seat · first project</a></li>
+        <li><a href="wiki-project.html" target="_blank" rel="noopener">Projects and agents</a></li>
+        <li><a href="wiki-panels.html" target="_blank" rel="noopener">Building a native panel</a></li>
+        <li><a href="wiki-portfolio.html" target="_blank" rel="noopener">Portfolio and director</a></li>
+        <li><a href="wiki-settings.html" target="_blank" rel="noopener">Settings and configuration</a></li>
+        <li><a href="wiki-storage.html" target="_blank" rel="noopener">Storage and memory</a></li>
+        <li><a href="wiki-runs.html" target="_blank" rel="noopener">Detached runs</a></li>
+        <li><a href="wiki-updates.html" target="_blank" rel="noopener">Updates and releases</a></li>
       </ul>
     </article>
     <article class="region">
@@ -141,15 +106,15 @@
       <h3>Fresco Script</h3>
       <p>The language from first expression to typed workflows, standard library and Rust embedding.</p>
       <ul>
-        <li><a href="wiki-learn.html">First program: plan a room</a></li>
-        <li><a href="wiki-cli.html">Command line</a></li>
-        <li><a href="wiki-values.html">Values and forms</a></li>
-        <li><a href="wiki-modules.html">Imports and modules</a></li>
-        <li><a href="wiki-stdlib.html">Standard library</a></li>
-        <li><a href="wiki-cookbook.html">Cookbook</a></li>
-        <li><a href="wiki-workflows.html">Typed AI workflows</a></li>
-        <li><a href="wiki-embedding.html">Embed in Rust</a></li>
-        <li><a href="wiki-limits.html">Runtime limits</a></li>
+        <li><a href="wiki-learn.html" target="_blank" rel="noopener">First program: plan a room</a></li>
+        <li><a href="wiki-cli.html" target="_blank" rel="noopener">Command line</a></li>
+        <li><a href="wiki-values.html" target="_blank" rel="noopener">Values and forms</a></li>
+        <li><a href="wiki-modules.html" target="_blank" rel="noopener">Imports and modules</a></li>
+        <li><a href="wiki-stdlib.html" target="_blank" rel="noopener">Standard library</a></li>
+        <li><a href="wiki-cookbook.html" target="_blank" rel="noopener">Cookbook</a></li>
+        <li><a href="wiki-workflows.html" target="_blank" rel="noopener">Typed AI workflows</a></li>
+        <li><a href="wiki-embedding.html" target="_blank" rel="noopener">Embed in Rust</a></li>
+        <li><a href="wiki-limits.html" target="_blank" rel="noopener">Runtime limits</a></li>
       </ul>
     </article>
     <article class="region">
@@ -157,14 +122,14 @@
       <h3>Extend Fresco</h3>
       <p>Write plugins and configuration in the same language, then connect them to panels, storage and the core API.</p>
       <ul>
-        <li><a href="wiki-catalog.html">Plugin catalog</a></li>
-        <li><a href="wiki-commit.html">Commit title workshop</a></li>
-        <li><a href="wiki-plugin-api.html">Plugin API</a></li>
-        <li><a href="wiki-framework.html">Hooks and events</a></li>
-        <li><a href="wiki-panels.html">Native panels</a></li>
-        <li><a href="wiki-config-script.html">Script configuration</a></li>
-        <li><a href="wiki-core.html">Core Script API</a></li>
-        <li><a href="wiki-graphics.html">Graphics core</a></li>
+        <li><a href="wiki-catalog.html" target="_blank" rel="noopener">Plugin catalog</a></li>
+        <li><a href="wiki-commit.html" target="_blank" rel="noopener">Commit title workshop</a></li>
+        <li><a href="wiki-plugin-api.html" target="_blank" rel="noopener">Plugin API</a></li>
+        <li><a href="wiki-framework.html" target="_blank" rel="noopener">Hooks and events</a></li>
+        <li><a href="wiki-panels.html" target="_blank" rel="noopener">Native panels</a></li>
+        <li><a href="wiki-config-script.html" target="_blank" rel="noopener">Script configuration</a></li>
+        <li><a href="wiki-core.html" target="_blank" rel="noopener">Core Script API</a></li>
+        <li><a href="wiki-graphics.html" target="_blank" rel="noopener">Graphics core</a></li>
       </ul>
     </article>
     <article class="region">
@@ -172,14 +137,14 @@
       <h3>Live corners</h3>
       <p>Pages with something to run, tune or download. No account or model is needed for the first steps.</p>
       <ul>
-        <li><a href="fresco-script.html#play">Browser playground</a></li>
-        <li><a href="fresco-start.html">The missing seat workshop</a></li>
-        <li><a href="plugins.html">Meeting notes plugin workshop</a></li>
-        <li><a href="handbook.html">Command handbook</a></li>
-        <li><a href="versions.html">Releases and checksums</a></li>
-        <li><a href="proofs.html">Proof receipts</a></li>
-        <li><a href="inspect.html">Plugin triage</a></li>
-        <li><a href="museum.html">Debugging exhibits</a></li>
+        <li><a href="fresco-script.html#play" target="_blank" rel="noopener">Browser playground</a></li>
+        <li><a href="fresco-start.html" target="_blank" rel="noopener">The missing seat workshop</a></li>
+        <li><a href="plugins.html" target="_blank" rel="noopener">Meeting notes plugin workshop</a></li>
+        <li><a href="handbook.html" target="_blank" rel="noopener">Command handbook</a></li>
+        <li><a href="versions.html" target="_blank" rel="noopener">Releases and checksums</a></li>
+        <li><a href="proofs.html" target="_blank" rel="noopener">Proof receipts</a></li>
+        <li><a href="inspect.html" target="_blank" rel="noopener">Plugin triage</a></li>
+        <li><a href="museum.html" target="_blank" rel="noopener">Debugging exhibits</a></li>
       </ul>
     </article>
     <article class="region">
@@ -190,14 +155,14 @@
         <li><a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco ↗</a></li>
         <li><a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a></li>
         <li><a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a></li>
-        <li><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">FMZBL Lab on GitHub ↗</a></li>
-        <li><a href="versions.html">Release artifacts</a></li>
-        <li><a href="index.html#company">Company and contact</a></li>
+        <li><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">fmzbl lab on GitHub ↗</a></li>
+        <li><a href="versions.html" target="_blank" rel="noopener">Release artifacts</a></li>
+        <li><a href="index.html#company" target="_blank" rel="noopener">Company and contact</a></li>
       </ul>
     </article>
   </div>
   <div class="section-foot">
-    <a class="action" href="wiki.html">Search all 59 wiki pages →</a>
+    <a class="action" href="wiki.html" target="_blank" rel="noopener">Search all 59 wiki pages →</a>
     <span class="foot-note">The wiki has full-text search and previous / next links across every reference page.</span>
   </div>
 </section>
@@ -205,29 +170,29 @@
 
 <footer class="site-footer" id="contact">
   <div class="footer-brand">
-    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <a class="studio" href="./" target="_blank" rel="noopener"><img width="36" height="36" src="assets/mark.svg" alt="">fmzbl lab</a>
     <p>Montevideo, Uruguay</p>
     <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">The missing seat</a>
-    <a href="fresco-script.html">Fresco Script course</a>
-    <a href="plugins.html">Plugin workshop</a>
-    <a href="learn.html">Learning roadmap</a>
-    <a href="recipes.html">Recipes &amp; plugins</a>
+    <a href="fresco-start.html" target="_blank" rel="noopener">The missing seat</a>
+    <a href="fresco-script.html" target="_blank" rel="noopener">Fresco Script course</a>
+    <a href="plugins.html" target="_blank" rel="noopener">Plugin workshop</a>
+    <a href="learn.html" target="_blank" rel="noopener">Learning roadmap</a>
+    <a href="recipes.html" target="_blank" rel="noopener">Recipes &amp; plugins</a>
   </nav>
   <nav aria-label="Reference">
     <h2>Reference</h2>
-    <a href="platform.html">Platform map</a>
-    <a href="wiki.html">Wiki home</a>
-    <a href="handbook.html">Handbook</a>
-    <a href="versions.html">Releases</a>
-    <a href="wiki-catalog.html">Plugin catalog</a>
-    <a href="wiki-cli.html">CLI reference</a>
-    <a href="proofs.html">Proof receipts</a>
-    <a href="inspect.html">Plugin triage</a>
-    <a href="museum.html">Debugging exhibits</a>
+    <a href="platform.html" target="_blank" rel="noopener">Platform map</a>
+    <a href="wiki.html" target="_blank" rel="noopener">Wiki home</a>
+    <a href="handbook.html" target="_blank" rel="noopener">Handbook</a>
+    <a href="versions.html" target="_blank" rel="noopener">Releases</a>
+    <a href="wiki-catalog.html" target="_blank" rel="noopener">Plugin catalog</a>
+    <a href="wiki-cli.html" target="_blank" rel="noopener">CLI reference</a>
+    <a href="proofs.html" target="_blank" rel="noopener">Proof receipts</a>
+    <a href="inspect.html" target="_blank" rel="noopener">Plugin triage</a>
+    <a href="museum.html" target="_blank" rel="noopener">Debugging exhibits</a>
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>
@@ -235,7 +200,7 @@
     <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
     <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
-    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+    <a href="mailto:hello@fmzbl.com" target="_blank" rel="noopener">hello@fmzbl.com</a>
   </nav>
 </footer>
 </body></html>

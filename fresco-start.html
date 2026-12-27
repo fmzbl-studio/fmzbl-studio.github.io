@@ -3,19 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco workshop · Release readiness · FMZBL Lab</title>
+<title>Fresco workshop · Release readiness · fmzbl lab</title>
 <meta name="description" content="Prepare a release in Fresco: enforce commit title rules, generate release notes, review the change with Scheduler, track tasks, log time and hand off evidence.">
 <link rel="canonical" href="https://fmzbl.com/fresco-start.html">
 <link rel="icon" href="assets/fresco.svg">
 <link rel="stylesheet" href="lab.css">
 <script defer src="guide.js"></script>
-</head>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head>
 <body>
-<header>
-<a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a>
-<nav aria-label="Main"><a href="learn.html">Learn</a>
-<a href="fresco-script.html">Fresco Script</a><a href="plugins.html">Plugins</a><a href="handbook.html">Handbook</a><a href="wiki.html">Wiki</a></nav>
-</header>
+<header class="labnav"><a class="lab-brand" href="index.html" target="_blank" rel="noopener"><img src="assets/mark.svg" width="36" height="36" alt="">fmzbl lab</a><nav aria-label="Primary"><a href="wiki.html" target="_blank" rel="noopener">Wiki</a><a href="learn.html" target="_blank" rel="noopener">Learn</a><a href="fresco-script.html#play" target="_blank" rel="noopener">Playground</a><a href="versions.html" target="_blank" rel="noopener">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 <main>
 <div class="hero">
 <div>
@@ -27,20 +23,20 @@
 </div>
 <div class="layout">
 <aside aria-label="Workshop chapters">
-<a href="#no-code">01 · Define the rule</a>
-<a href="#install">02 · Install Fresco</a>
-<a href="#workspace">03 · Create a project</a>
-<a href="#plugins">04 · Install the rule</a>
-<a href="#first-script">05 · Generate release notes</a>
-<a href="#first-task">06 · Configure a model</a>
-<a href="#scheduler">07 · Review the change</a>
-<a href="#orchestrator">08 · Delegate an edit</a>
-<a href="#inbox">09 · Resolve a decision</a>
-<a href="#first-panel">10 · Keep the decision visible</a>
-<a href="#tasks">11 · Track release tasks</a>
-<a href="#ledger">12 · Log time</a>
-<a href="#handoff">13 · Hand off evidence</a>
-<a href="#help">Troubleshooting</a>
+<a href="#no-code" target="_blank" rel="noopener">01 · Define the rule</a>
+<a href="#install" target="_blank" rel="noopener">02 · Install Fresco</a>
+<a href="#workspace" target="_blank" rel="noopener">03 · Create a project</a>
+<a href="#plugins" target="_blank" rel="noopener">04 · Install the rule</a>
+<a href="#first-script" target="_blank" rel="noopener">05 · Generate release notes</a>
+<a href="#first-task" target="_blank" rel="noopener">06 · Configure a model</a>
+<a href="#scheduler" target="_blank" rel="noopener">07 · Review the change</a>
+<a href="#orchestrator" target="_blank" rel="noopener">08 · Delegate an edit</a>
+<a href="#inbox" target="_blank" rel="noopener">09 · Resolve a decision</a>
+<a href="#first-panel" target="_blank" rel="noopener">10 · Keep the decision visible</a>
+<a href="#tasks" target="_blank" rel="noopener">11 · Track release tasks</a>
+<a href="#ledger" target="_blank" rel="noopener">12 · Log time</a>
+<a href="#handoff" target="_blank" rel="noopener">13 · Hand off evidence</a>
+<a href="#help" target="_blank" rel="noopener">Troubleshooting</a>
 </aside>
 <article>
 <section id="no-code">
@@ -58,7 +54,7 @@
 <li>Shorten it to <code>APP-42 Fix login</code>. The result is <strong>OK</strong>.</li>
 <li>Enter <code>Fix login</code>. The rule rejects it with <strong>Start with APP-</strong>.</li>
 </ol>
-<p>The same rule becomes a reusable <a href="plugins.html">Fresco plugin</a> in chapter 04 and runs across the project from the terminal, UI and Scheduler tools.</p>
+<p>The same rule becomes a reusable <a href="plugins.html" target="_blank" rel="noopener">Fresco plugin</a> in chapter 04 and runs across the project from the terminal, UI and Scheduler tools.</p>
 </section>
 
 <section id="install">
@@ -76,8 +72,8 @@ sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev lib
 <div class="sample"><div class="bar">Terminal</div><pre><code>xcode-select --install</code></pre></div>
 </details>
 <details><summary>Windows x64</summary>
-<p>To install without a compiler, download <code>fresco-installer-&lt;version&gt;-x86_64-pc-windows-msvc.exe</code> and its <code>.sha256</code> file from the <a href="https://github.com/fmzbl-studio/fresco/releases/latest" target="_blank" rel="noopener">latest Fresco release</a>. The pure-Rust installer installs Fresco and <code>fres</code> for your user, creates Desktop and Start Menu shortcuts with the Fresco icon, adds the install folder to your <code>Path</code>, and registers an uninstaller. It needs no administrator rights.</p>
-<p>To build from source instead, install <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> and the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener">C++ Build Tools</a> with Desktop development with C++ and a Windows SDK. Open a fresh PowerShell window.</p>
+<p>The Windows executable in the 0.1.0 release predates the bundled installer. Use the PowerShell build below for the current desktop app and <code>fres</code>.</p>
+<p>Install <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> and the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener">C++ Build Tools</a> with Desktop development with C++ and a Windows SDK. Open a fresh PowerShell window.</p>
 </details>
 <h3>Download, inspect and run</h3>
 <p>The source installers build current Fresco, install both commands and add a desktop launcher: a desktop entry on Linux, an app bundle on macOS, and shortcuts with the icon on Windows. Review the script before running it.</p>
@@ -103,7 +99,7 @@ cd fresco-release
 fresco bundle init</code></pre></div>
 <p>Look for <strong>BUNDLE</strong> and the project path. Fresco creates a <code>.bundle</code> directory for project-local settings.</p>
 <div class="sample"><div class="bar">Launch from the same folder</div><pre><code>fresco visual</code></pre></div>
-<figure><a href="assets/guides/home.png"><img id="home-tip" src="assets/guides/home.png" alt="Fresco Home with project and model controls" loading="lazy"></a><figcaption>Home in a sample project. Confirm the project selector shows <code>fresco-release</code> and leave the launch terminal open.</figcaption></figure>
+<figure><a href="assets/guides/home.png" target="_blank" rel="noopener"><img id="home-tip" src="assets/guides/home.png" alt="Fresco Home with project and model controls" loading="lazy"></a><figcaption>Home in a sample project. Confirm the project selector shows <code>fresco-release</code> and leave the launch terminal open.</figcaption></figure>
 <p>Use <strong>Scripts</strong> for programs, <strong>Activity → Plugins</strong> for tools and <strong>Home</strong> for Scheduler. The plugin and script chapters work without a model.</p>
 </section>
 
@@ -116,7 +112,7 @@ fresco bundle init</code></pre></div>
 <li>Select <strong>commit-check</strong> under <strong>Installed</strong>, open <strong>Advanced → Try a hook</strong> and run <code>Fix login</code>. Defaults allow any prefix and 72 characters, so it passes.</li>
 <li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Save settings and test <code>Fix login</code> again. It should return <strong>Start with APP-</strong>.</li>
 </ol>
-<figure><a href="assets/guides/plugins.png"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and installed plugins"></a><figcaption>Project installs follow this workspace. Session installs disappear on exit; global installs are shared.</figcaption></figure>
+<figure><a href="assets/guides/plugins.png" target="_blank" rel="noopener"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and installed plugins"></a><figcaption>Project installs follow this workspace. Session installs disappear on exit; global installs are shared.</figcaption></figure>
 <h3>Check the rule from the terminal</h3>
 <div class="sample"><div class="bar">Terminal in fresco-release</div><pre><code>fresco plugin settings commit-check
 fresco plugin run commit-check check "APP-42 Fix login flow"
@@ -169,7 +165,7 @@ printf '%s\n' 'fix(api): handle empty payload' 'feat(ui)!: rename status field' 
 fres --safe --ai-tree review.fres
 fres --safe --typecheck release-ai-gate.fres
 fres --safe release-ai-gate.fres 40</code></pre></div>
-<p>The tree lists one mediator prompt and two branches, each with two prompts. The gate returns <code>workflow=valid total=42</code> without calling a model. See <a href="wiki-workflows.html">Typed workflows</a> and <a href="recipes.html">Recipes</a> for the full reference.</p>
+<p>The tree lists one mediator prompt and two branches, each with two prompts. The gate returns <code>workflow=valid total=42</code> without calling a model. See <a href="wiki-workflows.html" target="_blank" rel="noopener">Typed workflows</a> and <a href="recipes.html" target="_blank" rel="noopener">Recipes</a> for the full reference.</p>
 </section>
 
 <section id="first-task">
@@ -181,7 +177,7 @@ fres --safe release-ai-gate.fres 40</code></pre></div>
 <li><strong>Local.</strong> If Ollama is installed, run <code>ollama list</code> to find the model name and choose <code>ollama:&lt;name&gt;</code> in the model selector.</li>
 <li><strong>Hosted.</strong> In <strong>Settings → API keys</strong>, save the provider key and select a model available to your account. The provider receives the prompt and project context and may charge for requests. Keep credentials out of messages.</li>
 </ul>
-<figure><a href="assets/guides/settings.png"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider key fields"></a><figcaption>Confirm the selected model on Home. The simulator entry is for offline testing.</figcaption></figure>
+<figure><a href="assets/guides/settings.png" target="_blank" rel="noopener"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider key fields"></a><figcaption>Confirm the selected model on Home. The simulator entry is for offline testing.</figcaption></figure>
 <h3>Start with read-only context</h3>
 <p>Turn off <strong>Auto-accept</strong>. Next to <strong>Ask</strong>, choose <strong>Access → Answer only</strong> so Scheduler can use the conversation and supplied context without changing files.</p>
 </section>
@@ -220,7 +216,7 @@ Report the path and list your assumptions.</code></pre></div>
 <p class="eyebrow">09 / Decisions</p>
 <h2>Resolve an open release decision</h2>
 <p>Open <strong>Portfolio</strong> to find active workers and <strong>Runs</strong> for recorded output. When a worker needs input, open the request in <strong>Scheduler Inbox</strong>.</p>
-<figure><a href="assets/guides/inbox.png"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
+<figure><a href="assets/guides/inbox.png" target="_blank" rel="noopener"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
 <p>A worker may ask whether the renamed status field requires a migration note. Reply with the rule and the test that proves it, for example: “Document the old and new field names and add a test that parses a v1.3 response.” Then choose <strong>Send reply</strong> and <strong>Mark done</strong> once resolved.</p>
 <h3 id="meeting-notes">Turn discussion into a checklist</h3>
 <div class="sample"><div class="bar">Scheduler</div><pre><code>Make a checklist with owners and dates. Flag missing facts.
@@ -252,7 +248,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 <li>Start the regression task, mark it done after the run passes and confirm <strong>1 of 2 complete</strong>.</li>
 <li>Use <strong>Copy checklist</strong> and paste the result into the release record.</li>
 </ol>
-<figure><a href="assets/guides/tasks.png"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot; undo reverses the last edit.</figcaption></figure>
+<figure><a href="assets/guides/tasks.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot; undo reverses the last edit.</figcaption></figure>
 </section>
 
 <section id="ledger">
@@ -264,7 +260,7 @@ We discussed Friday for the release and made no decision.</code></pre></div>
 Minutes | Work
 20 | Prepare
 45 | Verify</code></pre>
-<figure><a href="assets/guides/ledger.png"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger with a sample sheet and entries"></a><figcaption>The display lists newest entries first; the copied report starts with the oldest.</figcaption></figure>
+<figure><a href="assets/guides/ledger.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger with a sample sheet and entries"></a><figcaption>The display lists newest entries first; the copied report starts with the oldest.</figcaption></figure>
 <p>Try <strong>Remove newest</strong> and <strong>Restore last removal</strong>. The total falls to 20 minutes and returns to 65.</p>
 </section>
 
@@ -272,7 +268,7 @@ Minutes | Work
 <p class="eyebrow">13 / Desktop plugin</p>
 <h2>Hand off release evidence</h2>
 <p><a href="assets/guides/handoff.fres" download>Download handoff.fres ↓</a> · install as <code>handoff</code> with <code>observe</code> access. The panel reads active runs, active actions and the confirmation flag from the window.</p>
-<figure><a href="assets/guides/handoff.png"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
+<figure><a href="assets/guides/handoff.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
 <p>Choose <strong>Handoff → Copy status</strong> and append the checks you actually ran. Zero active runs does not record earlier results; check <strong>Runs</strong> for outcomes and <strong>Scheduler Inbox</strong> for open questions.</p>
 <div class="sample"><div class="bar">Example handoff</div><pre><code>Release v1.4.1
 Commit rule: commit-check prefix APP-, limit 20 — passed.
@@ -280,7 +276,7 @@ Release notes: generated from 4 subjects and reviewed.
 Tasks: regression suite complete; release notes verified.
 Time: 1 h 5 min.
 Open question: migration note owner for the renamed status field.</code></pre></div>
-<p>Continue with the <a href="wiki-release-desk.html">Release Desk plugin guide</a>, <a href="wiki-release-notes.html">release notes reference</a> or <a href="recipes.html">production recipes</a>.</p>
+<p>Continue with the <a href="wiki-release-desk.html" target="_blank" rel="noopener">Release Desk plugin guide</a>, <a href="wiki-release-notes.html" target="_blank" rel="noopener">release notes reference</a> or <a href="recipes.html" target="_blank" rel="noopener">production recipes</a>.</p>
 </section>
 
 <section id="help">
@@ -289,7 +285,7 @@ Open question: migration note owner for the renamed status field.</code></pre></
 <details><summary>A command is missing</summary>
 <p>Open a new terminal and use <code>command -v fresco</code> on Linux or macOS, or <code>Get-Command fresco</code> on Windows. Repeat with <code>fres</code>. Ensure Cargo’s bin directory (<code>~/.cargo/bin</code>) is on PATH.</p></details>
 <details><summary>Fresco opens only in the terminal</summary>
-<p>Inspect <code>fresco --version</code>. If the features omit <code>visual</code>, run the <a href="#install">desktop installer</a>. Check that no older executable earlier on PATH shadows the new build.</p></details>
+<p>Inspect <code>fresco --version</code>. If the features omit <code>visual</code>, run the <a href="#install" target="_blank" rel="noopener">desktop installer</a>. Check that no older executable earlier on PATH shadows the new build.</p></details>
 <details><summary>The script check succeeds but the result is wrong</summary>
 <p><code>--check</code> reads program structure; running the script evaluates it with the current input. Confirm the input lines and compare the grouped output with the source subjects.</p></details>
 <details><summary>A plugin, form or setting is missing</summary>
@@ -301,6 +297,6 @@ Open question: migration note owner for the renamed status field.</code></pre></
 </article>
 </div>
 </main>
-<footer><a href="#quickstart">Back to top ↑</a><a href="index.html">FMZBL Lab</a><a href="fresco-script.html">Fresco Script →</a></footer>
+<footer><a href="#quickstart" target="_blank" rel="noopener">Back to top ↑</a><a href="index.html" target="_blank" rel="noopener">fmzbl lab</a><a href="fresco-script.html" target="_blank" rel="noopener">Fresco Script →</a></footer>
 </body>
 </html>

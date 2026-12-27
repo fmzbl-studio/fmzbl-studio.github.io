@@ -1,55 +1,20 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recipes and plugins · FMZBL Lab</title>
+<title>Recipes and plugins · fmzbl lab</title>
 <meta name="description" content="Worked Fresco Script examples and 30 Fresco plugins with source, sample input, commands and customization paths.">
 <link rel="canonical" href="https://fmzbl.com/recipes.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
-</head><body>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="margin-geometry" aria-hidden="true">
-  <div class="geo-group geo-left">
-    <span class="geo geo-quarter"></span>
-    <span class="geo geo-disc"></span>
-    <span class="geo geo-arc"></span>
-  </div>
-  <div class="geo-group geo-right-top">
-    <span class="geo geo-semicircle"></span>
-    <span class="geo geo-ring"></span>
-    <span class="geo geo-dot"></span>
-  </div>
-  <div class="geo-group geo-left-low">
-    <span class="geo geo-lens"></span>
-    <span class="geo geo-quarter geo-turn"></span>
-    <span class="geo geo-semicircle geo-side"></span>
-  </div>
-  <div class="geo-group geo-right-low">
-    <span class="geo geo-split"></span>
-    <span class="geo geo-arc geo-turn-back"></span>
-    <span class="geo geo-disc geo-small"></span>
-  </div>
-</div>
-
-<header class="top">
-  <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
-  <nav aria-label="Primary">
-    <a href="learn.html">Learn</a>
-    <a href="fresco-start.html">Fresco</a>
-    <a href="fresco-script.html">Fresco Script</a>
-    <a href="plugins.html">Plugins</a>
-    <a href="recipes.html">Recipes</a>
-    <a href="platform.html">Platform</a>
-    <a href="wiki.html">Wiki</a>
-    <a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-</header>
+<header class="labnav"><a class="lab-brand" href="index.html" target="_blank" rel="noopener"><img src="assets/mark.svg" width="36" height="36" alt="">fmzbl lab</a><nav aria-label="Primary"><a href="wiki.html" target="_blank" rel="noopener">Wiki</a><a href="learn.html" target="_blank" rel="noopener">Learn</a><a href="fresco-script.html#play" target="_blank" rel="noopener">Playground</a><a href="versions.html" target="_blank" rel="noopener">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
-<section class="page-hero">
-  <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
+<section class="design-recipes page-hero">
+  <p class="back-link"><a href="index.html" target="_blank" rel="noopener">← fmzbl lab home</a></p>
   <p class="kicker">Recipes &amp; plugins</p>
   <h1>Worked examples and plugins.</h1>
-  <p class="lede">Three Fresco Script programs, an AI workflow gate and two plugins. Copy the source, run the commands, change the rules. Each links to the full page.</p>
-  <div class="hero-actions"><a class="action" href="#kit">Open the field kit ↓</a><a class="action action-quiet" href="plugins.html">Plugin workshop →</a></div>
+  <p class="lede">Two scripts, two plugins and a workflow check. Each example includes source, sample input and a way to adapt it.</p>
+  <div class="hero-actions"><a class="action" href="#kit" target="_blank" rel="noopener">Open the field kit ↓</a><a class="action action-quiet" href="plugins.html" target="_blank" rel="noopener">Plugin workshop →</a></div>
 </section>
 <section id="kit" class="section section-wash">
   <div class="section-head">
@@ -84,7 +49,7 @@
  &quot; sum=&quot; (number-&gt;string (stats-sum scores))
  &quot; mean=&quot; (number-&gt;string (stats-mean scores))
  &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre>
-        <div class="recipe-links"><a href="assets/guides/csv_summary.fres">Download csv_summary.fres ↓</a><a href="wiki-stdlib.html">CSV and statistics modules →</a><a href="wiki-cookbook.html">Cookbook →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/csv_summary.fres">Download csv_summary.fres ↓</a><a href="wiki-stdlib.html" target="_blank" rel="noopener">CSV and statistics modules →</a><a href="wiki-cookbook.html" target="_blank" rel="noopener">Cookbook →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -125,7 +90,7 @@ fresco plugin run commit-check check 'APP-42 Fix login'</div>
          (string-append &quot;Start with &quot; prefix))
         ((string=? title prefix) &quot;Add a summary after the prefix&quot;)
         (else &quot;OK&quot;)))))</code></pre>
-        <div class="recipe-links"><a href="wiki-example-commit-check.html">Full source and fixture →</a><a href="wiki-commit.html">Step-by-step workshop →</a><a href="wiki-plugin-api.html">Customize the hook →</a></div>
+        <div class="recipe-links"><a href="wiki-example-commit-check.html" target="_blank" rel="noopener">Full source and fixture →</a><a href="wiki-commit.html" target="_blank" rel="noopener">Step-by-step workshop →</a><a href="wiki-plugin-api.html" target="_blank" rel="noopener">Customize the hook →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -150,7 +115,7 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
                 ((starts? "tests/") "Run the changed test and its neighboring cases")
                 (else "Assign a reviewer and identify a test"))))
         (if task (string-append "- [ ] " task " — " path) #f)))))</code></pre>
-        <div class="recipe-links"><a href="assets/guides/review-route.fres">Download review-route.fres ↓</a><a href="wiki-review-route.html">Build and customize it →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/review-route.fres">Download review-route.fres ↓</a><a href="wiki-review-route.html" target="_blank" rel="noopener">Build and customize it →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -171,7 +136,7 @@ git diff --cached --name-only | fresco plugin pipe review-route run</div>
 ## Review manually
 
 - Review the sample venue</code></pre>
-        <div class="recipe-links"><a href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html">Read the full rule →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/release-notes.fres">Download release-notes.fres ↓</a><a href="wiki-release-notes.html" target="_blank" rel="noopener">Read the full rule →</a></div>
       </div>
     </details>
     <details class="recipe">
@@ -196,7 +161,7 @@ fres --safe release-ai-gate.fres 40</div>
 (if (ai-typecheck-ok? review)
     (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
     &quot;workflow=invalid&quot;)</code></pre>
-        <div class="recipe-links"><a href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres ↓</a><a href="wiki-workflows.html">Typed workflows reference →</a><a href="fresco-script.html#workflow">Workflow lesson →</a></div>
+        <div class="recipe-links"><a download href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres ↓</a><a href="wiki-workflows.html" target="_blank" rel="noopener">Typed workflows reference →</a><a href="fresco-script.html#workflow" target="_blank" rel="noopener">Workflow lesson →</a></div>
       </div>
     </details>
     
@@ -209,12 +174,12 @@ fres --safe release-ai-gate.fres 40</div>
       <h2>Run Fresco Script in the browser.</h2>
       <p class="lede">The browser playground loads the real interpreter and runs each example locally in a worker. Change an argument, press Run, then continue in the terminal course.</p>
       <ul class="try-links">
-        <li><a href="fresco-script.html?example=restock#play"><span><strong>Restock the shelf</strong><small>Whole packs, validation, one order</small></span><em>→</em></a></li>
-        <li><a href="fresco-script.html?example=clean#play"><span><strong>Clean a sign-up list</strong><small>Text, imports and first-appearance order</small></span><em>→</em></a></li>
-        <li><a href="fresco-script.html?example=workflow#play"><span><strong>Trace a typed workflow</strong><small>Inspect prompts and branches offline</small></span><em>→</em></a></li>
-        <li><a href="fresco-script.html?example=forecast#play"><span><strong>Skip ahead a million hours</strong><small>Matrices, recursion and state</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=restock#play" target="_blank" rel="noopener"><span><strong>Restock the shelf</strong><small>Whole packs, validation, one order</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=clean#play" target="_blank" rel="noopener"><span><strong>Clean a sign-up list</strong><small>Text, imports and first-appearance order</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=workflow#play" target="_blank" rel="noopener"><span><strong>Trace a typed workflow</strong><small>Inspect prompts and branches offline</small></span><em>→</em></a></li>
+        <li><a href="fresco-script.html?example=forecast#play" target="_blank" rel="noopener"><span><strong>Skip ahead a million hours</strong><small>Matrices, recursion and state</small></span><em>→</em></a></li>
       </ul>
-      <div class="links"><a href="fresco-script.html">Read the full Fresco Script course →</a><a href="wiki-learn.html">Wiki version →</a></div>
+      <div class="links"><a href="fresco-script.html" target="_blank" rel="noopener">Read the full Fresco Script course →</a><a href="wiki-learn.html" target="_blank" rel="noopener">Wiki version →</a></div>
     </div>
     <div class="code-card" aria-label="Fresco Script example">
       <div class="code-bar"><span>fresco script</span><span>packs.fres</span></div>
@@ -235,39 +200,39 @@ fres --safe release-ai-gate.fres 40</div>
     <p class="lede">Commit Check, Change Impact and Release Desk are the ones the guides use. Every card opens the page with its manifest, README and fixtures.</p>
   </div>
   <div class="plugin-grid">
-    <a class="plugin" href="wiki-example-commit-check.html"><small>Review &amp; release</small><h3>Commit Check</h3><p>Checks a commit title against a prefix and length limit in a form, CLI or Scheduler tool.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-release-desk.html"><small>Review &amp; release</small><h3>Release Desk</h3><p>Tracks one active release with four evidence checks, three blocker slots and a read-only handoff.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-change-impact.html"><small>Review &amp; release</small><h3>Change Impact</h3><p>Traces Cargo workspace consumers that depend on a changed package, with cycle handling.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-incident-desk.html"><small>Operations &amp; alerts</small><h3>Incident Desk</h3><p>Counts consecutive health failures per service, opens one alert and drafts an investigation.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-patch-review.html"><small>Review &amp; release</small><h3>Patch Review</h3><p>Summarizes a unified diff by files, additions, deletions, hunks and review warnings.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-json-inspect.html"><small>Data &amp; files</small><h3>JSON Inspect</h3><p>Validates JSON or NDJSON and reports types, keys, fields, depth and duplicate keys.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-csv-report.html"><small>Data &amp; files</small><h3>CSV Report</h3><p>Profiles CSV rows and columns or counts rows grouped by a named column.</p><span>Open source and sample →</span></a>
-    <a class="plugin" href="wiki-example-template-lab.html"><small>Data &amp; files</small><h3>Template Lab</h3><p>Renders and checks variable templates, and saves reusable ones in plugin state.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-commit-check.html" target="_blank" rel="noopener"><small>Review &amp; release</small><h3>Commit Check</h3><p>Checks a commit title against a prefix and length limit in a form, CLI or Scheduler tool.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-release-desk.html" target="_blank" rel="noopener"><small>Review &amp; release</small><h3>Release Desk</h3><p>Tracks one active release with four evidence checks, three blocker slots and a read-only handoff.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-change-impact.html" target="_blank" rel="noopener"><small>Review &amp; release</small><h3>Change Impact</h3><p>Traces Cargo workspace consumers that depend on a changed package, with cycle handling.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-incident-desk.html" target="_blank" rel="noopener"><small>Operations &amp; alerts</small><h3>Incident Desk</h3><p>Counts consecutive health failures per service, opens one alert and drafts an investigation.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-patch-review.html" target="_blank" rel="noopener"><small>Review &amp; release</small><h3>Patch Review</h3><p>Summarizes a unified diff by files, additions, deletions, hunks and review warnings.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-json-inspect.html" target="_blank" rel="noopener"><small>Data &amp; files</small><h3>JSON Inspect</h3><p>Validates JSON or NDJSON and reports types, keys, fields, depth and duplicate keys.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-csv-report.html" target="_blank" rel="noopener"><small>Data &amp; files</small><h3>CSV Report</h3><p>Profiles CSV rows and columns or counts rows grouped by a named column.</p><span>Open source and sample →</span></a>
+    <a class="plugin" href="wiki-example-template-lab.html" target="_blank" rel="noopener"><small>Data &amp; files</small><h3>Template Lab</h3><p>Renders and checks variable templates, and saves reusable ones in plugin state.</p><span>Open source and sample →</span></a>
   </div>
 
   <div class="plugin-index" aria-label="All plugin examples">
     <div>
       <h3>Review &amp; release</h3>
-      <a href="wiki-example-commit-check.html">Commit Check</a><a href="wiki-example-change-impact.html">Change Impact</a><a href="wiki-example-test-shards.html">Test Shards</a><a href="wiki-example-patch-review.html">Patch Review</a><a href="wiki-example-changelog-draft.html">Changelog Draft</a><a href="wiki-example-release-desk.html">Release Desk</a><a href="wiki-example-case-reducer.html">Case Reducer</a><a href="wiki-example-workflow-lint.html">Workflow Lint</a>
+      <a href="wiki-example-commit-check.html" target="_blank" rel="noopener">Commit Check</a><a href="wiki-example-change-impact.html" target="_blank" rel="noopener">Change Impact</a><a href="wiki-example-test-shards.html" target="_blank" rel="noopener">Test Shards</a><a href="wiki-example-patch-review.html" target="_blank" rel="noopener">Patch Review</a><a href="wiki-example-changelog-draft.html" target="_blank" rel="noopener">Changelog Draft</a><a href="wiki-example-release-desk.html" target="_blank" rel="noopener">Release Desk</a><a href="wiki-example-case-reducer.html" target="_blank" rel="noopener">Case Reducer</a><a href="wiki-example-workflow-lint.html" target="_blank" rel="noopener">Workflow Lint</a>
     </div>
     <div>
       <h3>Operations &amp; alerts</h3>
-      <a href="wiki-example-incident-desk.html">Incident Desk</a><a href="wiki-example-log-alerts.html">Log Alerts</a><a href="wiki-example-log-summary.html">Log Summary</a><a href="wiki-example-task-list.html">Task List</a><a href="wiki-example-work-requests.html">Work Requests</a><a href="wiki-example-shift-report.html">Shift Report</a><a href="wiki-example-fast-smart-reply.html">Reply Routing Preview</a><a href="wiki-example-notes-audit.html">Notes Audit</a>
+      <a href="wiki-example-incident-desk.html" target="_blank" rel="noopener">Incident Desk</a><a href="wiki-example-log-alerts.html" target="_blank" rel="noopener">Log Alerts</a><a href="wiki-example-log-summary.html" target="_blank" rel="noopener">Log Summary</a><a href="wiki-example-task-list.html" target="_blank" rel="noopener">Task List</a><a href="wiki-example-work-requests.html" target="_blank" rel="noopener">Work Requests</a><a href="wiki-example-shift-report.html" target="_blank" rel="noopener">Shift Report</a><a href="wiki-example-fast-smart-reply.html" target="_blank" rel="noopener">Reply Routing Preview</a><a href="wiki-example-notes-audit.html" target="_blank" rel="noopener">Notes Audit</a>
     </div>
     <div>
       <h3>Data &amp; files</h3>
-      <a href="wiki-example-invoice-review.html">Invoice Review</a><a href="wiki-example-csv-report.html">CSV Report</a><a href="wiki-example-json-inspect.html">JSON Inspect</a><a href="wiki-example-number-lines.html">Number Lines</a><a href="wiki-example-template-lab.html">Template Lab</a><a href="wiki-example-guide.html">Guide</a><a href="wiki-example-demo-project.html">Demo Project</a>
+      <a href="wiki-example-invoice-review.html" target="_blank" rel="noopener">Invoice Review</a><a href="wiki-example-csv-report.html" target="_blank" rel="noopener">CSV Report</a><a href="wiki-example-json-inspect.html" target="_blank" rel="noopener">JSON Inspect</a><a href="wiki-example-number-lines.html" target="_blank" rel="noopener">Number Lines</a><a href="wiki-example-template-lab.html" target="_blank" rel="noopener">Template Lab</a><a href="wiki-example-guide.html" target="_blank" rel="noopener">Guide</a><a href="wiki-example-demo-project.html" target="_blank" rel="noopener">Demo Project</a>
     </div>
     <div>
       <h3>Interfaces &amp; labs</h3>
-      <a href="wiki-example-desktop-demo.html">Desktop Demo</a><a href="wiki-example-cell-studio.html">Cell Studio</a><a href="wiki-example-agent-map.html">Agent Map</a><a href="wiki-example-credit-budget.html">Credit Budget</a><a href="wiki-example-route-lab.html">Route Lab</a><a href="wiki-example-evolution-lab.html">Evolution Lab</a><a href="wiki-example-learn-limit.html">Learn Limit</a>
+      <a href="wiki-example-desktop-demo.html" target="_blank" rel="noopener">Desktop Demo</a><a href="wiki-example-cell-studio.html" target="_blank" rel="noopener">Cell Studio</a><a href="wiki-example-agent-map.html" target="_blank" rel="noopener">Agent Map</a><a href="wiki-example-credit-budget.html" target="_blank" rel="noopener">Credit Budget</a><a href="wiki-example-route-lab.html" target="_blank" rel="noopener">Route Lab</a><a href="wiki-example-evolution-lab.html" target="_blank" rel="noopener">Evolution Lab</a><a href="wiki-example-learn-limit.html" target="_blank" rel="noopener">Learn Limit</a>
     </div>
   </div>
 
   <div class="section-foot light">
-    <a class="action" href="wiki-catalog.html">Browse all 30 plugins →</a>
-    <a class="text-link" href="plugins.html">Build one in the workshop →</a>
-    <a class="text-link" href="wiki-plugin-api.html">Plugin API reference →</a>
+    <a class="action" href="wiki-catalog.html" target="_blank" rel="noopener">Browse all 30 plugins →</a>
+    <a class="text-link" href="plugins.html" target="_blank" rel="noopener">Build one in the workshop →</a>
+    <a class="text-link" href="wiki-plugin-api.html" target="_blank" rel="noopener">Plugin API reference →</a>
   </div>
 </section>
 <section id="keep" class="section">
@@ -291,21 +256,21 @@ fresco plugin reset commit-check</div></article>
       <p>Checks a commit title against a literal prefix and length limit in the form, CLI and Scheduler tool. The optional Git adapter can reject non-compliant messages before they are committed.</p>
       <div class="mini-code">fresco plugin set commit-check prefix APP-
 fresco plugin set commit-check limit 20</div>
-      <a href="wiki-example-commit-check.html">Read, install and customize →</a>
+      <a href="wiki-example-commit-check.html" target="_blank" rel="noopener">Read, install and customize →</a>
     </article>
     <article class="keep-card">
       <small>Review &amp; release · persistent state</small>
       <h3>Release Desk</h3>
       <p>Tracks one active release with four evidence checks and three blocker slots. Change team and connector settings, or edit the checks and prompts in the manifest.</p>
       <div class="mini-code">fresco plugin set release-desk team Platform</div>
-      <a href="wiki-example-release-desk.html">Open the source and guide →</a>
+      <a href="wiki-example-release-desk.html" target="_blank" rel="noopener">Open the source and guide →</a>
     </article>
     <article class="keep-card">
       <small>Review &amp; release · graph trace</small>
       <h3>Change Impact</h3>
       <p>Starts from a changed Cargo package and traces every consumer that may need tests, or accepts your own dependency edges.</p>
       <div class="mini-code">fres change-impact/cargo-impact.fres fresco-plugin</div>
-      <a href="wiki-example-change-impact.html">Read the algorithm →</a>
+      <a href="wiki-example-change-impact.html" target="_blank" rel="noopener">Read the algorithm →</a>
     </article>
   </div>
 </section>
@@ -313,29 +278,29 @@ fresco plugin set commit-check limit 20</div>
 
 <footer class="site-footer" id="contact">
   <div class="footer-brand">
-    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
+    <a class="studio" href="./" target="_blank" rel="noopener"><img width="36" height="36" src="assets/mark.svg" alt="">fmzbl lab</a>
     <p>Montevideo, Uruguay</p>
     <p class="footer-small">A working lab for agents, languages and small tools that ship.</p>
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">The missing seat</a>
-    <a href="fresco-script.html">Fresco Script course</a>
-    <a href="plugins.html">Plugin workshop</a>
-    <a href="learn.html">Learning roadmap</a>
-    <a href="recipes.html">Recipes &amp; plugins</a>
+    <a href="fresco-start.html" target="_blank" rel="noopener">The missing seat</a>
+    <a href="fresco-script.html" target="_blank" rel="noopener">Fresco Script course</a>
+    <a href="plugins.html" target="_blank" rel="noopener">Plugin workshop</a>
+    <a href="learn.html" target="_blank" rel="noopener">Learning roadmap</a>
+    <a href="recipes.html" target="_blank" rel="noopener">Recipes &amp; plugins</a>
   </nav>
   <nav aria-label="Reference">
     <h2>Reference</h2>
-    <a href="platform.html">Platform map</a>
-    <a href="wiki.html">Wiki home</a>
-    <a href="handbook.html">Handbook</a>
-    <a href="versions.html">Releases</a>
-    <a href="wiki-catalog.html">Plugin catalog</a>
-    <a href="wiki-cli.html">CLI reference</a>
-    <a href="proofs.html">Proof receipts</a>
-    <a href="inspect.html">Plugin triage</a>
-    <a href="museum.html">Debugging exhibits</a>
+    <a href="platform.html" target="_blank" rel="noopener">Platform map</a>
+    <a href="wiki.html" target="_blank" rel="noopener">Wiki home</a>
+    <a href="handbook.html" target="_blank" rel="noopener">Handbook</a>
+    <a href="versions.html" target="_blank" rel="noopener">Releases</a>
+    <a href="wiki-catalog.html" target="_blank" rel="noopener">Plugin catalog</a>
+    <a href="wiki-cli.html" target="_blank" rel="noopener">CLI reference</a>
+    <a href="proofs.html" target="_blank" rel="noopener">Proof receipts</a>
+    <a href="inspect.html" target="_blank" rel="noopener">Plugin triage</a>
+    <a href="museum.html" target="_blank" rel="noopener">Debugging exhibits</a>
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>
@@ -343,7 +308,7 @@ fresco plugin set commit-check limit 20</div>
     <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script ↗</a>
     <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins ↗</a>
     <a href="https://github.com/fmzbl/fmzbl-lab" target="_blank" rel="noopener">Site source ↗</a>
-    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
+    <a href="mailto:hello@fmzbl.com" target="_blank" rel="noopener">hello@fmzbl.com</a>
   </nav>
 </footer>
 </body></html>
