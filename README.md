@@ -1,4 +1,4 @@
-# FMZBL STUDIO
+# FMZBL LAB
 
 [fmzbl.com](https://fmzbl-studio.github.io) · Developer tools by BUSYCAPY SAS, Uruguay.
 
