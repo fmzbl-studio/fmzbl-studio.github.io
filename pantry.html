@@ -23,10 +23,11 @@
 <p>We matched site IDs and programs under sponsor 01530 in the <a href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2">Texas Department of Agriculture’s 2024 summer meal claims</a>. We included sites with positive June lunch counts and service days that also reported 22 lunch days in July.</p>
 <p>We assumed the July schedule was known, each site started empty and each box supplied 12 lunches. We applied the selected increase to each June daily average, rounded up, then used Orbit to calculate whole boxes for 22 days. The initial supply covers the original estimates at 0%. Change the box count to test supply limits. The planner holds surplus beyond the adjusted estimate in reserve. The equal split uses only shipped boxes and assigns leftover boxes in ascending site ID order.</p>
 <p>Each gap counts July lunches above the simulated delivery at that site. Surplus stays at its destination. The records describe lunches served. They cannot tell us how many people went hungry, what supplies were delivered or how sites managed stock. This independent exercise evaluates one scenario.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Site comparison"><table><thead><tr><th>Site</th><th>June lunches</th><th>June days</th><th>July lunches</th><th>Plan boxes</th><th>Plan gap</th><th>Equal gap</th></tr></thead><tbody id="observations"></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Site comparison"><table><thead><tr><th>Site</th><th>June lunches</th><th>June days</th><th>July lunches</th><th>Plan boxes</th><th>Plan gap</th><th>Equal gap</th><th>Proportional gap</th></tr></thead><tbody id="observations"></tbody></table></div>
 <a href="pantry-history.json" download>Download the four source columns</a>
 </details>
 </section>
+<p class="study-link"><a href="pantry-study.html">How did Pantry compare with simpler rules across 229 groups?</a></p>
 <details id="review"><summary>Check a delivery someone sent you</summary>
 <p>Choose a Pantry .cedr file to check its numbers and priorities here. The file stays on your device. The checker reads the figures without running the code. Your own plan below stays unchanged.</p>
 <label>Delivery file<input type="file" id="review-file" accept=".cedr"></label>

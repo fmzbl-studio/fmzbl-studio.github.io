@@ -102,11 +102,11 @@ function showComparison(rows,input){
   const heading=document.createElement('h2')
   heading.textContent=`The plan falls short at ${result.short} of ${records.length} sites`
   const text=document.createElement('p')
-  text.textContent=`The sites served ${number(result.july)} lunches in July. The simulated plan leaves ${number(result.gap)} uncovered. An equal split of the same ${number(result.boxes)} shipped boxes leaves ${number(result.evenGap)} uncovered. With July counts known in advance, covering every site would require ${number(result.needed)} boxes.`
+  text.textContent=`The sites served ${number(result.july)} lunches in July. The simulated plan leaves ${number(result.gap)} uncovered. An equal split of the same ${number(result.boxes)} shipped boxes leaves ${number(result.evenGap)} uncovered. Splitting boxes in proportion to June daily averages leaves ${number(result.shareGap)} uncovered. With July counts known in advance, covering every site would require ${number(result.needed)} boxes.`
   el('comparison').append(heading,text)
   for(const e of result.entries){
     const row=el('observations').insertRow()
-    for(const value of [e.id,e.total,e.daysOpen,e.july,e.planned,e.gap,e.evenGap])
+    for(const value of [e.id,e.total,e.daysOpen,e.july,e.planned,e.gap,e.evenGap,e.shareGap])
       row.insertCell().textContent=value
   }
 }
