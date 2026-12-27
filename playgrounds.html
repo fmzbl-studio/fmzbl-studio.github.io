@@ -2,17 +2,133 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playgrounds · FMZBL Lab</title>
-<meta name="description" content="Run Fresco Script, test an AI workflow or preview an app in your browser. No installation required.">
-<meta property="og:title" content="Playgrounds · FMZBL Lab"><meta property="og:description" content="Run Fresco Script, test an AI workflow or preview an app in your browser. No installation required.">
+<meta name="description" content="Run Fresco Script in your browser: solve equations with Orbit, validate typed AI workflows, preview live apps and work in a full project editor. No installation required.">
+<meta property="og:title" content="Playgrounds · FMZBL Lab"><meta property="og:description" content="Run Fresco Script in your browser: solve equations with Orbit, validate typed AI workflows, preview live apps and work in a full project editor. No installation required.">
 <link rel="canonical" href="https://fmzbl.com/playgrounds.html">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
 <link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
 <script defer src="commons.js"></script>
+<style>
+/* Playgrounds page: bands, directory rows and range grid scoped to this page. */
+.playgrounds main p{color:#494944}
+.playgrounds .mast{padding-bottom:clamp(40px,5vw,72px)}
+.playgrounds .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink);border-radius:0;background:none;color:var(--ink)}
+.playgrounds .band h2{margin:0 0 26px;max-width:18ch}
+.playgrounds .band>.overline,.playgrounds .band .type{font:11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--action)}
+.playgrounds .band>.overline{margin-bottom:18px}
+.playgrounds .band.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8%;align-items:start}
+.playgrounds .band.detail>*{min-width:0}
+.playgrounds .band.detail h2{margin-bottom:16px}
+.playgrounds .band.detail p:not(.overline){font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:54ch}
+.playgrounds .band.detail .under{display:inline-block;margin-top:22px;font-size:16px}
+.playgrounds .specimen{margin-top:0}
+.playgrounds .specimen .source-bar{justify-content:flex-start;gap:10px}
+.playgrounds .specimen .source-bar span{color:#ff907e}
+.playgrounds .specimen .source-bar span:before{content:"/ ";color:#ff907e}
+.playgrounds .specimen{margin-top:0;padding-top:22px}
+.playgrounds .specimen pre{margin:22px 0 0;padding:0;background:none;border-radius:0;font:clamp(13px,1.2vw,18px)/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper)}
+.playgrounds .directory{margin-top:34px;border-top:1px solid var(--ink)}
+.playgrounds .directory>a{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.3fr) 34px;gap:4%;align-items:center;padding:26px 0;border-top:1px solid var(--rule);text-decoration:none}
+.playgrounds .directory>a:first-child{border-top:0}
+.playgrounds .directory .arrow{justify-self:end}
+.playgrounds .directory h3{margin:0}
+.playgrounds .directory p{font-size:16px;line-height:1.45;color:#4a4a44;margin-top:0}
+.playgrounds .glyph{display:block;width:44px;aspect-ratio:1;background:var(--coral)}
+.playgrounds .glyph.g0{border-radius:100% 0 0 0}
+.playgrounds .glyph.g1{border-radius:50%}
+.playgrounds .glyph.g2{background:var(--ink);border-radius:0 100% 0 0}
+.playgrounds .glyph.g3{background:radial-gradient(circle,var(--ink) 26%,var(--paper) 28% 47%,var(--coral) 49%)}
+.playgrounds .range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.playgrounds .range>div{padding:24px 22px 28px 0;min-width:0}
+.playgrounds .range>div+div{border-left:1px solid var(--rule);padding-left:22px}
+.playgrounds .range .type{margin-bottom:26px}
+.playgrounds .range h3{font-size:clamp(21px,1.7vw,28px);line-height:1.08;margin:0 0 10px}
+.playgrounds .range p:not(.type){font-size:15px;line-height:1.55;color:#4a4a44}
+.playgrounds .range a{display:inline-block;margin-top:14px;font-size:14px;border-bottom:1px solid;line-height:1.6}
+@media(max-width:1000px){
+ .playgrounds .band.detail{grid-template-columns:1fr;gap:30px}
+ .playgrounds .range{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .playgrounds .range>div:nth-child(3){border-left:0;padding-left:0}
+ .playgrounds .range>div:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media(max-width:760px){
+ .playgrounds main{width:90%}
+ .playgrounds .mast{gap:38px;padding:51px 0 34px}
+ .playgrounds .mast h1{font-size:clamp(40px,10.2vw,68px)}
+ .playgrounds .mast .intro{font-size:19px}
+ .playgrounds .band{padding:38px 0}
+ .playgrounds .band h2{font-size:clamp(30px,8vw,44px)}
+ .playgrounds .directory>a{grid-template-columns:36px minmax(0,1fr) 22px;gap:8px 16px;padding:20px 0}
+ .playgrounds .directory h3{font-size:23px}
+ .playgrounds .directory p{grid-column:2/-1;font-size:15px}
+ .playgrounds .directory .arrow{grid-area:1/3;font-size:22px}
+ .playgrounds .glyph{width:34px}
+ .playgrounds .range{grid-template-columns:1fr}
+ .playgrounds .range>div{border-left:0!important;padding:22px 0}
+ .playgrounds .range>div+div{border-top:1px solid var(--rule)}
+ .playgrounds .range .type{margin-bottom:12px}
+ .playgrounds .print{max-width:490px}
+}
+</style>
 </head><body class="lab-home playgrounds">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
-<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
-<main id="main"><section class="mast"><div><p class="overline">In your browser</p><h1>Playgrounds</h1><p class="intro">Try a single expression or explore a whole project. The editors run Fresco Script locally in your browser. You only need a model if you want to use chat.</p><div class="actions"><a class="solid" href="fresco-script.html#play">Open script editor <span aria-hidden="true">→</span></a><a class="under" href="lite.html">Explore Fresco Lite</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(240 0) rotate(180 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(360 0) rotate(90 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(0 120) rotate(270 60 60)" fill="var(--ink)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(120 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(240 120) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g></svg></section><section class="band"><h2>Choose a starting point</h2><div class="directory"><a href="index.html#workbench"><span class="glyph g0" aria-hidden="true"></span><h3>Orbit and scripts</h3><p>Solve equations, discover a rule from examples or run a small automation.</p><span class="arrow" aria-hidden="true">→</span></a><a href="index.html?mode=workflow#bench"><span class="glyph g1" aria-hidden="true"></span><h3>AI workflows</h3><p>Inspect a prompt tree and run a local check without calling a model.</p><span class="arrow" aria-hidden="true">→</span></a><a href="index.html?mode=visual#bench"><span class="glyph g2" aria-hidden="true"></span><h3>Visual apps</h3><p>Edit a program and interact with the interface it produces.</p><span class="arrow" aria-hidden="true">→</span></a><a href="agent.html#workspace"><span class="glyph g3" aria-hidden="true"></span><h3>Project editor</h3><p>Work across multiple files, test changes and export the result.</p><span class="arrow" aria-hidden="true">→</span></a><a href="multiverse.html"><span class="glyph g0" aria-hidden="true"></span><h3>Local chat</h3><p>Download an optional model and compare responses from three roles.</p><span class="arrow" aria-hidden="true">→</span></a></div></section><section class="band"><h2>Explore working examples</h2><div class="directory"><a href="proofs.html"><span class="glyph g0" aria-hidden="true"></span><h3>Test bench</h3><p>Compare real outputs against saved expectations.</p><span class="arrow" aria-hidden="true">→</span></a><a href="plugins.html"><span class="glyph g1" aria-hidden="true"></span><h3>Plugin workshop</h3><p>Build a commit title check.</p><span class="arrow" aria-hidden="true">→</span></a><a href="inspect.html"><span class="glyph g2" aria-hidden="true"></span><h3>Plugin inspector</h3><p>Inspect a plugin before you install it.</p><span class="arrow" aria-hidden="true">→</span></a></div></section></main>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+<section class="mast"><div><p class="overline">In your browser</p><h1>Playgrounds</h1><p class="intro">Fresco Script in a tab: a symbolic solver, a typed AI workflow checker, live apps and a full project editor. The runtime is compiled to WebAssembly, so programs run on your device. Nothing to install.</p><div class="actions"><a class="solid" href="index.html#bench">Open the workbench <span aria-hidden="true">→</span></a><a class="under" href="fresco-script.html#play">Open the script editor</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(240 0) rotate(180 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(360 0) rotate(90 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(0 120) rotate(270 60 60)" fill="var(--ink)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(120 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(240 120) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g></svg></section>
+
+<section class="band detail prove">
+<div><p class="overline">Symbolic computation</p><h2>Ask the inverse question.</h2>
+<p>Orbit keeps expressions symbolic. Inside <code>o[ ]o</code> it follows a pipeline, expands it, solves constraints for the unknowns and runs the whole thing backward. Given the output 21, the input of <code>(+ 2)</code> then <code>(* 3)</code> is 5.</p>
+<a class="under" href="fresco-script.html#orbit">Try Orbit live →</a></div>
+<div class="specimen"><div class="source-bar">Orbit <span>Symbolic</span></div>
+<pre><code>o[(-&gt; x (+ 2) (* 3))]o
+; (* (+ x 2) 3)
+
+o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o
+; 5
+
+o[(= (+ x y) 10)]o[(= (- x y) 4)]o
+; ((x 7) (y 3))  after (solve x y)</code></pre>
+</div>
+</section>
+
+<section class="band"><h2>Choose a starting point</h2>
+<div class="directory">
+<a href="index.html#workbench"><span class="glyph g0" aria-hidden="true"></span><h3>Orbit and scripts</h3><p>Solve equations, expand a rewrite rule, discover an expression from examples or run a whole program.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="fresco-script.html#play"><span class="glyph g1" aria-hidden="true"></span><h3>Script editor</h3><p>Pick a preset, edit the source and run it in the WebAssembly runtime. Download the .fres file when it works.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="index.html?mode=workflow#bench"><span class="glyph g2" aria-hidden="true"></span><h3>Typed AI workflows</h3><p>Inspect a prompt tree, validate its types and cost, and run its deterministic gate without calling a model.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="index.html?mode=visual#bench"><span class="glyph g3" aria-hidden="true"></span><h3>Visual apps</h3><p>Edit a program that returns a JSON interface and interact with the metrics, panels and actions it produces.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="agent.html#workspace"><span class="glyph g1" aria-hidden="true"></span><h3>Project editor</h3><p>Work across multiple files, run programs, preview an app document and export the project.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="multiverse.html"><span class="glyph g0" aria-hidden="true"></span><h3>Local chat</h3><p>Download an optional model and compare responses from three roles, without an account.</p><span class="arrow" aria-hidden="true">→</span></a>
+</div></section>
+
+<section class="band"><h2>What you can do here</h2>
+<div class="range">
+<div><p class="type">Orbit</p><h3>Work backward.</h3><p>Keep unknowns symbolic through a pipeline, expand it, then solve or check constraints. Rewrite rules and operator discovery search for an expression that matches your examples.</p><a class="under" href="wiki-orbit.html">Orbit guide</a></div>
+<div><p class="type">Prompt trees</p><h3>Type the route.</h3><p>A typed AI workflow is a checked tree of prompts. See the route a prompt takes, validate its types and cost, then run the local gate to confirm the result.</p><a class="under" href="wiki-workflows.html">Typed workflows</a></div>
+<div><p class="type">Visual documents</p><h3>Program the interface.</h3><p>Return a JSON document with metrics and actions. The preview renders it and sends clicks back to your program as events, so one file is both logic and interface.</p><a class="under" href="wiki-example-release-desk.html">Release panel example</a></div>
+<div><p class="type">Verified runs</p><h3>Check the result.</h3><p>Every proof receipt pairs a real .fres file and its SHA-256 hash with exact inputs and expected output, run in the browser or with the fres command.</p><a class="under" href="proofs.html">Proof receipts</a></div>
+</div></section>
+
+<section class="band"><h2>Explore working examples</h2>
+<div class="directory">
+<a href="proofs.html"><span class="glyph g0" aria-hidden="true"></span><h3>Test bench</h3><p>Compare real outputs against saved expectations, in the browser and on the command line.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="plugins.html"><span class="glyph g1" aria-hidden="true"></span><h3>Plugin workshop</h3><p>Build a commit title guard as a Fresco Script plugin and install it in a project.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="wiki-catalog.html"><span class="glyph g2" aria-hidden="true"></span><h3>Plugin catalog</h3><p>30 working plugins: commit checks, release desks, log summaries, route optimizers, a cellular automaton studio.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="inspect.html"><span class="glyph g3" aria-hidden="true"></span><h3>Plugin inspector</h3><p>Read a plugin manifest, its hooks and capabilities before you install it.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="wiki-recipes.html"><span class="glyph g0" aria-hidden="true"></span><h3>Code examples</h3><p>Four short references: a typed AI workflow, a visual app, a commit hook and a panel hook.</p><span class="arrow" aria-hidden="true">→</span></a>
+<a href="wiki-library.html"><span class="glyph g1" aria-hidden="true"></span><h3>Documentation index</h3><p>The full wiki, reference and specification behind every example.</p><span class="arrow" aria-hidden="true">→</span></a>
+</div></section>
+
+<section class="band"><h2>Start from the source.</h2>
+<div class="range">
+<div><p class="type">Language</p><h3>Specification</h3><p>Grammar, evaluation rules, Orbit state and runtime limits.</p><a class="under" href="wiki-script-spec.html">Read the spec</a></div>
+<div><p class="type">Reference</p><h3>Complete reference</h3><p>Syntax, modules, procedures and embedding APIs.</p><a class="under" href="wiki-script-reference-complete.html">Open the reference</a></div>
+<div><p class="type">Reference</p><h3>Orbit</h3><p>Stages, constraints, rewrites, normalization and discovery.</p><a class="under" href="wiki-orbit.html">Open Orbit</a></div>
+<div><p class="type">Check</p><h3>Compatibility</h3><p>How language versions and runtimes agree on behavior.</p><a class="under" href="wiki-script-compatibility.html">Read compatibility</a></div>
+</div></section>
+</main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
 </body></html>
