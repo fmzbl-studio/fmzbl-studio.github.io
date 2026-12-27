@@ -3,18 +3,18 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fff, #101010);
-  --ink: light-dark(#101010, #fff);
+  --paper: light-dark(#fff, #101111);
+  --ink: light-dark(#101111, #fff);
   --muted: light-dark(#505050, #bbb);
   --rule: light-dark(#ddd, #383838);
   --accent: #ef7c7c;
   --accent-text: light-dark(#a73333, #ef7c7c);
-  --accent-soft: light-dark(rgba(196, 163, 255, .16), rgba(196, 163, 255, .14));
+  --accent-soft: light-dark(rgba(239, 124, 124, .16), rgba(239, 124, 124, .14));
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-::selection { background: var(--accent); color: #101010; }
+::selection { background: var(--accent); color: #101111; }
 body {
   margin: auto;
   width: min(88%, 1120px);

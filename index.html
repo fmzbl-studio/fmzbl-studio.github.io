@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FMZBL LAB — Fresco &amp; Fresco Script</title>
 <meta name="description" content="Run coding agents in Fresco, build workflows in Fresco Script and try a real Scheme program in your browser.">
-<link rel="canonical" href="https://fmzbl-studio.github.io/"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css">
+<link rel="canonical" href="https://fmzbl-studio.github.io/"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab2">
 </head><body>
-<header><a class="studio" href="./"><img width="36" height="36" src="assets/mark-white.svg" alt="">FMZBL LAB</a>
+<header><a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL LAB</a>
 <nav><a href="#tools">Tools</a><a href="#learn">Learn</a><a href="https://github.com/fmzbl-studio">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
@@ -13,7 +13,15 @@
 <h1>Fresco<span> &amp;</span><br>Fresco Script</h1>
 <p>Direct a team of coding agents in Fresco. Turn the steps worth repeating into programs with Fresco Script.</p>
 <div class="links"><a class="action" href="fresco-start.html#install">Get Fresco ↓</a><a href="fresco-script.html#play">Run a script →</a></div></div>
-<figure><canvas aria-label="Threads travelling through a three-dimensional knot"></canvas><figcaption>Fig. 01 &nbsp; / &nbsp; Parallel paths</figcaption><button type="button" aria-label="Pause animation">Ⅱ</button></figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 188" role="img" aria-label="A coral semicircle, overlapping disc and the FMZBL spiral">
+  <path fill="#ef7c7c" transform="translate(98 83) rotate(0)" d="M-79 0a79 79 0 0 1 158 0Z"/>
+  <circle class="disc" cx="163" cy="76" r="57" fill="#212225"/>
+  <clipPath id="overlap"><circle class="disc" cx="163" cy="76" r="57"/></clipPath><g clip-path="url(#overlap)"><path fill="#f8f9f8" transform="translate(98 83) rotate(0)" d="M-79 0a79 79 0 0 1 158 0Z"/></g>
+  <path transform="translate(104 83) rotate(0) scale(3.96154) translate(-26 -26)" fill="none" stroke="#212225" stroke-width="1.5" d="M30.25 26 C30.4375 26.55632 30.51402 27.18791 30.44617 27.84166 C30.37832 28.49542 30.16563 29.17061 29.8007 29.8007 C29.43577 30.43079 28.91848 31.01488 28.27218 31.48553 C27.62588 31.95619 26.85085 32.3125 26 32.5 C25.14915 32.6875 24.22316 32.70545 23.2973 32.5249 C22.37144 32.34434 21.44666 31.96488 20.60831 31.39169 C19.76996 30.8185 19.0191 30.05163 18.43574 29.13322 C17.85237 28.21481 17.4375 27.14537 17.25 26 M39.25 26 C39.4375 27.73442 39.27977 29.54364 38.76109 31.28581 C38.2424 33.02799 37.36263 34.70153 36.16466 36.16466 C34.96669 37.62779 33.45106 38.87896 31.71633 39.80045 C29.98161 40.72194 28.02895 41.3125 26 41.5 C23.97105 41.6875 21.86743 41.47121 19.85315 40.83981 C17.83887 40.20842 15.91574 39.16188 14.24435 37.75565 C12.57296 36.34942 11.15502 34.5842 10.12082 32.57737 C9.08662 30.57054 8.4375 28.32347 8.25 26 M48.25 26 C48.4375 28.91252 48.04552 31.89937 47.076 34.72997 C46.10648 37.56056 44.55963 40.23245 42.52862 42.52862 C40.49761 44.82479 37.98363 46.74303 35.16048 48.11537 C32.33734 49.4877 29.20704 50.3125 26 50.5"/>
+  <circle class="dot" cx="263" cy="40" r="13" fill="#ef7c7c"/>
+</svg>
+<button type="button" aria-label="Pause animation">Ⅱ</button></figure>
 </section>
 <section id="tools">
 <article><img src="assets/fresco.svg" width="88" alt=""><small>01 &nbsp; / &nbsp; Workspace</small><h2>Fresco</h2>
@@ -32,14 +40,11 @@
 </section></main>
 <footer id="licensing"><div><strong>FMZBL LAB</strong><p>A software lab by BUSYCAPY SAS, Uruguay.</p></div>
 <div>Fresco, Fresco Script and Fresco Plugins are available under <a href="https://github.com/fmzbl-studio/fresco/blob/main/docs/LICENSING.md">AGPL-3.0-only</a> or a separate written commercial agreement with BUSYCAPY SAS.<p><a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a> · <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io">Site source ↗</a></p></div></footer>
-<script type="module">
-import {mount} from './art.js'
-const canvas=document.querySelector('canvas'), button=document.querySelector('button')
-const start=()=>mount(canvas,{colors:['#b53851','#ef7c7c','#fff0df']})
-let stop=start()
-button.onclick=()=>{
- if(stop){stop();stop=null}else stop=start()
- button.textContent=stop?'Ⅱ':'▶'
- button.setAttribute('aria-label',stop?'Pause animation':'Play animation')
+<script>
+const button = document.querySelector('figure button')
+button.onclick = () => {
+  const paused = button.parentElement.classList.toggle('paused')
+  button.textContent = paused ? '▶' : 'Ⅱ'
+  button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation')
 }
 </script></body></html>

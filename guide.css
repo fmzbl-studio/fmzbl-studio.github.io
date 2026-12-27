@@ -27,7 +27,7 @@ strong {color:var(--ink);font-weight:600}
 code {font: .86em/1.55 PlexMono,monospace;color:var(--ink);overflow-wrap:anywhere}
 pre {margin:0;padding:16px 20px;overflow:auto;tab-size:2}
 pre code {font-size:14px;white-space:pre;overflow-wrap:normal}
-.sample {margin:20px 0;background:light-dark(#f6f5f9,#19181e);padding:0;border-left:3px solid var(--accent)}
+.sample {margin:20px 0;background:light-dark(#ef7c7c15,#212225);padding:0;border-left:3px solid var(--accent)}
 .bar {padding:8px 18px;border-bottom:1px solid var(--rule);display:flex;gap:16px;align-items:center;color:var(--muted)}
 .bar button {margin-left:auto;min-height:28px}
 details {border-block-start:1px solid var(--rule);padding:12px 0}
@@ -68,9 +68,9 @@ footer a {text-decoration:underline;text-underline-offset:5px;text-decoration-co
 #rate {float:right}
 #lab button {color:var(--accent-text);margin-top:16px;text-decoration:underline;text-underline-offset:4px}
 #lab .meter {display:flex;height:25px;padding:0;margin:15px 0;overflow:hidden}
-.meter i:nth-child(1){background:#0a9e86}
-.meter i:nth-child(2){background:#f8af34}
-.meter i:nth-child(3){background:#ee5654}
+.meter i:nth-child(1){background:#ef7c7c}
+.meter i:nth-child(2){background:#a73333}
+.meter i:nth-child(3){background:#777}
 #distribution {font:14px/1.6 PlexMono,monospace;display:flex;flex-wrap:wrap;gap:4px 18px}
 #distribution span {white-space:nowrap}
 
@@ -87,7 +87,7 @@ footer a {text-decoration:underline;text-underline-offset:5px;text-decoration-co
 }
 @media(min-width:801px){aside {max-height:calc(100vh - 100px);overflow:auto}}
 
-#play .desk {margin:22px 0 14px;padding:0;background:light-dark(#f6f5f9,#19181e);border-block:1px solid var(--accent)}
+#play .desk {margin:22px 0 14px;padding:0;background:light-dark(#ef7c7c15,#212225);border-block:1px solid var(--accent)}
 #play .tools {display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:8px 16px}
 #play label,#play button,#play select,#play input,#play #status {font:14px/1.5 PlexMono,monospace}
 #play label {display:flex;align-items:center;gap:12px;color:var(--muted);margin-right:auto}
@@ -95,7 +95,7 @@ footer a {text-decoration:underline;text-underline-offset:5px;text-decoration-co
 #play select,#play input {min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:6px}
 #play input {width:100%}
 #play textarea {display:block;box-sizing:border-box;width:100%;resize:vertical;padding:18px 16px;tab-size:2;border:0;border-block:1px solid var(--rule);background:var(--paper);color:var(--ink);font:15px/1.65 PlexMono,monospace}
-#play #run {background:var(--accent);color:#171124;padding:0 16px;justify-content:center;min-width:96px}
+#play #run {background:var(--accent);color:#101111;padding:0 16px;justify-content:center;min-width:96px}
 #play .readout {border-top:1px solid var(--rule);padding:12px 16px}
 #play #status {color:var(--accent-text)}
 #play #result {font:15px/1.55 PlexMono,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 0;max-height:18em}
