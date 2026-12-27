@@ -230,6 +230,7 @@ h2{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:cla
 .cta .action:hover{background:var(--paper);color:var(--ink)}
 .cta .text-link{color:#511515;text-decoration-color:rgba(16,17,17,.35)}
 .cta-terminal{background:var(--graphite);color:var(--paper);border-radius:18px;padding:clamp(20px,2.4vw,30px);min-width:0}
+.cta-terminal pre{font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
 .cta-terminal p{font-size:13px;color:#c4c6c3;margin:18px 0 0;max-width:44ch}
 .cta-terminal a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.cta{grid-template-columns:1fr}}
