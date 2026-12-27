@@ -26,3 +26,4 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 }
 @media print{header,#main button,details,.lead,.lead+p,.skip{display:none!important}#main{margin:auto}article,#sites>div{break-inside:avoid}}
 @media print{.lab-shell,.lab-end,body>footer{display:none!important}}
+#review-file{max-width:100%;font-size:16px!important}#report{overflow-wrap:anywhere}#report h3{margin-top:20px}

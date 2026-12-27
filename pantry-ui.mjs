@@ -73,7 +73,7 @@ function update(){
       for(const s of rows){
         const row=document.createElement('article')
         row.innerHTML='<strong></strong><b></b><div><i></i></div><p></p>'
-        row.querySelector('strong').textContent=s.name
+        row.querySelector('strong').textContent=(el('plan').childElementCount+1)+' · '+s.name
         row.querySelector('b').textContent='Send '+count(s.send)
         row.querySelector('i').style.width=Math.min(100,100*s.units/(s.daily*input.days))+'%'
         row.querySelector('p').textContent=`${s.units} units after delivery · ${Math.floor(100*s.units/s.daily)/100} days · `+
@@ -94,3 +94,31 @@ function update(){
   job.postMessage({source,module,args:[]})
 }
 update()
+
+import {review} from './pantry-review.mjs'
+const upload=el('review-file'), report=el('report')
+let revision=0
+upload.onchange=async()=>{
+  const current=++revision
+  report.replaceChildren()
+  const file=upload.files[0]
+  if(!file)return
+  try{
+    if(file.size>16384)throw Error('This file is too large for a Pantry calculation.')
+    const result=review(await file.text())
+    if(current!==revision)return
+    const {issues,boxes,size,days,shipped,sites}=result
+    function line(tag,message){
+      const node=document.createElement(tag)
+      node.textContent=message
+      report.append(node)
+    }
+    line('h3',issues.length?'Check this delivery':'Counts and priorities match')
+    for(const issue of issues)line('p',issue)
+    line('p',shipped+' of '+boxes+' boxes assigned · '+size+' units per box · '+days+' days')
+    for(const s of sites)line('p',s.name+' · '+s.stock+' in stock · '+s.daily+' per day · '+s.send+' boxes assigned')
+    line('p','Confirm your row and inventory with the sender. This check cannot establish who created the file or whether the counts are accurate.')
+  }catch(error){
+    if(current===revision)report.textContent=error.message
+  }
+}

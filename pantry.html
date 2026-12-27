@@ -13,6 +13,11 @@
 <h1>Pantry</h1>
 <p class="lead">How many boxes would keep every pantry stocked?</p>
 <p>Start with the sample delivery or enter your own counts. Use one kind of supply and the same box size for every location. Your entries stay in this tab.</p>
+<details id="review"><summary>Check a delivery someone sent you</summary>
+<p>Choose a Pantry .cedr file to check its numbers and priorities here. The file stays on your device. The checker reads the figures without running the code. Your own plan below stays unchanged.</p>
+<label>Delivery file<input type="file" id="review-file" accept=".cedr"></label>
+<div id="report" role="status"></div>
+</details>
 <form id="delivery">
 <div class="settings">
 <label>Boxes available<input id="boxes" type="number" min="0" max="100000" value="18" required></label>
@@ -25,7 +30,7 @@
 <section aria-live="polite"><h2 id="summary"></h2><p id="next"></p><div id="plan"></div></section>
 <button id="print" disabled>Print loading list</button>
 <button id="save" disabled>Download calculation (.cedr)</button>
-<p>Run <code>cedr --safe pantry.cedr</code> in the Cedron Lab terminal. A result of <code>#t</code> confirms the box counts and the order of priority for the inputs in the file. Check those inputs against your inventory. The file uses row numbers to keep names private.</p>
+<p>Share this file with the recipient and tell them their row number. They can use the checker above. To verify your own export in Cedron, run <code>cedr --safe pantry.cedr</code> in the Cedron Lab terminal. A result of <code>#t</code> confirms the box counts and the order of priority for the inputs in the file. Check those inputs against your inventory. The file uses row numbers to keep names private.</p>
 <details><summary>How the boxes are shared</summary>
 <p>Orbit works backward from daily use × days. It subtracts stock and divides by box size. Round up to whole boxes, with zero as the minimum. Stock stays where it is.</p>
 <p>Each next box goes to the pantry with the fewest days left until all reach the target or the delivery runs out. Ties favor the larger gain in days, then the first row. Extra boxes stay in reserve. Coverage assumes steady use and immediate delivery. Check local priorities, storage and travel before dispatch.</p>
