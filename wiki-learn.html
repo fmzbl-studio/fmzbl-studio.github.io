@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learn Fresco Script by planning a room · FMZBL Lab wiki</title>
-<meta name="description" content="Learn Fresco Script by planning a room — FMZBL Lab wiki reference.">
+<title>Learn Fresco Script with a practical booking scenario · FMZBL Lab wiki</title>
+<meta name="description" content="Learn Fresco Script with a practical booking scenario — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-learn.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -50,11 +50,11 @@
 <a href="signal.html">Lunar receiver</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
-<article><h1 id="learn-fresco-script-by-planning-a-room">Learn Fresco Script by planning a room</h1>
+<article><h1 id="learn-fresco-script-with-a-practical-booking-scenario">Learn Fresco Script with a practical booking scenario</h1>
 <p class="lead">A venue has tables with six seats each. Twenty-four guests fit exactly. The twenty-fifth needs a whole extra table. Write a small program that can explain that change to the person setting up the room.</p>
 <p>By the end you’ll have a reusable <code>tables.fres</code> file, a few test cases and a way to turn the calculation into a <a href="https://fmzbl.com/fresco-script.html#seating">Fresco desktop panel</a>. All the calculations run locally. You won’t need an account, a model or the desktop app.</p>
 <section><h2 id="start-in-the-browser">Start in the browser</h2>
-<p>Open <a href="https://fmzbl.com/fresco-script.html?example=double#play">Double a number</a>. Press <strong>Run</strong> to see what it does with <code>21</code>. Inside <strong>Edit double.fres</strong>, replace both lines with this expression. You can ignore the Arguments field for now.</p>
+<p>Open <a href="https://fmzbl.com/fresco-script.html?example=double#play">Function basics</a>. Press <strong>Run</strong> to see what it does with <code>21</code>. Inside <strong>Edit double.fres</strong>, replace both lines with this expression. You can ignore the Arguments field for now.</p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(* 4 6)</code></pre></div>
 <p>Run again. You should see <code>24</code>. The parentheses group an operation with its inputs. The first item tells Fresco Script what to do, in this case multiply. Put that expression inside another one.</p>
 <div class="sample"><div class="bar">fresco-script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(- 25 (* 4 6))</code></pre></div>

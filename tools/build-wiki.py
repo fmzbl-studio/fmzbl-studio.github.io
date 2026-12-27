@@ -140,6 +140,12 @@ for key,(group,title) in pages.items():
     text=re.sub(r'(Fresco Script)(\s+\1)+', r'\1', text, flags=re.I)
     for i,t in enumerate(hidden): text=text.replace(f'\x00{i}\x00', t)
     text=re.sub(r'FMZBL\s+(?:Lab|Studio)', 'FMZBL Lab', text, flags=re.I)
+    for a,b in [('Learn Fresco Script by planning a room','Learn Fresco Script with a practical booking scenario'),
+                ('Double a number','Function basics'),('Clean sign-ups','Normalize contacts'),
+                ('Plan a workshop','Check agenda timing'),('Check shipments','Reconcile shipments'),
+                ('Skip ahead a million hours','Compute long-horizon forecasts'),
+                ('Why does the outage take two hours?','Model service recovery with a transition matrix')]:
+        text=text.replace(a,b)
     text=re.sub(r'(?:is\s+)?operated by BUSYCAPY SAS', 'is based in Montevideo, Uruguay', text, flags=re.I)
     text=text.replace('BUSYCAPY SAS','FMZBL Lab')
     text=re.sub(r'FMZBL Lab(\s*·\s*FMZBL Lab)+', 'FMZBL Lab', text)

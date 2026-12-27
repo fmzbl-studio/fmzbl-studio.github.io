@@ -1,21 +1,21 @@
 (() => {
   const el = id => document.getElementById(id)
   const examples = {
-    restock: ['"A5 notebooks" 17 40 6', 'Item, stock on hand, target, pack size. Change 17 to 34 to see when a single pack is enough.'],
-    clean: ['', 'Leave the field empty for six sample registrations or enter addresses separated by spaces.'],
-    agenda: ['45 5 15 20 10 5', 'Enter the time available, followed by each agenda item in minutes. Try a 60-minute slot.'],
-    dispatch: ['A17 B03 C21 / A17 A17 D09', 'Put expected parcel IDs before the slash and scanned IDs after it. Use one space between IDs.'],
-    double: ['21', 'A function takes a number and returns twice its value. Try 0 or -5.'],
-    total: ['120 80', 'Amounts are in cents. Try 120 80, then replace 80 with a word to test the validation.'],
+    restock: ['"A5 notebooks" 17 40 6', 'Inputs: item, stock on hand, target, pack size. Change 17 to 34 to see when one pack covers the gap.'],
+    clean: ['', 'Leave empty for sample rows or pass contact strings separated by spaces.'],
+    agenda: ['45 5 15 20 10 5', 'Enter the time budget followed by each item in minutes. Try a 60-minute budget.'],
+    dispatch: ['A17 B03 C21 / A17 A17 D09', 'Enter expected parcel IDs before the slash and scanned IDs after it, separated by spaces.'],
+    double: ['21', 'Calls a function with the first argument. Change 21 or edit the function.'],
+    total: ['120 80', 'Amounts are in cents. Try 120 80, then replace 80 with text to test validation.'],
     workflow: ['40', 'The workflow adds two to its input and returns a line of text.'],
     review: ['', 'Inspect the two branches of this workflow. No model calls are made.'],
-    plan: ['', 'Look for the selected model, how many tasks can start immediately and the final status.'],
+    plan: ['', 'Inspect the selected model, how many tasks can start immediately and the final status.'],
     forecast: ['1000000', 'The three values are the healthy, degraded and offline shares. Try 0, 1 and 2 hours.']
   }
   const labels = {
-    restock: 'Reorder stock', clean: 'Clean sign-ups', agenda: 'Plan a workshop',
-    dispatch: 'Check shipments', double: 'Double a number', total: 'Total an invoice',
-    workflow: 'Apply an adjustment', review: 'Inspect a review', plan: 'Plan a release', forecast: 'Forecast availability'
+    restock: 'Calculate reorder quantity', clean: 'Normalize contacts', agenda: 'Check agenda timing',
+    dispatch: 'Reconcile shipments', double: 'Function basics', total: 'Validate invoice totals',
+    workflow: 'Run a local workflow', review: 'Inspect a review workflow', plan: 'Plan dependent tasks', forecast: 'Forecast service availability'
   }
   const scenarios = {
     restock: [['Exact fit', '"A5 notebooks" 34 40 6'], ['Full shelf', '"A5 notebooks" 40 40 6'], ['Invalid pack', '"A5 notebooks" 17 40 0']],
