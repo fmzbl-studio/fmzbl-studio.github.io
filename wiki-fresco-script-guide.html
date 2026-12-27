@@ -248,7 +248,7 @@
 </ul>
 <p>The bundled program is compiled once per thread and receives fresh isolated host effects and the <code>PORTFOLIO</code> capability set on each call. Malformed policy overrides, invalid values, script errors and timeouts fall back safely and never stop dispatch. Steward selection hints, rule/watcher scheduling defaults, attention policy and startup defaults remain extension points; each needs explicit Rust validation and tests before it is wired, and they are not accepted silently today.</p>
 </section><section><h2 id="the-broader-vision">The broader vision</h2>
-<p>Fresco Script is intended to be the programmable layer for all of Fresco, the way an <code>.emacs</code> init plus Emacs Lisp is for Emacs:</p>
+<p>Fresco Script is the programmable layer for all of Fresco:</p>
 <ul>
 <li><strong>Configuration</strong> — reshape settings, environment/runtime values, project and portfolio defaults from <code>fresco.fres</code> and <code>config.fres</code>, with project scripts overriding global init.</li>
 <li><strong>Plugins</strong> — the same runtime, capability-checked host model and declarations power plugin hooks, pages, tools, events, schedules and reviewed rewrites.</li>

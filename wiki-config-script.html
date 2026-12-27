@@ -60,7 +60,7 @@
 <article><h1 id="fresco-script-configuration-frescofres-and-configfres">Fresco Script configuration: <code>fresco.fres</code> and <code>config.fres</code></h1>
 <p class="lead">Fresco has a programmable configuration layer written in <a href="wiki-fresco-script-guide.html">Fresco Script</a>. The two entry points are:</p>
 <ul>
-<li><strong>Global init</strong>: <code>$FRESCO_HOME/fresco.fres</code>, default <code>~/.fresco/fresco.fres</code>. A missing file is fine. It plays the role an <code>.emacs</code> file plays for Emacs: reshape your Fresco once, at startup.</li>
+<li><strong>Global init</strong>: <code>$FRESCO_HOME/fresco.fres</code>, default <code>~/.fresco/fresco.fres</code>. A missing file is fine. Loaded at startup, it reshapes your Fresco once, before any panel opens.</li>
 <li><strong>Project config</strong>: <code>config.fres</code> for a project or portfolio. It is loaded after the global init and overrides it.</li>
 </ul>
 <p>Both files are ordinary Fresco Script programs run by the same capability-checked host as <code>fresco script</code> and plugins. They are not a key=value format; they can use full Fresco Script definitions, compute values, and call the documented host bindings below. There is no ambient file, network or shell access: every effect crosses the host boundary and is validated.</p>
