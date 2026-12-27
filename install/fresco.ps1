@@ -12,7 +12,7 @@ Write-Host "Installing the Fresco Script CLI (fresco-script)..."
 cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fresco-script --force
 $iconDir = Join-Path $env:LOCALAPPDATA "Fresco"
 New-Item -ItemType Directory -Force -Path $iconDir | Out-Null
-Invoke-WebRequest -Uri "https://fmzbl-studio.github.io/assets/app/fresco-icon.ico" -OutFile (Join-Path $iconDir "fresco.ico")
+Invoke-WebRequest -Uri "https://fmzbl.com/assets/app/fresco-icon.ico" -OutFile (Join-Path $iconDir "fresco.ico")
 $fresco = Join-Path $env:USERPROFILE ".cargo\bin\fresco.exe"
 $shell = New-Object -ComObject WScript.Shell
 foreach ($dir in @([Environment]::GetFolderPath("Desktop"), [Environment]::GetFolderPath("Programs"))) {

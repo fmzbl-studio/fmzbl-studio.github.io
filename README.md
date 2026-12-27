@@ -1,6 +1,6 @@
 # FMZBL Lab
 
-[FMZBL Lab](https://fmzbl-studio.github.io/) is operated by BUSYCAPY SAS in Montevideo, Uruguay.
+[FMZBL Lab](https://fmzbl.com/) is operated by BUSYCAPY SAS in Montevideo, Uruguay.
 
 ## Learning paths
 
