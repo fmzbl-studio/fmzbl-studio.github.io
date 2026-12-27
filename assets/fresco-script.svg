@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 52 52" role="img" aria-label="Fresco Script">
-  <rect width="52" height="52" rx="11" fill="#212225"/>
-  <path fill="#f8f9f8" d="M21 7a19.65 19.65 0 0 0 0 38v-6a14 14 0 0 1 0-26ZM31 7a19.65 19.65 0 0 1 0 38v-6a14 14 0 0 0 0-26Z"/>
-  <circle cx="26" cy="26" r="7" fill="#ef7c7c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Fresco Script">
+  <rect width="64" height="64" rx="14" fill="#212225"/>
+  <path fill="#ef7c7c" d="M28 35C19 38 10 32 10 23C10 15 17 9 26 9H55A13 13 0 0 1 42 22H30C23 22 22 30 28 35Z"/>
+  <path fill="#f8f9f8" transform="rotate(180 32 32)" d="M28 35C19 38 10 32 10 23C10 15 17 9 26 9H55A13 13 0 0 1 42 22H30C23 22 22 30 28 35Z"/>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 52 52" role="img" aria-label="Fresco">
-  <rect width="52" height="52" rx="11" fill="#212225"/>
-  <path fill="#ef7c7c" d="M7 24a19 19 0 0 1 38 0Z"/>
-  <path fill="#f8f9f8" d="M7 27h19a19 19 0 0 1-19 19Z"/>
-  <circle cx="36" cy="35" r="8" fill="#ef7c7c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Fresco">
+  <rect width="64" height="64" rx="14" fill="#212225"/>
+  <path fill="#ef7c7c" d="M13 37V27A18 18 0 0 1 31 9H55A13 13 0 0 1 42 22H30C21 22 16 29 13 37Z"/>
+  <path fill="#f8f9f8" d="M9 55C16 51 15 39 20 32Q24 26 32 26H48C48 35 41 40 33 40H29C27 50 20 55 9 55Z"/>
+  <circle cx="30" cy="33" r="3.25" fill="#212225"/>
 </svg>
