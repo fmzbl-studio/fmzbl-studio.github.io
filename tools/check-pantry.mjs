@@ -34,4 +34,16 @@ const audit=receipt(base,allocate(base,run(program(base),[])).rows)
 assert.equal(run(audit,[]),'#t')
 assert.equal(run(audit.replace('needed0 8','needed0 7'),[]),'#f')
 assert.equal(run(audit.replace(/sent0 [0-9]+/, 'sent0 0'),[]),'#f')
-console.log('Pantry runtime, allocation and receipt checks passed')
+// Keep totals and bounds valid while diverting one shipment.
+assert.equal(run(audit.replace('sent0 7','sent0 6').replace('sent1 4','sent1 5'),[]),'#f')
+for(const boxes of [0,1,2,3,100]){
+  const input={...base,boxes,sites:[site('A',4,0),site('B',2,0),site('C',2,0)]}
+  const proof=receipt(input,allocate(input,run(program(input),[])).rows)
+  assert.equal(run(proof,[]),'#t')
+  if(boxes===1){
+    for(const row of [0,2]){
+      assert.equal(run(proof.replace('sent1 1','sent1 0').replace('sent'+row+' 0','sent'+row+' 1'),[]),'#f')
+    }
+  }
+}
+console.log('Pantry runtime, allocation and priority checks passed')

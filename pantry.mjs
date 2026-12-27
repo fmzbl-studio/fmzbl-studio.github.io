@@ -47,18 +47,37 @@ export function allocate({sites, days, size, boxes}, result) {
 // Export only numeric inputs. Names never enter executable code.
 export function receipt(input,rows){
   const {size,days,boxes}=input
+  // Each site's successive boxes have strictly increasing pre-delivery
+  // coverage. The latest selected box separates all chosen and unused boxes.
+  let pivot
+  rows.forEach(({stock,daily,send},i)=>{
+    if (!send) return
+    const units=stock+(send-1)*size
+    const diff=pivot && units*pivot.daily-pivot.units*daily
+    if (!pivot || diff>0 || (diff===0 && daily>=pivot.daily)) pivot={units,daily,i}
+  })
   const checks=rows.map(({stock,daily,need,send},i)=>
     `  ; Row ${i+1}: stock ${stock}, daily use ${daily}
   (define needed${i} ${need})
   (define sent${i} ${send})
-  (define valid${i} (check o[(-> x (* ${size}) (+ ${stock}))]o[(<- ${daily*days}) ]o needed${i} sent${i}))`)
+  (define valid${i} (check o[(-> x (* ${size}) (+ ${stock}))]o[(<- ${daily*days}) ]o needed${i} sent${i} ${stock} ${daily} ${i}))`)
   return `; Pantry | ${days} days | ${size} units per box | ${boxes} available
-; Check minimum whole boxes, shipment bounds and total utilization.
-; A passing receipt does not certify priorities or the input counts.
-(define (check exact needed sent)
+; Verify the stated priority rule and quantities. Check input counts separately.
+; Compare pre-delivery days by cross multiplication, then daily use and row.
+; With no shipments the cutoff is below every site's starting coverage.
+(define (selected units daily row)
+  (let ((left (* units ${pivot?.daily ?? 1})) (right (* daily ${pivot?.units ?? -1})))
+    (or (< left right)
+        (and (= left right)
+             (or (< daily ${pivot?.daily ?? 1})
+                 (and (= daily ${pivot?.daily ?? 1}) (<= row ${pivot?.i ?? 0})))))))
+; The last shipped box must qualify and the next eligible box must not.
+(define (check exact needed sent stock daily row)
   (and (integer? sent) (integer? needed) (>= needed 0) (>= needed exact)
        (or (= needed 0) (< (- needed 1) exact))
-       (>= sent 0) (<= sent needed)))
+       (>= sent 0) (<= sent needed)
+       (or (= sent 0) (selected (+ stock (* ${size} (- sent 1))) daily row))
+       (or (= sent needed) (not (selected (+ stock (* ${size} sent)) daily row)))))
 ${checks.join('\n')}
 (and ${rows.map((_,i)=>"valid"+i).join(" ")}
   (= (+ ${rows.map((_,i)=>"sent"+i).join(' ')}) (min ${boxes} (+ ${rows.map((_,i)=>"needed"+i).join(' ')}))))
