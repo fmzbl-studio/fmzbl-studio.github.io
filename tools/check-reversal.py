@@ -2,7 +2,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(executable_path="/usr/bin/brave-browser", args=["--no-sandbox","--headless=new"])
     page=browser.new_page(viewport={'width':320,'height':850})
     page.goto(sys.argv[1].rstrip('/')+'/pantry.html?case=texas')
     page.click('#change-run')

@@ -1,4 +1,4 @@
-// FMZBL Lab - Fresco Script visual preview renderer.
+// FMZBL Lab - Cedron visual preview renderer.
 // Renders a normalized visual document using DOM APIs only (no HTML strings,
 // no eval). All user/template data reaches the page through textContent and
 // form control properties.
@@ -186,7 +186,7 @@ function defaultPanelTitle(type) {
 function normalizeDoc(input) {
   let raw = input;
   // Accept a document object, its JSON text, or a quoted JSON string as
-  // returned by the Fresco Script worker before decoding.
+  // returned by the Cedron worker before decoding.
   for (let attempt = 0; attempt < 2 && typeof raw === 'string'; attempt += 1) {
     try {
       raw = JSON.parse(raw);

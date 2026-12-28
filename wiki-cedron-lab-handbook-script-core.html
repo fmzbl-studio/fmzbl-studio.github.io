@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron: scripting layer for all of Cedron Lab · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron: scripting layer for all of Cedron Lab — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-handbook-script-core.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab handbook</div>
+<article><h1 id="cedron-scripting-layer-for-all-of-cedron-lab">Cedron: scripting layer for all of Cedron Lab</h1>
+<p class="lead">Cedron is the scripting layer of the Cedron Lab engine. It provides access to the language, the typed AI workflow layer, Cedron Lab internals and the same GUI, window, panel, page and popup abstraction the application uses. A script can extend Cedron Lab or build an application, automation or interface on top of it, and the same runtime can run scripts outside Cedron Lab.</p>
+<section><h2 id="start-with-one-file">Start with one file</h2>
+<p>A Cedron program is a <code>.cedr</code> file. It receives a list of strings named <code>args</code> and returns a value:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(-&gt; args car string-upcase)</code></pre></div>
+<p>Run it locally with <code>cedr script.cedr hello</code> to print <code>HELLO</code>. No Cedron Lab installation, account or model is needed for that step. To add a form, a panel, an automation or a reviewed action inside Cedron Lab, wrap the calculation in a plugin manifest and use <code>cedron-lab plugin check</code> and <code>cedron-lab plugin try</code> before installing it. The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/PLUGIN_WORKSHOP.md">first plugin chapter</a> builds a configurable Git title checker step by step.</p>
+</section><section><h2 id="what-is-live-today">What is live today</h2>
+<p>Plugins are the currently implemented scripting surface. A plugin <code>&lt;name&gt;.cedr</code> manifest can declare hooks, settings, forms, Scheduler tools, event subscriptions, schedules, private state, a bounded local Cedron bridge, Scheduler conversation routing, reviewed proposals and app operations, native UI trees with widgets and canvas drawing, and reviewed self-rewrites with rollback. The standalone <code>cedr</code> runner executes one script with no host services, and the <code>cedron</code> Rust crate embeds the same runtime in other programs.</p>
+<p>The broader design adds two configuration entry points on the same engine:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Designed role</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*.cedr</code></td>
+<td>Plugin manifest or standalone script</td>
+<td>Implemented today</td>
+</tr>
+<tr>
+<td><code>cedron.cedr</code></td>
+<td>User-level startup script loaded when Cedron Lab starts</td>
+<td>Shared-design entry point, roadmap</td>
+</tr>
+<tr>
+<td><code>config.cedr</code></td>
+<td>Project or portfolio configuration script</td>
+<td>Shared-design entry point, roadmap</td>
+</tr>
+</tbody>
+</table>
+<p>In the design, <code>cedron.cedr</code> is loaded when Cedron Lab starts and can reshape Cedron Lab around how the person works. <code>config.cedr</code> carries how a project or portfolio behaves. Both use the same reader, runtime, declarations, host procedures and explicit capability grants as plugins; a configuration script is not exempt from review or capabilities. Plugin manifests are the surface shipped now.</p>
+</section><section><h2 id="rules-of-thumb">Rules of thumb</h2>
+<ul>
+<li>Start with one <code>.cedr</code> file that solves one task. Check and try before installing.</li>
+<li>Keep behavior that follows one person everywhere for <code>cedron.cedr</code>; keep behavior that belongs to one project or portfolio in <code>config.cedr</code>.</li>
+<li>Review startup, configuration and plugin source the same way: they can shape the running environment. Keep secrets out of committed scripts.</li>
+<li>Ask what a script should reach. The host grants only what a declaration requests and allows.</li>
+</ul>
+</section><section><h2 id="advanced-capability-and-host-architecture">Advanced: capability and host architecture</h2>
+<p>Cedron separates execution from the public value model. The <code>cedron</code> crate exposes a <code>Value</code> model covering Cedron data (empty lists, booleans, fixnums, floats, bignums, rationals, complex numbers, characters, strings, symbols, pairs, vectors and bytevectors), <code>Program</code> for compiling and calling a script, and <code>Runtime</code> with an <code>Engine</code> and a host implementing <code>HostDispatch</code>. The host registers explicit name/arity bindings; arguments convert directly into Cedron data without interpolation into source code, and VM objects such as ports/closures remain internal to Cedron.</p>
+<p>A bundled pure system library lives under <code>std/cedron-lab/*</code> and is available to every module-aware Script surface: <code>std/cedron-lab/text</code> for normalization and phrase/word matching, <code>std/cedron-lab/policy</code> for typed override values and bounded choices, <code>std/cedron-lab/routing</code> for voting, consensus and rule tables, <code>std/cedron-lab/validate</code> for closed sets, ranges and alist/row checks, <code>std/cedron-lab/prompt</code> for deterministic prompt templates and sections, <code>std/cedron-lab/orchestrate</code> for retry, backoff and interval arithmetic, <code>std/cedron-lab/core</code> for the capability-checked Core Script API, and <code>std/cedron-lab/plugins</code> for session plugin lifecycle helpers over that API. The embedded standard library has 82 module entries, including 53 portable modules, the eight-module <code>std/cedron-lab</code> system library, the twelve-module <code>std/ui</code> library, <code>std/ai</code>, <code>std/graphics</code> (the Cedron Lab graphics core exposed through <code>graphics/*</code> bindings and a live plugin widget) and seven host-backed modules. Import one module with <code>(import (std cedron-lab policy))</code> or the family with <code>(import (std cedron-lab))</code>; the library is pure Cedron and grants no authority.</p>
+<p>Inside Cedron Lab, the same engine is the host for plugin manifests, Scheduler tools and live UI hooks. The host owns declarations and capabilities: each hook runs with the permissions declared in its manifest, whether it is invoked by the terminal, an event, a schedule, Scheduler or a UI surface. The engine runs a full Steel Scheme prelude plus the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/src/base.cedr">compatibility library</a> and embedded <code>std/*</code> modules: full numeric tower, characters, strings, bytevectors, in-memory ports, closures, proper tail calls, continuations, values, exceptions, records, syntax-rules/syntax-case/local syntax, libraries, promises, streams, transducers, hash tables and sets. Ambient OS, environment, dynamic-eval and thread authority is removed; effects require explicit host capabilities.</p>
+<p>Capabilities are explicit and separate. Pure computation needs none; <code>record-read</code> and <code>record-write</code> address the instance's private record; <code>state</code> gives key/value storage with transactional commit after a successful hook; <code>observe</code> reads an immutable window snapshot and subscribes to visual host topics; <code>chat</code> receives eligible Scheduler messages on <code>scheduler.route</code>; <code>ai</code> evaluates a bounded local Cedron expression with no models, imports or external resources; <code>propose</code> queues a request for reviewed delivery; <code>app</code> queues a documented application operation; <code>graphics-write</code> allows rendered snapshot files; <code>core-read</code>/<code>core-write</code> plus domain flags expose the Core Script API; and <code>rewrite</code> reads the loaded source and proposes a reviewed replacement. Approval, execution, delivery and removal stay with a person, and the thin app management API intentionally omits them.</p>
+</section><section><h2 id="advanced-what-is-wired-extension-points-and-roadmap">Advanced: what is wired, extension points and roadmap</h2>
+<p><strong>Wired today.</strong> Plugin hooks, settings, forms, Scheduler tools, events, schedules, state, the local Cedron bridge, Scheduler routing, reviewed actions and app operations, native UI surfaces (mounts for workspace, side, top, bottom, floating window and desktop viewport; widgets, canvas primitives and refresh ticks), self-rewrites and rollback, the embedded plugin editor in the Plugins page, the standalone runner and the Rust embedding API.</p>
+<p><strong>Bundled system policy.</strong> Cedron also owns bounded policy hooks in the bundled <code>portfolio.cedr</code> program (<code>cedron-project</code>): turn ceiling defaults, turn-kind classification, Scheduler bash exemption, narration-only detection, provider sort default, delivery retry backoff and watcher prompt composition. Config scripts customize the overridable hooks with <code>(cedron-lab/policy-set ...)</code>. The host compiles the bundled policy once per thread, grants only the <code>PORTFOLIO</code> capability set, validates closed values and bounds, and falls back safely on any script failure; state, authority, scheduling loops and persistence remain in Rust.</p>
+<p><strong>Extension points.</strong> App control is structured and reviewed: <code>observe</code> reads the public app snapshot and operation schemas; <code>app</code> queues an operation from the documented catalog, some of which open their own confirmation. New internal events, native drawing operations, private fields or operations outside the catalog require a host change. There is no unrestricted read of arbitrary Rust memory, no native-code loading and no blanket access to every private subsystem.</p>
+<p><strong>Roadmap.</strong> Deeper GUI-in-Script is the direction: exposing more of the application's own window, panel, page and popup abstraction so scripts can build richer interfaces and extend the workspace itself, not only return a validated widget tree for a plugin surface. The <code>cedron.cedr</code> and <code>config.cedr</code> entry points are part of the same roadmap on the shared engine.</p>
+</section><section><h2 id="advanced-security-and-sandbox-boundaries">Advanced: security and sandbox boundaries</h2>
+<p>Scripts have no ambient authority. The standalone CLI registers no application services and gives the script no file, network, shell or application permissions. In the host, capabilities are granted only through declarations and review. Hooks share the host process. Each live VM has a cooperative two-second call watchdog that interrupts at interpreter safepoints; it cannot impose a hard memory or CPU quota and cannot stop a blocked host callback. Use process isolation and OS limits for untrusted input. Settings, state, actions and plugin files are plaintext: keep credentials out of them. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/PLUGINS.md">Cedron Lab plugins</a>, the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/PLUGIN_FRAMEWORK.md">plugin framework</a> and the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/UI.md">Plugin UI</a> reference for the current contracts.</p>
+</section><section><h2 id="advanced-embedding-and-engine-model">Advanced: embedding and engine model</h2>
+<p>The standalone runner is a thin CLI over <code>Program</code>. Embedding hosts use <code>Runtime::new</code> with an <code>Arc&lt;dyn HostDispatch&gt;</code> and explicit bindings, or <code>Runtime::with_engine</code> for another <code>Engine</code>; replacing Steel also requires a reader in <code>adapter.rs</code>. Steel is the sole direct dependency. The public value model converts only supported data, so a host service can be exposed without letting scripts construct arbitrary host types or splice arguments into source. The same Cedron Lab machinery that runs scripts inside the host also powers standalone scripts outside Cedron Lab; the difference is which host bindings and capabilities are wired.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-handbook-evolution.html"><small>Previous</small>Handbook evolution</a><a href="wiki-cedron-lab-handbook-workspace.html"><small>Next</small>Scripts and workspace</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/script-core.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#start-with-one-file">Start with one file</a><a href="#what-is-live-today">What is live today</a><a href="#rules-of-thumb">Rules of thumb</a><a href="#advanced-capability-and-host-architecture">Advanced: capability and host architecture</a><a href="#advanced-what-is-wired-extension-points-and-roadmap">Advanced: what is wired, extension points and roadmap</a><a href="#advanced-security-and-sandbox-boundaries">Advanced: security and sandbox boundaries</a><a href="#advanced-embedding-and-engine-model">Advanced: embedding and engine model</a></aside></div></body></html>

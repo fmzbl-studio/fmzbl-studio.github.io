@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripts workspace in the app and terminal · FMZBL Lab wiki</title>
+<meta name="description" content="Scripts workspace in the app and terminal — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-handbook-workspace.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab handbook</div>
+<article><h1 id="scripts-workspace-in-the-app-and-terminal">Scripts workspace in the app and terminal</h1>
+<p class="lead">Cedron is the engine's scripting layer, and the Scripts workspace is where you work with <code>.cedr</code> scripts directly in Cedron Lab—not only inside plugin manifests. You can browse existing scripts, create one from a starter template, edit it, check it, run it, read output in the output pane, and install a finished script as a plugin when it should live inside Cedron Lab.</p>
+<section><h2 id="open-the-workspace">Open the workspace</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>How to open it</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual app</td>
+<td>Open the <strong>Scripts</strong> workspace/page from the navigation or command palette</td>
+<td>Full editor, starter templates, check and run, output pane, install as plugin</td>
+</tr>
+<tr>
+<td>Terminal app (TUI)</td>
+<td>Type <code>/scripts</code></td>
+<td>Scripts screen for browsing, creating, editing, checking and running scripts</td>
+</tr>
+<tr>
+<td>Command line</td>
+<td>Use the <code>cedron</code> commands</td>
+<td>Scriptable check, run and install workflow; run <code>cedron --help</code> for the live command list</td>
+</tr>
+</tbody>
+</table>
+<p>If you prefer the Plugins page for a manifest, <strong>Create plugin</strong> opens the embedded Cedron editor there as well. The Scripts workspace is the dedicated place for general <code>.cedr</code> scripts.</p>
+</section><section><h2 id="beginner-workflow">Beginner workflow</h2>
+<ol type="1">
+<li>Open the Scripts workspace in visual, or type <code>/scripts</code> in the terminal app.</li>
+<li>Choose a starter template, or create a new <code>.cedr</code> file. A template is an ordinary editable script, not a separate project format.</li>
+<li>Edit the script in the workspace editor. Start with one clear calculation that takes <code>args</code> and returns a value.</li>
+<li>Check the script. This validates and compiles it without running hooks.</li>
+<li>Run it and read the result in the output pane.</li>
+<li>When the script should add a capability to Cedron Lab, install it as a plugin from the workspace. For terminal or CI use, the <code>cedron</code> commands cover the same check, run and install path.</li>
+</ol>
+<p>A standalone <code>.cedr</code> file can also run outside Cedron Lab with the <code>cedr</code> runner. Start there when you only need a local transformation, then move the same code into a plugin manifest when you need a form, a panel, a tool, an event, a schedule or reviewed host actions.</p>
+</section><section><h2 id="what-lives-where">What lives where</h2>
+<p>The Scripts workspace focuses on scripts: browse, create and edit source, check, run, read output, and install as plugin. The Plugins page remains the place for installed plugin administration: settings, hook forms, permissions, conflict warnings, review actions, enable/disable, updates and rollback. Both surfaces use the same Cedron engine, so a script checked in the workspace follows the same rules when installed as a plugin.</p>
+</section><section><h2 id="advanced-engine-and-review-boundaries">Advanced: engine and review boundaries</h2>
+<ul>
+<li><strong>Check does not execute.</strong> Compilation validates the script; running it is a separate choice. Nothing in the editor runs until you ask for check or run.</li>
+<li><strong>Install does not bypass review.</strong> Installing a manifest as a plugin uses the normal installation path, including source display, declared capabilities and project or global scope. Plugins that request <code>propose</code>, <code>app</code> or <code>rewrite</code> still queue reviewed requests; approval and execution or delivery remain separate.</li>
+<li><strong>Same engine, different hosts.</strong> The visual workspace, <code>/scripts</code>, the <code>cedron</code> CLI and the standalone <code>cedr</code> runner share the reader, runtime and value model. The Cedron Lab host adds declarations, host procedures and explicit capability checks; the standalone runner registers no application services.</li>
+<li><strong>Security.</strong> Scripts do not receive ambient authority. Capabilities must be declared and granted, startup and configuration scripts follow the same rule, and the cooperative two-second watchdog has no hard memory or CPU quota. Review unfamiliar source before running or installing it, and keep secrets out of scripts and state.</li>
+<li><strong>Roadmap.</strong> The workspace is an implemented entry point onto the current plugin-capability engine. Deeper GUI-in-Script reach and the <code>cedron.cedr</code> startup and <code>config.cedr</code> configuration scripts remain the broader design on the same engine; they are not claimed here as live workspace features.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-handbook-script-core.html"><small>Previous</small>Script core</a><a href="wiki-cedron-lab-studio.html"><small>Next</small>Studio overview</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/scripts-workspace.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#open-the-workspace">Open the workspace</a><a href="#beginner-workflow">Beginner workflow</a><a href="#what-lives-where">What lives where</a><a href="#advanced-engine-and-review-boundaries">Advanced: engine and review boundaries</a></aside></div></body></html>

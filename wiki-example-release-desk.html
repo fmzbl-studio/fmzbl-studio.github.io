@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-release-desk.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -59,28 +59,28 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="release-desk">Release Desk</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Keep a release review in the same project as its runs. Install the plugin and open <strong>Release Desk</strong> in the strip above the workspace. Each installation tracks one active release.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check manifest.fres
-fresco plugin install manifest.fres
-fresco plugin set release-desk team Platform
-fresco plugin set release-desk connector changes</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check manifest.cedr
+cedron plugin install manifest.cedr
+cedron plugin set release-desk team Platform
+cedron plugin set release-desk connector changes</code></pre></div>
 <p>Start a version, name an owner and add short references for the test run, code review, rollback plan and staging smoke test. Each confirmation moves the progress bar by 20 points. Reopen a check to withdraw its evidence. Use the next step to record who acts next.</p>
 <p>Three independent blocker slots take precedence over progress. One open issue makes even a fully documented release <strong>BLOCKED</strong>. With no blockers, missing evidence or an unassigned owner means <strong>HOLD</strong>. <strong>READY FOR REVIEW</strong> means all five fields are present. A person still needs to verify the evidence. This plugin never deploys.</p>
 <p>Copy the handoff at any stage or propose it to the configured connector for review. Proposing records a pending action locally. Approval and delivery are separate. An identical repeat of the most recent proposal to the same connector returns its original receipt, even after rejection. Edit the handoff to submit a revision. Undo restores one board edit, including a version change, and leaves existing proposals untouched. Copy the report before starting over.</p>
 <section><h2 id="scripts-and-scheduler">Scripts and Scheduler</h2>
 <p>The page accepts the same events through the CLI. Text fields accept one line of up to 160 characters. These commands change the active checklist.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin run release-desk ui start v1.1
-fresco plugin run release-desk ui owner Ada
-fresco plugin run release-desk ui tests 'CI 712'
-fresco plugin run release-desk ui block 'Cache regression'
-fresco plugin run release-desk handoff
-fresco plugin run release-desk evidence tests</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin run release-desk ui start v1.1
+cedron plugin run release-desk ui owner Ada
+cedron plugin run release-desk ui tests 'CI 712'
+cedron plugin run release-desk ui block 'Cache regression'
+cedron plugin run release-desk handoff
+cedron plugin run release-desk evidence tests</code></pre></div>
 <p>Scheduler gets two read-only tools. Ask for the current handoff or a single evidence field. Available keys are <code>owner</code>, <code>tests</code>, <code>review</code>, <code>rollback</code>, <code>smoke</code> and <code>notes</code>. Board edits and outgoing proposals stay on the page or in explicit CLI calls.</p>
-<p>Run <code>./test.sh</code> for an isolated walkthrough using the installed Fresco binary. The script keeps the session and project in a temporary directory and only creates pending actions.</p>
+<p>Run <code>./test.sh</code> for an isolated walkthrough using the installed Cedron binary. The script keeps the session and project in a temporary directory and only creates pending actions.</p>
 </section><section><h2 id="license">License</h2>
-<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/release-desk">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/release-desk/manifest.fres">Open release-desk/manifest.fres</a></p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; One active release per installation. Only the page changes its evidence.
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/release-desk">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/release-desk/manifest.cedr">Open release-desk/manifest.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; One active release per installation. Only the page changes its evidence.
 (plugin "release-desk"
   (version "0.1.0")
   (capability state)
@@ -91,17 +91,17 @@ fresco plugin run release-desk evidence tests</code></pre></div>
   (tool handoff "Read the current release decision, evidence, owner and blockers. No deployment.")
   (tool evidence "Read one release field by key: tests, review, rollback, smoke, owner or notes.")
   (hook handoff ()
-    (string-append (fresco/setting "team") "\n"
-      (fresco/get "report" "Start a release in Release Desk.")))
+    (string-append (cedron-lab/setting "team") "\n"
+      (cedron-lab/get "report" "Start a release in Release Desk.")))
   (hook evidence (key)
     (if (member key '("tests" "review" "rollback" "smoke" "owner" "notes"))
-        (let ((v (fresco/get key ""))) (if (string=? v "") "Pending" v))
+        (let ((v (cedron-lab/get key ""))) (if (string=? v "") "Pending" v))
         "Choose tests, review, rollback, smoke, owner or notes."))
   (hook ui (event value)
     (define checks '("tests" "review" "rollback" "smoke"))
     (define slots '("first" "second" "third"))
     (define fields (append '("release" "owner" "notes") checks slots))
-    (define (get key) (fresco/get key ""))
+    (define (get key) (cedron-lab/get key ""))
     (define (empty? s) (string=? s ""))
     (define (filled? key) (not (empty? (get key))))
     (define (title key)
@@ -119,27 +119,27 @@ fresco plugin run release-desk evidence tests</code></pre></div>
       (and (&lt;= (string-length text) 160) (scan 0 #f)))
     ; The undo snapshot contains fields only. A queued proposal has its own lifecycle.
     (define (save)
-      (map (lambda (key) (fresco/put (string-append "prev/" key) (get key))) fields)
-      (fresco/put "undo" "yes"))
+      (map (lambda (key) (cedron-lab/put (string-append "prev/" key) (get key))) fields)
+      (cedron-lab/put "undo" "yes"))
     (define (replace key text)
       (if (string=? text (get key)) "No change."
-          (begin (save) (fresco/put key text) "Saved.")))
+          (begin (save) (cedron-lab/put key text) "Saved.")))
     (define (change)
       (cond
         ((or (string=? event "open") (string=? event "draft")) "")
         ((string=? event "undo")
          (if (filled? "undo")
              (begin
-               (map (lambda (key) (fresco/put key (get (string-append "prev/" key)))) fields)
-               (fresco/put "undo" "")
+               (map (lambda (key) (cedron-lab/put key (get (string-append "prev/" key)))) fields)
+               (cedron-lab/put "undo" "")
                "Last edit undone. Existing proposals are unchanged.")
              "No edit to undo."))
         ((string=? event "start")
          (cond ((not (valid? value)) "Enter a release name on one line, up to 160 characters.")
                ((string=? (get "release") value) "This release is already open.")
                (else (save)
-                     (map (lambda (key) (fresco/put key "")) fields)
-                     (fresco/put "release" value)
+                     (map (lambda (key) (cedron-lab/put key "")) fields)
+                     (cedron-lab/put "release" value)
                      "New release started.")))
         ((not (filled? "release")) "Start a release first.")
         ((member event '("owner" "notes" "tests" "review" "rollback" "smoke" "block"))
@@ -167,15 +167,15 @@ fresco plugin run release-desk evidence tests</code></pre></div>
       (list "row" (list "label" (get key))
             (list "button" (string-append "clear-" key) "Resolve")))
     (define (draft report)
-      (let ((payload (string-append (fresco/setting "team") "\n" report))
-            (destination (fresco/setting "connector")))
+      (let ((payload (string-append (cedron-lab/setting "team") "\n" report))
+            (destination (cedron-lab/setting "connector")))
         (if (and (string=? payload (get "last-report"))
                  (string=? destination (get "last-destination")))
             (string-append "Already proposed · " (get "receipt"))
-            (let ((id (fresco/propose destination payload)))
-              (fresco/put "last-report" payload)
-              (fresco/put "last-destination" destination)
-              (fresco/put "receipt" id)
+            (let ((id (cedron-lab/propose destination payload)))
+              (cedron-lab/put "last-report" payload)
+              (cedron-lab/put "last-destination" destination)
+              (cedron-lab/put "receipt" id)
               (string-append "Pending review · " id)))))
     (define (render message)
       (define open (filter filled? slots))
@@ -193,9 +193,9 @@ fresco plugin run release-desk evidence tests</code></pre></div>
           (join (map (lambda (key) (string-append "Blocker · " (get key))) open))
           (if (filled? "notes") (string-append "\nNext · " (get "notes")) "")))
       (let ((notice (if (string=? event "draft") (draft report) message)))
-        (if (not (string=? report (get "report"))) (fresco/put "report" report) #f)
+        (if (not (string=? report (get "report"))) (cedron-lab/put "report" report) #f)
         (list "workspace"
-          (list "heading" (string-append (fresco/setting "team") " · " (get "release")))
+          (list "heading" (string-append (cedron-lab/setting "team") " · " (get "release")))
           (list "row"
             (list "color" (cond ((pair? open) "#f07565") ((pair? pending) "#e6a44d")
                                 (else "#46bd91")) status)
@@ -221,7 +221,7 @@ fresco plugin run release-desk evidence tests</code></pre></div>
           (list "heading" "Handoff")
           (list "code" report)
           (list "row" (list "copy" "Copy handoff" report)
-                (list "button" "draft" (string-append "Propose to " (fresco/setting "connector")))
+                (list "button" "draft" (string-append "Propose to " (cedron-lab/setting "connector")))
                 (list "link" "actions" "Review proposals"))
           (list "rule")
           (list "label" "Starting another release clears this checklist. Copy the handoff first.")
@@ -229,12 +229,12 @@ fresco plugin run release-desk evidence tests</code></pre></div>
     (let ((message (change)))
       (if (filled? "release") (render message)
           (begin
-            (if (filled? "report") (fresco/put "report" "Start a release in Release Desk.") #f)
+            (if (filled? "report") (cedron-lab/put "report" "Start a release in Release Desk.") #f)
             (list "workspace" (list "heading" "Release Desk")
               (list "label" "Track one release. Assign an owner and record evidence for four checks.")
               (list "label" message)
               (list "input" "start" "Release name or version" "Start release")))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-changelog-draft.html"><small>Previous</small>Changelog Draft</a><a href="wiki-example-case-reducer.html"><small>Next</small>Case Reducer</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/release-desk/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/release-desk/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#scripts-and-scheduler">Scripts and Scheduler</a><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

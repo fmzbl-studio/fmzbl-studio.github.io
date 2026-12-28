@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-stdlib.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,29 +48,29 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="standard-library">Standard library</h1>
-<section><h2 id="fresco-script-runtime-prelude-and-standard-modules">Fresco Script runtime, prelude and standard modules</h2>
-<p>Fresco Script runs the full safe Steel Scheme prelude rather than a hand-picked subset. Safe built-in modules provide hash tables, sets, lists, strings, symbols, immutable/mutable vectors, streams, transducers, numbers, equality, ordering, JSON, syntax utilities, result/option values, bytevectors, ports, meta operations and the reader. <code>base.fres</code> completes the R7RS/full Fresco Script compatibility layer (numeric tower helpers, <code>read</code>/<code>write</code>/ports wrappers, <code>call/cc</code>/<code>dynamic-wind</code>, <code>values</code>/multiple values, exceptions, local syntax, <code>define-library</code>, promises/streams compatibility, list/vector/string/character helpers). Preloaded Fresco Script modules are <code>std/list</code>, <code>std/vector</code>, <code>std/string</code> and <code>std/flow</code>; all other <code>std/*</code> modules resolve through imports.</p>
+<section><h2 id="cedron-runtime-prelude-and-standard-modules">Cedron runtime, prelude and standard modules</h2>
+<p>Cedron runs the full safe Steel Scheme prelude rather than a hand-picked subset. Safe built-in modules provide hash tables, sets, lists, strings, symbols, immutable/mutable vectors, streams, transducers, numbers, equality, ordering, JSON, syntax utilities, result/option values, bytevectors, ports, meta operations and the reader. <code>base.cedr</code> completes the R7RS/full Cedron compatibility layer (numeric tower helpers, <code>read</code>/<code>write</code>/ports wrappers, <code>call/cc</code>/<code>dynamic-wind</code>, <code>values</code>/multiple values, exceptions, local syntax, <code>define-library</code>, promises/streams compatibility, list/vector/string/character helpers). Preloaded Cedron modules are <code>std/list</code>, <code>std/vector</code>, <code>std/string</code> and <code>std/flow</code>; all other <code>std/*</code> modules resolve through imports.</p>
 <p>The sandbox removes ambient authority from Steel: <code>steel/process</code>, <code>steel/time</code>, <code>steel/random</code>, <code>steel/filesystem</code> and <code>steel/threads</code> are registered empty, and dynamic evaluation, loader, environment, module introspection, FFI/dylib and related names are replaced with explicit error stubs under both their normal and <code>#%prim.</code> names. <code>require-builtin</code> cannot recover them. Pure in-memory ports and standard output/error display work; filesystem/network/process/clock/random/environment/thread effects require explicit <code>os/*</code> host bindings.</p>
-</section><section><h2 id="versioning-fingerprints-and-revisions-fresco_scriptversion">Versioning, fingerprints and revisions (<code>fresco_script::version</code>)</h2>
+</section><section><h2 id="versioning-fingerprints-and-revisions-cedronversion">Versioning, fingerprints and revisions (<code>cedron::version</code>)</h2>
 <ul>
 <li><code>Version { major, minor, patch, prerelease: Option&lt;String&gt;, build: Option&lt;String&gt; }</code>: <code>new</code>, <code>parse</code>, <code>FromStr</code>, <code>Display</code>, <code>Eq</code>/<code>Ord</code> by SemVer precedence (pre-release identifiers: numeric &lt; alphanumeric, fewer identifiers lower; build metadata ignored in precedence/equality), <code>is_prerelease</code>, <code>is_stable</code>, <code>same_precedence</code>, <code>compatible_with</code> (caret-style, pre-release rules), <code>change_from</code> (<code>ChangeKind::{None,Build,Prerelease,Patch,Minor,Major}</code> with <code>is_breaking</code>), <code>validate_successor_of</code>, <code>validate_progression</code>. <code>VersionError</code> for parsing/progression errors.</li>
 <li><code>PACKAGE_VERSION</code> (<code>0.1.0</code>), <code>STDLIB_VERSION</code> (<code>0.1.0</code>), <code>LANGUAGE_NAME</code>, <code>PROVENANCE_SCHEMA_VERSION</code>, <code>STEEL_BACKEND_NAME</code>, <code>STEEL_BACKEND_VERSION</code>.</li>
-<li><code>Fingerprint(u64)</code>: <code>from_raw</code>, <code>of(text)</code>, <code>raw</code>, <code>ks_id()</code>, <code>learned_id()</code>, <code>parse_id</code>, <code>Display</code> (<code>ks-...</code>). <code>fnv1a64</code>/<code>learned_function_id</code> derive from <code>fresco_script_ai::learned_function_id</code> (same FNV-1a 64 algorithm and constants; no reimplementation). Known vectors: <code>""</code> → <code>cbf29ce484222325</code>, <code>"a"</code> → <code>af63dc4c8601ec8c</code>, <code>"foobar"</code> → <code>85944171f73967e8</code>. <code>ai::stem_id(text)</code> returns <code>ks-...</code>; <code>ai::learned_id</code> returns <code>lf-...</code>.</li>
+<li><code>Fingerprint(u64)</code>: <code>from_raw</code>, <code>of(text)</code>, <code>raw</code>, <code>ks_id()</code>, <code>learned_id()</code>, <code>parse_id</code>, <code>Display</code> (<code>ks-...</code>). <code>fnv1a64</code>/<code>learned_function_id</code> derive from <code>cedron_ai::learned_function_id</code> (same FNV-1a 64 algorithm and constants; no reimplementation). Known vectors: <code>""</code> → <code>cbf29ce484222325</code>, <code>"a"</code> → <code>af63dc4c8601ec8c</code>, <code>"foobar"</code> → <code>85944171f73967e8</code>. <code>ai::stem_id(text)</code> returns <code>ks-...</code>; <code>ai::learned_id</code> returns <code>lf-...</code>.</li>
 <li><code>source_fingerprint(text)</code>, <code>canonical_source(text)</code> (read_all + write joined by newlines), <code>canonical_source_fingerprint</code>, <code>canonical_dependency_fingerprint( source, &amp;BTreeMap&lt;String, Fingerprint&gt;)</code> (sorted dependencies).</li>
 <li><code>Provenance { schema_version, language, language_version, engine, engine_version, source, dependencies }</code>: <code>new</code>, <code>for_source</code>, deterministic <code>render</code>/<code>parse</code>, <code>fingerprint</code>.</li>
 <li><code>RevisionHistory</code>: <code>new</code>, <code>propose(version, source, deps)</code> binding parent to active source fingerprint; <code>propose_with_parent</code>; <code>approve</code>, <code>reject</code>, <code>apply</code> (requires Approved, matching parent, strictly greater version and changed source), <code>rollback</code> (restores previous applied revision or <code>NothingToRollback</code>), getters <code>active</code>, <code>active_id</code>, <code>active_fingerprint</code>, <code>revisions</code>, <code>revision</code>, <code>events</code>, <code>Revision::provenance</code>. Statuses: <code>Proposed</code>, <code>Approved</code>, <code>Rejected</code>, <code>Applied</code>, <code>RolledBack</code>; events sequenced from zero with <code>RevisionAction::{Proposed,Approved,Rejected, Applied,RolledBack{restored}}</code>; errors <code>RevisionError::{Version,EmptySource, VersionNotIncreasing,UnchangedSource,ParentMismatch,UnknownRevision, InvalidTransition,NothingToRollback}</code>. Pure logic, no filesystem authority.</li>
 </ul>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-modules.html"><small>Previous</small>Imports and modules</a><a href="wiki-cookbook.html"><small>Next</small>Cookbook</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#fresco-script-runtime-prelude-and-standard-modules">Fresco Script runtime, prelude and standard modules</a><a href="#versioning-fingerprints-and-revisions-fresco_scriptversion">Versioning, fingerprints and revisions ( fresco_script::version )</a></aside></div></body></html>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#cedron-runtime-prelude-and-standard-modules">Cedron runtime, prelude and standard modules</a><a href="#versioning-fingerprints-and-revisions-cedronversion">Versioning, fingerprints and revisions ( cedron::version )</a></aside></div></body></html>

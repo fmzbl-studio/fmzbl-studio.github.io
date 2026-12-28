@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-changelog-draft.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -59,19 +59,19 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="changelog-draft">Changelog Draft</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Turn conventional commit lines or Markdown bullets into grouped release notes. Sections are Added, Changed, Fixed, Security and Other; duplicates are removed and input order is preserved within each section.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check changelog-draft
-fresco plugin try changelog-draft draft "$(cat changelog-draft/input.txt)"
-fresco plugin install changelog-draft
-fresco plugin set changelog-draft version v1.2.0
-fresco plugin set changelog-draft date 2026-12-21
-fresco plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check changelog-draft
+cedron plugin try changelog-draft draft "$(cat changelog-draft/input.txt)"
+cedron plugin install changelog-draft
+cedron plugin set changelog-draft version v1.2.0
+cedron plugin set changelog-draft date 2026-12-21
+cedron plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code></pre></div>
 <p>Conventional prefixes (<code>feat</code>, <code>fix</code>, <code>docs</code>, <code>chore</code>, <code>security</code>, <code>perf</code>, <code>refactor</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>style</code>, <code>revert</code>) map to sections, optional <code>(scope)</code> is kept in parentheses and <code>!</code> adds a <code>**BREAKING**</code> marker. Plain bullets or text go to Other. Blank lines, comments beginning <code>#</code> and fence lines are skipped. <code>version</code> defaults to <code>Unreleased</code>; <code>date</code> is empty by default and both must be single-line settings.</p>
-<p>The plugin has no capabilities and does not inspect Git history, edit files or call a model. Supply output from <code>git log</code>, a file or a form. <code>input.txt</code> and <code>expected.txt</code> hold the sample draft. Directory project layout: <code>plugin.fres</code> imports <code>lib/parse.fres</code> and <code>lib/render.fres</code>.</p>
+<p>The plugin has no capabilities and does not inspect Git history, edit files or call a model. Supply output from <code>git log</code>, a file or a form. <code>input.txt</code> and <code>expected.txt</code> hold the sample draft. Directory project layout: <code>plugin.cedr</code> imports <code>lib/parse.cedr</code> and <code>lib/render.cedr</code>.</p>
 <section><h2 id="license">License</h2>
-<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/changelog-draft">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/changelog-draft/plugin.fres">Open changelog-draft/plugin.fres</a></p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Draft grouped release notes from conventional commit or bullet lines.
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/changelog-draft">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/changelog-draft/plugin.cedr">Open changelog-draft/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Draft grouped release notes from conventional commit or bullet lines.
 (import "lib/parse")
 (import "lib/render")
 (plugin "changelog-draft"
@@ -81,8 +81,8 @@ fresco plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code
   (page "Draft release notes" draft)
   (tool draft "Group conventional commit or bullet lines into Markdown release notes with Added, Changed, Fixed, Security and Other sections.")
   (hook draft (commits)
-    (let ((version (trim (fresco/setting "version")))
-          (date (trim (fresco/setting "date"))))
+    (let ((version (trim (cedron-lab/setting "version")))
+          (date (trim (cedron-lab/setting "date"))))
       (cond
         ((or (string=? version "") (string-contains? version "\n") (string-contains? version "\r")
              (string-contains? version "\t"))
@@ -96,5 +96,5 @@ fresco plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code
                 (render-changelog entries version date))))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-patch-review.html"><small>Previous</small>Patch Review</a><a href="wiki-example-release-desk.html"><small>Next</small>Release Desk</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/changelog-draft/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/changelog-draft/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" id="quickstart">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release readiness workshop · Cedron Lab · FMZBL Lab</title>
+<meta name="description" content="A first project in Cedron Lab: thirteen steps from a commit title rule to a hand-off record. Start in the browser, then follow each check into the desktop workspace.">
+<link rel="canonical" href="https://fmzbl.com/cedron-start.html">
+<link rel="icon" href="assets/cedron-lab.svg">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="guides-design.css">
+<script defer src="guide.js"></script>
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script></head>
+<body>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+<a class="skip" href="#main">Skip to content</a>
+<main class="guide-shell" id="main">
+<header class="guide-masthead">
+<div class="guide-masthead-copy">
+<p class="guide-eyebrow">Cedron Lab / A first project</p>
+<h1>A first project in Cedron Lab</h1>
+<p class="guide-intro">Cedron Lab is the workspace where you direct AI agents and the evidence of what they did stays next to the code. This project shows what that means in practice. A team releases version 1.4.1 with one rule enforced in three places, release notes drafted from its Git history, a reviewer asked for a second opinion, and a hand-off record that names who verified what.</p>
+<p class="guide-intro">Thirteen steps, each a single command or click. The first runs in this browser tab; the rest move into the desktop workspace.</p>
+<div class="guide-path"><a class="guide-button" href="#no-code">Begin with the rule ↓</a><a href="#install">Install Cedron Lab</a><a href="cedron-lab.html">About Cedron Lab →</a></div>
+</div>
+<div class="guide-stamp"><img class="guide-product-mark" src="assets/cedron-lab.svg" alt="" width="72" height="72"><strong>13 steps</strong><span>Project release v1.4.1<br>Browser and desktop exercises</span></div>
+</header>
+<div class="guide-map">
+<aside aria-label="Workshop chapter navigation"><nav class="guide-contents" aria-label="Workshop chapters"><span class="guide-contents-label">Workshop index</span>
+<a href="#no-code">01 · Define the rule</a>
+<a href="#install">02 · Install Cedron Lab</a>
+<a href="#workspace">03 · Create a project</a>
+<a href="#plugins">04 · Install the rule</a>
+<a href="#first-script">05 · Generate release notes</a>
+<a href="#first-task">06 · Configure a model</a>
+<a href="#scheduler">07 · Review the change</a>
+<a href="#orchestrator">08 · Delegate an edit</a>
+<a href="#inbox">09 · Resolve a decision</a>
+<a href="#first-panel">10 · Keep the decision visible</a>
+<a href="#tasks">11 · Track release tasks</a>
+<a href="#ledger">12 · Log time</a>
+<a href="#handoff">13 · Hand off evidence</a>
+<a href="#help">Troubleshooting</a>
+</nav></aside>
+<article class="guide-article">
+<section id="no-code">
+<p class="guide-section-top"><span class="guide-count">01</span><span class="guide-eyebrow">Browser</span></p>
+<h2>Enforce a commit title rule</h2>
+<p>Every team has a rule it repeats in review. Ours: work items are named <code>APP-42</code>, so every commit title starts with <code>APP-</code> and fits in 20 characters. A rule that lives in a wiki is a suggestion. Here it is code, and you can watch it decide.</p>
+<div id="trial" hidden>
+<label for="title-input">Commit title</label>
+<input id="title-input" type="text" value="APP-42 Fix login" autocomplete="off" spellcheck="false">
+<output for="title-input" aria-live="polite"></output>
+<button type="button">Reset example</button>
+</div>
+<ol>
+<li>Enter <code>APP-42 Fix login flow</code>. The title is 21 characters, one over. The rule says so, to the character.</li>
+<li>Shorten it to <code>APP-42 Fix login</code>. That is <strong>OK</strong>.</li>
+<li>Now try <code>Fix login</code>. <strong>Start with APP-</strong>, no prefix, no merge.</li>
+</ol>
+<p>The preview runs in the page and touches none of your files. By chapter 04 the same rule is a <a href="plugins.html">Cedron Lab plugin</a> in your project, and the terminal, the UI and Scheduler all ask it the same question.</p>
+</section>
+
+<section id="install">
+<p class="guide-section-top"><span class="guide-count">02</span><span class="guide-eyebrow">Setup</span></p>
+<h2>Install Cedron Lab and cedr</h2>
+<p>Cedron Lab is the desktop app. The installer also adds <code>cedr</code>, the standalone runner for Cedron outside the app. Both build from the same source on your machine, and the installer sets up the launcher. Pick your platform, then review the installer before running it.</p>
+<h3>Prepare your system</h3>
+<details><summary>Linux</summary>
+<p>On Debian or Ubuntu, install the build tools and graphics libraries. Other distributions use different package names.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>sudo apt update
+sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libgl1-mesa-dri</code></pre></div>
+</details>
+<details><summary>macOS</summary>
+<p>Install the Xcode Command Line Tools and confirm the installation when prompted.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>xcode-select --install</code></pre></div>
+</details>
+<details><summary>Windows x64</summary>
+<p>The Windows executable in the 0.1.0 release predates the bundled installer. Use the PowerShell build below for the current desktop app and <code>cedr</code>.</p>
+<p>Install <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> and the <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener">C++ Build Tools</a> with Desktop development with C++ and a Windows SDK. Open a fresh PowerShell window.</p>
+</details>
+<h3>Download, inspect and run</h3>
+<p>The source installers build current Cedron Lab, install both commands and add a launcher: a desktop entry on Linux, an app bundle on macOS, and shortcuts with the icon on Windows.</p>
+<div class="sample"><div class="bar">Linux or macOS</div><pre><code>curl -fsSLo install-cedron-lab.sh https://fmzbl.com/install/cedron-lab.sh
+cat install-cedron-lab.sh
+sh install-cedron-lab.sh</code></pre></div>
+<div class="sample"><div class="bar">Windows PowerShell</div><pre><code>Invoke-WebRequest https://fmzbl.com/install/cedron-lab.ps1 -OutFile install-cedron-lab.ps1
+Get-Content .\install-cedron-lab.ps1
+.\install-cedron-lab.ps1</code></pre></div>
+<h3>Verify both commands</h3>
+<div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab --version
+cedr --version</code></pre></div>
+<p>Look for <code>visual</code> in Cedron Lab’s feature line. These exercises use version 0.1.0.</p>
+</section>
+
+<section id="workspace">
+<p class="guide-section-top"><span class="guide-count">03</span><span class="guide-eyebrow">Project</span></p>
+<h2>Create a release project</h2>
+<p>A Cedron Lab project is just a folder. Everything the team adds for this release, the rule from chapter 01 included, lives inside it in a <code>.bundle</code> directory and travels with the repository. Create a dedicated folder so nothing lands in your other work.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>cd ~
+mkdir cedron-lab-release
+cd cedron-lab-release
+cedron-lab bundle init</code></pre></div>
+<p>Look for <strong>BUNDLE</strong> and the project path. Cedron Lab creates a <code>.bundle</code> directory for project-local settings.</p>
+<div class="sample"><div class="bar">Launch from the same folder</div><pre><code>cedron-lab visual</code></pre></div>
+<figure><a href="assets/guides/home.png"><img id="home-tip" src="assets/guides/home.png" alt="Cedron Lab Home with project and model controls" loading="lazy"></a><figcaption>Home in a sample project. Confirm the project selector shows <code>cedron-lab-release</code> and leave the launch terminal open.</figcaption></figure>
+<p>Three places matter for the rest of the project. <strong>Scripts</strong> holds programs, <strong>Activity → Plugins</strong> holds tools, and <strong>Home</strong> hosts Scheduler. The plugin and script chapters work without a model.</p>
+</section>
+
+<section id="plugins">
+<p class="guide-section-top"><span class="guide-count">04</span><span class="guide-eyebrow">Reusable rule</span></p>
+<h2>Install and configure Commit Check</h2>
+<p>Commit Check turns the title rule into a project plugin with settings and a hook. That is the step from a rule you can try to a rule the project cannot forget: a hook runs wherever Cedron Lab does, and two settings decide its policy. Open <strong>Activity → Plugins → Project → Simple</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</p>
+<ol>
+<li>Check the ID <code>commit-check</code> and empty capability list. Open <strong>Review source</strong> to inspect the rule, then choose <strong>Install</strong>.</li>
+<li>Select <strong>commit-check</strong> under <strong>Installed</strong>, open <strong>Advanced → Try a hook</strong> and run <code>Fix login</code>. Defaults allow any prefix and 72 characters, so it passes.</li>
+<li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>APP-</code> and <code>limit</code> to <code>20</code>. Save settings and test <code>Fix login</code> again. It should return <strong>Start with APP-</strong>.</li>
+</ol>
+<figure><a href="assets/guides/plugins.png"><img id="plugins-tip" loading="lazy" src="assets/guides/plugins.png" alt="Plugin manager showing scope, install controls and installed plugins"></a><figcaption>Project installs follow this workspace. Session installs disappear on exit; global installs are shared.</figcaption></figure>
+<h3>Check the rule from the terminal</h3>
+<div class="sample"><div class="bar">Terminal in cedron-lab-release</div><pre><code>cedron-lab plugin settings commit-check
+cedron-lab plugin run commit-check check "APP-42 Fix login flow"
+cedron-lab plugin run commit-check check "APP-42 Fix login"</code></pre></div>
+<p>Expect <strong>Over limit by 1</strong>, then <strong>OK</strong>. One hook definition now answers to three callers: the desktop UI, the terminal, and the Scheduler tools an agent can use.</p>
+<details><summary>Install from the plugin catalog</summary>
+<p>In a fresh project, install from the catalog checkout and apply the same settings:</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>git clone --depth 1 --branch v0.1.0 https://github.com/fmzbl-studio/cedron-plugins.git
+cedron-lab plugin check cedron-plugins/commit-check/manifest.cedr
+cedron-lab plugin install cedron-plugins/commit-check/manifest.cedr
+cedron-lab plugin set commit-check prefix APP-
+cedron-lab plugin set commit-check limit 20</code></pre></div>
+</details>
+</section>
+
+<section id="first-script">
+<p class="guide-section-top"><span class="guide-count">05</span><span class="guide-eyebrow">Local script</span></p>
+<h2>Generate release notes from Git history</h2>
+<p>Release notes begin with the commit subjects. <a href="assets/guides/release-notes.cedr" download>release-notes.cedr ↓</a> is the whole script: it reads one subject per line, classifies it into breaking changes, fixes, features, performance, documentation, engineering or manual review, and prints Markdown. Download it into <code>cedron-lab-release</code> and check it before running it.</p>
+<div class="sample"><div class="bar">Terminal in cedron-lab-release</div><pre><code>cedr --safe --check release-notes.cedr
+printf '%s\n' 'fix(api): handle empty payload' 'feat(ui)!: rename status field' 'docs: update upgrade steps' 'Update release checklist' |
+  cedr --allow terminal release-notes.cedr v1.4.1</code></pre></div>
+<p>The script returns a Markdown draft. The breaking change moves to the top even though the fix arrived first, and groups with no matches disappear.</p>
+<div class="sample"><div class="bar">Output</div><pre><code># v1.4.1
+
+## Breaking changes
+
+- feat(ui)!: rename status field
+
+## Fixes
+
+- fix(api): handle empty payload
+
+## Documentation
+
+- docs: update upgrade steps
+
+## Review manually
+
+- Update release checklist</code></pre></div>
+<p>The script reads plain text from standard input and never runs commands from the history. Replace the sample subjects with <code>git log --format=%s v1.3.0..HEAD</code> to draft a real release. The <a href="wiki-release-notes.html">release notes guide</a> shows how to change the groups and check the boundaries.</p>
+<details><summary>Check the script locally</summary>
+<p>Run the same input with the standalone WebAssembly-compatible command <code>cedr</code>. The check mode compiles the source without executing the entry expression; <code>--allow terminal</code> exposes standard input for this run only.</p>
+<div class="sample"><div class="bar">Terminal</div><pre><code>printf '%s\n' 'feat(api)!: rename endpoint' | cedr --allow terminal release-notes.cedr v1.4.1</code></pre></div>
+</details>
+
+<h3>Validate an AI review workflow offline</h3>
+<p>An AI workflow can be typechecked and inspected before any model is connected. Download <a href="assets/guides/review.cedr" download>review.cedr ↓</a> and <a href="assets/guides/release-ai-gate.cedr" download>release-ai-gate.cedr ↓</a>, then read the prompt tree and run the offline gate.</p>
+<div class="sample"><div class="bar">Terminal in cedron-lab-release</div><pre><code>cedr --safe --typecheck review.cedr
+cedr --safe --ai-tree review.cedr
+cedr --safe --typecheck release-ai-gate.cedr
+cedr --safe release-ai-gate.cedr 40</code></pre></div>
+<p>The tree lists one mediator prompt and two branches, each with two prompts. That is the point: the route a prompt takes can be read, and its model-call minimum counted, before a model is connected. The gate then returns <code>workflow=valid total=42</code> without calling one. See <a href="wiki-workflows.html">Typed workflows</a> and <a href="wiki-recipes.html">Recipes</a> for the full reference.</p>
+</section>
+
+<section id="first-task">
+<p class="guide-section-top"><span class="guide-count">06</span><span class="guide-eyebrow">Optional model setup</span></p>
+<h2>Configure Scheduler for review</h2>
+<p>Scheduler is the assistant on Home. A local or hosted model can review release notes and inspect changes against the repository. The interesting part is the fence around it: access is granted per task, the menu lists what the model may do, and the project stays where you left it. These chapters are optional; the plugin and release-board chapters work offline.</p>
+<h3>Choose where the request goes</h3>
+<p>Two kinds of model are on the menu.</p>
+<ul>
+<li>If Ollama is installed, run <code>ollama list</code>, then pick <code>ollama:&lt;name&gt;</code> in the model selector. Requests stay on your machine.</li>
+<li>Hosted models need a key in <strong>Settings → API keys</strong>. The provider receives the prompt and project context and may charge for requests, so keep credentials out of messages.</li>
+</ul>
+<figure><a href="assets/guides/settings.png"><img id="settings-tip" loading="lazy" src="assets/guides/settings.png" alt="Settings with provider key fields"></a><figcaption>Confirm the selected model on Home. The simulator entry is for offline testing.</figcaption></figure>
+<h3>Start with read-only context</h3>
+<p>Turn off <strong>Auto-accept</strong>. Next to <strong>Ask</strong>, choose <strong>Access → Answer only</strong> so Scheduler can use the conversation and supplied context without changing files.</p>
+</section>
+
+<section id="scheduler">
+<p class="guide-section-top"><span class="guide-count">07</span><span class="guide-eyebrow">Review</span></p>
+<h2>Review the release notes draft</h2>
+<p>Keep <strong>Answer only</strong>. Paste the draft and the original commit subjects and ask Scheduler to check the classification, missing breaking changes and migration notes. Read the replies as a second opinion, then confirm each one against the subjects yourself.</p>
+<div class="sample"><div class="bar">Scheduler</div><pre><code>Review this release notes draft for v1.4.1 against the commit subjects.
+Identify missing migration notes, incorrect groups and wording that
+would confuse an operator upgrading from v1.3.0.
+Commit subjects:
+fix(api): handle empty payload
+feat(ui)!: rename status field
+docs: update upgrade steps
+Update release checklist</code></pre></div>
+<p>Compare each suggestion with the original subjects. For example, the <code>rename status field</code> commit needs a migration note only if callers depend on the old field name; confirm the API contract before accepting the change.</p>
+</section>
+
+<section id="orchestrator">
+<p class="guide-section-top"><span class="guide-count">08</span><span class="guide-eyebrow">Optional file access</span></p>
+<h2>Delegate a release-note edit</h2>
+<p>Delegation works the same way. To compare two approaches, ask for an edit in a copy of the script and inspect the diff. Check the project folder before granting access.</p>
+<p><strong>Access → Read and change files</strong> permits edits inside the project working directory. Leave <strong>Auto-accept</strong> off and keep shell access disabled.</p>
+<div class="sample"><div class="bar">Scheduler</div><pre><code>Read release-notes.cedr. Create candidate-release-notes.cedr.
+Stop if the destination exists. Leave existing files alone.
+Add a Security group for 'sec' commits and keep the existing groups.
+Report the path and list your assumptions.</code></pre></div>
+<p>Restore <strong>Answer only</strong> after the edit. Open the reported file and review the changes before running the script on the same sample subjects.</p>
+<details><summary>Why keep shell access disabled?</summary>
+<p><strong>Run commands too</strong> grants broader access than file editing. The Access menu controls the available tools; keep it limited to the task.</p>
+</details>
+</section>
+
+<section id="inbox">
+<p class="guide-section-top"><span class="guide-count">09</span><span class="guide-eyebrow">Decisions</span></p>
+<h2>Resolve an open release decision</h2>
+<p>Agents you delegate to can outlive the conversation. <strong>Portfolio</strong> lists the active workers, <strong>Runs</strong> keeps what they produced, and a request that needs a person waits in <strong>Scheduler Inbox</strong> until someone answers it.</p>
+<figure><a href="assets/guides/inbox.png"><img id="inbox-tip" loading="lazy" src="assets/guides/inbox.png" alt="Scheduler Inbox with a request awaiting a decision"></a><figcaption>An open request waits for a decision. An empty inbox is normal for the release exercise.</figcaption></figure>
+<p>A worker may ask whether the renamed status field requires a migration note. Reply with the rule and the test that proves it, for example: “Document the old and new field names and add a test that parses a v1.3 response.” Then choose <strong>Send reply</strong> and <strong>Mark done</strong> once resolved.</p>
+<h3 id="meeting-notes">Turn discussion into a checklist</h3>
+<div class="sample"><div class="bar">Scheduler</div><pre><code>Make a checklist with owners and dates. Flag missing facts.
+Rae will verify the migration note on Tuesday.
+Someone needs to update the upgrade guide before Thursday.
+We discussed Friday for the release and made no decision.</code></pre></div>
+</section>
+
+<section id="first-panel">
+<p class="guide-section-top"><span class="guide-count">10</span><span class="guide-eyebrow">Offline desktop</span></p>
+<h2>Keep the release decision visible</h2>
+<p>Decisions fade unless the next person can see them. Build a one-note panel for the open release question; the built-in starter works without a model and is the smallest complete Cedron Lab page: state, one input, one save.</p>
+<ol>
+<li>Open <strong>Activity → Plugins → Project → Advanced</strong>. Under <strong>Author a plugin</strong>, select <strong>Create plugin</strong>; choose <strong>New single file</strong> if a previous draft opens.</li>
+<li>Confirm the draft starts with <code>(plugin "my-panel"</code>. Choose <strong>Save as .cedr…</strong>, save it in the project and select <strong>Check and review</strong>. Install with <code>state</code> access.</li>
+<li>Select <strong>my-panel</strong> under Installed, set <code>title</code> to <code>Release decision</code> and save settings.</li>
+<li>Open <strong>My panel</strong>, enter <code>Has the migration note been verified?</code>, select <strong>Save</strong>, close and reopen the panel. The note persists.</li>
+</ol>
+<h3>Install a downloaded panel</h3>
+<p>For each download in the next chapters, open <strong>Activity → Plugins → Project → Choose .cedr file…</strong>. Review the ID, permissions and source before installing, then open the named page. Keep credentials and customer data out of local plugin storage.</p>
+</section>
+
+<section id="tasks">
+<p class="guide-section-top"><span class="guide-count">11</span><span class="guide-eyebrow">Desktop plugin</span></p>
+<h2>Track release tasks</h2>
+<p>A three-column board, built the same way. <a href="assets/guides/tasks.cedr" download>tasks.cedr ↓</a> installs as <code>task-board</code> with <code>state</code> access; open <strong>Task Board</strong>.</p>
+<ol>
+<li>Add <code>Run regression suite</code> and <code>Verify release notes</code>.</li>
+<li>Start the regression task, mark it done after the run passes and confirm <strong>1 of 2 complete</strong>.</li>
+<li>Use <strong>Copy checklist</strong> and paste the result into the release record.</li>
+</ol>
+<figure><a href="assets/guides/tasks.png"><img loading="lazy" src="assets/guides/tasks.png" alt="Task Board showing To do, In progress and Done columns"></a><figcaption>Each installation has twelve slots. Remove a completed task to free a slot; undo reverses the last edit.</figcaption></figure>
+</section>
+
+<section id="ledger">
+<p class="guide-section-top"><span class="guide-count">12</span><span class="guide-eyebrow">Desktop plugin</span></p>
+<h2>Record time spent on the release</h2>
+<p>Time recorded by hand is the first number to go stale. <a href="assets/guides/ledger.cedr" download>ledger.cedr ↓</a> keeps a sheet per release, installed as <code>ledger</code> with <code>state</code> access. Open <strong>Time ledger</strong>.</p>
+<p>Enter <code>v1.4.1</code> and choose <strong>Open or create sheet</strong>. Log <code>20 Prepare</code> and <code>45 Verify</code>. Copy the report; entries are listed chronologically.</p>
+<pre><code>v1.4.1 / 1 h 5 min
+Minutes | Work
+20 | Prepare
+45 | Verify</code></pre>
+<figure><a href="assets/guides/ledger.png"><img loading="lazy" src="assets/guides/ledger.png" alt="Time ledger with a sample sheet and entries"></a><figcaption>The display lists newest entries first; the copied report starts with the oldest.</figcaption></figure>
+<p>Try <strong>Remove newest</strong> and <strong>Restore last removal</strong>. The total falls to 20 minutes and returns to 65.</p>
+</section>
+
+<section id="handoff">
+<p class="guide-section-top"><span class="guide-count">13</span><span class="guide-eyebrow">Desktop plugin</span></p>
+<h2>Hand off release evidence</h2>
+<p>The last step is the one a colleague reads. <a href="assets/guides/handoff.cedr" download>handoff.cedr ↓</a> installs as <code>handoff</code> with <code>observe</code> access, the narrowest capability in this guide: it reads the window and writes nothing.</p>
+<figure><a href="assets/guides/handoff.png"><img loading="lazy" src="assets/guides/handoff.png" alt="Handoff beside the ledger with active runs, actions and confirmation status"></a><figcaption>Handoff refreshes every five seconds while open. Keep runs and actions separate.</figcaption></figure>
+<p>Choose <strong>Handoff → Copy status</strong> and append the checks you actually ran. Zero active runs does not record earlier results; check <strong>Runs</strong> for outcomes and <strong>Scheduler Inbox</strong> for open questions.</p>
+<div class="sample"><div class="bar">Example handoff</div><pre><code>Release v1.4.1
+Commit rule: commit-check prefix APP-, limit 20 — passed.
+Release notes: generated from 4 subjects and reviewed.
+Tasks: regression suite complete; release notes verified.
+Time: 1 h 5 min.
+Open question: migration note owner for the renamed status field.</code></pre></div>
+<p>Where to go next, depending on which step you want to keep: <a href="wiki-release-desk.html">Release Desk plugin guide</a> for the evidence plugin, <a href="wiki-release-notes.html">release notes reference</a> for the Git script, or <a href="wiki-recipes.html">production recipes</a> for four complete files to copy.</p>
+</section>
+
+<section id="help">
+<p class="guide-section-top"><span class="guide-count">14</span><span class="guide-eyebrow">Reference</span></p>
+<h2>Troubleshooting</h2>
+<details><summary>A command is missing</summary>
+<p>Open a new terminal and use <code>command -v cedron-lab</code> on Linux or macOS, or <code>Get-Command cedron-lab</code> on Windows. Repeat with <code>cedr</code>. Ensure Cargo’s bin directory (<code>~/.cargo/bin</code>) is on PATH.</p></details>
+<details><summary>Cedron Lab opens only in the terminal</summary>
+<p>Inspect <code>cedron-lab --version</code>. If the features omit <code>visual</code>, run the <a href="#install">desktop installer</a>. Check that no older executable earlier on PATH shadows the new build.</p></details>
+<details><summary>The script check succeeds but the result is wrong</summary>
+<p><code>--check</code> reads program structure; running the script evaluates it with the current input. Confirm the input lines and compare the grouped output with the source subjects.</p></details>
+<details><summary>A plugin, form or setting is missing</summary>
+<p>Confirm the project folder and Project scope. Run <code>cedron-lab plugin list</code> there. For hook forms select <strong>Advanced → Try a hook</strong>. Save configuration changes before retesting.</p></details>
+<details><summary>Scheduler cannot read a file</summary>
+<p>In Answer only mode, paste the source into the message. With directory access enabled, check the folder and file extension. If the model fails, verify the provider and selected model.</p></details>
+<p><a href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/PLUGIN_WORKSHOP.md" target="_blank" rel="noopener">Plugin workshop <i class="lab-diagonal" aria-hidden="true"></i></a> · <a href="https://github.com/fmzbl-studio/cedron-lab/tree/main/docs" target="_blank" rel="noopener">Cedron Lab documentation <i class="lab-diagonal" aria-hidden="true"></i></a></p>
+</section>
+</article>
+</div>
+</main>
+<footer><a href="#quickstart">Back to top ↑</a><a href="index.html">FMZBL Lab</a><a href="cedron.html">Cedron →</a></footer>
+</body>
+</html>

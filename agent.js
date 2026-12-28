@@ -3,16 +3,16 @@ import {
   createAgentSession,
   createBrowserRuntime,
   createWllamaModel,
-  visualDocToFrescoScript,
+  visualDocToCedronScript,
   LOCAL_MODELS,
   modelById
-} from './assets/play/fresco-lite.js'
+} from './assets/play/cedron-lab-lite.js'
 import { renderVisual } from './assets/play/visual-preview.js'
 
-const STORAGE_KEY = 'fmzbl.fresco-lite.v1'
-const MODEL_KEY = 'fmzbl.fresco-lite.model.v1'
-const FULL_KEY = 'fmzbl.fresco-lite.full.v1'
-const LEDGER_KEY = 'fmzbl.fresco-lite.ledger.v1'
+const STORAGE_KEY = 'fmzbl.cedron-lab-lite.v1'
+const MODEL_KEY = 'fmzbl.cedron-lab-lite.model.v1'
+const FULL_KEY = 'fmzbl.cedron-lab-lite.full.v1'
+const LEDGER_KEY = 'fmzbl.cedron-lab-lite.ledger.v1'
 const BASE = document.baseURI
 
 const starterDoc = {
@@ -94,37 +94,37 @@ FMZBL Lab is a software studio in Montevideo. We build our own stack:
 programming languages, agent runtimes and the tools that carry software from
 first commit to release.
 
-## Fresco
+## Cedron Lab
 
-Fresco is a desktop and terminal workspace for coding agents. Projects hold
+Cedron Lab is a desktop and terminal workspace for coding agents. Projects hold
 agent runs, Scheduler, a task board, time ledger, handoff and a release desk.
 Plugins add capabilities, settings, persistent state, hooks and native UI
 panels. Public plugin examples include commit-check, release-desk,
 change-impact, test-shards, incident-desk and invoice-review.
 
-## Fresco Script
+## Cedron
 
-Fresco Script is a standalone language and runtime (fres --safe FILE...). It
+Cedron is a standalone language and runtime (cedr --safe FILE...). It
 has pure modules for lists, strings, JSON, CSV, statistics, CLI tools, tests,
 formatting, HTTP and typed AI workflows. Typed workflows use p"..." prompts,
 -> branches, ai-typecheck-ok? and ai-run. The std/ui library builds native UI
 trees and charts. The same runtime runs in WebAssembly in this browser.
 
-## Fresco Lite
+## Cedron Lab Lite
 
-Fresco Lite connects a local browser model to this workspace: it writes files,
+Cedron Lab Lite connects a local browser model to this workspace: it writes files,
 runs them in WebAssembly, inspects workflows, renders visual apps, repairs
 errors and reviews the project.
 `
 
 const DEFAULT_FILES = {
-  'app.fres': visualDocToFrescoScript(starterDoc),
-  'workflow.fres': starterWorkflow,
+  'app.cedr': visualDocToCedronScript(starterDoc),
+  'workflow.cedr': starterWorkflow,
   'README.md': starterReadme
 }
 
 const $ = id => document.getElementById(id)
-const TEXT_EXT = /\.(fres|md|markdown|txt|json|jsonl|toml|ya?ml|sh|css|js|html?)$/i
+const TEXT_EXT = /\.(cedr|md|markdown|txt|json|jsonl|toml|ya?ml|sh|css|js|html?)$/i
 
 const projectNameEl = $('project-name'), projectMeta = $('project-meta')
 const openFolderBtn = $('open-folder'), saveBtn = $('save-file'), downloadBtn = $('download-file'), resetBtn = $('reset-project')
@@ -147,7 +147,7 @@ const modeButtons = [...document.querySelectorAll('.fl-mode')], chipButtons = [.
 const activityList = $('agent-activity'), activityCount = $('activity-count'), messages = $('agent-messages')
 const agentForm = $('agent-form'), agentRequest = $('agent-request'), agentHint = $('agent-hint'), agentSend = $('agent-send'), agentStop = $('agent-stop'), agentStatus = $('agent-status')
 
-let activePath = 'app.fres'
+let activePath = 'app.cedr'
 let taskMode = 'explore'
 let model = null
 let setupController = null
@@ -194,7 +194,7 @@ const workspace = createWorkspace(restored ? restored.files : DEFAULT_FILES, {
   }
 })
 if (restored && restored.activePath) activePath = restored.activePath
-else if (!workspace.has(activePath)) activePath = workspace.list()[0] || 'app.fres'
+else if (!workspace.has(activePath)) activePath = workspace.list()[0] || 'app.cedr'
 if (!workspace.list().length) workspace.replace(DEFAULT_FILES)
 
 function persist() {
@@ -257,7 +257,7 @@ function renderModelOptions() {
     label.append(input, body)
     modelPick.append(label)
   }
-  modelIntro.textContent = `Fresco Lite runs ${spec.label} in this tab through WebAssembly. Setup downloads ${spec.sizeMB} MB and the wllama 4.1.0 runtime once, then caches the model in this browser.`
+  modelIntro.textContent = `Cedron Lab Lite runs ${spec.label} in this tab through WebAssembly. Setup downloads ${spec.sizeMB} MB and the wllama 4.1.0 runtime once, then caches the model in this browser.`
   modelSpecs.replaceChildren()
   const rows = [
     ['Model', `${spec.label} · ${spec.sizeMB} MB · ${spec.license}`],
@@ -336,7 +336,7 @@ async function selectFile(path, { run = true } = {}) {
   runOutput.textContent = 'Run the file to see its result.'
   updateFileStats()
   if (run) await runActiveFile()
-  else if (!/\.fres$/i.test(path)) showPreviewMessage('Switch to a Fresco Script app file or ask Fresco Lite to build one.')
+  else if (!/\.cedr$/i.test(path)) showPreviewMessage('Switch to a Cedron app file or ask Cedron Lab Lite to build one.')
 }
 
 function showPreviewMessage(text) {
@@ -369,7 +369,7 @@ async function runActiveFile(args = [], { quiet = false, logAction = '' } = {}) 
         }
       })
     } else {
-      showPreviewMessage(/\.fres$/i.test(activePath) ? 'This file does not return a visual document. Ask Fresco Lite to build a visual app from it.' : 'Visual preview is available for Fresco Script apps that return JSON.')
+      showPreviewMessage(/\.cedr$/i.test(activePath) ? 'This file does not return a visual document. Ask Cedron Lab Lite to build a visual app from it.' : 'Visual preview is available for Cedron apps that return JSON.')
     }
   } catch (error) {
     runStatus.textContent = 'Error'
@@ -398,7 +398,7 @@ async function runWorkflowInspect(source) {
 }
 
 function workspaceKind() {
-  return /\.md$/i.test(activePath) ? 'notes' : /workflow/i.test(activePath) ? 'workflow' : 'fresco'
+  return /\.md$/i.test(activePath) ? 'notes' : /workflow/i.test(activePath) ? 'workflow' : 'cedron-lab'
 }
 
 // ---------------------------------------------------------------- local folder
@@ -428,10 +428,10 @@ async function openLocalFolder() {
     dirtyPaths.clear()
     if (Object.keys(files).length) workspace.replace(files)
     projectNameEl.textContent = handle.name
-    const nextPath = files['app.fres'] ? 'app.fres' : Object.keys(files)[0] || activePath
+    const nextPath = files['app.cedr'] ? 'app.cedr' : Object.keys(files)[0] || activePath
     if (!Object.keys(files).length) {
       folderNote.textContent = `Connected to ${handle.name}. New files are written to this folder on save or after an agent task.`
-      showPreviewMessage('This folder has no supported text files yet. Create a file or ask Fresco Lite to build one.')
+      showPreviewMessage('This folder has no supported text files yet. Create a file or ask Cedron Lab Lite to build one.')
     } else {
       await selectFile(nextPath)
       folderNote.textContent = `Connected to ${handle.name}. Agent edits save to disk after each task.`
@@ -481,8 +481,8 @@ newFileForm.addEventListener('submit', event => {
   if (!name) return
   if (!/^[a-z0-9._/-]+$/i.test(name) || name.includes('..')) { projectMeta.textContent = 'Use letters, numbers, dots, dashes or slashes.'; return }
   if (workspace.has(name)) { newFileName.value = ''; selectFile(name); return }
-  const isCode = /\.fres$/i.test(name)
-  const content = isCode ? '; New Fresco Script file\n\n' : name.endsWith('.md') ? `# ${name.replace(/\.md$/i, '')}\n\n` : ''
+  const isCode = /\.cedr$/i.test(name)
+  const content = isCode ? '; New Cedron file\n\n' : name.endsWith('.md') ? `# ${name.replace(/\.md$/i, '')}\n\n` : ''
   workspace.write(name, content)
   newFileName.value = ''
   selectFile(name, { run: false })
@@ -497,7 +497,7 @@ resetBtn.addEventListener('click', async () => {
   projectNameEl.textContent = 'Browser project'
   folderNote.textContent = 'Files are stored in this browser. Open a local folder to work on disk.'
   workspace.replace(DEFAULT_FILES)
-  await selectFile('app.fres')
+  await selectFile('app.cedr')
   projectMeta.textContent = 'Browser workspace · restored defaults'
 })
 saveBtn.addEventListener('click', async () => {
@@ -787,12 +787,12 @@ async function runAgentTask() {
     let taskRequest = request
     if (taskMode === 'fix') {
       const errorContext = runOutput.textContent.slice(0, 1400)
-      if (activePath === 'app.fres') {
+      if (activePath === 'app.cedr') {
         libMode = 'app'
         taskRequest = `Fix and regenerate this visual application. The current app failed or needs repair. Latest runtime output:\n${errorContext}\n\nRequest: ${request}`
       } else {
         libMode = 'script'
-        taskRequest = `Fix the Fresco Script file ${activePath}. Latest runtime output or error:\n${errorContext}\n\nRequest: ${request}`
+        taskRequest = `Fix the Cedron file ${activePath}. Latest runtime output or error:\n${errorContext}\n\nRequest: ${request}`
       }
     } else if (taskMode === 'review') {
       libMode = 'explain'
@@ -825,7 +825,7 @@ async function runAgentTask() {
       await selectFile(result.path, { run: false })
       runStatus.textContent = 'Complete'
       runOutput.textContent = String(result.output)
-      showPreviewMessage('Fresco Script file updated and executed in WebAssembly.')
+      showPreviewMessage('Cedron file updated and executed in WebAssembly.')
       appendMessage('assistant', result.summary)
     } else if (result.kind === 'explore') {
       renderFileList()
@@ -892,13 +892,13 @@ addEventListener('pagehide', () => { try { model?.unload() } catch { /* ignore *
 // ---------------------------------------------------------------- full sandbox actions
 
 const TEMPLATES = {
-  orbit: () => ({ name: 'orbit.fres', content: `; Find two numbers from their sum and difference.
+  orbit: () => ({ name: 'orbit.cedr', content: `; Find two numbers from their sum and difference.
 o[(= (+ x y) 10)]o[
   (= (- x y) 4)]o[
   (solve x y)]o` }),
-  app: () => ({ name: 'app.fres', content: visualDocToFrescoScript(starterDoc) }),
-  workflow: () => ({ name: 'workflow.fres', content: starterWorkflow }),
-  plugin: () => ({ name: 'panel-hook.fres', content: starterPlugin })
+  app: () => ({ name: 'app.cedr', content: visualDocToCedronScript(starterDoc) }),
+  workflow: () => ({ name: 'workflow.cedr', content: starterWorkflow }),
+  plugin: () => ({ name: 'panel-hook.cedr', content: starterPlugin })
 }
 
 for (const button of document.querySelectorAll('.fl-template-btn')) {
@@ -909,7 +909,7 @@ for (const button of document.querySelectorAll('.fl-template-btn')) {
     // A second template must not replace a project file with the same name.
     const basename = tpl.name.slice(0, -5)
     let count = 2
-    while (workspace.has(tpl.name)) tpl.name = basename + '-' + count++ + '.fres'
+    while (workspace.has(tpl.name)) tpl.name = basename + '-' + count++ + '.cedr'
     workspace.write(tpl.name, tpl.content)
     await selectFile(tpl.name)
     projectMeta.textContent = `Added template ${tpl.name}`
@@ -932,9 +932,9 @@ fileUpload.addEventListener('change', async () => {
 })
 
 exportBtn.addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({ format: 'fresco-lite-project/1', exportedAt: new Date().toISOString(), files: workspace.snapshot() }, null, 2)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify({ format: 'cedron-lab-lite-project/1', exportedAt: new Date().toISOString(), files: workspace.snapshot() }, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
-  const link = document.createElement('a'); link.href = url; link.download = 'fresco-lite-project.json'; link.click()
+  const link = document.createElement('a'); link.href = url; link.download = 'cedron-lab-lite-project.json'; link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
   projectMeta.textContent = 'Exported project JSON'
 })
@@ -965,9 +965,9 @@ if (heroFullBtn) heroFullBtn.addEventListener('click', () => { applyFullMode(tru
 if (enableFullBtn) enableFullBtn.addEventListener('click', () => applyFullMode(!fullMode, { scroll: fullMode }))
 
 exportLedgerBtn.addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({ format: 'fresco-lite-ledger/1', currency: 'USD', localCost: 0, runs: ledger }, null, 2)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify({ format: 'cedron-lab-lite-ledger/1', currency: 'USD', localCost: 0, runs: ledger }, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
-  const link = document.createElement('a'); link.href = url; link.download = 'fresco-lite-ledger.json'; link.click()
+  const link = document.createElement('a'); link.href = url; link.download = 'cedron-lab-lite-ledger.json'; link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 })
 clearLedgerBtn.addEventListener('click', () => { ledger = []; try { localStorage.removeItem(LEDGER_KEY) } catch { /* optional */ } renderLedger() })

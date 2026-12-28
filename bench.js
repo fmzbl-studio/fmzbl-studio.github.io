@@ -134,9 +134,9 @@ function panelMarkup(mode) {
   const templateLabel = isWorkflow ? 'WORKFLOWS' : 'PROGRAMS'
   const note = isWorkflow
     ? 'Typed prompts use <code>p"…"</code> and <code>-&gt;</code>. <code>ai-typecheck-ok?</code> checks the workflow and <code>ai-run</code> executes its local expression without a model.'
-    : 'Real Fresco Script evaluated in a disposable WebAssembly worker. Edit the source or inputs; drafts stay in this browser.'
+    : 'Real Cedron evaluated in a disposable WebAssembly worker. Edit the source or inputs; drafts stay in this browser.'
   const codeLabel = isWorkflow ? 'WORKFLOW PROGRAM' : 'PROGRAM'
-  const codeHint = isWorkflow ? 'Fresco Script with typed AI syntax' : 'Fresco Script source'
+  const codeHint = isWorkflow ? 'Cedron with typed AI syntax' : 'Cedron source'
   const outputSpan = isWorkflow ? 'TYPED WORKFLOW TREE OR RESULT' : 'OUTPUT'
   return `<div class="fb-panel" data-panel="${mode}" role="tabpanel" ${mode === 'script' ? '' : 'hidden'}>
     <div class="fb-layout">
@@ -148,20 +148,20 @@ function panelMarkup(mode) {
       <div class="fb-work">
         <div class="fb-toolbar">
           <div class="fb-file"><span class="fb-file-icon">⌘</span><span class="fb-filename"></span><span class="fb-saved">Drafts saved locally</span></div>
-          <div class="fb-actions"><button type="button" class="fb-quiet" data-reset="${mode}">Reset</button><button type="button" class="fb-quiet" data-download="${mode}">Save .fres</button></div>
+          <div class="fb-actions"><button type="button" class="fb-quiet" data-reset="${mode}">Reset</button><button type="button" class="fb-quiet" data-download="${mode}">Save .cedr</button></div>
         </div>
         <div class="fb-description"></div>
         <label class="fb-label" for="fb-${mode}-args">${MODE_INFO[mode].argsLabel} <span>space-separated · quote values with spaces</span></label>
         <input class="fb-args" id="fb-${mode}-args" data-args="${mode}" type="text" spellcheck="false" autocomplete="off">
         <div class="fb-code-head"><label class="fb-label" for="fb-${mode}-source">${codeLabel} <span>${codeHint}</span></label><span class="fb-code-kind">.FRES</span></div>
-        <textarea class="fb-source" id="fb-${mode}-source" data-source="${mode}" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${isWorkflow ? 'Fresco Script workflow' : 'Fresco Script program'}"></textarea>
+        <textarea class="fb-source" id="fb-${mode}-source" data-source="${mode}" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${isWorkflow ? 'Cedron workflow' : 'Cedron program'}"></textarea>
         <div class="fb-runbar">
           <button type="button" class="fb-run" data-primary="${mode}"><span class="fb-run-glyph">▶︎</span> ${MODE_INFO[mode].label} <kbd>Ctrl / ⌘ ↵</kbd></button>
           ${isWorkflow ? '<button type="button" class="fb-quiet fb-inspect" data-inspect="workflow">Inspect workflow tree</button>' : ''}
           <div class="fb-runtime"><i></i><span>WebAssembly · local</span></div>
         </div>
         <section class="fb-output" aria-live="polite"><div class="fb-output-head"><span>${outputSpan}</span><span class="fb-status" data-status="${mode}">Ready</span></div><pre class="fb-result" data-result="${mode}">Run the program to see its result.</pre></section>
-        <div class="fb-foot"><span>Fresco Script · WebAssembly</span><span>Runs in a disposable worker</span></div>
+        <div class="fb-foot"><span>Cedron · WebAssembly</span><span>Runs in a disposable worker</span></div>
       </div>
     </div>
   </div>`
@@ -177,13 +177,13 @@ const VISUAL_PANEL = `<div class="fb-panel" data-panel="visual" role="tabpanel" 
     <div class="fb-work">
       <div class="fb-toolbar">
         <div class="fb-file"><span class="fb-file-icon">⌘</span><span class="fb-filename"></span><span class="fb-saved">Drafts saved locally</span></div>
-        <div class="fb-actions"><button type="button" class="fb-quiet" data-reset="visual">Reset</button><button type="button" class="fb-quiet" data-download="visual">Save .fres</button></div>
+        <div class="fb-actions"><button type="button" class="fb-quiet" data-reset="visual">Reset</button><button type="button" class="fb-quiet" data-download="visual">Save .cedr</button></div>
       </div>
       <div class="fb-description"></div>
       <div class="fb-visual-grid">
         <div class="fb-visual-editor">
           <div class="fb-code-head"><label class="fb-label" for="fb-visual-source">APP PROGRAM <span>returns UI JSON</span></label><span class="fb-code-kind">.FRES</span></div>
-          <textarea class="fb-source" id="fb-visual-source" data-source="visual" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Fresco Script visual app program"></textarea>
+          <textarea class="fb-source" id="fb-visual-source" data-source="visual" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Cedron visual app program"></textarea>
           <div class="fb-runbar">
             <button type="button" class="fb-run" data-primary="visual"><span class="fb-run-glyph">▶︎</span> Run app <kbd>Ctrl / ⌘ ↵</kbd></button>
             <div class="fb-runtime"><i></i><span>Live preview</span></div>
@@ -192,11 +192,11 @@ const VISUAL_PANEL = `<div class="fb-panel" data-panel="visual" role="tabpanel" 
           <details class="fb-raw"><summary>JSON output</summary><pre class="fb-result" data-result="visual">Run the app to see its JSON.</pre></details>
         </div>
         <div class="fb-preview-wrap">
-          <div class="fb-preview-head"><span>LIVE PREVIEW</span><span class="fb-preview-note">Interactive app rendered from Fresco Script data</span></div>
+          <div class="fb-preview-head"><span>LIVE PREVIEW</span><span class="fb-preview-note">Interactive app rendered from Cedron data</span></div>
           <div class="fb-preview" data-preview="visual" aria-live="polite"><div class="fb-preview-empty">Run the app to open the visual sandbox.</div></div>
         </div>
       </div>
-      <div class="fb-foot"><span>Fresco Script · WebAssembly · JSON interface</span><span>Preview stays in this tab</span></div>
+      <div class="fb-foot"><span>Cedron · WebAssembly · JSON interface</span><span>Preview stays in this tab</span></div>
     </div>
   </div>
 </div>`
@@ -207,10 +207,10 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
 
 ;(function initWorkbench() {
   const host = document.getElementById('bench')
-  if (!host || host.dataset.frescoBench === 'ready') return
-  host.dataset.frescoBench = 'ready'
+  if (!host || host.dataset.cedronLabBench === 'ready') return
+  host.dataset.cedronLabBench = 'ready'
 
-  host.innerHTML = `<section class="fresco-bench" aria-label="Fresco workbench">
+  host.innerHTML = `<section class="cedron-lab-bench" aria-label="Cedron Lab workbench">
     <div class="fb-modes" role="tablist" aria-label="Workbench modes">
       <button type="button" class="fb-mode is-active" role="tab" data-mode="script" aria-selected="true">Scripts</button>
       <button type="button" class="fb-mode" role="tab" data-mode="workflow" aria-selected="false">AI workflows</button>
@@ -349,7 +349,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
           done({ value: data.value })
         }
       }
-      worker.onerror = () => done({ error: 'Could not run Fresco Script. Check that the WebAssembly files are available.' })
+      worker.onerror = () => done({ error: 'Could not run Cedron. Check that the WebAssembly files are available.' })
       worker.postMessage({ module: wasmModule, source, args, inspect })
     })
   }
@@ -414,7 +414,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
     const saved = savedDraft(modeName, item)
     sourceEl(modeName).value = saved ? saved.source : item.source
     if (modeName !== 'visual') argsEl(modeName).value = saved ? saved.args : (item.args || '')
-    $( '.fb-filename', panel(modeName)).textContent = item.id + '.fres'
+    $( '.fb-filename', panel(modeName)).textContent = item.id + '.cedr'
     $('.fb-description', panel(modeName)).textContent = item.about
     updateActiveButtons(modeName)
     if (modeName === 'visual') {
@@ -438,7 +438,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
     if (busy[modeName]) { cancelActive(); return }
     persist(modeName)
     const source = sourceEl(modeName).value
-    if (!source.trim()) { statusEl(modeName).textContent = 'Empty program'; resultEl(modeName).textContent = 'Add a Fresco Script expression, then run it.'; return }
+    if (!source.trim()) { statusEl(modeName).textContent = 'Empty program'; resultEl(modeName).textContent = 'Add a Cedron expression, then run it.'; return }
     let inputs
     try { inputs = parseArgs(argsEl(modeName).value) } catch (error) { statusEl(modeName).textContent = 'Check inputs'; resultEl(modeName).textContent = error.message; return }
     if (source.length + argsEl(modeName).value.length > 65536) { statusEl(modeName).textContent = 'Input too long'; resultEl(modeName).textContent = 'Keep the program and inputs under 65,536 characters.'; return }
@@ -462,7 +462,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
     if (action === 'inspect' && busy[modeName]) return
     persist(modeName)
     const source = sourceEl(modeName).value
-    if (!source.trim()) { statusEl(modeName).textContent = 'Empty workflow'; resultEl(modeName).textContent = 'Add a Fresco Script workflow, then run or inspect it.'; return }
+    if (!source.trim()) { statusEl(modeName).textContent = 'Empty workflow'; resultEl(modeName).textContent = 'Add a Cedron workflow, then run or inspect it.'; return }
     let inputs = []
     if (action === 'run') {
       try { inputs = parseArgs(argsEl(modeName).value) } catch (error) { statusEl(modeName).textContent = 'Check inputs'; resultEl(modeName).textContent = error.message; return }
@@ -664,7 +664,7 @@ const CHAT_PANEL = `<div class="fb-panel" data-panel="chat" role="tabpanel" hidd
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = item.id + '.fres'
+      link.download = item.id + '.cedr'
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
     })

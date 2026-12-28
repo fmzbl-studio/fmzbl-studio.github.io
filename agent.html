@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco Lite · FMZBL Lab</title>
-<meta name="description" content="Fresco Lite is a browser agent workspace for Fresco Script: local model opt-in, project files, live WebAssembly execution, visual app previews, workflow inspection and project review.">
+<title>Cedron Lab Lite · FMZBL Lab</title>
+<meta name="description" content="Cedron Lab Lite is a browser agent workspace for Cedron: local model opt-in, project files, live WebAssembly execution, visual app previews, workflow inspection and project review.">
 <link rel="canonical" href="https://fmzbl.com/agent.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="commons.css">
 <link rel="stylesheet" href="assets/play/visual-preview.css">
 <script defer src="commons.js"></script><script type="module" src="agent.js"></script>
 </head><body class="fl-body">
 <a class="skip" href="#main">Skip to content</a>
-<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
 <section class="design-agent page-hero">
-  <h1>Fresco Lite</h1>
+  <h1>Cedron Lab Lite</h1>
   <p class="lede">Edit a file and run it to see the result beside the source. The sample project works without an AI model. For file imports, templates and review tools, switch to Full sandbox.</p>
   <div class="hero-actions">
     <a class="action" href="#workspace">Open workspace ↓</a>
@@ -65,7 +65,7 @@
       <section class="fl-center" aria-label="Editor and preview">
         <div class="fl-editor">
           <div class="fl-pane-head">
-            <span id="active-file">app.fres</span>
+            <span id="active-file">app.cedr</span>
             <span class="fl-pane-actions">
               <span id="file-stats" class="fl-file-stats"></span>
               <span class="fl-view-switch" data-full hidden>
@@ -78,20 +78,20 @@
               <button type="button" class="fl-btn fl-btn-quiet" data-full hidden id="delete-file">Delete</button>
             </span>
           </div>
-          <textarea id="editor" class="fl-editor-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Fresco Script file editor"></textarea>
+          <textarea id="editor" class="fl-editor-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Cedron file editor"></textarea>
           <div class="fl-console">
             <div class="fl-console-head"><span>RUNTIME</span><span id="run-status" role="status" aria-live="polite">Ready</span></div>
             <pre id="run-output">Run the file to see its result.</pre>
           </div>
         </div>
         <div class="fl-preview-pane">
-          <div class="fl-pane-head"><span>LIVE PREVIEW</span><span id="preview-name">app.fres</span></div>
+          <div class="fl-pane-head"><span>LIVE PREVIEW</span><span id="preview-name">app.cedr</span></div>
           <div id="preview" class="fl-preview" aria-live="polite"><div class="fl-preview-empty">Run the app file or ask the agent to build one.</div></div>
         </div>
       </section>
 
-      <aside class="fl-agent" aria-label="Fresco Lite agent">
-        <div class="fl-pane-head"><span>FRESCO LITE</span><span id="agent-pill" class="fl-pill">Model off</span></div>
+      <aside class="fl-agent" aria-label="Cedron Lab Lite agent">
+        <div class="fl-pane-head"><span>CEDRON LITE</span><span id="agent-pill" class="fl-pill">Model off</span></div>
 
         <div id="agent-consent" class="fl-consent">
           <h3>Local model setup</h3>
@@ -122,7 +122,7 @@
             <button type="button" class="fl-mode is-active" data-mode="explore">Explore project</button>
             <button type="button" class="fl-mode" data-mode="app">Visual app</button>
             <button type="button" class="fl-mode" data-mode="workflow">AI workflow</button>
-            <button type="button" class="fl-mode" data-mode="script">Fresco Script</button>
+            <button type="button" class="fl-mode" data-mode="script">Cedron</button>
             <button type="button" class="fl-mode" data-mode="explain">Explain</button>
             <button type="button" class="fl-mode" data-mode="fix" data-full hidden>Fix error</button>
             <button type="button" class="fl-mode" data-mode="review" data-full hidden>Review</button>
@@ -151,12 +151,12 @@
             <div class="fl-ledger-actions"><button type="button" class="fl-btn fl-btn-quiet" id="export-ledger">Export ledger</button><button type="button" class="fl-btn fl-btn-quiet" id="clear-ledger">Clear</button></div>
           </details>
           <div class="fl-suggest" id="agent-suggest" aria-label="Example tasks">
-            <button type="button" class="fl-chip" data-mode="explore" data-prompt="Explore our project. Tell us what is strong and propose creative professional products we could build with Fresco and Fresco Script.">Explore the project</button>
+            <button type="button" class="fl-chip" data-mode="explore" data-prompt="Explore our project. Tell us what is strong and propose creative professional products we could build with Cedron Lab and Cedron.">Explore the project</button>
             <button type="button" class="fl-chip" data-mode="app" data-prompt="Build a release readiness app for payments-api 2.8.0 with three gates: tests passed, integration passed, release notes signed. Include Run checks and Approve release actions.">Build a visual app</button>
             <button type="button" class="fl-chip" data-mode="workflow" data-prompt="Write a typed AI review workflow with test and compatibility branches, then run its deterministic local gate.">Write an AI workflow</button>
           </div>
           <form id="agent-form" class="fl-agent-form">
-            <label class="fl-sr" for="agent-request">Task for Fresco Lite</label>
+            <label class="fl-sr" for="agent-request">Task for Cedron Lab Lite</label>
             <textarea id="agent-request" rows="3" maxlength="700" placeholder="Describe an app, script, workflow or review…"></textarea>
             <div class="fl-agent-foot">
               <span class="fl-hint" id="agent-hint">0 / 700 · Ctrl or ⌘ + Enter sends</span>
@@ -186,13 +186,13 @@
     <button type="button" class="action" id="enable-full">Enable Full sandbox</button>
   </div>
   <div class="fl-about-grid">
-    <article><h3>Workspace files</h3><p>Create, edit and save Fresco Script, workflow and notes files. Open a local folder through the browser’s File System Access API; Full sandbox adds import, project export, templates and view controls.</p></article>
-    <article><h3>Fresco Script and Orbit</h3><p>Run code in an isolated WebAssembly worker. The <a href="wiki-orbit.html">Orbit template</a> uses symbolic constraints to find two numbers.</p></article>
-    <article><h3>Visual sandbox</h3><p>Fresco Script programs using <code>(std json)</code> render as interactive apps with metrics, tables, charts, checklists, forms, timelines and actions.</p></article>
+    <article><h3>Workspace files</h3><p>Create, edit and save Cedron, workflow and notes files. Open a local folder through the browser’s File System Access API; Full sandbox adds import, project export, templates and view controls.</p></article>
+    <article><h3>Cedron and Orbit</h3><p>Run code in an isolated WebAssembly worker. The <a href="wiki-orbit.html">Orbit template</a> uses symbolic constraints to find two numbers.</p></article>
+    <article><h3>Visual sandbox</h3><p>Cedron programs using <code>(std json)</code> render as interactive apps with metrics, tables, charts, checklists, forms, timelines and actions.</p></article>
     <article><h3>Typed AI workflows</h3><p>Workflows use <code>p"…"</code>, <code>-&gt;</code>, <code>ai-typecheck-ok?</code> and <code>ai-run</code>. The agent checks the tree, runs the local gate and fixes errors before handing back the file; Full sandbox renders the tree in the preview.</p></article>
   </div>
   <div class="fl-limits">
-    <p><strong>Boundaries.</strong> A browser page cannot control the operating system, open arbitrary applications or run shell commands. Fresco Lite controls this workspace, its runtime, its preview and a local folder you explicitly choose. The model is local, opt-in and small; review what it writes before shipping.</p>
+    <p><strong>Boundaries.</strong> A browser page cannot control the operating system, open arbitrary applications or run shell commands. Cedron Lab Lite controls this workspace, its runtime, its preview and a local folder you explicitly choose. The model is local, opt-in and small; review what it writes before shipping.</p>
   </div>
 </section>
 </main>
@@ -205,10 +205,10 @@
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">Release readiness</a>
-    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="cedron-start.html">Release readiness</a>
+    <a href="cedron.html">Cedron course</a>
     <a href="plugins.html">Plugin workshop</a>
-    <a href="agent.html">Fresco Lite</a>
+    <a href="agent.html">Cedron Lab Lite</a>
   </nav>
   <nav aria-label="Reference">
     <h2>Reference</h2>
@@ -221,13 +221,13 @@
     <a href="inspect.html">Plugin triage</a>
     <a href="museum.html">Debugging exhibits</a>
     <a href="multiverse.html">Local multiverse</a>
-    <a href="agent.html">Fresco Lite</a>
+    <a href="agent.html">Cedron Lab Lite</a>
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>
-    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron" target="_blank" rel="noopener">Cedron <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron-plugins" target="_blank" rel="noopener">Cedron Lab Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
     <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source <i class="lab-diagonal" aria-hidden="true"></i></a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>

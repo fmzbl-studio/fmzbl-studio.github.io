@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-evolution-lab.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -58,26 +58,26 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="evolution-lab">Evolution Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
-<p class="lead">A complete multi-file example project: <code>plugin.fres</code> imports <code>lib/helpers.fres</code> and includes <code>lib/views.fres</code>, while <code>notes/scratch.txt</code> is a removable asset. It demonstrates the richer UI widgets and canvas primitives, inline pixels, offline knowledge and storage reads, the computer binding, and bundle-aware reviewed self-evolution.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check evolution-lab
-fresco plugin try evolution-lab summary
-fresco plugin try evolution-lab guide plugins
-fresco plugin install evolution-lab
-fresco plugin run evolution-lab ui open ''
-fresco plugin run evolution-lab evolve 1      # queues a complete bundle revision
-fresco plugin actions evolution-lab
+<p class="lead">A complete multi-file example project: <code>plugin.cedr</code> imports <code>lib/helpers.cedr</code> and includes <code>lib/views.cedr</code>, while <code>notes/scratch.txt</code> is a removable asset. It demonstrates the richer UI widgets and canvas primitives, inline pixels, offline knowledge and storage reads, the computer binding, and bundle-aware reviewed self-evolution.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check evolution-lab
+cedron plugin try evolution-lab summary
+cedron plugin try evolution-lab guide plugins
+cedron plugin install evolution-lab
+cedron plugin run evolution-lab ui open ''
+cedron plugin run evolution-lab evolve 1      # queues a complete bundle revision
+cedron plugin actions evolution-lab
 # review, approve and apply with the printed ID</code></pre></div>
-<p><code>evolve 1</code> proposes version 0.2.0 with an updated <code>lib/helpers.fres</code>, a new <code>lib/generation.fres</code>, and <code>notes/scratch.txt</code> removed. Rollback restores every file of version 0.1.0.</p>
+<p><code>evolve 1</code> proposes version 0.2.0 with an updated <code>lib/helpers.cedr</code>, a new <code>lib/generation.cedr</code>, and <code>notes/scratch.txt</code> removed. Rollback restores every file of version 0.1.0.</p>
 <section><h2 id="license">License</h2>
-<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/evolution-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/evolution-lab/plugin.fres">Open evolution-lab/plugin.fres</a></p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Evolution Lab: a complete multi-file plugin showcase.
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/evolution-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/evolution-lab/plugin.cedr">Open evolution-lab/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Evolution Lab: a complete multi-file plugin showcase.
 ; It combines lib modules, rich UI widgets and canvas primitives, inline
 ; images, table/list layout, knowledge and storage reads, the computer binding,
 ; and a reviewed self-evolution proposal for the whole project bundle.
 (import "lib/helpers")
-(include "lib/views.fres")
+(include "lib/views.cedr")
 (plugin "evolution-lab"
   (version "0.1.0")
   (capability state)
@@ -86,49 +86,49 @@ fresco plugin actions evolution-lab
   (setting title "Evolution Lab")
   (page "Evolution Lab" ui)
   (tool summary "Read the lab note, review budget and guidance mode.")
-  (tool guide "Search the offline Fresco knowledge base for plugin topics.")
-  (tool disk "Inspect read-only Fresco storage status.")
+  (tool guide "Search the offline Cedron knowledge base for plugin topics.")
+  (tool disk "Inspect read-only Cedron storage status.")
   (tool desktop "List computer windows through the audited computer engine.")
   (hook ui (event value)
-    (if (string=? event "note") (fresco/put "note" value) #f)
-    (if (string=? event "auto") (fresco/put "auto" value) #f)
-    (if (string=? event "notify") (fresco/put "notify" value) #f)
-    (if (string=? event "budget") (fresco/put "budget" value) #f)
-    (if (string=? event "mode") (fresco/put "mode" value) #f)
-    (if (string=? event "canvas") (fresco/put "canvas-event" value) #f)
+    (if (string=? event "note") (cedron-lab/put "note" value) #f)
+    (if (string=? event "auto") (cedron-lab/put "auto" value) #f)
+    (if (string=? event "notify") (cedron-lab/put "notify" value) #f)
+    (if (string=? event "budget") (cedron-lab/put "budget" value) #f)
+    (if (string=? event "mode") (cedron-lab/put "mode" value) #f)
+    (if (string=? event "canvas") (cedron-lab/put "canvas-event" value) #f)
     (if (string=? event "propose")
-        (let ((id (fresco/rewrite-bundle (evolve-files (fresco/files) "1"))))
-          (fresco/put "proposal" id))
+        (let ((id (cedron-lab/rewrite-bundle (evolve-files (cedron-lab/files) "1"))))
+          (cedron-lab/put "proposal" id))
         #f)
-    (let ((guide (fresco/knowledge "search" "plugins" 3))
-          (disk (fresco/storage "status" "" 2)))
-      (views (fresco/setting "title")
-             (fresco/get "note" "Ready to evolve")
-             (string=? (fresco/get "auto" "true") "true")
-             (string=? (fresco/get "notify" "false") "true")
-             (fresco/get "budget" "60")
-             (fresco/get "mode" "Guided")
-             (fresco/get "canvas-event" "")
-             (fresco/get "proposal" "none yet")
+    (let ((guide (cedron-lab/knowledge "search" "plugins" 3))
+          (disk (cedron-lab/storage "status" "" 2)))
+      (views (cedron-lab/setting "title")
+             (cedron-lab/get "note" "Ready to evolve")
+             (string=? (cedron-lab/get "auto" "true") "true")
+             (string=? (cedron-lab/get "notify" "false") "true")
+             (cedron-lab/get "budget" "60")
+             (cedron-lab/get "mode" "Guided")
+             (cedron-lab/get "canvas-event" "")
+             (cedron-lab/get "proposal" "none yet")
              guide
              disk)))
   (hook summary ()
-    (format-summary (fresco/get "note" "Ready to evolve")
-                    (fresco/get "budget" "60")
-                    (fresco/get "mode" "Guided")))
+    (format-summary (cedron-lab/get "note" "Ready to evolve")
+                    (cedron-lab/get "budget" "60")
+                    (cedron-lab/get "mode" "Guided")))
   (hook guide (query)
-    (fresco/knowledge "search" query 4))
+    (cedron-lab/knowledge "search" query 4))
   (hook disk ()
-    (fresco/storage "status" "" 3))
+    (cedron-lab/storage "status" "" 3))
   (hook desktop ()
-    (fresco/computer "window.list" "{}"))
+    (cedron-lab/computer "window.list" "{}"))
   (hook evolve (step)
     (let ((n (string-&gt;number step)))
       (if (and (integer? n) (&gt; n 0) (&lt;= n 999))
-          (fresco/rewrite-bundle
-            (evolve-files (fresco/files) (number-&gt;string n)))
+          (cedron-lab/rewrite-bundle
+            (evolve-files (cedron-lab/files) (number-&gt;string n)))
           "Expected a generation 1-999"))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-route-lab.html"><small>Previous</small>Route Lab</a><a href="wiki-example-learn-limit.html"><small>Next</small>Learn Limit</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/evolution-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/evolution-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

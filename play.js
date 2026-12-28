@@ -2,7 +2,7 @@
   const el = id => document.getElementById(id)
   const templates = {
     restock: {
-      name: 'Stock and pack sizes', filename: 'restock.fres', args: '17 40 6', lesson: '#stock',
+      name: 'Stock and pack sizes', filename: 'restock.cedr', args: '17 40 6', lesson: '#stock',
       about: 'A shop has 17 notebooks and needs 40. Each pack contains 6. Change the first argument to 34 to see how many packs the shop needs.',
       source: `(define stock (string->number (car args)))
 (define target (string->number (cadr args)))
@@ -11,7 +11,7 @@
 (ceiling (/ missing pack))`
     },
     recovery: {
-      name: 'Service recovery', filename: 'recovery.fres', args: '80 1/2 3', lesson: '#stock',
+      name: 'Service recovery', filename: 'recovery.cedr', args: '80 1/2 3', lesson: '#stock',
       about: '80 services are offline. Half recover each hour. The output estimates how many remain offline after three hours. Change the middle argument to 3/4.',
       source: `(define offline (string->number (car args)))
 (define rate (string->number (cadr args)))
@@ -19,34 +19,34 @@
 (ceiling (* offline (expt (- 1 rate) hours)))`
     },
     decision: {
-      name: 'Queue decision', filename: 'queue-decision.fres', args: '', lesson: '#decision',
+      name: 'Queue decision', filename: 'queue-decision.cedr', args: '', lesson: '#decision',
       about: 'Compare two values and return a clear decision. Edit the numbers, then run the expression.',
       source: '(if (< 3 5) "start" "wait")'
     },
     orbit: {
-      name: 'Orbit · follow a pipeline', filename: 'orbit.fres', args: '', lesson: '#orbit',
+      name: 'Orbit · follow a pipeline', filename: 'orbit.cedr', args: '', lesson: '#orbit',
       about: 'Orbit keeps the transformation symbolic. This pipeline adds two, then multiplies by three.',
       source: 'o[(-> x (+ 2) (* 3))]o'
     },
     'orbit-solve': {
-      name: 'Orbit · solve backward', filename: 'orbit-solve.fres', args: '', lesson: '#orbit',
+      name: 'Orbit · solve backward', filename: 'orbit-solve.cedr', args: '', lesson: '#orbit',
       about: 'Reverse multiplication and addition to find the input that produces 21.',
       source: 'o[(-> x (+ 2) (* 3))]o[(<- 21)]o'
     },
     'orbit-library': {
-      name: 'Orbit · learn a function', filename: 'orbit-learn.fres', args: '', lesson: '#orbit',
+      name: 'Orbit · learn a function', filename: 'orbit-learn.cedr', args: '', lesson: '#orbit',
       about: 'Each pair gives an input and its expected output. The library searches powers 1 to 6 and predicts the result for a new input.',
       source: `(import "std/orbit")
 (orbit-predict '((2 4) (3 9) (4 16)) 5)`
     },
     'orbit-gradient': {
-      name: 'Orbit · take a gradient', filename: 'gradient.fres', args: '', lesson: '#orbit',
+      name: 'Orbit · take a gradient', filename: 'gradient.cedr', args: '', lesson: '#orbit',
       about: 'Differentiate the same expression with respect to x and y, keeping the resulting formulas symbolic.',
       source: `(import "std/orbit/algebra")
 (orbit-gradient '(+ (expt x 2) y) '(x y))`
     },
     'orbit-rules': {
-      name: 'Orbit · rewrite a pattern', filename: 'rewrite.fres', args: '', lesson: '#orbit',
+      name: 'Orbit · rewrite a pattern', filename: 'rewrite.cedr', args: '', lesson: '#orbit',
       about: 'Unwrap nested boxes. The last argument limits the number of passes, including the one that confirms the result has stopped changing.',
       source: `(import "std/orbit/rules")
 (orbit-normalize '(box (box item))
@@ -54,7 +54,7 @@
                  3)`
     },
     workflow: {
-      name: 'Typed AI workflow', filename: 'release-ai-gate.fres', args: '40', lesson: '#workflow',
+      name: 'Typed AI workflow', filename: 'release-ai-gate.cedr', args: '40', lesson: '#workflow',
       about: 'Typecheck a review workflow offline and evaluate its local numeric gate. No model is called.',
       source: `(import (std ai))
 
@@ -72,8 +72,8 @@
     "workflow=invalid")`
     },
     app: {
-      name: 'Visual app document', filename: 'app.fres', args: '', lesson: '#app',
-      about: 'Return a JSON interface document that Fresco Lite can render as an interactive app.',
+      name: 'Visual app document', filename: 'app.cedr', args: '', lesson: '#app',
+      about: 'Return a JSON interface document that Cedron Lab Lite can render as an interactive app.',
       source: `(import (std json))
 
 (define report
@@ -147,7 +147,7 @@
 
   function execute(inspectTree = false) {
     if (worker) return finish('Stopped', 'Run again to start over.')
-    if (!source.value.trim()) return finish('Empty program', 'Enter a Fresco Script expression.')
+    if (!source.value.trim()) return finish('Empty program', 'Enter a Cedron expression.')
     if (source.value.length + args.value.length > 65536) return finish('Input too long', 'Use fewer than 65,536 characters.')
     let input
     try { input = parseArguments(args.value) }
@@ -187,7 +187,7 @@
   el('save-code').addEventListener('click', () => {
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([source.value], {type: 'text/plain'}))
-    link.download = templates[current]?.filename || 'program.fres'
+    link.download = templates[current]?.filename || 'program.cedr'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   })
@@ -196,7 +196,7 @@
     const file = event.target.files[0]
     event.target.value = ''
     if (!file) return
-    if (file.size > 65536 || !/\.fres$/i.test(file.name)) return finish('Cannot open file', 'Choose a .fres file up to 64 KiB.')
+    if (file.size > 65536 || !/\.cedr$/i.test(file.name)) return finish('Cannot open file', 'Choose a .cedr file up to 64 KiB.')
     try {
       const contents = await file.text()
       const id = `local-${++fileNumber}`

@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 base = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else 'http://127.0.0.1:8000'
 
 with sync_playwright() as pw, TemporaryDirectory() as tmp:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(executable_path="/usr/bin/brave-browser", args=["--no-sandbox","--headless=new"])
     page = browser.new_page()
     page.set_default_timeout(15000)
     errors = []
@@ -17,7 +17,8 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: external.append(request.url) if not request.url.startswith(base) and not request.url.startswith('blob:') and not request.url.startswith('data:') else None)
     page.goto(base + '/')
-    page.wait_for_selector('.fresco-bench')
+    page.evaluate("document.querySelector('#workbench')?.setAttribute('open','')")
+    page.wait_for_selector('.cedron-lab-bench', state='visible')
 
     # Search opens internal pages in the same tab.
     page.locator('.finder').click()
@@ -77,13 +78,13 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert page.locator('.sample').count() == 4
     assert page.locator('.edit-live').count() == 0
     text = page.inner_text('main')
-    for phrase in ['Typed AI workflow', 'Visual app document', 'Commit title hook', 'Panel hook', 'fresco plugin check commit-hook.fres']:
+    for phrase in ['Typed AI workflow', 'Visual app document', 'Commit title hook', 'Panel hook', 'cedron-lab plugin check commit-hook.cedr']:
         assert phrase in text, phrase
     page.goto(f'{base}/wiki-first-fix.html')
     assert page.locator('.edit-live').count() == 0
     print('static wiki references: ok')
 
-    # Fresco Lite workspace: real page, preview and opt-in gate.
+    # Cedron Lab Lite workspace: real page, preview and opt-in gate.
     external.clear()
     page.goto(f'{base}/agent.html')
     page.wait_for_selector('#preview .vp-root', timeout=15000)
@@ -99,7 +100,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert page.get_attribute('#toggle-full', 'aria-pressed') == 'true'
     assert page.locator('#delete-file').is_visible() and page.locator('#export-project').is_visible()
     assert not external, ('external requests on agent page before opt-in', external)
-    page.locator('#file-list button', has_text='workflow.fres').click()
+    page.locator('#file-list button', has_text='workflow.cedr').click()
     page.wait_for_timeout(500)
     page.click('#inspect-file')
     page.wait_for_function("document.querySelector('#run-status').textContent === 'Workflow inspected'", timeout=15000)
@@ -109,7 +110,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     page.click('#run-file')
     page.wait_for_function("document.querySelector('#run-status').textContent.startsWith('Complete')", timeout=15000)
     assert 'workflow=valid score=42' in page.inner_text('#run-output')
-    print('fresco lite workspace: ok')
+    print('cedron-lab lite workspace: ok')
 
     # Route builder exports a valid plugin.
     page.goto(base + '/wiki-review-route.html#make-it-yours')
@@ -121,9 +122,9 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert 'Assign a reviewer' in form.inner_text()
     with page.expect_download() as saved:
         form.locator('.save').click()
-    saved.value.save_as(Path(tmp, 'my-review.fres'))
-    for subcommand in (['check', 'my-review.fres'], ['try', 'my-review.fres', 'run', 'docs/release-notes.md']):
-        out = subprocess.check_output([os.getenv('FRESCO', 'fresco'), 'plugin', *subcommand], text=True, cwd=tmp)
+    saved.value.save_as(Path(tmp, 'my-review.cedr'))
+    for subcommand in (['check', 'my-review.cedr'], ['try', 'my-review.cedr', 'run', 'docs/release-notes.md']):
+        out = subprocess.check_output([os.getenv('CEDRON', 'cedron-lab'), 'plugin', *subcommand], text=True, cwd=tmp)
         print(out.strip())
     assert 'Verify links' in out
     assert not errors, errors

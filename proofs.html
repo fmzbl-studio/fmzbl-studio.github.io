@@ -2,26 +2,26 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proof receipts · FMZBL Lab</title>
-<meta name="description" content="Runnable proof receipts for Fresco Script claims: exact source hashes, inputs, outputs, browser WebAssembly execution and CLI verification.">
+<meta name="description" content="Runnable proof receipts for Cedron claims: exact source hashes, inputs, outputs, browser WebAssembly execution and CLI verification.">
 <link rel="canonical" href="https://fmzbl.com/proofs.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="proofs.css">
 <script defer src="proofs.js?v=orbit2"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
 <section class="design-proofs page-hero">
-  <h1>Test Fresco Script examples.</h1>
-  <p class="lede">Each receipt pairs a real Fresco Script file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>fres</code> command.</p>
+  <h1>Test Cedron examples.</h1>
+  <p class="lede">Each receipt pairs a real Cedron file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>cedr</code> command.</p>
   <div class="hero-actions">
     <a class="action" href="recipes.html">Browse recipes</a>
     <a class="action action-quiet" href="handbook.html">Command handbook</a>
-    <a class="text-link" href="fresco-script.html#play">Open the playground</a>
+    <a class="text-link" href="cedron.html#play">Open the playground</a>
   </div>
 </section>
 <section class="section">
   <div class="section-head">
     <h2>Expected and actual results.</h2>
-    <p class="lede">Browser runs use the bundled WebAssembly runtime in a disposable worker with a five-second limit. Local verification uses the <code>fres --safe</code> command shown on each receipt.</p>
+    <p class="lede">Browser runs use the bundled WebAssembly runtime in a disposable worker with a five-second limit. Local verification uses the <code>cedr --safe</code> command shown on each receipt.</p>
   </div>
   <div class="proof-grid">
     <article class="proof-card" data-proof="invoice-validation">
@@ -31,9 +31,9 @@
         <div><dt>Input</dt><dd><code>120 80</code></dd></div>
         <div><dt>Expected output</dt><dd><code>200</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
-        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/total.fres 120 80</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/total.cedr 120 80</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show source: total.fres</summary><pre><code>(define (cents? n)
+      <details class="proof-source"><summary>Show source: total.cedr</summary><pre><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 
 (define amounts (map string-&gt;number args))
@@ -43,7 +43,7 @@
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.cedr" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="invoice-rejection">
       <div class="proof-head"><span>Invoice rejection</span></div>
@@ -52,9 +52,9 @@
         <div><dt>Input</dt><dd><code>120 bad 80</code></dd></div>
         <div><dt>Expected output</dt><dd><code>Enter one or more nonnegative amounts in cents</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
-        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/total.fres 120 bad 80</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/total.cedr 120 bad 80</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show source: total.fres</summary><pre><code>(define (cents? n)
+      <details class="proof-source"><summary>Show source: total.cedr</summary><pre><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 
 (define amounts (map string-&gt;number args))
@@ -64,7 +64,7 @@
          (= (length valid) (length amounts)))
     (fold-left + 0 valid)
     &quot;Enter one or more nonnegative amounts in cents&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.fres" download>Download source</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/total.cedr" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="csv-summary">
       <div class="proof-head"><span>CSV summary</span></div>
@@ -76,11 +76,11 @@ bo,8
 </code></dd></div>
         <div><dt>Expected output</dt><dd><code>rows=2 sum=12 mean=6 median=6</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">74cc72798de4e6b803e108271e558cfe964c7ba53ad849f4d20991d2728843d7</code></dd></div>
-        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/csv_summary.fres</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/csv_summary.cedr</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show source: csv_summary.fres</summary><pre><code>; Summarize a CSV document with a numeric &quot;score&quot; column using std/csv and
+      <details class="proof-source"><summary>Show source: csv_summary.cedr</summary><pre><code>; Summarize a CSV document with a numeric &quot;score&quot; column using std/csv and
 ; std/statistics. With no argument a small built-in sample is used.
-; Example: fres examples/csv_summary.fres &quot;name,score\nana,4\nbo,8\n&quot;
+; Example: cedr examples/csv_summary.cedr &quot;name,score\nana,4\nbo,8\n&quot;
 (import &quot;std/csv&quot;)
 (import &quot;std/statistics&quot;)
 
@@ -99,7 +99,7 @@ bo,8
  &quot; sum=&quot; (number-&gt;string (stats-sum scores))
  &quot; mean=&quot; (number-&gt;string (stats-mean scores))
  &quot; median=&quot; (number-&gt;string (stats-median scores)))</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.fres" download>Download source</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/csv_summary.cedr" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="ai-workflow-gate">
       <div class="proof-head"><span>AI workflow gate</span></div>
@@ -108,9 +108,9 @@ bo,8
         <div><dt>Input</dt><dd><code>40</code></dd></div>
         <div><dt>Expected output</dt><dd><code>workflow=valid total=42</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">a63ef377779dd2fd14e9c8cc06ad88cbd8d62fde028b52931a9b3bc90e5557a9</code></dd></div>
-        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/release-ai-gate.fres 40</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/release-ai-gate.cedr 40</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show source: release-ai-gate.fres</summary><pre><code>; Validate a two-branch AI review workflow offline, then run a deterministic
+      <details class="proof-source"><summary>Show source: release-ai-gate.cedr</summary><pre><code>; Validate a two-branch AI review workflow offline, then run a deterministic
 ; local workflow. No model is called; ai-run evaluates only its local body.
 (import (std ai))
 
@@ -126,7 +126,7 @@ bo,8
 (if (ai-typecheck-ok? review)
     (string-append &quot;workflow=valid total=&quot; (ai-run adjustment (car args)))
     &quot;workflow=invalid&quot;)</code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.fres" download>Download source</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/release-ai-gate.cedr" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article>
     <article class="proof-card" data-proof="orbit">
@@ -136,17 +136,17 @@ bo,8
         <div><dt>Input</dt><dd>Three pairs in the source</dd></div>
         <div><dt>Expected output</dt><dd><code>25</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">02e941c0d0e9f2a3406e47a828165d88be48c754a0a3bf194d4b9946455eb431</code></dd></div>
-        <div><dt>CLI verification</dt><dd><code>fres --safe assets/proofs/orbit.fres</code></dd></div>
+        <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/orbit.cedr</code></dd></div>
       </dl>
-      <details class="proof-source"><summary>Show source: orbit.fres</summary><pre><code>(import "std/orbit")
+      <details class="proof-source"><summary>Show source: orbit.cedr</summary><pre><code>(import "std/orbit")
 (orbit-predict '((2 4) (3 9) (4 16)) 5)
 </code></pre></details>
-      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.fres" download>Download source</a></div>
+      <div class="proof-actions"><button type="button" disabled class="action run-proof">Run in browser</button><a class="text-link" href="assets/proofs/orbit.cedr" download>Download source</a></div>
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article>
   </div>
   <div class="section-foot">
-    <span class="foot-note">Each result covers the input shown. For a plugin, confirm with <code>fresco plugin check</code>.</span>
+    <span class="foot-note">Each result covers the input shown. For a plugin, confirm with <code>cedron-lab plugin check</code>.</span>
     <a class="text-link" href="inspect.html">Inspect a plugin before installing</a>
   </div>
 </section>
@@ -160,10 +160,10 @@ bo,8
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">Release readiness</a>
-    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="cedron-start.html">Release readiness</a>
+    <a href="cedron.html">Cedron course</a>
     <a href="plugins.html">Plugin workshop</a>
-    <a href="agent.html">Fresco Lite</a>
+    <a href="agent.html">Cedron Lab Lite</a>
   </nav>
   <nav aria-label="Reference">
     <h2>Reference</h2>
@@ -179,9 +179,9 @@ bo,8
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>
-    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron" target="_blank" rel="noopener">Cedron <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron-plugins" target="_blank" rel="noopener">Cedron Lab Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
     <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source <i class="lab-diagonal" aria-hidden="true"></i></a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>

@@ -4,8 +4,8 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 import sys
 
-script = Path(__file__).resolve().parents[1] / 'assets/guides/release-notes.fres'
-runner = sys.argv[1] if len(sys.argv) > 1 else 'fres'
+script = Path(__file__).resolve().parents[1] / 'assets/guides/release-notes.cedr'
+runner = sys.argv[1] if len(sys.argv) > 1 else 'cedr'
 
 def draft(history, *title):
     return run([runner, '--allow', 'terminal', str(script), *title],

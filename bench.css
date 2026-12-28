@@ -1,4 +1,4 @@
-.fresco-bench {
+.cedron-lab-bench {
   --fb-paper: #f8f9f8;
   --fb-ink: #212225;
   --fb-muted: #74777a;
@@ -13,8 +13,8 @@
   max-width: 1120px;
   margin: 0 auto;
 }
-.fresco-bench * { box-sizing: border-box; }
-.fresco-bench button, .fresco-bench input, .fresco-bench textarea { font: inherit; }
+.cedron-lab-bench * { box-sizing: border-box; }
+.cedron-lab-bench button, .cedron-lab-bench input, .cedron-lab-bench textarea { font: inherit; }
 .fb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 34px; border-bottom: 1px solid var(--fb-line); }
 .fb-eyebrow, .fb-side-label, .fb-label, .fb-code-kind, .fb-output-head, .fb-foot, .fb-runtime, .fb-saved { font-family: PlexMono, "Courier New", monospace; }
 .fb-eyebrow { display: flex; align-items: center; gap: 9px; color: #787b7d; font-size: 10px; letter-spacing: .08em; }
@@ -67,9 +67,9 @@
 .fb-status { color: #a2a4a5; letter-spacing: 0; }
 .fb-result { min-height: 54px; margin: 0; padding: 12px; color: #404346; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 PlexMono, "Courier New", monospace; }
 .fb-foot { display: flex; justify-content: space-between; gap: 15px; margin-top: 13px; color: #a0a2a3; font-size: 9px; }
-.fresco-bench button:focus-visible { outline: 2px solid var(--fb-coral); outline-offset: 3px; }
+.cedron-lab-bench button:focus-visible { outline: 2px solid var(--fb-coral); outline-offset: 3px; }
 @media (max-width: 720px) {
-  .fresco-bench { padding: 23px 18px; }
+  .cedron-lab-bench { padding: 23px 18px; }
   .fb-head { align-items: flex-start; flex-direction: column; gap: 14px; padding-bottom: 25px; }
   .fb-layout { grid-template-columns: 1fr; gap: 22px; padding-top: 21px; }
   .fb-recipes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -89,8 +89,8 @@
   .fb-runbar { align-items: flex-start; flex-direction: column; }
   .fb-foot { flex-direction: column; gap: 4px; }
 }
-.fresco-bench{padding:clamp(14px,2vw,34px);border-radius:14px;background:#21222508;border:1px solid #21222522}
-.fb-layout{padding-top:0}.fresco-bench{max-width:none}.fb-source{background:#212225;color:#f8f9f8;border-radius:8px;font-size:14px!important}
+.cedron-lab-bench{padding:clamp(14px,2vw,34px);border-radius:14px;background:#21222508;border:1px solid #21222522}
+.fb-layout{padding-top:0}.cedron-lab-bench{max-width:none}.fb-source{background:#212225;color:#f8f9f8;border-radius:8px;font-size:14px!important}
 .fb-args,.fb-result,.fb-actions button,.fb-run{font-size:14px!important}
 .fb-label,.fb-label span,.fb-code-kind,.fb-status,.fb-output-head,.fb-foot,.fb-runtime,.fb-saved,.fb-description,.fb-side-note{color:#505153;font-size:13px}
 .fb-recipe small{font-size:14px}
@@ -148,6 +148,6 @@
 @media(max-width:520px){
   .fb-modes{gap:4px}
   .fb-mode{padding:8px 12px;font-size:13px!important}
-  .fresco-bench{padding:18px 12px}
+  .cedron-lab-bench{padding:18px 12px}
   .fb-preview{padding:10px}
 }

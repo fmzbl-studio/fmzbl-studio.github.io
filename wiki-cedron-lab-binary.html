@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary mode — a run whose shape you choose · FMZBL Lab wiki</title>
+<meta name="description" content="Binary mode — a run whose shape you choose — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-binary.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="binary-mode--a-run-whose-shape-you-choose">Binary mode — a run whose shape you choose</h1>
+<p class="lead">Normally a program decides its own path. In binary mode the program is a tree of <strong>forks</strong>, and a person opens one door at a time.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(# cedron-lab/binary)
+
+(door "cautious" ("write it with every check")
+      "fast"     ("write the smallest thing that works"))</code></pre></div>
+<p>Run that, and Cedron Lab raises a fullscreen screen with two doors on it. <code>←</code> and <code>→</code> move; enter or a click opens one. The branch behind the other door is never expanded.</p>
+<hr/>
+<section><h2 id="why-this-is-worth-a-mode">Why this is worth a mode</h2>
+<p><code>%</code> — Cedron's binary gate — is <strong>lazy</strong>. It runs its condition, then expands exactly one continuation and never looks at the other. So a fork tree six deep costs six steps, not sixty-four.</p>
+<p>And when the condition is a hand on an arrow key, deciding costs <strong>zero model calls</strong>. What gets paid for is the work behind the door that was opened.</p>
+<p>That is Cedron's central claim — cost readable off the page before it is paid — applied to exploration, which is otherwise the one shape that defeats it. The game is not decoration on top: it is what makes a person willing to sit through six decisions.</p>
+<hr/>
+</section><section><h2 id="the-vocabulary">The vocabulary</h2>
+<p><code>cedron-lab/binary</code> is embedded in Cedron Lab and cannot be shadowed by a file, because a composer is told to write against these macros and a program whose vocabulary might not be installed is a program that might not parse.</p>
+<table>
+<thead>
+<tr>
+<th>macro</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(door left-caption left right-caption right)</code></td>
+<td>one fork, answered by hand</td>
+</tr>
+<tr>
+<td><code>(fork-or caption work otherwise)</code></td>
+<td>one door and the way past it</td>
+</tr>
+<tr>
+<td><code>(both-ways caption-a a caption-b b)</code></td>
+<td>the same, inside <code>{}</code> so the route not taken leaves no evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Every form is a gate and an obtain. Neither fires, so <strong>the vocabulary costs zero</strong>.</p>
+<h3 id="captions-are-separate-from-the-work">Captions are separate from the work</h3>
+<p>Four operands, not two, and this is forced rather than chosen. A caption is interpolated into the fork's source string, and only written text interpolates — a branch that is real work (<code>("write it")</code>) has no characters to contribute, so a two-parameter door would arrive at the host with two blank signs.</p>
+<p>Keep captions short. They are read at a glance, not studied.</p>
+<hr/>
+</section><section><h2 id="how-it-works-underneath">How it works underneath</h2>
+<p>Nothing was added to the language. A <code>door</code> is one <code>%</code> whose condition is one <code>(&amp;: …)</code>:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(~ door (left-caption left right-caption right)
+  '(% (&amp;: ($ "door:" ,left-caption "␟" ,right-caption)) ,left ,right))</code></pre></div>
+<p><code>(&amp;)</code> would not do: it hands the host only the name an enclosing <code>=</code> is about to bind, and a macro cannot parameterize that name. Macro hygiene does make those names unique per expansion — enough to <em>route</em> a delivery — but a unique id is not a caption, and a picker with no captions is not a choice.</p>
+<p><code>(&amp;: source)</code> interpolates its operand exactly as a <code>$</code> operand does. That is the channel.</p>
+<p>The host recognises the <code>door:</code> scheme <strong>before any path resolution</strong>, so a fork never reaches the filesystem and a path is never mistaken for a fork. The left door is <code>%</code>'s <code>when-one</code> branch, so the source reads in the order the screen draws.</p>
+<hr/>
+</section><section><h2 id="the-screens">The screens</h2>
+<p><strong>Terminal</strong> — the fork takes the whole screen. Not for drama: a lazy <code>%</code> means the branch behind each door has not been expanded yet, so there is genuinely nothing else to show, and a run browser underneath would only be input the past of a program asking about its future.</p>
+<div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>← →      choose
+enter    or click opens it
+tab      flip, to compare the two captions without deciding
+esc      decide later — the run stays parked, f reopens</code></pre></div>
+<p>A click decides. The two targets are half a screen each and the screen only exists while a program is waiting on this question.</p>
+<p><strong>Visual</strong> — the same thing as a <strong>which way</strong> section, opened and selected automatically when a run stops at a fork. It holds no state: the question belongs to the run, so a door opened in one window stops worker a question in a torn-off tab showing the same run.</p>
+<hr/>
+</section><section><h2 id="what-the-record-says">What the record says</h2>
+<p>The door not taken is named too:</p>
+<div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>door        → cautious · not fast</code></pre></div>
+<p>A lazy <code>%</code> never expands the other branch, so this line is the only evidence that there was ever a choice there.</p>
+<hr/>
+</section><section><h2 id="getting-a-program">Getting a program</h2>
+<p><code>cedron_agent::composer::compose_binary_program</code> turns an intent into a fork tree up front, with captions written for every level. A valid reply normally takes one model draw; malformed Cedron source can trigger up to two corrective retries.</p>
+<p>The tree is therefore <strong>fixed before you play</strong>: your choices select a path through a tree that already exists, and the runtime cost of each path can be read before starting. This does not include the separate composition draws used to create the program. The alternative — regenerating each level as you descend, using <code>&gt;&lt;</code> — would react to your choices but costs a call per level and stops being readable up front.</p>
+<blockquote>
+<p>The composer function exists and shares the orchestration composer's validation path, but <strong>nothing calls it yet</strong>: there is no <code>/binary</code> command or stance. Programs are written by hand today. See <code>examples/binary.cedr</code>.</p>
+</blockquote>
+<hr/>
+</section><section><h2 id="try-it">Try it</h2>
+<p><strong>Binary mode needs an interactive host.</strong> Open <code>examples/binary.cedr</code> in the terminal editor or the visual editor and run it — those are the two surfaces with a picker to answer the fork.</p>
+<p>From a shell you can check that it parses and expands, but not run it:</p>
+<div class="sample"><div class="bar">bash<button type="button">Copy</button></div><pre class="bash" tabindex="0"><code>cedron-lab ai run --dry "$(cat examples/binary.cedr)"</code></pre></div>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>event    module cedron-lab/binary loaded · 3 definition(s)
+event    macro door expanded · 255 remaining
+diagnostic no input available for port `door:explain it␟change it`
+diagnostic binary gate must return `0` or `1`, but returned no value</code></pre></div>
+<p>That is the correct outcome, and it shows the whole chain working: the module loaded, the macro expanded, and the fork reached the host carrying both captions — there is simply nobody there to open a door. A detached or piped run gets the same result, so binary mode and <code>/background</code> do not combine.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-architecture.html"><small>Previous</small>Architecture</a><a href="wiki-cedron-lab-bootstrap.html"><small>Next</small>Bootstrap</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/BINARY.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#why-this-is-worth-a-mode">Why this is worth a mode</a><a href="#the-vocabulary">The vocabulary</a><a href="#how-it-works-underneath">How it works underneath</a><a href="#the-screens">The screens</a><a href="#what-the-record-says">What the record says</a><a href="#getting-a-program">Getting a program</a><a href="#try-it">Try it</a></aside></div></body></html>

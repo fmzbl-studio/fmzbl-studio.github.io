@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-release-notes.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html" aria-current="page">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -59,11 +59,11 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="draft-release-notes-from-git-history">Draft release notes from Git history</h1>
 <p class="lead">A release candidate is ready to ship. Before tagging it, someone has to find the changes that need a migration note, collect the fixes and catch commits that slipped past the naming convention. This script does that reading for you.</p>
-<p>The whole program is one .fres file of about 45 lines that reads commit subjects from standard input. It groups each subject under a heading, moves breaking changes to the top, drops empty sections and prints Markdown. It needs the terminal capability and nothing else: no network, no dependencies, no model. Git runs in the shell and hands the script plain lines; nothing in a commit message is ever executed.</p>
+<p>The whole program is one .cedr file of about 45 lines that reads commit subjects from standard input. It groups each subject under a heading, moves breaking changes to the top, drops empty sections and prints Markdown. It needs the terminal capability and nothing else: no network, no dependencies, no model. Git runs in the shell and hands the script plain lines; nothing in a commit message is ever executed.</p>
 <section><h2 id="try-a-four-commit-release">Try a four-commit release</h2>
-<p>Save the complete program below as <code>release-notes.fres</code>. Open Bash or zsh in that folder. You need Git and the standalone <code>fres</code> command. The browser playground cannot read a shell pipeline.</p>
+<p>Save the complete program below as <code>release-notes.cedr</code>. Open Bash or zsh in that folder. You need Git and the standalone <code>cedr</code> command. The browser playground cannot read a shell pipeline.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix(api): validate invoice batches' 'docs: document retry limits' 'feat(api)!: rename invoice status' 'Review the rollout plan' |
-  fres --allow terminal release-notes.fres v1.4.1</code></pre></div>
+  cedr --allow terminal release-notes.cedr v1.4.1</code></pre></div>
 <p>The title comes from the command arguments. The breaking change moves to the top even though the fix arrived first. Empty groups disappear.</p>
 <div class="sample"><div class="bar">markdown<button type="button">Copy</button></div><pre class="markdown" tabindex="0"><code># v1.4.1
 
@@ -82,7 +82,7 @@
 ## Review manually
 
 - Review the rollout plan</code></pre></div>
-<p>The script needs the terminal capability only to read standard input. Fresco Script receives plain lines and returns one Markdown string. It never runs commands from the history.</p>
+<p>The script needs the terminal capability only to read standard input. Cedron receives plain lines and returns one Markdown string. It never runs commands from the history.</p>
 </section><section><h2 id="select-what-actually-ships">Select what actually ships</h2>
 <p>Run these commands in your project. Start with the last deployed tag, which might differ from the most recent tag. Replace <code>v1.4.0</code> with that tag and update the new release title. Adjust the path to the script if you saved it elsewhere.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git tag --list
@@ -91,13 +91,13 @@ git log --no-merges --format='%s (%h)' "$base..HEAD"</code></pre></div>
 <p>Check the range before writing a draft. Git includes commits reachable from HEAD that the previous release did not contain. It leaves out uncommitted changes. The short hash lets a reviewer inspect each change later.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>set -o pipefail
 git log --no-merges --format='%s (%h)' "$base..HEAD" |
-  fres --allow terminal release-notes.fres v1.4.1</code></pre></div>
+  cedr --allow terminal release-notes.cedr v1.4.1</code></pre></div>
 <p>Check for errors from either command. An invalid tag can give Git an error while the script sees an empty stream. When the preview looks right, append <code>&gt; release-draft.md</code> to the final command to save it. Use a fresh filename because shell redirection replaces existing contents.</p>
 <p>If your team writes the release summary on merge commits, try <code>git log --first-parent --format='%s (%h)' "$base..HEAD"</code> instead. Compare the two lists before choosing which to publish.</p>
 </section><section><h2 id="read-the-complete-program">Read the complete program</h2>
 <p>The table at the top controls both order and membership. Each subject gets one heading. Within each group the script keeps Git’s input order. A scope such as <code>(api)</code> stays in the bullet for context. The classifier uses only the first colon followed by a space, so later punctuation survives.</p>
-<p><a download="" href="assets/guides/release-notes.fres">Download release-notes.fres</a></p>
-<div class="sample"><div class="bar">release-notes.fres<button type="button">Copy</button></div><pre class="release-notes.fres" tabindex="0"><code>; Read one Git subject per line. Keep optional short hashes in the text.
+<p><a href="assets/guides/release-notes.cedr">Download release-notes.cedr</a></p>
+<div class="sample"><div class="bar">release-notes.cedr<button type="button">Copy</button></div><pre class="release-notes.cedr" tabindex="0"><code>; Read one Git subject per line. Keep optional short hashes in the text.
 (import "std/string")
 (import "std/regex")
 
@@ -150,26 +150,26 @@ git log --no-merges --format='%s (%h)' "$base..HEAD" |
       (string-join sections "\n\n")))</code></pre></div>
 </section><section><h2 id="adapt-the-groups-to-your-repository">Adapt the groups to your repository</h2>
 <p>Suppose the team uses <code>hotfix:</code> for urgent patches and <code>ops:</code> for deployment changes. Inside <code>groups</code>, replace the single Fixes row with these two rows.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>("Fixes" "fix" "revert" "hotfix")
+<div class="sample"><div class="bar">cedr<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>("Fixes" "fix" "revert" "hotfix")
 ("Deployment" "ops" "deploy")</code></pre></div>
 <p>Use lowercase type names. The first matching row wins, so move an existing type out of its previous group if you reassign it. Keep the headings unique. The special names <code>Breaking changes</code> and <code>Review manually</code> are also used in <code>classify</code>.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'ops: restart workers' 'hotfix(ui): restore retry limit' 'ops!: replace queue format' |
-  fres --allow terminal release-notes.fres</code></pre></div>
+  cedr --allow terminal release-notes.cedr</code></pre></div>
 <p>With no title argument, expect <code>Unreleased</code>. The queue change should appear first under Breaking changes. The retry-limit fix belongs under Fixes and the worker restart under Deployment.</p>
 </section><section><h2 id="check-the-boundaries">Check the boundaries</h2>
 <p>Try an empty range. This is a valid Git query with no changes.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log --format='%s' HEAD..HEAD |
-  fres --allow terminal release-notes.fres</code></pre></div>
+  cedr --allow terminal release-notes.cedr</code></pre></div>
 <p>Expect the heading <code>Unreleased</code> and the sentence <code>No commits in this range.</code> Then test two fixes, a blank line and an unfamiliar type.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'fix: preserve names' '' 'FIX(ui): label: retry count' 'release: confirm signing' |
-  fres --allow terminal release-notes.fres</code></pre></div>
+  cedr --allow terminal release-notes.cedr</code></pre></div>
 <p>The two fixes should stay in order, including the second colon. The blank line disappears. The release item goes under Review manually. In the website repository, run <code>python3 tools/check-release-notes.py</code> against the original script to check all seven groups using a temporary Git history.</p>
 </section><section><h2 id="edit-the-draft-for-readers">Edit the draft for readers</h2>
 <p>The classifier recognizes a breaking marker in a subject like <code>feat(api)!:</code>. It cannot see a <code>BREAKING CHANGE:</code> footer in the commit body. Inspect those separately before publishing.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log --format='%h %s%n%b' --grep='BREAKING[ -]CHANGE:' "$base..HEAD"</code></pre></div>
 <p>Read the full diff for each migration, resolve reverts, check Markdown links and remove internal details. Rewrite technical labels into observable outcomes. For the validation change, a useful release note is “An invoice batch containing an invalid line is now rejected as a whole instead of returning a partial total.” For the API change, show callers exactly which field to rename and when the old one stops working.</p>
-<p>The grouped draft is the raw material; the reader-facing edit is the release. The <a href="wiki-script-reference-complete.html">complete reference</a> lists <code>std/string</code> and <code>std/regex</code>, the two modules that do the classification, and the <a href="fresco-script.html">language guide</a> has the full playground.</p>
+<p>The grouped draft is the raw material; the reader-facing edit is the release. The <a href="wiki-script-reference-complete.html">complete reference</a> lists <code>std/string</code> and <code>std/regex</code>, the two modules that do the classification, and the <a href="cedron.html">language guide</a> has the full playground.</p>
 </section></article>
-<nav class="pager" aria-label="Continue reading"><a href="wiki-release-desk.html"><small>Previous</small>03 · Build a release panel</a><a href="wiki-workspace.html"><small>Next</small>Working in Fresco</a></nav>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-release-desk.html"><small>Previous</small>03 · Build a release panel</a><a href="wiki-workspace.html"><small>Next</small>Working in Cedron Lab</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#try-a-four-commit-release">Try a four-commit release</a><a href="#select-what-actually-ships">Select what actually ships</a><a href="#read-the-complete-program">Read the complete program</a><a href="#adapt-the-groups-to-your-repository">Adapt the groups to your repository</a><a href="#check-the-boundaries">Check the boundaries</a><a href="#edit-the-draft-for-readers">Edit the draft for readers</a></aside></div></body></html>

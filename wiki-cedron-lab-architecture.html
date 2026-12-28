@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron Lab architecture · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab architecture — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-architecture.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron-lab-architecture">Cedron Lab architecture</h1>
+<p class="lead">This page maps the workspace repositories and crates, the runtime paths that carry a request or a program from a person to a model and back, what Rust owns versus what <code>.cedr</code> policy owns, the security boundaries, and the extension model. User guides for each surface are linked throughout; the <a href="wiki-cedron-lab-docs-index.html">documentation index</a> lists all of them.</p>
+<section><h2 id="repositories-and-workspace-map">Repositories and workspace map</h2>
+<p>Cedron Lab is the Rust workspace at the repository root. The workspace members are declared in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/Cargo.toml"><code>Cargo.toml</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>root <code>cedron-lab</code> (<code>src/</code>)</td>
+<td>Terminal app, command-line dispatch, feature composition, root integration tests</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-core/README.md"><code>cedron-core</code></a></td>
+<td>Shared model: config, sessions, deterministic Cedron runs, canvas model, process registry, cost, contracts, memory, tabs, theme</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-agent/README.md"><code>cedron-agent</code></a></td>
+<td>Agent runtime: providers, credentials, model catalogue, conductor/AgentCore loops, tools, AgentCore events, narration, solve/preview, web/browser bridge</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-roster/README.md"><code>cedron-roster</code></a></td>
+<td>Offline deterministic Roster: programs, domains, levels, team, effects and the success/probability equations</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-project/README.md"><code>cedron-project</code></a></td>
+<td>Scheduler, Portfolio, Directors and workers, rules, watchers, playbooks/effects, history, background host, Cedron host and configuration scripts</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-plugin/README.md"><code>cedron-plugin</code></a></td>
+<td>Plugin manifests, capability-checked hooks and host bindings, registries, proposals/revisions, worked transactions, native UI tree protocol</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/README.md"><code>cedr</code></a></td>
+<td>Embeddable Cedron runtime and standalone runner: a Cedron runtime plus the bundled Cedron AI workflow engine and typechecker, plus Cedron syntax, libraries, OS host and a Steel dependency</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-workspace/README.md"><code>cedron-workspace</code></a></td>
+<td>Cedron editor state and Vim mechanics, checkpoint veneer, input-port and supervisor sidecars</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/README.md"><code>cedron-visual</code></a></td>
+<td>Native egui desktop application (<code>cedron-visual</code> binary and <code>cedron-lab visual</code>)</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-browser/README.md"><code>cedron-browser</code></a></td>
+<td>Dependency-free web reader: robots-respecting fetch/crawl/index, provisioned Chromium and CDP</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-computer/README.md"><code>cedron-computer</code></a></td>
+<td>Capability-checked, audited computer control: screen observation/OCR/watch, input/clipboard/processes, validated drawing scenes, SVG/HTML/PNG snapshots and best-effort live overlay; see <a href="wiki-cedron-lab-computer.html">COMPUTER</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-telegram/README.md"><code>cedron-telegram</code></a></td>
+<td>Optional Telegram adapter for Scheduler, bot service, configuration screens and figures</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-graphics/Cargo.toml"><code>cedron-graphics</code></a></td>
+<td>Std-only 2D graphics core: geometry, colors/paints/gradients/patterns, paths/shapes, typography, styles/filters/clips/masks, deterministic scenes, neutral serialization, SVG/HTML/software-PNG renderers; see <a href="wiki-graphics.html">GRAPHICS</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-graphics-script/Cargo.toml"><code>cedron-graphics-script</code></a></td>
+<td>Capability-checked <code>graphics/*</code> host bindings and <code>GraphicsHost</code>/<code>GraphicsCapabilities</code>, plus the pure Cedron <code>std/graphics</code> prelude for Cedron; see <a href="wiki-graphics.html">GRAPHICS</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-tensor/README.md"><code>cedron-tensor</code></a></td>
+<td>Backend-neutral <code>f32</code> tensor value and backend contract for future differentiable Cedron work</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-conformance/README.md"><code>cedron-conformance</code></a></td>
+<td>Cedron language conformance programs and measured cost corpus against real local models</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-testbed/README.md"><code>cedron-testbed</code></a></td>
+<td>Std-only isolated environment, Sandbox, HTTP stub, PTY and Xvfb helpers for end-to-end tests</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/engine"><code>cedron/engine</code></a></td>
+<td>Bundled Cedron AI workflow and orchestration engine (<code>cedron-ai</code>), source and AGPL-3.0-only license</td>
+</tr>
+</tbody>
+</table>
+<p>Related material lives here but is not a workspace crate:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook"><code>docs/handbook</code></a> — long-form chapters describing the Cedron and UI design.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/examples"><code>examples</code></a> — Cedron and plugin examples; <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/examples/plugins"><code>examples/plugins</code></a> includes the bundled default plugins.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/scripts"><code>scripts</code></a> — the Rust <code>test_sandbox.rs</code> bootstrap source and <code>scripts/test</code> launcher; documentation, claims, cargo, license and scenario checks are subcommands of the Rust <code>cedron-qa</code> tool in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-qa"><code>cedron-qa</code></a>.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/tests"><code>tests</code></a> — root native integration tests (Terminal PTY, worker/chat/Cedron flows, Xvfb desktop tests).</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/bench"><code>bench</code></a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/bench/paired"><code>bench/paired</code></a> — measurement harnesses and recorded comparisons; recorded benchmark data outside bench/ is gitignored and stays local.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/ai-collection/README.md"><code>ai-collection</code></a> — checkout of the shared Cedron module collection; Cedron Lab reads local checkouts and the cache under <code>~/.cedron</code> without fetching.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/ai-collection"><code>ai-collection</code></a> modules are not built into the binary; the bundled <code>std/*</code> modules and the pure <code>std/cedron-lab/*</code> system library are embedded through <code>cedron</code>.</li>
+<li>The standalone runner and embedding crate also publish as the independent repository <code>fmzbl-studio/cedron</code>; the workspace copy in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/README.md"><code>cedr</code></a> is the crate this repository builds against.</li>
+<li>The <strong>Bootstrap</strong> DAW is an external sibling project reached by <code>cedron-lab bootstrap</code>, which forwards arguments to its CLI and requires no agent initialization. See <a href="wiki-cedron-lab-bootstrap.html">Controlling Bootstrap from Cedron Lab</a>.</li>
+<li>The public website and installer live outside this repository; the root <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/README.md">README</a> documents install commands.</li>
+</ul>
+</section><section><h2 id="binaries-features-and-front-ends">Binaries, features and front ends</h2>
+<p>The root <code>Cargo.toml</code> composes one binary (<code>cedron-lab</code>) and one library (<code>cedron-lab</code>) from the workspace crates:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app</code></td>
+<td>yes</td>
+<td>Project, computer control, workspace, self-update and plugin desktop/graphics/native-window hosts</td>
+</tr>
+<tr>
+<td><code>tui</code>, <code>api</code></td>
+<td>yes</td>
+<td>Fullscreen ratatui terminal app, HTTP providers and streaming/catalogue</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>yes</td>
+<td><code>cedron-lab workflow</code> and <code>cedron-workflow</code>, independent of the app and GUI stacks</td>
+</tr>
+<tr>
+<td><code>gui</code> (alias <code>visual</code>)</td>
+<td>no</td>
+<td><code>cedron-lab visual</code> via <code>cedron-visual</code> without the terminal/update/Telegram stack</td>
+</tr>
+<tr>
+<td><code>gui-script</code></td>
+<td>no</td>
+<td><code>gui</code> plus the explicit Cedron graphics, window and UI host contract</td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td>no</td>
+<td><code>cedron-browser</code> tools and the Visual web pane (<code>cedron-visual?/browser</code>)</td>
+</tr>
+<tr>
+<td><code>telegram</code></td>
+<td>no</td>
+<td><code>cedron-lab telegram</code> via <code>cedron-telegram</code></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>--no-default-features</code> the binary is a plain line REPL with no terminal UI, HTTP providers or application layer; only shell-out backends (<code>claude</code>, <code>ollama</code>) remain. See <a href="wiki-cedron-lab-features.html">Features and build matrix</a> for lean workflow-only and GUI-only builds and workspace crate features. The standalone desktop binary is built from <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/README.md"><code>cedron-visual</code></a> and links no terminal app. Capabilities and binaries are summarized in <a href="wiki-cedron-lab-capabilities.html">Interfaces and features</a>.</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>            Terminal (TUI / line REPL)              Desktop (cedron-visual)
+                 cedron-lab CLI  (src/)                        egui window
+                        │                                    │
+                        └───────────────┬────────────────────┘
+                                        │
+                     ┌──────────────────┼──────────────────┐
+               cedron-core         cedron-agent         cedron-project
+            config, sessions,  providers, loops,   Portfolio, Directors,
+            runs, canvas,     tools, narration    playbooks, host,
+            processes, cost                         Script host
+                     └──────────────────┼──────────────────┘
+                          cedron-workspace · cedron-plugin · cedron-roster
+                                        │
+                         Cedron runtime (cedron/engine)
+                                        │
+            local model (Ollama / CLI) · hosted provider (HTTP)</code></pre></div>
+<p>The root binary owns process entry, command dispatch, feature gating, configuration/script startup and the app control bridge. <code>src/lib.rs</code> re-exports the shared modules under their historical paths so both the TUI and one-shot commands use the same implementations.</p>
+</section><section><h2 id="data-and-authority-flow">Data and authority flow</h2>
+<h3 id="configuration-and-secrets">Configuration and secrets</h3>
+<ol type="1">
+<li><code>cedron_core::config</code> owns the generated, non-secret user settings file: <code>$XDG_CONFIG_HOME/cedron-lab/config</code> or <code>~/.config/cedron-lab/config</code>. On first run it is written with every documented default; existing files are never rewritten.</li>
+<li>Effective order for uppercase settings: explicit environment variable, then <code>cedron-lab/config</code>, then the documented default. Lowercase editor preferences (<code>theme</code>, <code>vim_mode</code>) stay file-backed. A Cedron run adds <code>config.cedr</code>, <code>settings.env</code> and typed flags on top. See <a href="wiki-settings.html#precedence-and-storage">Configuration</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CONFIGURATION.md#program-run-configuration-configfres">program run configuration</a>.</li>
+<li>Provider and search API keys are not settings. <code>cedron_agent::auth</code> keeps them in an owner-only credentials file and seeds the process environment only for variables the caller did not export explicitly. <code>cedron-lab auth</code> and the Visual Settings form edit the same store.</li>
+<li>Telegram has its own owner-only JSON configuration and optional environment overrides; its token is never placed in <code>cedron-lab/config</code>. See <a href="wiki-cedron-lab-telegram.html#build-and-configure">Telegram</a>.</li>
+<li>On startup, the root binary loads configuration scripts through <code>cedron_project::config_script::load_startup()</code>; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/ARCHITECTURE.md#cedr-and-configuration-entry-points">Cedron and configuration entry points</a>.</li>
+</ol>
+<h3 id="a-conversational-agent-turn">A conversational agent turn</h3>
+<ol type="1">
+<li><strong>Front end</strong> — the terminal app, Visual Home, Telegram or <code>cedron-lab chat</code>/a bare CLI intent builds a turn request. Chat and Scheduler share the AgentCore turn contract in <code>cedron-core</code> and the loop in <code>cedron-agent</code>. A typed message while a turn is running goes through the <code>cedron-core::inbox</code> file and is drained at the next tool boundary.</li>
+<li><strong>Model selection</strong> — <code>provider::Spec</code> names the mind (<code>ollama:...</code>, <code>openrouter:...</code>, <code>anthropic:...</code>, <code>chatgpt</code>/CLI kinds, <code>sim</code>, or a role alias such as <code>role:expert</code>). <code>auth</code> supplies credentials; <code>catalogue</code> lists available models with cost and context window.</li>
+<li><strong>Authority</strong> — before work starts, the host settles what the conversation may do (<code>Answer</code>, <code>Edits</code>, <code>Commands</code>), independent of provider mechanics. Tool review and permission prompts stay host policy; see the <a href="wiki-cedron-lab-architecture.html#security-boundaries">security boundaries</a>.</li>
+<li><strong>Loop</strong> — <code>Conductor::bind</code> sizes history and working evidence from the selected model's window and the shared budgets in <code>cedron-core</code>. Each iteration sends system, transcript and tools to the provider, parses a text <code>&lt;act&gt;</code> protocol or native tool call, executes the tool in the workspace, appends the observation and repeats until <code>finish</code>, a turn limit, cancellation or a refusal. <code>agent_core::Event</code> reports <code>Thinking</code>, <code>Replied</code>, <code>Acting</code>, <code>Acted</code> and <code>Said</code>; <code>Event::line</code> produces the shared narration grammar read by every surface. See <a href="wiki-cedron-lab-agent.html#running-a-turn">AgentCore</a>, <a href="wiki-cedron-lab-agent.html#narration">narration</a> and <a href="wiki-cedron-lab-agent.html#failures">failures</a>.</li>
+<li><strong>Context</strong> — working observations fold into evidence IDs; memdex keys and the evidence store let <code>recall</code> recover omitted text. Archives are never shortened to fit a model; only recent conversation and working evidence are. See <a href="wiki-cedron-lab-memdex.html">Memdex</a> and <a href="wiki-cedron-lab-agent-efficiency.html">efficiency notes</a>.</li>
+<li><strong>Scheduler routing</strong> — Scheduler is a tool-using agent over the portfolio with a routing ladder: direct instruction, answer, do it, delegate parts, choose a fitting worker, or use the Portfolio. Proposed changes are playbooks and wait for acceptance unless auto-accept applies. See <a href="wiki-cedron-lab-agent.html#how-scheduler-routes-a-request">how Scheduler routes a request</a> and <a href="wiki-cedron-lab-project.html">The Project</a>.</li>
+</ol>
+<h3 id="a-cedron-program-run">A Cedron program run</h3>
+<p>Cedron is Cedron Lab's orchestration language (grammar, runtime, cost and standard library live in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/engine"><code>cedron/engine</code></a>; the Cedron Lab guide is <a href="wiki-cedron-ai.html">Cedron AI in Cedron Lab</a>):</p>
+<ol type="1">
+<li><strong>Source and checks</strong> — the editor uses <code>cedron-workspace</code> state; parsing, type inference, offline import resolution and static call floors come from <code>cedron-ai</code>, wrapped by <code>cedron_core::cost</code> and the CLI <code>cedron-lab ai check</code>. <code>cedron-workspace</code> never parses Cedron itself.</li>
+<li><strong>Hosts and execution</strong> — <code>cedron-lab ai run</code>, the TUI's Cedron workspace, the Visual editor/run desk, detached <code>cedron-lab processes run</code> records and the Project's <code>thinking</code>/delivery all execute through the Cedron runtime with a host-supplied <code>ModelHost</code> and <code>Inlet</code>:
+<ul>
+<li>model-calling nodes call the selected provider with a visible context envelope; <code>?</code> flashback selects the run's own record; <code>&gt;&lt;</code> is the one generative form that receives source and record;</li>
+<li>tool-using direct mode gives a quoted prompt one scoped agent, and orchestration mode composes a Cedron program first;</li>
+<li><code>config.cedr</code> settings apply to every host of that program.</li>
+</ul></li>
+<li><strong>Durability</strong> — a hosted child shares one prompt journal (<code>CEDRON_AI_CHECKPOINT</code>) through <code>cedron-workspace</code>; paused/awaiting-input runs use a sidecar inlet file (<code>CEDRON_AI_INLET</code>), and supervisor directives use <code>CEDRON_AI_DIRECTIVE</code>. Detached runs register in <code>cedron_core::processes</code> with logs and process-group control. See <a href="wiki-runs.html">detached processes</a> and <a href="wiki-cedron-ai.html#running-a-program-with-its-own-configuration">Cedron run configuration</a>.</li>
+<li><strong>Visual and structural surfaces</strong> — the canvas model in <code>cedron_core::visual</code> generates and loads source both ways; <code>cedron-visual</code> paints it; structural context selection and macros stay language features. Cedron runs also support Git worktree isolation (<code>CEDRON_AI_GIT_WORKTREES</code>) for parallel tool-using branches.</li>
+<li><strong>Inside an agent turn</strong> — the <code>ai_eval</code> tool evaluates bounded programs through the same runtime with model calls capped and no Cedron Lab tools or external modules; see <a href="wiki-cedron-turns.html">Cedron inside an agent turn</a>.</li>
+</ol>
+<h3 id="portfolio-scheduler-and-the-background-host">Portfolio, Scheduler and the background host</h3>
+<p><code>cedron-project</code> models everything running as one tree:</p>
+<ul>
+<li><strong>Root</strong> — home versus project Bundle: a project carrying <code>.bundle/</code> stores its own state and resources; otherwise Cedron Lab uses the home session store (<code>~/.cedron/sessions/director/...</code>). Root resolution is centralized in <code>root.rs</code>.</li>
+<li><strong>Topology</strong> — <code>topology.rs</code> reads Directors and workers from disk as a snapshot; it never holds locks while checking.</li>
+<li><strong>Playbook planning</strong> — a playbook is a Cedron program run through the bundled framework library with a pure <code>ModelHost</code>; <code>playbook::plan</code> returns a typed <code>Execution</code> of <code>Effect</code> values without firing a model. Tests and previews use the same planner as the hosts.</li>
+<li><strong>Acceptance and delivery</strong> — hosts apply plans through <code>delivery</code>; work that needs a running Director is queued in the project inbox. Scheduler proposes plans over the open window/app-control channel; approval policy belongs to the host and user settings. See <a href="wiki-cedron-lab-project.html#playbooks">playbooks</a>.</li>
+<li><strong>Host</strong> — <code>host.rs</code> is the Project with no window open: it drains inboxes, founds Directors a bootstrap asks for, runs watchers/schedules and dispatches work. <code>cedron-lab bundle</code>/<code>cedron-lab portfolio</code>/<code>cedron-lab project</code>, <code>/bundle</code>, and the Visual Director workspace are three hosts over this one model. See <a href="wiki-cedron-lab-project.html#running-in-the-background">running in the background</a> and <a href="wiki-cedron-lab-project.html">The Project</a>.</li>
+<li><strong>History and recovery</strong> — append-only facts fold into emergent structure; run logs, leases, the recovery matrix and janitor define what may happen when a run stops between steps. The frozen record contracts live in <code>cedron-core::contracts</code> and <code>cedron-project::run_log</code>/<code>dispatch_protocol</code>, not in front ends.</li>
+</ul>
+<h3 id="detached-runs-and-the-process-registry">Detached runs and the process registry</h3>
+<p><code>cedron_core::processes</code> is a filesystem registry under <code>$CEDRON_PROCESSES_DIR</code> (default <code>~/.cedron/processes</code>): one plain record and log per run, with the operating system process table as the truth for liveness. A detached run leads its own session and redirects output to a file; any later Cedron Lab (terminal, Visual, <code>cedron-lab processes</code>) can adopt, inspect, pause, resume, feed an input port or stop it. Stopping signals the process group so child model and command processes end too. See <a href="wiki-runs.html">Detached runs</a>.</p>
+<h3 id="ui-surfaces">UI surfaces</h3>
+<ul>
+<li><strong>Terminal (<code>cedron-lab</code>)</strong> — ratatui fullscreen app with Cedron editing/runs, chat, <code>/bundle</code> Project commands, <code>/processes</code>, plugin forms, settings, programs and optional <code>/browser</code> and Telegram screens. A plain line REPL replaces it when the <code>tui</code> feature is off.</li>
+<li><strong>Native Visual (<code>cedron-visual</code>)</strong> — egui desktop app over the same core, workspace and agent crates: Home/Scheduler conversation, Cedron editor and canvas, Runs/trace, Portfolio/Director workspace, Settings/credentials, Plugins and plugin surfaces, and optional web pane. Rendering is native OpenGL with no webview. Window docking and tearing off are documented in <a href="wiki-cedron-lab-window-management.html">Window management</a>.</li>
+<li><strong>Command line</strong> — <code>cedron-lab &lt;command&gt;</code> shares the root binary; documented in <a href="wiki-cedron-lab-capabilities.html">Interfaces and features</a>, <a href="wiki-cedron-ai.html">Cedron AI in Cedron Lab</a> and <a href="wiki-cedron-lab-project.html#commands">The Project</a>.</li>
+<li><strong>Telegram</strong> — messages work in the same Scheduler conversation; see <a href="wiki-cedron-lab-telegram.html">Telegram</a>.</li>
+<li><strong>Plugin surfaces</strong> — plugin hooks return validated data, never code that the paint thread executes; see <a href="wiki-cedron-lab-ui-reference.html#surface-grammar">latest UI reference</a>.</li>
+</ul>
+</section><section><h2 id="rust-core-versus-cedr-policy">Rust core versus <code>.cedr</code> policy</h2>
+<p>Cedron Lab keeps authority in Rust and pushes user-editable policy into <code>.cedr</code> programs under explicit capability grants.</p>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Rust core (<code>cedron-*</code> crates)</th>
+<th><code>.cedr</code> policy / extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings shape</td>
+<td>Defines <code>CONFIG_KEYS</code>/<code>CONFIG_DOCS</code>, paths, validation, precedence and credential separation</td>
+<td>Reads known settings, overrides for the process or saves known keys via config scripts; plugin settings live in plugin declarations</td>
+</tr>
+<tr>
+<td>Plugin loading</td>
+<td>Parses manifests, validates clauses/hooks/names/limits, compiles hooks, enforces capabilities and audits denials, owns registry scopes and atomic state</td>
+<td>Manifest, hook bodies, settings defaults, pages/tools/schedules/subscriptions, thresholds and actions</td>
+</tr>
+<tr>
+<td>Dispatch/spend policy</td>
+<td>Loads enabled plugins, evaluates hooks, composes gates by maximum restriction, decodes <code>allow</code>/<code>plan</code>/<code>deny</code> and applies the result</td>
+<td>Credit/threshold rules live in hook code rather than in the Rust dispatcher</td>
+</tr>
+<tr>
+<td>Script effects</td>
+<td>Declares host bindings, validates arguments, checks capability before each effect, bounds source/text/output, reports diagnostics</td>
+<td>Computes what it wants with pure Cedron and requests host effects explicitly</td>
+</tr>
+<tr>
+<td>Cedron bridge</td>
+<td>Caps source/input/output at 64 KiB, sets zero model calls and imports, provides only <code>(&amp;)</code> input</td>
+<td>Uses Cedron expressions and data in plugins/config scripts</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Owns chrome, layout, input focus, validation, rendering and approval dialogs</td>
+<td>Returns a bounded validated widget/canvas tree and handles events in hooks</td>
+</tr>
+<tr>
+<td>Proposals and rewrites</td>
+<td>Binds proposals to exact installed source, rejects identity/permission changes, requires explicit approval, keeps prior source and rollback checks</td>
+<td>A hook generates candidate source or an action payload; it has no write path to the registry</td>
+</tr>
+<tr>
+<td>Cedron language</td>
+<td><code>cedron-ai</code> owns syntax, type checking, cost, runtime limits, records, modules and journals</td>
+<td>Programs written in Cedron (playbooks, runs, framework modules)</td>
+</tr>
+<tr>
+<td>Agent runtime</td>
+<td>Owns loop, provider protocol, budgets, tools, authority, review and checkpoints</td>
+<td>Tool/plugin results, world rules, Scheduler routing subscriptions and prompts</td>
+</tr>
+<tr>
+<td>Portfolio state</td>
+<td>Owns roots, registry, typed effects, delivery, history, recovery and host scheduling; applies authoritative pins, validation and fallbacks</td>
+<td>Playbooks plan effects; rules and framework modules guide workers; bundled <code>std/cedron-lab/*</code> system modules supply shared policy helpers; bundled <code>portfolio.cedr</code> supplies bounded policy hooks (turn ceilings, turn kind, bash exemption, narration, provider sort, retry backoff, watcher prompt) that <code>cedron.cedr</code>/<code>config.cedr</code> override via <code>cedron-lab/policy-set</code></td>
+</tr>
+</tbody>
+</table>
+<p>The practical rule: a script or program can <strong>ask</strong> the host for an effect, and Rust decides whether the capability, authority, limits and user approval allow it. Scripts do not receive ambient filesystem, network or shell access from Cedron itself.</p>
+<p><strong>Preference ladder:</strong> put a feature in the highest layer that fits — <strong>Cedron <code>.cedr</code></strong> for configuration, policy, automation, plugins and declarative extension; <strong>Cedron</strong> for workflow/orchestration and language semantics; <strong>Rust</strong> underneath for authoritative engines, state, security, atomic transactions, persistence and performance. Policy should live in one place (<code>.cedr</code>), not be duplicated in Rust; Rust keeps precedence, validation and safe fallbacks. See <a href="wiki-cedron-guide.html#language-and-host-ladder">Cedron</a>.</p>
+</section><section><h2 id="security-boundaries">Security boundaries</h2>
+<p>Cedron Lab runs coding agents that can read and change files and execute commands, and it can send context to a selected provider. Review program source and tool permissions before granting access. Security fixes target <code>main</code>; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/SECURITY.md">SECURITY</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>What enforces it</th>
+<th>Notes and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversation authority</td>
+<td><code>cedron-core::authority</code> settles <code>Answer</code> (reply only), <code>Edits</code> (read/change files) and <code>Commands</code> (run commands, including <code>sudo</code> if configured) before the turn; hosts own prompts and review</td>
+<td>Legacy <code>CEDRON_ALLOW_TOOLS</code> mappings are handled by the same authority model; the visual and terminal hosts show their own permission flows</td>
+</tr>
+<tr>
+<td>Tool execution in agents</td>
+<td>Conductor/ToolAgent tools run in the host workspace; Bash timeouts and command budgets come from config; hooks pass through host review</td>
+<td>Tool loops trust the model's requested actions only within the granted authority; a tool can still modify files or run commands the user allowed</td>
+</tr>
+<tr>
+<td>Cedron execution</td>
+<td>Runtime limits (calls, modules, macro expansions, context visits, output caps), host-supplied <code>ModelHost</code>/<code>Inlet</code>, no ambient capabilities in <code>ai_eval</code>, configurable ceilings/prices</td>
+<td>Generated source is executable authority only after the host accepts it; <code>cedron-lab ai run</code> is stricter without <code>--allow-tools</code></td>
+</tr>
+<tr>
+<td>Plugin capabilities</td>
+<td>Manifest capability allow-list checked on every host binding; input is data, never interpolated Cedron; source ≤ 256 KiB; state transactions publish atomically; denials audited</td>
+<td>Pure hooks may still be expensive until cooperative watchdog/host bounds apply; plugin review still matters</td>
+</tr>
+<tr>
+<td>Reviewed self-rewrites</td>
+<td>Proposal validates same identity, no new permissions, ≤ 64 KiB, compiles; apply requires approved action bound to current source; rollback checks reviewed backup</td>
+<td>An operator decision is the commit point; a compiled VM still has no registry write path</td>
+</tr>
+<tr>
+<td>Configuration scripts</td>
+<td><code>Capabilities::CONFIG</code> grants config read/runtime/write, paths, notify and bounded Cedron only — no ambient file, network, shell, app or plugin authority; ≤ 256 KiB source, 64 KiB text</td>
+<td>Scripts load at startup and errors become diagnostics; test sandbox suppresses automatic loading unless opted in</td>
+</tr>
+<tr>
+<td>Provider credentials</td>
+<td>Owner-only credentials file (<code>0600</code>), redacted display, explicit environment override, no keys in <code>cedron-lab/config</code></td>
+<td>The host and its providers can read the credentials; child agents inherit only what the host allows</td>
+</tr>
+<tr>
+<td>Local model and CLI backends</td>
+<td>Shell-out to <code>claude</code> and <code>ollama</code>; <code>Simulated</code> performs no model work</td>
+<td>CLI backends retain their own authentication and permission models; Cedron Lab tool authority is still passed through host policy</td>
+</tr>
+<tr>
+<td>Browser / web</td>
+<td><code>cedron-browser</code> uses system <code>curl</code> for HTTP and its own pinned Chromium snapshot on an empty profile; <code>robots.txt</code>, per-host rate limits, backoff, <code>Retry-After</code>, <code>noindex</code>, byte/depth/host budgets and honest User-Agent are crawler branches; URL parser refuses credentials</td>
+<td>It does not defeat bot detection, spoof fingerprints, rotate identities, solve challenges or reach logins/paywalls; no stealth/ignore-robots flags. See <a href="wiki-cedron-lab-browser.html#the-rules-as-code">rules as code</a> and <a href="wiki-cedron-lab-browser.html#the-line-that-is-not-crossed">the line not crossed</a></td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>Approved numeric user IDs only, private chats only, owner-only config file and state, machine-wide token lock prevents duplicate pollers, test sandbox forces loopback sentinel URL</td>
+<td>A bot token is a live credential; public API traffic is explicit and tests must use a local HTTP stub</td>
+</tr>
+<tr>
+<td>Detached processes</td>
+<td>Registry files plus OS process table; process-group stop with escalation; adoption from another front end</td>
+<td>Detached process management is documented for Linux and macOS; Windows is not supported</td>
+</tr>
+<tr>
+<td>Test sandbox</td>
+<td><code>scripts/test</code>/<code>cedron-testbed</code> builds an allow-listed child environment, private home/XDG/session/process dirs and isolated target, and removes temporary roots</td>
+<td>Environment isolation, <strong>not</strong> a security boundary: children keep caller filesystem/network access. See <a href="wiki-cedron-lab-testing.html#what-isolation-guarantees">isolation guarantees</a></td>
+</tr>
+<tr>
+<td>Cedron watchdog</td>
+<td>Two-second cooperative call watchdog and bounded source/text</td>
+<td>Cooperative; it cannot impose a memory quota or stop a blocked host callback. Untrusted scripts need process isolation and OS limits</td>
+</tr>
+<tr>
+<td>Tensor boundary</td>
+<td><code>cedron-tensor</code> is separate from Cedron's exact numeric plane; crossings are explicit and host-bounded</td>
+<td>Training capabilities, corpora and checkpoints are not implemented yet</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="extension-model">Extension model</h2>
+<h3 id="plugins">Plugins</h3>
+<p>The implemented extension surface is a single <code>.cedr</code> plugin manifest:</p>
+<ul>
+<li><strong>Manifest</strong> — <code>(plugin "name" ...)</code> with <code>hook</code>s, optional <code>setting</code>, <code>page</code>, <code>tool</code>, <code>every</code>, <code>on</code> and <code>capability</code> clauses. Installation is project-scoped by default, with a global scope available; project and global registries layer without silently overwriting each other. See <a href="wiki-cedron-plugins-reference.html">Plugins</a>, <a href="wiki-cedron-lab-plugin-framework.html#installation-and-data">installation and data</a> and the <a href="wiki-cedron-lab-workshop.html">workshop</a>.</li>
+<li><strong>Hooks and events</strong> — named entry points invoked by commands, forms, schedules, Scheduler tools, events or host topics. Hosts publish topics (name, permission, arity) and subscribers answer with hook results; hosts reconcile conflicts. See <a href="wiki-cedron-lab-plugin-framework.html#extension-points">extension points</a>.</li>
+<li><strong>Scheduler routing</strong> — the <code>chat</code> capability plus <code>scheduler.route</code> subscription lets plugins receive eligible conversation messages; see <a href="wiki-cedron-lab-plugin-framework.html#conversation-routing">conversation routing</a>.</li>
+<li><strong>Live UI</strong> — a <code>ui</code> hook returns a validated tree (mounts <code>workspace</code>, side panels, <code>top</code>/<code>bottom</code>, floating <code>window</code>, native <code>desktop</code>, widgets and <code>Canvas</code> primitives); the host draws native widgets and sends events back. See <a href="wiki-cedron-lab-ui-reference.html">Building an interactive Cedron Lab UI</a> and its <a href="wiki-cedron-lab-ui-reference.html#registration-and-lifecycle">registration and lifecycle</a>.</li>
+<li><strong>Actions and delivery</strong> — hooks append pending actions with a connector and payload; approval and delivery happen in the host, and per-installation state, pending actions and schedule cursors publish atomically in one rename. See <a href="wiki-cedron-plugins-reference.html#api-reference">Plugins: actions</a> and <a href="wiki-cedron-lab-plugin-framework.html#release-checklist">release checklist</a>.</li>
+<li><strong>Reviewed self-rewrites</strong> — a <code>rewrite</code> proposal adds a candidate source; explicit approval applies it to the registry and keeps the previous source for rollback. See <a href="wiki-cedron-plugins-reference.html#reviewed-self-rewrites">reviewed self-rewrites</a>.</li>
+<li><strong>Dispatch policy</strong> — plugins implementing <code>gate-charge</code>/<code>gate-dispatch</code> participate in spending decisions, composed by maximum restriction. See <a href="wiki-cedron-plugins-reference.html#dispatch-policy">dispatch policy</a>.</li>
+</ul>
+<h3 id="configuration-and-init-scripts">Configuration and init scripts</h3>
+<p><code>cedron.cedr</code> (global user init, <code>$CEDRON_HOME/cedron.cedr</code>) and <code>config.cedr</code> (project/portfolio config) run on the same Cedron engine and host as plugins and <code>cedron</code>, but with the <code>CONFIG</code> capability set:</p>
+<ul>
+<li><strong>Current implementation status</strong> — <code>cedron-project/src/config_script.rs</code> discovers and loads them at startup (global first, project second), the CLI exposes <code>cedron-lab config scripts</code> and <code>cedron-lab config init</code>, and <code>cedron-lab bundle init</code> scaffolds a starter <code>.bundle/config.cedr</code>. Discovery looks for the nearest <code>config.cedr</code> from the working directory up to the active project root, else <code>&lt;project&gt;/.bundle/config.cedr</code>. Scripts run in their own VM; an error reports a diagnostic while earlier effects remain. <a href="wiki-config-script.html">Cedron configuration</a> is the dedicated guide. This is the implemented source behaviour; some older design chapters (<a href="wiki-cedron-lab-plugin-framework.html#shared-capability-model">the shared capability model</a>, <a href="wiki-cedron-lab-handbook-script-core.html">Cedron handbook</a>) describe the same entry points as roadmap or broader vision and may lag the tree.</li>
+<li><strong>Limits</strong> — configuration scripts get read/runtime/write config access, path inspection, notices, bounded model-free Cedron and process-local Portfolio policy overrides; app and plugin capabilities stay opt-in and are not granted by default. Automatic loading is suppressed inside <code>CEDRON_TEST_SANDBOX</code> unless a fixture sets <code>CEDRON_CONFIG_SCRIPT_ALLOW_TEST=1</code>.</li>
+<li><strong>When to use which</strong> — personal, everywhere behaviour belongs in <code>cedron.cedr</code>; behaviour for one project or portfolio belongs in <code>config.cedr</code>. Prefer <code>cedron-lab/set</code> for local overrides; <code>cedron-lab/save</code> edits the persistent user config. <code>cedron-lab/policy-set</code> customizes the bundled <code>portfolio.cedr</code> policy for this process (project config wins over global init); see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CEDRON.md#the-portfolio-as-a-cedr-program">Cedron</a>. See <a href="wiki-settings.html">Configuration</a> for the settings file.</li>
+</ul>
+<h3 id="ui-surfaces-1">UI surfaces</h3>
+<p>Terminal and Visual are independent hosts over shared state; plugin UI mounts and the <code>cedron-lab/app</code> operation bridge let the open window be driven from scripts and automation. <code>cedron-lab app</code> in the CLI uses the same app-control channel. Changes to shared meaning belong in the core/agent/project crates, not in one front end.</p>
+<h3 id="cedron-bridge">Cedron bridge</h3>
+<p>Cedron Lab exposes Cedron in layered, capability-bounded ways:</p>
+<ul>
+<li><strong>Within plugins/config scripts</strong> — <code>cedron-lab/ai</code> (capability <code>ai</code>) runs a fresh deterministic program with zero model calls, zero imports, only <code>(&amp;)</code> input wiring and 64 KiB bounds on source, input and output.</li>
+<li><strong>Inside agent turns</strong> — the <code>ai_eval</code> tool runs bounded programs through the selected model with a capped call budget (<code>CEDRON_AI_MAX_CALLS</code>), no Cedron Lab tools and no external modules; see <a href="wiki-cedron-turns.html">AGENT_CEDRON_AI</a>.</li>
+<li><strong>Hosted runs</strong> — the full runtime (<code>cedron-lab ai run</code>, TUI, Visual, detached processes, Project thinking) supplies modules, limits, model_host/inlet, record, journal and configuration per the host.</li>
+<li><strong>Generated source</strong> — <code>&gt;&lt;</code> is the only generative form that produces and executes Cedron; generated source remains executable authority, subject to the host's checks and authority gates.</li>
+</ul>
+<h3 id="host-capabilities">Host capabilities</h3>
+<p>Two capability tables are the contract:</p>
+<ul>
+<li><strong>Shared script host</strong> (<code>cedron-project::script_host::HOST_BINDINGS</code>): <code>cedron-lab/get</code>, <code>cedron-lab/set</code>, <code>cedron-lab/save</code>, <code>cedron-lab/config-path</code>, <code>cedron-lab/home</code>, <code>cedron-lab/project</code>, <code>cedron-lab/script-path</code>, <code>cedron-lab/notify</code>, <code>cedron-lab/ai</code>, <code>cedron-lab/app</code>, <code>cedron-lab/plugin</code>, read-only <code>cedron-lab/knowledge</code> and <code>cedron-lab/storage</code> inspection, plus the internal line marker. Each binding is gated by the capability bits above (the read-only documentation/storage bindings require none).</li>
+<li><strong>Plugin host</strong> (<code>cedron-plugin</code>): <code>cedron-lab/read</code>, <code>cedron-lab/source</code>, <code>cedron-lab/rewrite</code>, <code>cedron-lab/setting</code>, <code>cedron-lab/json</code>, <code>cedron-lab/get</code>, <code>cedron-lab/put</code>, <code>cedron-lab/propose</code>, <code>cedron-lab/ai</code>, <code>cedron-lab/lines</code>, <code>cedron-lab/line</code>, <code>cedron-lab/recall</code>, <code>cedron-lab/append</code>, <code>cedron-lab/say</code>, <code>cedron-lab/app</code>, gated by the manifest capabilities <code>record-read</code>, <code>record-write</code>, <code>state</code>, <code>propose</code>, <code>app</code>, <code>ai</code>, <code>observe</code>, <code>chat</code>, <code>rewrite</code>. A host binding validates arguments and returns Cedron data across <code>HostDispatch</code>; see <a href="wiki-cedron-plugins-reference.html#api-reference">Plugins</a>.</li>
+</ul>
+</section><section><h2 id="cedron-and-configuration-entry-points">Cedron and configuration entry points</h2>
+<p>Cedron is the engine's scripting layer: one Lisp runtime reaches standalone programs, plugins, configuration scripts, live UI, app automation and bounded Cedron. See <a href="wiki-cedron-guide.html">Cedron architecture and vision</a>, <a href="wiki-config-script.html">Cedron configuration</a>, <a href="wiki-cedron-lab-handbook-script-core.html">the handbook chapter</a> and the standalone <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/README.md">Cedron README</a>.</p>
+<h3 id="standalone-and-embedded">Standalone and embedded</h3>
+<ul>
+<li>The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/README.md"><code>cedr</code></a> crate is independent of Cedron Lab: install it with <code>cargo install --path cedron --locked</code> and run <code>cedr cedron/examples/invoice.cedr 120 80</code>, or build it with <code>cargo build -p cedron</code>. The CLI runs one script with no Cedron Lab installation, account, model or host services (<code>--check</code> compiles without calling it; <code>-</code> reads stdin; arguments after the file are data).</li>
+<li>The Rust boundary is <code>cedron::Value</code> (nil, booleans, signed 64-bit integers, strings, symbols, pairs, vectors), <code>Program::compile</code>/<code>run</code>, <code>Runtime</code> with an <code>Engine</code> and <code>HostDispatch</code>, and <code>Program::with_runtime</code> for embedders. <code>Runtime::new</code> takes explicit name/arity host bindings. Arguments cross as data rather than interpolated source. Replacing Steel means another <code>Engine</code>; replacing the reader is an adapter concern.</li>
+<li>The runtime is a portable Cedron subset: <code>define</code>, <code>lambda</code>, <code>let</code>, named <code>let</code>, <code>begin</code>, <code>if</code>, <code>cond</code>, <code>and</code>, <code>or</code>, quote and <code>-&gt;</code>, with a portable library and primitive inventory in the crate. Full R7RS libraries and VM extensions are outside the contract. The two-second watchdog is cooperative and provides no memory quota; untrusted input needs process isolation.</li>
+<li>The independent <code>fmzbl-studio/cedron</code> repository carries the runner and embedding API; this workspace's copy is what the Cedron Lab binary and crates embed.</li>
+</ul>
+<h3 id="inside-cedron-lab">Inside Cedron Lab</h3>
+<ul>
+<li><strong><code>cedron check|run|eval</code></strong> runs Cedron outside a plugin manifest using <code>cedron_project::script_host</code> and the real <code>CedronBackend</code>, starting with <code>Capabilities::READ_ONLY</code> and accepting opt-in <code>--cap</code> grants.</li>
+<li><strong>Plugins</strong> (<code>cedron-plugin</code>) wrap scripts in manifests and expose the plugin host bindings, registries, UI trees, actions/revisions and dispatch hooks.</li>
+<li><strong>Configuration scripts</strong> (<code>cedron-project::config_script</code>) use the same host with <code>Capabilities::CONFIG</code> at startup, and the CLI reports discovery.</li>
+<li><strong>Other surfaces</strong> — Visual's plugin UI/authoring and app-control bridge use the same plugin seam; new hosts can construct a <code>Host</code> with another <code>Capabilities</code> set or <code>ConfigBackend</code> without changing the language or runtime. The flow is: source → <code>cedron</code> reader/runtime → host bindings and capability check → validated value/effects → diagnostics/audit.</li>
+</ul>
+</section><section><h2 id="current-implementation-status">Current implementation status</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal TUI, plain REPL, CLI dispatch, one-shot commands</td>
+<td>Implemented; feature-gated as documented in <a href="wiki-cedron-lab-capabilities.html">CAPABILITIES</a></td>
+</tr>
+<tr>
+<td>Native Visual app, Portfolio/Director workspace, settings/credentials, window management</td>
+<td>Implemented; <code>visual</code> feature / <code>cedron-visual</code> binary</td>
+</tr>
+<tr>
+<td>Agent runtime, providers, credentials, catalogue, AgentCore loops, streaming, narration</td>
+<td>Implemented; HTTP providers behind <code>api</code>; CLI/Ollama shell out</td>
+</tr>
+<tr>
+<td>Cedron language runtime, checks, cost floors, canvas, runs, checkpoints, input ports</td>
+<td>Implemented via the <code>cedron-ai</code> crate (<code>cedron/engine</code>), <code>cedron-core</code>, <code>cedron-workspace</code></td>
+</tr>
+<tr>
+<td>Smart storage/retention and bounded memory caches</td>
+<td>Implemented in <code>cedron-core/src/storage</code>; CLI <code>cedron-lab storage</code>; see <a href="wiki-cedron-lab-storage.html">STORAGE</a></td>
+</tr>
+<tr>
+<td>Project/Portfolio planner, registry, history, host, delivery, recovery, simulation</td>
+<td>Implemented in <code>cedron-project</code>; background host and front ends share it</td>
+</tr>
+<tr>
+<td>Plugins: manifests, hooks, capabilities, events, schedules, actions, revisions, native UI</td>
+<td>Implemented; documented in <a href="wiki-cedron-plugins-reference.html">PLUGINS</a>, <a href="wiki-cedron-lab-plugin-framework.html">PLUGIN_FRAMEWORK</a>, <a href="wiki-cedron-lab-ui-reference.html">UI</a></td>
+</tr>
+<tr>
+<td>Configuration scripts <code>cedron.cedr</code> / <code>config.cedr</code></td>
+<td>Implemented in current source (<code>cedron-project/src/config_script.rs</code>), with <code>cedron-lab config scripts</code> and <code>cedron-lab config init</code>; some design chapters still label them roadmap</td>
+</tr>
+<tr>
+<td>Standalone Cedron CLI/crate and independent repository</td>
+<td>Implemented; <code>cedron</code> crate and <code>cedron</code> command</td>
+</tr>
+<tr>
+<td>Browser: robots-respecting fetch/crawl/index, provisioned Chromium, CDP actions</td>
+<td>Implemented behind <code>browser</code>; see <a href="wiki-cedron-lab-browser.html">BROWSER</a></td>
+</tr>
+<tr>
+<td>Telegram adapter, background service, screens, figures</td>
+<td>Implemented behind <code>telegram</code>; see <a href="wiki-cedron-lab-telegram.html">TELEGRAM</a></td>
+</tr>
+<tr>
+<td>Detached processes registry and commands</td>
+<td>Implemented; Linux/macOS documented</td>
+</tr>
+<tr>
+<td>Graphics core (<code>cedron-graphics</code>, <code>std/graphics</code>, live plugin widget) and Core Script API (<code>cedron-lab/api</code>, <code>cedron-lab/core</code>, <code>std/cedron-lab/core</code>)</td>
+<td>Implemented; see <a href="wiki-graphics.html">GRAPHICS</a>, <a href="wiki-core.html">CORE_SCRIPT_API</a> and <a href="wiki-cedron-lab-ui-reference.html">UI</a></td>
+</tr>
+<tr>
+<td>Cedron engine scripting design (engine-wide internals, full app widgets)</td>
+<td>Partially implemented / design direction in <a href="wiki-cedron-lab-handbook-script-core.html">the handbook</a>; current host surfaces are the capability tables above</td>
+</tr>
+<tr>
+<td>Tensor layers beyond value + CPU backend (ops, autodiff, parameters, models, Cedron crossing, accelerators)</td>
+<td>Planned; see <a href="wiki-cedron-lab-tensor.html">TENSOR</a></td>
+</tr>
+<tr>
+<td>Portfolio plan items and handbook chapters</td>
+<td>Some describe roadmap; source and per-feature docs are authoritative</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="testing-and-documentation-checks">Testing and documentation checks</h2>
+<ul>
+<li>Tests run through <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/scripts/test"><code>scripts/test</code></a> or <code>cedron-testbed</code> so live state, credentials and the public Telegram API stay out of reach. See <a href="wiki-cedron-lab-testing.html">Testing Cedron Lab in a disposable sandbox</a> for guarantees, focused commands, plain <code>cargo test</code> caveats and the test-suite map.</li>
+<li>Cedron conformance against a real local model lives in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-conformance/README.md"><code>cedron-conformance</code></a>; its offline <code>cost</code> test checks the strict price prediction corpus.</li>
+<li>Documentation CI checks are Rust <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-qa"><code>cedron-qa</code></a> subcommands: <code>cedron-qa doc all</code> validates relative links, anchors and documented <code>cedron-lab</code> commands; <code>cedron-qa claims</code> audits reviewed pages; <code>cedron-qa cargo all</code> validates documented feature and crate claims; <code>cedron-qa license</code> checks licensing metadata; <code>cedron-qa</code> also runs documented scenarios and offline AI behaviour evals.</li>
+<li>Repository tooling language ladder: Cedron for automation, dev utilities and scenarios when appropriate; Cedron for workflow/language logic; Rust for authoritative engines, host capabilities, security, persistence and performance-critical tools. No Python development environment is required.</li>
+<li>CI and contribution commands are in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a>.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-turns.html"><small>Previous</small>Run Cedron in a turn</a><a href="wiki-cedron-lab-binary.html"><small>Next</small>Binary distribution</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/ARCHITECTURE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#repositories-and-workspace-map">Repositories and workspace map</a><a href="#binaries-features-and-front-ends">Binaries, features and front ends</a><a href="#data-and-authority-flow">Data and authority flow</a><a href="#rust-core-versus-cedr-policy">Rust core versus .cedr policy</a><a href="#security-boundaries">Security boundaries</a><a href="#extension-model">Extension model</a><a href="#cedron-and-configuration-entry-points">Cedron and configuration entry points</a><a href="#current-implementation-status">Current implementation status</a><a href="#testing-and-documentation-checks">Testing and documentation checks</a></aside></div></body></html>

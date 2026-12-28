@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build fres runner
-        run: cargo install --git https://github.com/fmzbl-studio/fresco-script.git --locked --bin fres --root "$RUNNER_TEMP/fres"
+      - name: Build cedr runner
+        run: cargo install --git https://github.com/fmzbl-studio/cedron.git --locked --bin cedr --root "$RUNNER_TEMP/cedr"
       - name: Verify proof receipts
-        run: python3 tools/check-proofs.py "$RUNNER_TEMP/fres/bin/fres"
+        run: python3 tools/check-proofs.py "$RUNNER_TEMP/cedr/bin/cedr"

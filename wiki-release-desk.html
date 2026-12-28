@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-release-desk.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html" aria-current="page">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -59,24 +59,24 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="build-a-release-review-panel">Build a release review panel</h1>
 <p class="lead">The invoice validation fix passes its tests. The release still needs a reviewed migration note before anyone decides to ship. The question is no longer whether the code works, it is what the team can show for it.</p>
-<p>This chapter builds that record. Fix review is a Fresco plugin written in Fresco Script: a native desktop page with storage, typed events and one rule for every candidate build. It keeps six candidates in one project, expects evidence for four checks per candidate, reports <strong>Blocked</strong> while a blocker is open, and renders the whole page as a hand-off you can paste. It has one capability, <code>state</code>: no network, no shared server.</p>
+<p>This chapter builds that record. Fix review is a Cedron Lab plugin written in Cedron: a native desktop page with storage, typed events and one rule for every candidate build. It keeps six candidates in one project, expects evidence for four checks per candidate, reports <strong>Blocked</strong> while a blocker is open, and renders the whole page as a hand-off you can paste. It has one capability, <code>state</code>: no network, no shared server.</p>
 <section><h2 id="install-fix-review">Install Fix review</h2>
 <p>Each candidate gets its own checklist and four places for blockers. A completed checklist means someone recorded evidence. The reviewer decides whether it is convincing and whether to release.</p>
-<p>Use the <a href="fresco-start.html#install">Fresco desktop build</a>. Save <a download="" href="assets/guides/release-desk.fres">release-desk.fres</a> in your practice project. If you have a new empty folder, run <code>fresco bundle init</code> there first. Keep using that folder for the commands below.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check release-desk.fres
-fresco plugin try release-desk.fres ui open preview</code></pre></div>
-<p>Look for <code>fix-review ok</code> and a list beginning with <code>("workspace"</code>. The filename is release-desk.fres. The unique plugin ID <code>fix-review</code> keeps your notes separate from the catalog’s Release Desk example.</p>
+<p>Use the <a href="cedron-start.html#install">Cedron Lab desktop build</a>. Save <a href="assets/guides/release-desk.cedr">release-desk.cedr</a> in your practice project. If you have a new empty folder, run <code>cedron-lab bundle init</code> there first. Keep using that folder for the commands below.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check release-desk.cedr
+cedron-lab plugin try release-desk.cedr ui open preview</code></pre></div>
+<p>Look for <code>fix-review ok</code> and a list beginning with <code>("workspace"</code>. The filename is release-desk.cedr. The unique plugin ID <code>fix-review</code> keeps your notes separate from the catalog’s Release Desk example.</p>
 <p>Read the source below. The only capability, <code>state</code>, lets the plugin store its own data locally. Keep secrets out of the notes. With the source reviewed, install the plugin and choose a team name.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install release-desk.fres
-fresco plugin set fix-review team Platform
-fresco visual</code></pre></div>
-<p>Choose <strong>Fix review</strong> in the top strip. If you prefer the desktop installer, use <strong>Activity → Plugins → Project → Choose .fres file…</strong>, confirm the ID and permission, choose <strong>Install</strong>, then change <code>team</code> under <strong>Configuration → Save settings</strong>.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install release-desk.cedr
+cedron-lab plugin set fix-review team Platform
+cedron-lab visual</code></pre></div>
+<p>Choose <strong>Fix review</strong> in the top strip. If you prefer the desktop installer, use <strong>Activity → Plugins → Project → Choose .cedr file…</strong>, confirm the ID and permission, choose <strong>Install</strong>, then change <code>team</code> under <strong>Configuration → Save settings</strong>.</p>
 </section><section><h2 id="open-a-build-and-capture-evidence">Open a build and capture evidence</h2>
 <p>Type <code>APP-42 rc1</code> into the candidate field and select <strong>Open or create</strong>. Use a different name for each build. The heading should read <strong>Platform / APP-42 rc1</strong>.</p>
 <p>Record one line per check with <strong>Save evidence</strong>. Use the <a href="wiki-first-fix.html">failing example and test script</a> to get real outputs. If you completed the <a href="wiki-review-route.html">review plan</a>, your corrected file is in the release directory.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres --safe invoice-check.fres 1250 300 pending
-bash check-invoice.sh release/invoice-batch.fres</code></pre></div>
-<p>The old program prints a partial total of 1550. The regression suite should print three passing cases. If you saved the corrected file in the project root, pass <code>invoice-batch.fres</code> instead.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --safe invoice-check.cedr 1250 300 pending
+bash check-invoice.sh release/invoice-batch.cedr</code></pre></div>
+<p>The old program prints a partial total of 1550. The regression suite should print three passing cases. If you saved the corrected file in the project root, pass <code>invoice-batch.cedr</code> instead.</p>
 <table>
 <thead>
 <tr>
@@ -124,33 +124,33 @@ Blocker - Rae to confirm the migration note</code></pre></div>
 <p>After confirming the migration note, select <strong>Resolve</strong> beside the blocker. The status becomes <strong>Ready for decision</strong> when all four checks have evidence. Select <strong>Reopen</strong> on Retest. The status should fall to <strong>Needs evidence</strong>. Rerun the test and save the fresh result.</p>
 </section><section><h2 id="trace-a-click-through-the-program">Trace a click through the program</h2>
 <p>The page sends an event and a value to the <code>ui</code> hook. The first candidate gets slot <code>a</code>. Saving Retest sends <code>a-tests</code> and the typed line. The hook validates the input and stores the note under <code>a/tests</code>. It then renders the entire page from the saved facts.</p>
-<p>This is the reusable shape of a Fresco page: state stays in the project, the hook turns state and event into the next state and the next page, and the same hook answers from a terminal.</p>
+<p>This is the reusable shape of a Cedron Lab page: state stays in the project, the hook turns state and event into the next state and the next page, and the same hook answers from a terminal.</p>
 <p>Try this in a second terminal in the same project, with the first practice build selected and before clearing any records. These commands read the page, replace the Retest note and read it again.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin run fix-review ui open preview
-fresco plugin run fix-review ui a-tests "rc1 passed all 3 cases in check-invoice.sh"
-fresco plugin run fix-review ui open preview</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin run fix-review ui open preview
+cedron-lab plugin run fix-review ui a-tests "rc1 passed all 3 cases in check-invoice.sh"
+cedron-lab plugin run fix-review ui open preview</code></pre></div>
 <p>Look for <code>[x] Retest</code> in the copy widget. Refresh the desktop page after a terminal change. For a different candidate, read the event name in its input widget first. Clearing a slot changes the event prefix when you reuse it so stale drafts cannot write into a fresh review.</p>
 </section><section><h2 id="adapt-the-checklist">Adapt the checklist</h2>
-<p>The team name is a setting shared across all candidates. Change it any time with <code>fresco plugin set fix-review team Engineering</code>. To change the checks themselves, make a separate practice copy named <code>release-review.fres</code>. Give it a new identity and strip label by replacing the first five declarations.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>(plugin "release-review"
+<p>The team name is a setting shared across all candidates. Change it any time with <code>cedron-lab plugin set fix-review team Engineering</code>. To change the checks themselves, make a separate practice copy named <code>release-review.cedr</code>. Give it a new identity and strip label by replacing the first five declarations.</p>
+<div class="sample"><div class="bar">cedr<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>(plugin "release-review"
   (version "0.1.0")
   (setting team "Platform")
   (capability state)
   (page "Release review" ui)</code></pre></div>
 <p>In the <code>checks</code> list insert this row immediately before the rollback row.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>("migration" "Migration note" "Owner, target version and rollback steps")</code></pre></div>
+<div class="sample"><div class="bar">cedr<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>("migration" "Migration note" "Owner, target version and rollback steps")</code></pre></div>
 <p>Each row supplies a storage key, a label and an input hint. Pick short unique keys. Leave the existing keys in place if you later update an installation. The progress calculation and handoff both read this list, so adding a row updates them together.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check release-review.fres
-fresco plugin try release-review.fres ui new "APP-42 rc3"
-fresco plugin install release-review.fres</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check release-review.cedr
+cedron-lab plugin try release-review.cedr ui new "APP-42 rc3"
+cedron-lab plugin install release-review.cedr</code></pre></div>
 <p>The trial should include <code>0 of 5 checks recorded</code> and a Migration note card. Trials discard their data. Create the candidate again in <strong>Release review</strong> to keep it. See the <a href="wiki-plugin-api.html">plugin API</a> for controls and event handling.</p>
 </section><section><h2 id="clear-a-practice-build">Clear a practice build</h2>
 <p>Copy the handoff first. Select the candidate, expand <strong>Clear this review</strong>, enter its exact name including case and press <strong>Clear review</strong>. A mismatch preserves the record. A match clears its notes and blockers and frees a slot. Repeat for each practice build you want to remove. There is no undo.</p>
-<p>To remove only the extra practice installation, run <code>fresco plugin remove release-review</code>. Keep the original panel to review the next build. With your evidence saved, <a href="wiki-release-notes.html">turn the commits into release notes</a>.</p>
+<p>To remove only the extra practice installation, run <code>cedron-lab plugin remove release-review</code>. Keep the original panel to review the next build. With your evidence saved, <a href="wiki-release-notes.html">turn the commits into release notes</a>.</p>
 </section><section><h2 id="complete-source">Complete source</h2>
-<p><a download="" href="assets/guides/release-desk.fres">Download release-desk.fres</a> or save the code below under that filename. The <a href="tools/check-fix-review.sh">CLI checks</a> use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the <a href="wiki-plugin-api.html">plugin API</a> and <a href="wiki-plugin-ui-reference.html">UI reference</a>.</p>
-<p><a download="" href="assets/guides/release-desk.fres">Download release-desk.fres</a></p>
-<div class="sample"><div class="bar">release-desk.fres<button type="button">Copy</button></div><pre class="release-desk.fres" tabindex="0"><code>; Project-local review notes. No commands, network calls or release actions.
+<p><a href="assets/guides/release-desk.cedr">Download release-desk.cedr</a> or save the code below under that filename. The <a href="tools/check-fix-review.sh">CLI checks</a> use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the <a href="wiki-plugin-api.html">plugin API</a> and <a href="wiki-plugin-ui-reference.html">UI reference</a>.</p>
+<p><a href="assets/guides/release-desk.cedr">Download release-desk.cedr</a></p>
+<div class="sample"><div class="bar">release-desk.cedr<button type="button">Copy</button></div><pre class="release-desk.cedr" tabindex="0"><code>; Project-local review notes. No commands, network calls or release actions.
 (plugin "fix-review"
   (version "0.1.0")
   (setting team "Engineering")
@@ -170,11 +170,11 @@ fresco plugin install release-review.fres</code></pre></div>
       (and (not (blank? text)) (&lt;= (string-length text) limit)
            (not (string-index value "\n")) (not (string-index value "\r"))
            (not (string-index value "\t"))))
-    (define (active) (fresco/get "active" ""))
-    (define (name slot) (fresco/get (string-append slot "/name") ""))
+    (define (active) (cedron-lab/get "active" ""))
+    (define (name slot) (cedron-lab/get (string-append slot "/name") ""))
     (define (key field) (string-append (active) "/" field))
-    (define (get field) (fresco/get (key field) ""))
-    (define (put field v) (fresco/put (key field) v))
+    (define (get field) (cedron-lab/get (key field) ""))
+    (define (put field v) (cedron-lab/put (key field) v))
     (define (filled? field) (not (blank? (get field))))
     (define (occupied) (filter (lambda (slot) (not (blank? (name slot)))) slots))
     ; Prefix events with a slot so switching candidates keeps input drafts separate.
@@ -185,10 +185,10 @@ fresco plugin install release-review.fres</code></pre></div>
       (let ((found (filter (lambda (slot) (string=? text (name slot))) slots))
             (free (filter (lambda (slot) (blank? (name slot))) slots)))
         (cond ((not (line? 30)) "Enter a candidate name of 1 to 30 characters.")
-              ((pair? found) (fresco/put "active" (car found)) "Review opened.")
+              ((pair? found) (cedron-lab/put "active" (car found)) "Review opened.")
               ((string=? event "switch") "Select an existing review.")
               ((null? free) "All six reviews are in use. Copy and clear a finished one.")
-              (else (fresco/put "active" (car free)) (put "name" text)
+              (else (cedron-lab/put "active" (car free)) (put "name" text)
                     "New candidate. Record the original failure first."))))
     (define (add-block)
       (let ((free (filter (lambda (field) (not (filled? field))) blocks)))
@@ -211,7 +211,7 @@ fresco plugin install release-review.fres</code></pre></div>
                      ; Don't reuse unsent input from the old record when a slot is recycled.
                      (put "generation" (number-&gt;string (+ 1 (or (string-&gt;number (get "generation")) 0))))
                      (map (lambda (k) (put k "")) (append fields blocks '("name")))
-                     (fresco/put "active" (if (null? (occupied)) "" (car (occupied))))
+                     (cedron-lab/put "active" (if (null? (occupied)) "" (car (occupied))))
                      "Review cleared.")
                    "Enter the exact candidate name to clear it."))
               ((pair? clear) (put (car clear) "") "Cleared.")
@@ -242,7 +242,7 @@ fresco plugin install release-review.fres</code></pre></div>
       (define status (cond ((pair? pending) "Blocked")
                            ((= done total) "Ready for decision")
                            (else "Needs evidence")))
-      (define title (string-append (fresco/setting "team") " / " (name (active))))
+      (define title (string-append (cedron-lab/setting "team") " / " (name (active))))
       (define report
         (string-join
           (append (list title status) (map report-row checks)

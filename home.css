@@ -73,7 +73,7 @@ a:hover .arrow{transform:translateX(4px)}
 .io code,.try code{font:15px/1.5 var(--mono);overflow-wrap:anywhere}
 .io .type,.try .type{color:#62625c;font-size:11px}
 #bench{margin:0 0 24px;max-width:none!important;min-width:0}
-#bench .fresco-bench{--fb-paper:#f4f3ed;--fb-line:#19191833;--fb-coral:#ff5135;--fb-ink:#191918;--fb-muted:#575751;padding:clamp(12px,2.2vw,35px);border-color:var(--rule);border-radius:8px}
+#bench .cedron-lab-bench{--fb-paper:#f4f3ed;--fb-line:#19191833;--fb-coral:#ff5135;--fb-ink:#191918;--fb-muted:#575751;padding:clamp(12px,2.2vw,35px);border-color:var(--rule);border-radius:8px}
 #bench .fb-mode{font-size:16px}
 #bench .fb-mode.is-active{color:#191918;background:#ff725a}
 @media(max-width:1000px){

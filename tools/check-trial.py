@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 url=sys.argv[1].rstrip('/')+'/pantry-trial.html'
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(executable_path="/usr/bin/brave-browser", args=["--no-sandbox","--headless=new"])
     page=browser.new_page()
     page.goto(url)
     page.click('#compare')

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron Lab interfaces and features · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab interfaces and features — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-capabilities.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron-lab-interfaces-and-features">Cedron Lab interfaces and features</h1>
+<p class="lead">Cedron Lab has a terminal app, a standalone native Visual app, and a command-line interface. The terminal and Visual apps share saved settings, conversations, Cedron workspaces, and process records.</p>
+<section><h2 id="binaries">Binaries</h2>
+<ul>
+<li><code>cedron-lab</code> starts the terminal app. <code>cedron-lab &lt;command&gt;</code> runs a command without opening the app. Use <code>cedron-lab --help</code> for the command list.</li>
+<li><code>cedron-visual</code> starts the native Visual app. It can open a saved Cedron file: <code>cedron-visual program.cedr</code>.</li>
+<li><code>cedron-lab visual</code> starts Visual from the <code>cedron-lab</code> binary when built with the <code>gui</code> feature (<code>visual</code> is a compatible alias).</li>
+</ul>
+<p>Install the terminal app with its default terminal and HTTP provider features:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo install --path . --locked</code></pre></div>
+<p>The following optional <code>cedron-lab</code> features are defined in <code>Cargo.toml</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tui</code>, <code>api</code>, <code>app</code>, <code>workflow</code></td>
+<td>yes</td>
+<td>Terminal app, HTTP providers, application layer and <code>cedron-lab workflow</code></td>
+</tr>
+<tr>
+<td><code>gui</code> (<code>visual</code>)</td>
+<td>no</td>
+<td><code>cedron-lab visual</code>, the native Cedron editor and Portfolio host.</td>
+</tr>
+<tr>
+<td><code>gui-script</code></td>
+<td>no</td>
+<td><code>gui</code> plus the explicit Cedron graphics, window and UI host contract.</td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td>no</td>
+<td>Agent web tools, Chromium management, and the Visual web tab when <code>gui</code> is also enabled.</td>
+</tr>
+<tr>
+<td><code>telegram</code></td>
+<td>no</td>
+<td>Telegram configuration and bot commands.</td>
+</tr>
+</tbody>
+</table>
+<p>Enable selected features when installing, for example:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo install --path . --locked --features gui,browser,telegram</code></pre></div>
+<p>The <code>cedron-visual</code> package can also be installed as a separate binary:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo install --path cedron-visual --locked</code></pre></div>
+</section><section><h2 id="documentation">Documentation</h2>
+<ul>
+<li><a href="wiki-settings.html">Configuration</a> — settings, credentials, and per-program <code>config.cedr</code> options.</li>
+<li><a href="wiki-runs.html">Detached runs</a> — start and manage runs that continue after the frontend closes.</li>
+<li><a href="wiki-cedron-lab-browser.html">Browser tools</a> — enable browser support, provision Chromium, and use agent web tools.</li>
+<li><a href="wiki-cedron-lab-telegram.html">Telegram bot</a> — configure approved users and operate the bot.</li>
+<li><a href="wiki-cedron-lab-window-management.html">Window management</a> — dock, split, float, and tear off Visual tabs.</li>
+<li><a href="wiki-cedron-ai.html">Cedron AI in Cedron Lab</a> — edit, check, and run Cedron programs.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/SECURITY.md">Security</a> — tool access and local execution boundaries.</li>
+</ul>
+<p>The feature flags and binary targets are listed in the workspace <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/Cargo.toml">Cargo.toml</a>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-bundle.html"><small>Previous</small>Bundles</a><a href="wiki-cedron-lab-computer.html"><small>Next</small>Computer integration</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CAPABILITIES.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#binaries">Binaries</a><a href="#documentation">Documentation</a></aside></div></body></html>

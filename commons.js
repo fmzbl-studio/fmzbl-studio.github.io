@@ -4,9 +4,9 @@
   // The same landmarks and link order apply to tools, guides and generated docs.
   const header = document.querySelector('body > header')
   const products = [
-    ['fresco.html','Fresco','Desktop and terminal workspace','fresco'],
-    ['script.html','Fresco Script','Language and runtime','fresco-script'],
-    ['lite.html','Fresco Lite','Browser workspace','fresco']
+    ['cedron-lab.html','Cedron Lab','Desktop and terminal workspace','cedron-lab'],
+    ['script.html','Cedron','Language and runtime','cedron'],
+    ['lite.html','Cedron Lab Lite','Browser workspace','cedron-lab']
   ]
   const navLink = (href,label,active=page===href) =>
     `<a href="${href}"${active?' aria-current="page"':''}>${label}</a>`
@@ -117,18 +117,18 @@
     ['pantry.html','Pantry','Split a delivery across food pantries with Orbit'],
     ['wiki.html','Wiki','Guides, language specification and API reference'],
     ['wiki-script-spec.html','Language specification','Grammar, symbolic state and evaluation'],
-    ['wiki-script-reference-complete.html','Complete language reference','Fresco Script syntax, modules and APIs'],
-    ['wiki-library.html','Documentation index','Fresco, Fresco Script and plugin manuals'],
+    ['wiki-script-reference-complete.html','Complete language reference','Cedron syntax, modules and APIs'],
+    ['wiki-library.html','Documentation index','Cedron Lab, Cedron and plugin manuals'],
     ['wiki-orbit.html','Orbit','Symbolic expressions, constraints, operators and discovery'],
     ['about.html','About FMZBL Lab','Independent software studio in Montevideo, Uruguay'],
     ['script.html#orbit','Symbolic programming','Orbit examples and standard library'],
     ['platform.html','Platform map','Product documentation, tools and integrations'],
     ['index.html#workbench','Workbench','Scripts, AI workflows, visual apps and local chat'],
-    ['wiki-recipes.html','Examples','Short Fresco and Fresco Script references'],
-    ['agent.html','Fresco Lite workspace','Browser agent workspace for files, scripts and visual apps'],
-    ['wiki-review-route.html#make-it-yours','Plugin builder','Customize a review rule and export my-review.fres'],
-    ['fresco-start.html','Fresco guide','First project and agent review'],
-    ['fresco-script.html#play','Fresco Script playground','Ten programs with editable inputs'],
+    ['wiki-recipes.html','Examples','Short Cedron Lab and Cedron references'],
+    ['agent.html','Cedron Lab Lite workspace','Browser agent workspace for files, scripts and visual apps'],
+    ['wiki-review-route.html#make-it-yours','Plugin builder','Customize a review rule and export my-review.cedr'],
+    ['cedron-start.html','Cedron Lab guide','First project and agent review'],
+    ['cedron.html#play','Cedron playground','Ten programs with editable inputs'],
     ['wiki-catalog.html','Plugin library','30 examples with source'],
     ['inspect.html','Plugin inspector','Review a file on your computer'],
     ['proofs.html','Test bench','Verify outputs'],

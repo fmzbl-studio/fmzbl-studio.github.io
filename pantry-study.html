@@ -30,7 +30,7 @@
 <p>In the group results file, <code>equal_low</code> and <code>equal_high</code> give the range of extra units Pantry covers compared with equal distribution. Negative values favor the other rule. The <code>siteLow</code> and <code>siteHigh</code> columns count how many fewer sites fall short under Pantry. The proportional columns follow the same convention.</p>
 <p><a href="pantry-trial.html#later">Check a delivery with incomplete records</a></p></details>
 <h2>What the comparison measures</h2>
-<p>We matched June and July 2024 claims by sponsor, program and site ID in the <a href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2">Texas Department of Agriculture’s summer meal records</a>. Sites needed positive June lunch counts and service days in both months. We grouped sites by sponsor, program and July lunch days, then kept groups of 3 to 50. This assumes the July schedule was known.</p>
+<p>We matched June and July 2024 claims by sponsor, program and site ID in the <a href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2" target="_blank" rel="noopener">Texas Department of Agriculture’s summer meal records</a>. Sites needed positive June lunch counts and service days in both months. We grouped sites by sponsor, program and July lunch days, then kept groups of 3 to 50. This assumes the July schedule was known.</p>
 <p>Each group starts empty. A hypothetical box supplies 12 lunches. Orbit finds the whole boxes each site needs for July’s service days at June’s daily average rounded up. We sum those boxes and take either the full amount or 75% rounded down. All three rules distribute the same number within each group.</p>
 <ul>
 <li>Pantry gives the next box to the site with the fewest estimated days left. A tie favors the larger gain in days, then the lower site ID.</li>
@@ -38,6 +38,6 @@
 <li>Proportional uses each site’s share of the unrounded June daily rates. It rounds down and gives remaining boxes to the largest fractional remainders, breaking ties by site ID.</li>
 </ul>
 <p>A gap counts July lunches served above a site’s simulated supply. Surplus at another site cannot offset it. The 937,336 recorded lunches describe service. These simulations cannot establish unmet demand, actual shortages or the effect of changing deliveries. The original 28-site example is included in the totals.</p>
-<p><a href="pantry-cohorts.json" download>Download site records</a> · <a href="pantry-results.csv" download>Download group results</a> · <a href="https://github.com/fmzbl/fmzbl-lab/blob/main/tools/benchmark-pantry.mjs">Reproduce the comparison</a></p>
+<p><a href="pantry-cohorts.json" download>Download site records</a> · <a href="pantry-results.csv" download>Download group results</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl/fmzbl-lab/blob/main/tools/benchmark-pantry.mjs">Reproduce the comparison</a></p>
 <p><a href="pantry.html">Plan a delivery</a></p>
 </div></main></body></html>

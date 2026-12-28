@@ -2,30 +2,30 @@
 
 The invoice validation fix passes its tests. The release still needs a reviewed migration note before anyone decides to ship. The question is no longer whether the code works, it is what the team can show for it.
 
-This chapter builds that record. Fix review is a Fresco plugin written in Fresco Script: a native desktop page with storage, typed events and one rule for every candidate build. It keeps six candidates in one project, expects evidence for four checks per candidate, reports **Blocked** while a blocker is open, and renders the whole page as a hand-off you can paste. It has one capability, `state`: no network, no shared server.
+This chapter builds that record. Fix review is a Cedron Lab plugin written in Cedron: a native desktop page with storage, typed events and one rule for every candidate build. It keeps six candidates in one project, expects evidence for four checks per candidate, reports **Blocked** while a blocker is open, and renders the whole page as a hand-off you can paste. It has one capability, `state`: no network, no shared server.
 
 ## Install Fix review
 
 Each candidate gets its own checklist and four places for blockers. A completed checklist means someone recorded evidence. The reviewer decides whether it is convincing and whether to release.
 
-Use the [Fresco desktop build](fresco-start.html#install). Save [release-desk.fres](assets/guides/release-desk.fres) in your practice project. If you have a new empty folder, run `fresco bundle init` there first. Keep using that folder for the commands below.
+Use the [Cedron Lab desktop build](cedron-start.html#install). Save [release-desk.cedr](assets/guides/release-desk.cedr) in your practice project. If you have a new empty folder, run `cedron-lab bundle init` there first. Keep using that folder for the commands below.
 
 ```sh
-fresco plugin check release-desk.fres
-fresco plugin try release-desk.fres ui open preview
+cedron-lab plugin check release-desk.cedr
+cedron-lab plugin try release-desk.cedr ui open preview
 ```
 
-Look for `fix-review ok` and a list beginning with `("workspace"`. The filename is release-desk.fres. The unique plugin ID `fix-review` keeps your notes separate from the catalog’s Release Desk example.
+Look for `fix-review ok` and a list beginning with `("workspace"`. The filename is release-desk.cedr. The unique plugin ID `fix-review` keeps your notes separate from the catalog’s Release Desk example.
 
 Read the source below. The only capability, `state`, lets the plugin store its own data locally. Keep secrets out of the notes. With the source reviewed, install the plugin and choose a team name.
 
 ```sh
-fresco plugin install release-desk.fres
-fresco plugin set fix-review team Platform
-fresco visual
+cedron-lab plugin install release-desk.cedr
+cedron-lab plugin set fix-review team Platform
+cedron-lab visual
 ```
 
-Choose **Fix review** in the top strip. If you prefer the desktop installer, use **Activity → Plugins → Project → Choose .fres file…**, confirm the ID and permission, choose **Install**, then change `team` under **Configuration → Save settings**.
+Choose **Fix review** in the top strip. If you prefer the desktop installer, use **Activity → Plugins → Project → Choose .cedr file…**, confirm the ID and permission, choose **Install**, then change `team` under **Configuration → Save settings**.
 
 ## Open a build and capture evidence
 
@@ -34,11 +34,11 @@ Type `APP-42 rc1` into the candidate field and select **Open or create**. Use a 
 Record one line per check with **Save evidence**. Use the [failing example and test script](wiki-first-fix.html) to get real outputs. If you completed the [review plan](wiki-review-route.html), your corrected file is in the release directory.
 
 ```sh
-fres --safe invoice-check.fres 1250 300 pending
-bash check-invoice.sh release/invoice-batch.fres
+cedr --safe invoice-check.cedr 1250 300 pending
+bash check-invoice.sh release/invoice-batch.cedr
 ```
 
-The old program prints a partial total of 1550. The regression suite should print three passing cases. If you saved the corrected file in the project root, pass `invoice-batch.fres` instead.
+The old program prints a partial total of 1550. The regression suite should print three passing cases. If you saved the corrected file in the project root, pass `invoice-batch.cedr` instead.
 
 | Field | What belongs here | Example for a practice build |
 | --- | --- | --- |
@@ -75,23 +75,23 @@ After confirming the migration note, select **Resolve** beside the blocker. The 
 
 The page sends an event and a value to the `ui` hook. The first candidate gets slot `a`. Saving Retest sends `a-tests` and the typed line. The hook validates the input and stores the note under `a/tests`. It then renders the entire page from the saved facts.
 
-This is the reusable shape of a Fresco page: state stays in the project, the hook turns state and event into the next state and the next page, and the same hook answers from a terminal.
+This is the reusable shape of a Cedron Lab page: state stays in the project, the hook turns state and event into the next state and the next page, and the same hook answers from a terminal.
 
 Try this in a second terminal in the same project, with the first practice build selected and before clearing any records. These commands read the page, replace the Retest note and read it again.
 
 ```sh
-fresco plugin run fix-review ui open preview
-fresco plugin run fix-review ui a-tests "rc1 passed all 3 cases in check-invoice.sh"
-fresco plugin run fix-review ui open preview
+cedron-lab plugin run fix-review ui open preview
+cedron-lab plugin run fix-review ui a-tests "rc1 passed all 3 cases in check-invoice.sh"
+cedron-lab plugin run fix-review ui open preview
 ```
 
 Look for `[x] Retest` in the copy widget. Refresh the desktop page after a terminal change. For a different candidate, read the event name in its input widget first. Clearing a slot changes the event prefix when you reuse it so stale drafts cannot write into a fresh review.
 
 ## Adapt the checklist
 
-The team name is a setting shared across all candidates. Change it any time with `fresco plugin set fix-review team Engineering`. To change the checks themselves, make a separate practice copy named `release-review.fres`. Give it a new identity and strip label by replacing the first five declarations.
+The team name is a setting shared across all candidates. Change it any time with `cedron-lab plugin set fix-review team Engineering`. To change the checks themselves, make a separate practice copy named `release-review.cedr`. Give it a new identity and strip label by replacing the first five declarations.
 
-```fres
+```cedr
 (plugin "release-review"
   (version "0.1.0")
   (setting team "Platform")
@@ -101,16 +101,16 @@ The team name is a setting shared across all candidates. Change it any time with
 
 In the `checks` list insert this row immediately before the rollback row.
 
-```fres
+```cedr
 ("migration" "Migration note" "Owner, target version and rollback steps")
 ```
 
 Each row supplies a storage key, a label and an input hint. Pick short unique keys. Leave the existing keys in place if you later update an installation. The progress calculation and handoff both read this list, so adding a row updates them together.
 
 ```sh
-fresco plugin check release-review.fres
-fresco plugin try release-review.fres ui new "APP-42 rc3"
-fresco plugin install release-review.fres
+cedron-lab plugin check release-review.cedr
+cedron-lab plugin try release-review.cedr ui new "APP-42 rc3"
+cedron-lab plugin install release-review.cedr
 ```
 
 The trial should include `0 of 5 checks recorded` and a Migration note card. Trials discard their data. Create the candidate again in **Release review** to keep it. See the [plugin API](wiki-plugin-api.html) for controls and event handling.
@@ -119,10 +119,10 @@ The trial should include `0 of 5 checks recorded` and a Migration note card. Tri
 
 Copy the handoff first. Select the candidate, expand **Clear this review**, enter its exact name including case and press **Clear review**. A mismatch preserves the record. A match clears its notes and blockers and frees a slot. Repeat for each practice build you want to remove. There is no undo.
 
-To remove only the extra practice installation, run `fresco plugin remove release-review`. Keep the original panel to review the next build. With your evidence saved, [turn the commits into release notes](wiki-release-notes.html).
+To remove only the extra practice installation, run `cedron-lab plugin remove release-review`. Keep the original panel to review the next build. With your evidence saved, [turn the commits into release notes](wiki-release-notes.html).
 
 ## Complete source
 
-[Download release-desk.fres](assets/guides/release-desk.fres) or save the code below under that filename. The [CLI checks](tools/check-fix-review.sh) use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the [plugin API](wiki-plugin-api.html) and [UI reference](wiki-plugin-ui-reference.html).
+[Download release-desk.cedr](assets/guides/release-desk.cedr) or save the code below under that filename. The [CLI checks](tools/check-fix-review.sh) use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the [plugin API](wiki-plugin-api.html) and [UI reference](wiki-plugin-ui-reference.html).
 
-{{source:release-desk.fres}}
+{{source:release-desk.cedr}}

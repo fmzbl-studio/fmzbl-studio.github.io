@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco Script configuration: fresco.fres and config.fres · FMZBL Lab wiki</title>
-<meta name="description" content="Fresco Script configuration: fresco.fres and config.fres — FMZBL Lab wiki reference.">
+<title>Cedron configuration: cedron.cedr and config.cedr · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron configuration: cedron.cedr and config.cedr — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-config-script.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,57 +48,57 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
-<article><h1 id="fresco-script-configuration-frescofres-and-configfres">Fresco Script configuration: <code>fresco.fres</code> and <code>config.fres</code></h1>
-<p class="lead">Fresco has a programmable configuration layer written in <a href="wiki-fresco-script-guide.html">Fresco Script</a>. The two entry points are:</p>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
+<article><h1 id="cedron-configuration-cedroncedr-and-configcedr">Cedron configuration: <code>cedron.cedr</code> and <code>config.cedr</code></h1>
+<p class="lead">Cedron Lab has a programmable configuration layer written in <a href="wiki-cedron-guide.html">Cedron</a>. The two entry points are:</p>
 <ul>
-<li><strong>Global init</strong>: <code>$FRESCO_HOME/fresco.fres</code>, default <code>~/.fresco/fresco.fres</code>. A missing file is fine. Loaded at startup, it reshapes your Fresco once, before any panel opens.</li>
-<li><strong>Project config</strong>: <code>config.fres</code> for a project or portfolio. It is loaded after the global init and overrides it.</li>
+<li><strong>Global init</strong>: <code>$CEDRON_HOME/cedron.cedr</code>, default <code>~/.cedron/cedron.cedr</code>. A missing file is fine. Loaded at startup, it reshapes your Cedron Lab once, before any panel opens.</li>
+<li><strong>Project config</strong>: <code>config.cedr</code> for a project or portfolio. It is loaded after the global init and overrides it.</li>
 </ul>
-<p>Both files are ordinary Fresco Script programs run by the same capability-checked host as <code>fresco script</code> and plugins. They are not a key=value format; they can use full Fresco Script definitions, compute values, and call the documented host bindings below. There is no ambient file, network or shell access: every effect crosses the host boundary and is validated.</p>
-<p>See <a href="wiki-fresco-script-guide.html">Fresco Script</a> for the engine architecture, the plugin and UI/automation extension points, and the standalone runner.</p>
+<p>Both files are ordinary Cedron programs run by the same capability-checked host as <code>cedron</code> and plugins. They are not a key=value format; they can use full Cedron definitions, compute values, and call the documented host bindings below. There is no ambient file, network or shell access: every effect crosses the host boundary and is validated.</p>
+<p>See <a href="wiki-cedron-guide.html">Cedron</a> for the engine architecture, the plugin and UI/automation extension points, and the standalone runner.</p>
 <section><h2 id="discovery-and-precedence">Discovery and precedence</h2>
-<p>Fresco discovers configuration scripts in this order:</p>
+<p>Cedron Lab discovers configuration scripts in this order:</p>
 <ol type="1">
-<li><strong>Global</strong>: <code>$FRESCO_HOME/fresco.fres</code>, where <code>FRESCO_HOME</code> defaults to <code>~/.fresco</code>.</li>
+<li><strong>Global</strong>: <code>$CEDRON_HOME/cedron.cedr</code>, where <code>CEDRON_HOME</code> defaults to <code>~/.cedron</code>.</li>
 <li><strong>Project</strong>, at most one file:
 <ul>
-<li>the nearest <code>config.fres</code> walking up from the current working directory, stopping at the active Bundle project root when there is one;</li>
-<li>otherwise, when Fresco is inside a Bundle project, that project's <code>&lt;project&gt;/.bundle/config.fres</code>.</li>
+<li>the nearest <code>config.cedr</code> walking up from the current working directory, stopping at the active Bundle project root when there is one;</li>
+<li>otherwise, when Cedron Lab is inside a Bundle project, that project's <code>&lt;project&gt;/.bundle/config.cedr</code>.</li>
 </ul></li>
 </ol>
 <p>The global script runs first and the project script second, so the project wins when both set the same value. A file above a project root is not loaded for that project when the project has its own active root; without a project root, the normal nearest-ancestor search applies. A missing script is silently skipped.</p>
-<p><code>fresco bundle init</code> scaffolds <code>.bundle/config.fres</code> in every new project, so project configuration works out of the box. <code>fresco config init</code> writes a starter global <code>$FRESCO_HOME/fresco.fres</code> (and refuses to overwrite an existing one).</p>
-<h3 id="precedence-with-the-rest-of-fresco">Precedence with the rest of Fresco</h3>
-<p>Fresco loads <code>fresco/config</code> and credentials first, then runs <code>fresco.fres</code> and the project <code>config.fres</code>, before command dispatch and collection lookup.</p>
+<p><code>cedron-lab bundle init</code> scaffolds <code>.bundle/config.cedr</code> in every new project, so project configuration works out of the box. <code>cedron-lab config init</code> writes a starter global <code>$CEDRON_HOME/cedron.cedr</code> (and refuses to overwrite an existing one).</p>
+<h3 id="precedence-with-the-rest-of-cedron-lab">Precedence with the rest of Cedron Lab</h3>
+<p>Cedron Lab loads <code>cedron-lab/config</code> and credentials first, then runs <code>cedron.cedr</code> and the project <code>config.cedr</code>, before command dispatch and collection lookup.</p>
 <ul>
-<li><code>(fresco/set KEY VALUE)</code> sets a process-local runtime override for this process and every child it launches. A later script overrides an earlier one.</li>
-<li><code>(fresco/save KEY VALUE)</code> persists a value to the normal <code>fresco/config</code> file, preserving its comments and unrelated lines. It uses the same validation as <code>fresco config set</code>.</li>
-<li>Existing environment-only and transport variables are outside this API; the settings API accepts only the known persistent keys in <code>fresco config list</code>.</li>
+<li><code>(cedron-lab/set KEY VALUE)</code> sets a process-local runtime override for this process and every child it launches. A later script overrides an earlier one.</li>
+<li><code>(cedron-lab/save KEY VALUE)</code> persists a value to the normal <code>cedron-lab/config</code> file, preserving its comments and unrelated lines. It uses the same validation as <code>cedron-lab config set</code>.</li>
+<li>Existing environment-only and transport variables are outside this API; the settings API accepts only the known persistent keys in <code>cedron-lab config list</code>.</li>
 </ul>
 </section><section><h2 id="writing-a-configuration-script">Writing a configuration script</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; ~/.fresco/fresco.fres
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; ~/.cedron/cedron.cedr
 (define (machine-model)
-  (if (fresco/project)
+  (if (cedron-lab/project)
       "ollama:qwen3:4b"
       "openrouter:z-ai/glm-5.3-flash"))
 
-(fresco/set "FRESCO_THINK" "low")
-(fresco/set "FRESCO_MODEL" (machine-model))
-(fresco/notify (string-append "Fresco ready in " (fresco/home)))</code></pre></div>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; &lt;project&gt;/.bundle/config.fres
+(cedron-lab/set "CEDRON_THINK" "low")
+(cedron-lab/set "CEDRON_MODEL" (machine-model))
+(cedron-lab/notify (string-append "Cedron Lab ready in " (cedron-lab/home)))</code></pre></div>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; &lt;project&gt;/.bundle/config.cedr
 ; Project defaults override the global init for this project only.
-(fresco/set "FRESCO_MODEL" "ollama:qwen3:14b")
-(fresco/set "FRESCO_SCRIPT_AI_MAX_CONCURRENCY" "1")</code></pre></div>
-<p>A script can define functions, use <code>let</code>, <code>cond</code>, <code>and</code>, <code>or</code>, <code>-&gt;</code>, lists, strings and vectors, and inspect values with <code>(fresco/get KEY)</code>. The value of the last form is ignored by startup loading. Embedded <code>std/fresco/*</code> imports also resolve without filesystem authority, so a config script can share the bundled pure system library (<code>std/fresco/policy</code>, <code>std/fresco/text</code>, <code>std/fresco/routing</code>, <code>std/fresco/validate</code>, <code>std/fresco/prompt</code>, <code>std/fresco/orchestrate</code>, or <code>(std fresco)</code> for all of them) with plugins and other Fresco policies; see <a href="wiki-fresco-script-guide.html#the-fresco-system-library-stdfresco">Fresco Script</a>.</p>
+(cedron-lab/set "CEDRON_MODEL" "ollama:qwen3:14b")
+(cedron-lab/set "CEDRON_AI_MAX_CONCURRENCY" "1")</code></pre></div>
+<p>A script can define functions, use <code>let</code>, <code>cond</code>, <code>and</code>, <code>or</code>, <code>-&gt;</code>, lists, strings and vectors, and inspect values with <code>(cedron-lab/get KEY)</code>. The value of the last form is ignored by startup loading. Embedded <code>std/cedron-lab/*</code> imports also resolve without filesystem authority, so a config script can share the bundled pure system library (<code>std/cedron-lab/policy</code>, <code>std/cedron-lab/text</code>, <code>std/cedron-lab/routing</code>, <code>std/cedron-lab/validate</code>, <code>std/cedron-lab/prompt</code>, <code>std/cedron-lab/orchestrate</code>, or <code>(std cedron-lab)</code> for all of them) with plugins and other Cedron Lab policies; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CEDRON.md#the-cedron-system-library-stdcedron-lab">Cedron</a>.</p>
 </section><section><h2 id="host-api">Host API</h2>
 <p>Configuration scripts receive the capability set <code>config-read</code>, <code>config-runtime</code>, <code>config-write</code>, <code>paths</code>, <code>notify</code>, <code>ai</code>, <code>policy</code>. Every argument is validated; unknown settings and invalid values are errors.</p>
 <table>
@@ -112,140 +112,140 @@
 </thead>
 <tbody>
 <tr>
-<td><code>(fresco/get key)</code></td>
+<td><code>(cedron-lab/get key)</code></td>
 <td><code>config-read</code></td>
 <td>string or <code>#f</code></td>
-<td>Effective value of a known Fresco setting (environment, then <code>fresco/config</code>).</td>
+<td>Effective value of a known Cedron Lab setting (environment, then <code>cedron-lab/config</code>).</td>
 </tr>
 <tr>
-<td><code>(fresco/set key value)</code></td>
+<td><code>(cedron-lab/set key value)</code></td>
 <td><code>config-runtime</code></td>
 <td>string</td>
-<td>Set a process-local override in the environment. <code>key</code> must be a known uppercase setting; an empty value removes the override. Use <code>fresco/save</code> for <code>theme</code> and <code>vim_mode</code>.</td>
+<td>Set a process-local override in the environment. <code>key</code> must be a known uppercase setting; an empty value removes the override. Use <code>cedron-lab/save</code> for <code>theme</code> and <code>vim_mode</code>.</td>
 </tr>
 <tr>
-<td><code>(fresco/save key value)</code></td>
+<td><code>(cedron-lab/save key value)</code></td>
 <td><code>config-write</code></td>
 <td>string</td>
-<td>Validate and persist a known setting to <code>fresco/config</code>.</td>
+<td>Validate and persist a known setting to <code>cedron-lab/config</code>.</td>
 </tr>
 <tr>
-<td><code>(fresco/config-path)</code></td>
+<td><code>(cedron-lab/config-path)</code></td>
 <td><code>paths</code></td>
 <td>string</td>
-<td>Path of the persistent <code>fresco/config</code> file.</td>
+<td>Path of the persistent <code>cedron-lab/config</code> file.</td>
 </tr>
 <tr>
-<td><code>(fresco/home)</code></td>
+<td><code>(cedron-lab/home)</code></td>
 <td><code>paths</code></td>
 <td>string</td>
-<td>Resolved <code>$FRESCO_HOME</code> (default <code>~/.fresco</code>).</td>
+<td>Resolved <code>$CEDRON_HOME</code> (default <code>~/.cedron</code>).</td>
 </tr>
 <tr>
-<td><code>(fresco/project)</code></td>
+<td><code>(cedron-lab/project)</code></td>
 <td><code>paths</code></td>
 <td>string or <code>#f</code></td>
 <td>Active Bundle project root, or <code>#f</code> in the home root.</td>
 </tr>
 <tr>
-<td><code>(fresco/script-path)</code></td>
+<td><code>(cedron-lab/script-path)</code></td>
 <td><code>paths</code></td>
 <td>string or <code>#f</code></td>
 <td>The script file worker evaluated, or <code>#f</code> for <code>eval</code>/stdin.</td>
 </tr>
 <tr>
-<td><code>(fresco/notify text)</code></td>
+<td><code>(cedron-lab/notify text)</code></td>
 <td><code>notify</code></td>
 <td><code>#t</code></td>
-<td>Emit a notice. Startup prints notices to stderr; <code>fresco script</code> prints them to stderr with a <code>script:</code> prefix.</td>
+<td>Emit a notice. Startup prints notices to stderr; <code>cedron</code> prints them to stderr with a <code>script:</code> prefix.</td>
 </tr>
 <tr>
-<td><code>(fresco/policy-get key)</code></td>
+<td><code>(cedron-lab/policy-get key)</code></td>
 <td><code>policy</code></td>
 <td>string or <code>#f</code></td>
 <td>Read a process-local Portfolio policy override set by a configuration script.</td>
 </tr>
 <tr>
-<td><code>(fresco/policy-set key value)</code></td>
+<td><code>(cedron-lab/policy-set key value)</code></td>
 <td><code>policy</code></td>
 <td>string</td>
 <td>Set a process-local Portfolio policy override; an empty value clears it. Uses the same key/value validation as the bundled policy.</td>
 </tr>
 <tr>
-<td><code>(fresco/ai source input)</code></td>
+<td><code>(cedron-lab/ai source input)</code></td>
 <td><code>ai</code></td>
 <td>string</td>
-<td>Run Fresco Script with <code>input</code> as its data inlet, no model calls and no imports; source and input are limited to 64 KiB each.</td>
+<td>Run Cedron with <code>input</code> as its data inlet, no model calls and no imports; source and input are limited to 64 KiB each.</td>
 </tr>
 <tr>
 <td><code>(ai/typecheck source-or-forms)</code></td>
 <td>none</td>
 <td>alist</td>
-<td>Pure Fresco Script type and cost check over embedded <code>std/*</code> Fresco Script modules, returning <code>((ok . #t/#f) (diagnostics . (...)) (types . (...)) (declared . (...)) (fires . n) (weight . n))</code>. No model calls, filesystem, network or host authority. <code>(import (std ai))</code> provides the <code>(ai-types ...)</code> and <code>(ai-typecheck ...)</code> Fresco Script wrappers.</td>
+<td>Pure Cedron type and cost check over embedded <code>std/*</code> Cedron modules, returning <code>((ok . #t/#f) (diagnostics . (...)) (types . (...)) (declared . (...)) (fires . n) (weight . n))</code>. No model calls, filesystem, network or host authority. <code>(import (std ai))</code> provides the <code>(ai-types ...)</code> and <code>(ai-typecheck ...)</code> Cedron wrappers.</td>
 </tr>
 <tr>
-<td><code>(fresco/app command-json)</code></td>
+<td><code>(cedron-lab/app command-json)</code></td>
 <td><code>app</code></td>
 <td>string</td>
-<td>Send a JSON operation to an open Fresco window (same inbox as <code>fresco app</code>). Not granted to config scripts by default.</td>
+<td>Send a JSON operation to an open Cedron Lab window (same inbox as <code>cedron-lab app</code>). Not granted to config scripts by default.</td>
 </tr>
 <tr>
-<td><code>(fresco/plugin name hook args-list)</code></td>
+<td><code>(cedron-lab/plugin name hook args-list)</code></td>
 <td><code>plugins</code></td>
 <td>string or <code>#f</code></td>
 <td>Invoke an installed plugin hook with a list of string arguments. Not granted to config scripts by default.</td>
 </tr>
 <tr>
-<td><code>(fresco/knowledge action argument limit)</code></td>
+<td><code>(cedron-lab/knowledge action argument limit)</code></td>
 <td>none</td>
 <td>string</td>
-<td>Read-only search/read of the compiled-in Fresco documentation. No host authority is involved; see <a href="wiki-fresco-knowledge.html">KNOWLEDGE.md</a>.</td>
+<td>Read-only search/read of the compiled-in Cedron Lab documentation. No host authority is involved; see <a href="wiki-cedron-lab-knowledge.html">KNOWLEDGE.md</a>.</td>
 </tr>
 </tbody>
 </table>
-<p><code>fresco/app</code> and <code>fresco/plugin</code> are available through the general <a href="wiki-config-script.html#standalone-script-command"><code>fresco script</code></a> host. Configuration startup runs without them so it never blocks waiting for a window or executes a plugin implicitly. Direct UI/panel declarations remain a plugin manifest surface; see <a href="wiki-fresco-ui-reference.html">UI.md</a> and <a href="wiki-fresco-script-guide.html">Fresco Script</a>.</p>
-<p>The general host also exposes the typed Core Script API through <code>(fresco/api topic)</code> and <code>(fresco/core operation args-list)</code>. Configuration startup does not grant <code>core-read</code>, <code>core-write</code> or domain capabilities, so the default <code>fresco.fres</code> and <code>config.fres</code> capability set is unchanged. Session plugin lifecycle operations (<code>plugins/session-*</code>, <code>plugins/try</code> and <code>plugins/run</code>) require <code>core-write</code> and <code>plugins-write</code>; the pure helpers live in <code>(import (std fresco plugins))</code>. See <a href="wiki-core.html">CORE_SCRIPT_API.md</a> for the catalog, capability matrix, safety model and wrapper libraries.</p>
+<p><code>cedron-lab/app</code> and <code>cedron-lab/plugin</code> are available through the general <a href="wiki-config-script.html#standalone-script-command"><code>cedron</code></a> host. Configuration startup runs without them so it never blocks waiting for a window or executes a plugin implicitly. Direct UI/panel declarations remain a plugin manifest surface; see <a href="wiki-cedron-lab-ui-reference.html">UI.md</a> and <a href="wiki-cedron-guide.html">Cedron</a>.</p>
+<p>The general host also exposes the typed Core Script API through <code>(cedron-lab/api topic)</code> and <code>(cedron-lab/core operation args-list)</code>. Configuration startup does not grant <code>core-read</code>, <code>core-write</code> or domain capabilities, so the default <code>cedron.cedr</code> and <code>config.cedr</code> capability set is unchanged. Session plugin lifecycle operations (<code>plugins/session-*</code>, <code>plugins/try</code> and <code>plugins/run</code>) require <code>core-write</code> and <code>plugins-write</code>; the pure helpers live in <code>(import (std cedron-lab plugins))</code>. See <a href="wiki-core.html">CORE_SCRIPT_API.md</a> for the catalog, capability matrix, safety model and wrapper libraries.</p>
 </section><section><h2 id="customizing-the-bundled-portfolio-policy">Customizing the bundled Portfolio policy</h2>
-<p>Fresco ships a bundled Fresco Script policy program, <code>portfolio.fres</code>, evaluated through the same capability-checked host. Rust keeps the authoritative Portfolio state machine, transactions, security, scheduling and persistence; the bundled script supplies declarative policy defaults. A user's <code>fresco.fres</code> or a project's <code>config.fres</code> is the user-facing entry point that overrides those defaults:</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; &lt;project&gt;/.bundle/config.fres
+<p>Cedron Lab ships a bundled Cedron policy program, <code>portfolio.cedr</code>, evaluated through the same capability-checked host. Rust keeps the authoritative Portfolio state machine, transactions, security, scheduling and persistence; the bundled script supplies declarative policy defaults. A user's <code>cedron.cedr</code> or a project's <code>config.cedr</code> is the user-facing entry point that overrides those defaults:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>; &lt;project&gt;/.bundle/config.cedr
 ; Give builds in this project more time before the host's hard turn wall.
 (define (seconds text) (string-&gt;number text))
-(fresco/policy-set "turn-ceiling.build" (number-&gt;string (seconds "3600")))
-(fresco/notify "Long build ceiling active for this project")</code></pre></div>
+(cedron-lab/policy-set "turn-ceiling.build" (number-&gt;string (seconds "3600")))
+(cedron-lab/notify "Long build ceiling active for this project")</code></pre></div>
 <p>Precedence for a policy value is:</p>
 <ol type="1">
-<li>bundled <code>portfolio.fres</code> default;</li>
-<li><code>fresco.fres</code> <code>(fresco/policy-set ...)</code>;</li>
-<li>project <code>config.fres</code> <code>(fresco/policy-set ...)</code> (loaded last, so it wins).</li>
+<li>bundled <code>portfolio.cedr</code> default;</li>
+<li><code>cedron.cedr</code> <code>(cedron-lab/policy-set ...)</code>;</li>
+<li>project <code>config.cedr</code> <code>(cedron-lab/policy-set ...)</code> (loaded last, so it wins).</li>
 </ol>
-<p>Policy overrides are process-local, not persistent settings: a project can reshape its own run without silently rewriting the user's <code>fresco/config</code>. A malformed or failing configuration script reports its diagnostic and keeps the policy effects that were valid; a failing bundled policy or invalid override falls back to the Rust default.</p>
-<p>Wired hooks in the bundled <code>portfolio.fres</code> program:</p>
+<p>Policy overrides are process-local, not persistent settings: a project can reshape its own run without silently rewriting the user's <code>cedron-lab/config</code>. A malformed or failing configuration script reports its diagnostic and keeps the policy effects that were valid; a failing bundled policy or invalid override falls back to the Rust default.</p>
+<p>Wired hooks in the bundled <code>portfolio.cedr</code> program:</p>
 <ul>
-<li><code>turn-ceiling</code> for <code>watcher</code>, <code>routine</code>, <code>review</code> and <code>build</code> turns, overridable with <code>(fresco/policy-set "turn-ceiling.KIND" "SECONDS")</code>. The host still applies the authoritative Director <code>turn_ceiling_s</code> pin and <code>FRESCO_HOST_CEILING_*</code> settings first, clamps the result with the soft clock's grace period, and falls back to the built-in ladder values (300, 600, 1800, 2700 seconds).</li>
+<li><code>turn-ceiling</code> for <code>watcher</code>, <code>routine</code>, <code>review</code> and <code>build</code> turns, overridable with <code>(cedron-lab/policy-set "turn-ceiling.KIND" "SECONDS")</code>. The host still applies the authoritative Director <code>turn_ceiling_s</code> pin and <code>CEDRON_HOST_CEILING_*</code> settings first, clamps the result with the soft clock's grace period, and falls back to the built-in ladder values (300, 600, 1800, 2700 seconds).</li>
 <li><code>turn-kind</code> classification (watcher, routine, review, build), <code>bash-exempt</code> command routing, <code>narration</code> spending classification and <code>watcher-envelope</code> standing-watch prompt composition. Rust enforces closed outcome sets, numeric and length bounds, shell-separator rejection and safe fallbacks.</li>
-<li><code>provider-sort</code> default fast-route sort (<code>latency</code> unless overridden with <code>(fresco/policy-set "provider-sort.default" "throughput")</code> or <code>"price"</code>), and <code>retry-backoff</code> doubling retry delay with <code>(fresco/policy-set "retry-backoff.base" "15")</code> and <code>(fresco/policy-set "retry-backoff.max" "120")</code> (defaults 30 and 480 seconds; the host clamps the result to one day).</li>
+<li><code>provider-sort</code> default fast-route sort (<code>latency</code> unless overridden with <code>(cedron-lab/policy-set "provider-sort.default" "throughput")</code> or <code>"price"</code>), and <code>retry-backoff</code> doubling retry delay with <code>(cedron-lab/policy-set "retry-backoff.base" "15")</code> and <code>(cedron-lab/policy-set "retry-backoff.max" "120")</code> (defaults 30 and 480 seconds; the host clamps the result to one day).</li>
 </ul>
-<p>The bundled policy program is compiled once per thread and runs each hook with the <code>PORTFOLIO</code> capability set. A malformed override, unknown value, script error or timeout falls back safely and never stops dispatch. Steward, rule, attention and startup-default hooks remain extension points described in <a href="wiki-fresco-script-guide.html">Fresco Script</a>; they are not wired yet and are not silently accepted.</p>
+<p>The bundled policy program is compiled once per thread and runs each hook with the <code>PORTFOLIO</code> capability set. A malformed override, unknown value, script error or timeout falls back safely and never stops dispatch. Steward, rule, attention and startup-default hooks remain extension points described in <a href="wiki-cedron-guide.html">Cedron</a>; they are not wired yet and are not silently accepted.</p>
 </section><section><h2 id="errors-and-safety">Errors and safety</h2>
-<p>A malformed or failing script never crashes Fresco. Diagnostics carry file, line and message, for example:</p>
-<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>/home/me/.fresco/fresco.fres:4: unknown Fresco setting `FRESCO_TYPO`; `fresco config list` prints the known settings</code></pre></div>
+<p>A malformed or failing script never crashes Cedron Lab. Diagnostics carry file, line and message, for example:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>/home/me/.cedron/cedron.cedr:4: unknown Cedron Lab setting `CEDRON_TYPO`; `cedron-lab config list` prints the known settings</code></pre></div>
 <p>Forms before the failing form keep their effects; later forms in that script do not run. A broken global script still allows the project script to run, and startup continues. Errors and notices are written to stderr. Scripts are limited to 256 KiB of source and run under the runtime's cooperative call watchdog. They are user-trusted local files, but the interpreter exposes no ambient filesystem, network or process authority.</p>
 <h3 id="test-sandbox">Test sandbox</h3>
-<p>When <code>FRESCO_TEST_SANDBOX</code> is set by the test launcher, automatic <code>fresco.fres</code> and <code>config.fres</code> loading is suppressed so tests are isolated from a developer's real configuration. A fixture that specifically tests configuration scripts can opt in with <code>FRESCO_CONFIG_SCRIPT_ALLOW_TEST=1</code>.</p>
+<p>When <code>CEDRON_TEST_SANDBOX</code> is set by the test launcher, automatic <code>cedron.cedr</code> and <code>config.cedr</code> loading is suppressed so tests are isolated from a developer's real configuration. A fixture that specifically tests configuration scripts can opt in with <code>CEDRON_CONFIG_SCRIPT_ALLOW_TEST=1</code>.</p>
 </section><section><h2 id="inspecting-configuration-scripts">Inspecting configuration scripts</h2>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco config scripts          # show global/project paths, parse status and suppression
-fresco config init             # create $FRESCO_HOME/fresco.fres if absent
-fresco script check FILE.fres  # parse/compile, typecheck embedded Fresco Script; no forms run</code></pre></div>
-<p><code>fresco config scripts</code> reports what startup would load: each discovered file is parsed and compiled for the report, and a missing project file shows <code>none</code> or <code>missing</code>; the command does not execute the listed scripts beyond the normal startup loading every ordinary command performs.</p>
-<p>Which surfaces load configuration scripts: every command dispatched through the main Fresco worker after <code>fresco_core::config::load</code> and credential loading — terminal/REPL/TUI, <code>fresco visual</code>, <code>fresco config</code>, <code>fresco bundle</code>/<code>fresco scheduler</code>, <code>fresco ai</code>, <code>fresco app</code>, <code>fresco script</code> and the other ordinary CLI commands. The early special paths <code>fresco bootstrap</code>, <code>fresco plugin</code> (plugin administration), <code>fresco telegram</code> and <code>fresco plane</code> return before that startup path and do not load configuration scripts. <code>fresco script run</code>/<code>eval</code> runs with an explicit capability set as described below.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab config scripts          # show global/project paths, parse status and suppression
+cedron-lab config init             # create $CEDRON_HOME/cedron.cedr if absent
+cedron check FILE.cedr  # parse/compile, typecheck embedded Cedron; no forms run</code></pre></div>
+<p><code>cedron-lab config scripts</code> reports what startup would load: each discovered file is parsed and compiled for the report, and a missing project file shows <code>none</code> or <code>missing</code>; the command does not execute the listed scripts beyond the normal startup loading every ordinary command performs.</p>
+<p>Which surfaces load configuration scripts: every command dispatched through the main Cedron Lab worker after <code>cedron_core::config::load</code> and credential loading — terminal/REPL/TUI, <code>cedron-lab visual</code>, <code>cedron-lab config</code>, <code>cedron-lab bundle</code>/<code>cedron-lab scheduler</code>, <code>cedron-lab ai</code>, <code>cedron-lab app</code>, <code>cedron</code> and the other ordinary CLI commands. The early special paths <code>cedron-lab bootstrap</code>, <code>cedron-lab plugin</code> (plugin administration), <code>cedron-lab telegram</code> and <code>cedron-lab plane</code> return before that startup path and do not load configuration scripts. <code>cedron run</code>/<code>eval</code> runs with an explicit capability set as described below.</p>
 </section><section><h2 id="standalone-script-command">Standalone script command</h2>
-<p>The general Fresco Script host is also available without a plugin manifest or a configuration file:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco script check fresco-script/examples/invoice.fres
-fresco script run --cap config-read FILE.fres ARG1 ARG2
-fresco script eval '(+ 40 2)'</code></pre></div>
-<p>The program receives its arguments as the list <code>args</code>; strings print directly and other values use written form. <code>check</code> parses and compiles without calling forms and statically typechecks embedded Fresco Script regions (<code>ai-types</code> or <code>ai/typecheck</code> with a literal source string). <code>run</code> and <code>eval</code> default to the safe read-only capability set (<code>config-read</code>, <code>paths</code>, <code>notify</code>, <code>ai</code>). Add capabilities explicitly with <code>--cap NAME</code> (repeatable or comma-separated): <code>config-runtime</code>, <code>config-write</code>, <code>policy</code>, <code>app</code>, <code>plugins</code>, <code>plugins-write</code>, <code>core-read</code>, <code>core-write</code>, <code>all</code>, or a named preset (<code>read-only</code>, <code>config</code>, <code>portfolio</code>, <code>all</code>, <code>none</code>). <code>-</code> reads the program from stdin. <code>--help</code> lists the capabilities.</p>
-<p>For the standalone runner with no Fresco host bindings, use the <code>fresco-script</code> crate and <code>fres</code> binary documented in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/fresco-script/README.md">fresco-script/README.md</a>.</p>
+<p>The general Cedron host is also available without a plugin manifest or a configuration file:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron check cedron/examples/invoice.cedr
+cedron run --cap config-read FILE.cedr ARG1 ARG2
+cedron eval '(+ 40 2)'</code></pre></div>
+<p>The program receives its arguments as the list <code>args</code>; strings print directly and other values use written form. <code>check</code> parses and compiles without calling forms and statically typechecks embedded Cedron regions (<code>ai-types</code> or <code>ai/typecheck</code> with a literal source string). <code>run</code> and <code>eval</code> default to the safe read-only capability set (<code>config-read</code>, <code>paths</code>, <code>notify</code>, <code>ai</code>). Add capabilities explicitly with <code>--cap NAME</code> (repeatable or comma-separated): <code>config-runtime</code>, <code>config-write</code>, <code>policy</code>, <code>app</code>, <code>plugins</code>, <code>plugins-write</code>, <code>core-read</code>, <code>core-write</code>, <code>all</code>, or a named preset (<code>read-only</code>, <code>config</code>, <code>portfolio</code>, <code>all</code>, <code>none</code>). <code>-</code> reads the program from stdin. <code>--help</code> lists the capabilities.</p>
+<p>For the standalone runner with no Cedron Lab host bindings, use the <code>cedron</code> crate and <code>cedr</code> binary documented in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron/README.md">cedron/README.md</a>.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-panels.html"><small>Previous</small>Native panels</a><a href="wiki-core.html"><small>Next</small>Core API</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/CONFIG_SCRIPT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CONFIG_SCRIPT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#discovery-and-precedence">Discovery and precedence</a><a href="#writing-a-configuration-script">Writing a configuration script</a><a href="#host-api">Host API</a><a href="#customizing-the-bundled-portfolio-policy">Customizing the bundled Portfolio policy</a><a href="#errors-and-safety">Errors and safety</a><a href="#inspecting-configuration-scripts">Inspecting configuration scripts</a><a href="#standalone-script-command">Standalone script command</a></aside></div></body></html>

@@ -12,19 +12,19 @@
 </style>
 </head><body class="support-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Fresco Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
 
 <main id="main">
 <section class="design-platform page-hero">
   <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
   <h1>Tools and integrations</h1>
-  <p class="lede">Fresco hosts coding agents and plugins. Fresco Script defines the rules they use. Fresco Lite brings the language and project editor to your browser.</p>
+  <p class="lede">Cedron Lab hosts coding agents and plugins. Cedron defines the rules they use. Cedron Lab Lite brings the language and project editor to your browser.</p>
   <div class="hero-actions"><a class="action" href="recipes.html">Browse recipes</a><a class="action action-quiet" href="wiki.html">Open the wiki</a></div>
 </section>
 <section id="powers" class="section">
   <div class="section-head">
       <h2>One language for scripts, workflows and panels.</h2>
-    <p class="lede">A Fresco Script file can clean data, enforce a rule, draw a panel, remember state and embed in Rust. Each card links to the reference page that explains the mechanism.</p>
+    <p class="lede">A Cedron file can clean data, enforce a rule, draw a panel, remember state and embed in Rust. Each card links to the reference page that explains the mechanism.</p>
   </div>
   <div class="powers-grid">
     <article class="power">
@@ -35,7 +35,7 @@
     </article>
     <article class="power">
       <h3>Host permissions</h3>
-      <p>Embedded scripts start without host permissions. Use <code>fres --safe</code> to disable OS access in the terminal.</p>
+      <p>Embedded scripts start without host permissions. Use <code>cedr --safe</code> to disable OS access in the terminal.</p>
       <span class="power-tags">--safe · --allow · audits</span>
       <div class="links"><a href="wiki-limits.html">Runtime limits</a><a href="wiki-cli.html">CLI flags</a></div>
     </article>
@@ -49,13 +49,13 @@
       <h3>Workflows you can inspect</h3>
       <p>Type, category and cost checks run offline. Print the tree and prompt floors before any model is called.</p>
       <span class="power-tags">--typecheck · --ai-tree · cost</span>
-      <div class="links"><a href="wiki-workflows.html">Workflow reference</a><a href="fresco-script.html#workflow">Course chapter</a></div>
+      <div class="links"><a href="wiki-workflows.html">Workflow reference</a><a href="cedron.html#workflow">Course chapter</a></div>
     </article>
     <article class="power">
       <h3>Browser, terminal and Rust</h3>
-      <p>The same engine runs editable playground programs, the standalone <code>fres</code> runner and hosts that embed the crate.</p>
-      <span class="power-tags">WebAssembly · fres · cargo</span>
-      <div class="links"><a href="fresco-script.html#play">Open playground</a><a href="wiki-embedding.html">Embed in Rust</a></div>
+      <p>The same engine runs editable playground programs, the standalone <code>cedr</code> runner and hosts that embed the crate.</p>
+      <span class="power-tags">WebAssembly · cedr · cargo</span>
+      <div class="links"><a href="cedron.html#play">Open playground</a><a href="wiki-embedding.html">Embed in Rust</a></div>
     </article>
     <article class="power">
       <h3>Symbolic work with Orbit</h3>
@@ -81,9 +81,9 @@
       <h3>Start here</h3>
       <p>Follow one change from a failing test to reviewed release notes, in four short projects.</p>
       <ul>
-        <li><a href="fresco.html">Fresco</a></li>
-        <li><a href="script.html">Fresco Script</a></li>
-        <li><a href="lite.html">Fresco Lite</a></li>
+        <li><a href="cedron-lab.html">Cedron Lab</a></li>
+        <li><a href="script.html">Cedron</a></li>
+        <li><a href="lite.html">Cedron Lab Lite</a></li>
         <li><a href="wiki-library.html">Documentation index</a></li>
         <li><a href="wiki-first-fix.html">Validate the invoice batch</a></li>
         <li><a href="wiki-review-route.html">Turn a diff into a review plan</a></li>
@@ -93,7 +93,7 @@
       </ul>
     </article>
     <article class="region">
-      <h3>Fresco workspace</h3>
+      <h3>Cedron Lab workspace</h3>
       <p>How the desktop and terminal workspace organises projects, agents, panels, runs and configuration.</p>
       <ul>
         <li><a href="wiki-workspace.html">First project guide</a></li>
@@ -107,7 +107,7 @@
       </ul>
     </article>
     <article class="region">
-      <h3>Fresco Script</h3>
+      <h3>Cedron</h3>
       <p>The language from first expression to typed workflows, standard library and Rust embedding.</p>
       <ul>
         <li><a href="wiki-learn.html">First program: plan a room</a></li>
@@ -125,7 +125,7 @@
       </ul>
     </article>
     <article class="region">
-      <h3>Extend Fresco</h3>
+      <h3>Extend Cedron Lab</h3>
       <p>Write plugins and configuration in the same language, then connect them to panels, storage and the core API.</p>
       <ul>
         <li><a href="wiki-catalog.html">Plugin catalog</a></li>
@@ -142,8 +142,8 @@
       <h3>Interactive tools</h3>
       <p>Pages with something to run, tune or download. No account or model is needed for the first steps.</p>
       <ul>
-        <li><a href="fresco-script.html#play">Browser playground</a></li>
-        <li><a href="fresco-start.html">Release readiness workshop</a></li>
+        <li><a href="cedron.html#play">Browser playground</a></li>
+        <li><a href="cedron-start.html">Release readiness workshop</a></li>
         <li><a href="plugins.html">Commit title workshop</a></li>
         <li><a href="handbook.html">Command handbook</a></li>
         <li><a href="versions.html">Releases and checksums</a></li>
@@ -156,9 +156,9 @@
       <h3>Open source</h3>
       <p>Read the code, open an issue or build your own host. Each repository ships with its documentation and tests.</p>
       <ul>
-        <li><a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco <i class="lab-diagonal" aria-hidden="true"></i></a></li>
-        <li><a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script <i class="lab-diagonal" aria-hidden="true"></i></a></li>
-        <li><a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/fmzbl-studio/cedron" target="_blank" rel="noopener">Cedron <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/fmzbl-studio/cedron-plugins" target="_blank" rel="noopener">Cedron Lab Plugins <i class="lab-diagonal" aria-hidden="true"></i></a></li>
         <li><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">FMZBL Lab on GitHub <i class="lab-diagonal" aria-hidden="true"></i></a></li>
         <li><a href="versions.html">Release artifacts</a></li>
         <li><a href="about.html#contact">Company and contact</a></li>
@@ -179,10 +179,10 @@
   </div>
   <nav aria-label="Learn">
     <h2>Learn</h2>
-    <a href="fresco-start.html">Release readiness</a>
-    <a href="fresco-script.html">Fresco Script course</a>
+    <a href="cedron-start.html">Release readiness</a>
+    <a href="cedron.html">Cedron course</a>
     <a href="plugins.html">Plugin workshop</a>
-    <a href="agent.html">Fresco Lite</a>
+    <a href="agent.html">Cedron Lab Lite</a>
     <a href="recipes.html">Recipes &amp; plugins</a>
   </nav>
   <nav aria-label="Reference">
@@ -200,9 +200,9 @@
   </nav>
   <nav aria-label="Source">
     <h2>Source</h2>
-    <a href="https://github.com/fmzbl-studio/fresco" target="_blank" rel="noopener">Fresco <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fresco-script" target="_blank" rel="noopener">Fresco Script <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fresco-plugins" target="_blank" rel="noopener">Fresco Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron" target="_blank" rel="noopener">Cedron <i class="lab-diagonal" aria-hidden="true"></i></a>
+    <a href="https://github.com/fmzbl-studio/cedron-plugins" target="_blank" rel="noopener">Cedron Lab Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
     <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source <i class="lab-diagonal" aria-hidden="true"></i></a>
     <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
   </nav>

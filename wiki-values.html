@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-values.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,18 +48,18 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="values-and-forms">Values and forms</h1>
 <section><h2 id="value-model">Value model</h2>
-<p><code>fresco_script::Value</code> covers Fresco Script data crossing the host boundary:</p>
+<p><code>cedron::Value</code> covers Cedron data crossing the host boundary:</p>
 <table>
 <thead>
 <tr>
@@ -126,11 +126,11 @@
 </tr>
 </tbody>
 </table>
-<p>Mutable and immutable vectors snapshot to <code>Value::Vec</code> and bytevectors to <code>Value::ByteVector</code> when crossing a host call or hook boundary. Ports, closures, continuations, hash tables, streams and other VM objects stay inside Fresco Script and return a typed boundary diagnostic if they reach a host call. Records are engine data and cross as their underlying tagged vector snapshot.</p>
+<p>Mutable and immutable vectors snapshot to <code>Value::Vec</code> and bytevectors to <code>Value::ByteVector</code> when crossing a host call or hook boundary. Ports, closures, continuations, hash tables, streams and other VM objects stay inside Cedron and return a typed boundary diagnostic if they reach a host call. Records are engine data and cross as their underlying tagged vector snapshot.</p>
 <h3 id="reader-and-printer">Reader and printer</h3>
 <ul>
-<li><code>read_all(source) -&gt; Result&lt;Vec&lt;Value&gt;, String&gt;</code> uses the full Fresco Script reader and returns each top-level form as <code>Value</code>; errors include <code>form N:</code>. It accepts booleans, full numeric literals (fixnums, bignums, rationals, reals, complex), characters, strings, symbols, proper/improper lists, vectors, bytevectors, comments, quote, quasiquote, unquote and unquote-splicing.</li>
-<li><code>write(&amp;Value) -&gt; String</code> renders readable Fresco Script data with escaped strings, named characters, floats, exact rationals/bignums, complex numbers and <code>#u8(...)</code> bytevectors. CLI top-level string results print literally; other values print in written form.</li>
+<li><code>read_all(source) -&gt; Result&lt;Vec&lt;Value&gt;, String&gt;</code> uses the full Cedron reader and returns each top-level form as <code>Value</code>; errors include <code>form N:</code>. It accepts booleans, full numeric literals (fixnums, bignums, rationals, reals, complex), characters, strings, symbols, proper/improper lists, vectors, bytevectors, comments, quote, quasiquote, unquote and unquote-splicing.</li>
+<li><code>write(&amp;Value) -&gt; String</code> renders readable Cedron data with escaped strings, named characters, floats, exact rationals/bignums, complex numbers and <code>#u8(...)</code> bytevectors. CLI top-level string results print literally; other values print in written form.</li>
 </ul>
 </section><section><h2 id="language-forms">Language forms</h2>
 <ul>
@@ -147,10 +147,10 @@
 <li><code>(atan y x)</code> returns the angle in radians for the point <code>(x, y)</code>, taking both signs into account. The one-argument form remains available.</li>
 <li><code>write-string</code>, <code>write-bytevector</code> and <code>read-bytevector!</code> accept an optional port followed by optional start and exclusive end indices. String indices count characters. Bytevector indices count bytes. <code>read-string</code> returns an EOF object if a positive-length read starts at EOF and an empty string for a zero-length request. Use <code>input-port-open?</code> and <code>output-port-open?</code> to check whether a port is still open in the given direction.</li>
 <li>Ports: <code>open-input-string</code>, <code>open-output-string</code>, <code>open-input-bytevector</code>, <code>open-output-bytevector</code>, <code>read</code>/<code>write</code>/<code>display</code>/<code>newline</code>, plus string ports: <code>get-output-string</code>, <code>read-line-from-port</code>, <code>read-char-from-port</code>, <code>peek-char-from-port</code>, <code>write-line!</code>, exposed port helpers plus <code>write-string</code>, <code>write-to-port</code>, <code>display-to-port</code>, <code>write-char-to-port</code>, <code>read-string-from-port</code>, <code>write-line-to-port</code>, <code>close-input-port</code>, <code>close-output-port</code>, <code>call-with-port</code> (closes the port even on error), <code>call-with-output-string</code>, <code>call-with-input-string</code>, <code>with-output-to-string</code> (passes the output port to its thunk), <code>write-to-string</code>, <code>display-to-string</code>. No filesystem/stdio VM ports are exposed; host stdio goes through <code>os/*</code> bindings.</li>
-<li>Composition Fresco Script helpers (prelude and <code>std/flow</code>): <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>branch</code>, <code>gather</code>, <code>consensus</code>, <code>route</code>, <code>identity</code>, <code>const</code>, <code>complement</code>, <code>compose</code>, <code>partial</code>, <code>flip</code>, <code>pipe</code>, <code>iterate</code>, <code>constantly</code>, <code>noop</code>, <code>juxt</code>, <code>memoize</code>, <code>once</code>, <code>curry</code>, <code>pipeline</code>. Evaluation is deterministic/sequential.</li>
+<li>Composition Cedron helpers (prelude and <code>std/flow</code>): <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>branch</code>, <code>gather</code>, <code>consensus</code>, <code>route</code>, <code>identity</code>, <code>const</code>, <code>complement</code>, <code>compose</code>, <code>partial</code>, <code>flip</code>, <code>pipe</code>, <code>iterate</code>, <code>constantly</code>, <code>noop</code>, <code>juxt</code>, <code>memoize</code>, <code>once</code>, <code>curry</code>, <code>pipeline</code>. Evaluation is deterministic/sequential.</li>
 <li><code>match</code> literal note: use <code>(lit 1)</code>, <code>(lit "x")</code> or <code>(lit foo)</code> for literal numbers/strings/symbols inside patterns; <code>#t</code>/<code>#f</code> match directly.</li>
 </ul>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-cli.html"><small>Previous</small>Command line</a><a href="wiki-modules.html"><small>Next</small>Imports and modules</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#value-model">Value model</a><a href="#language-forms">Language forms</a></aside></div></body></html>

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-recipes.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html" aria-current="page">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -58,12 +58,12 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
 <article><h1 id="short-references">Short references</h1>
-<p class="lead">Four small files, one per section, each a complete Fresco Script program: two for the standalone <code>fres</code> runner and two plugins for the Fresco desktop workspace. Between them they cover a typed AI workflow, a document that draws an interface, a commit hook and a native page.</p>
-<p>Copy a file, run the command under it and compare the output. Then change one thing: a prompt, a branch, a prefix. All four run offline, with no account, key or model. To edit them with a local agent instead, open <a href="agent.html">Fresco Lite</a>.</p>
-<section><h2 id="fresco-script--typed-ai-workflow">Fresco Script · Typed AI workflow</h2>
+<p class="lead">Four small files, one per section, each a complete Cedron program: two for the standalone <code>cedr</code> runner and two plugins for the Cedron Lab desktop workspace. Between them they cover a typed AI workflow, a document that draws an interface, a commit hook and a native page.</p>
+<p>Copy a file, run the command under it and compare the output. Then change one thing: a prompt, a branch, a prefix. All four run offline, with no account, key or model. To edit them with a local agent instead, open <a href="agent.html">Cedron Lab Lite</a>.</p>
+<section><h2 id="cedron--typed-ai-workflow">Cedron · Typed AI workflow</h2>
 <p>A review workflow of typed branches. Check it offline, then run a deterministic gate that needs no model.</p>
-<p><a download="" href="assets/guides/release-ai-gate.fres">Download release-ai-gate.fres</a></p>
-<div class="sample"><div class="bar">release-ai-gate.fres<button type="button">Copy</button></div><pre class="release-ai-gate.fres" tabindex="0"><code>; Validate a two-branch AI review workflow offline, then run a deterministic
+<p><a href="assets/guides/release-ai-gate.cedr">Download release-ai-gate.cedr</a></p>
+<div class="sample"><div class="bar">release-ai-gate.cedr<button type="button">Copy</button></div><pre class="release-ai-gate.cedr" tabindex="0"><code>; Validate a two-branch AI review workflow offline, then run a deterministic
 ; local workflow. No model is called; ai-run evaluates only its local body.
 (import (std ai))
 
@@ -79,11 +79,11 @@
 (if (ai-typecheck-ok? review)
     (string-append "workflow=valid total=" (ai-run adjustment (car args)))
     "workflow=invalid")</code></pre></div>
-<p>Run <code>fres --safe release-ai-gate.fres 40</code> to get <code>workflow=valid total=42</code>. On a workflow file, <code>fres --safe --typecheck</code> reports how many model calls the program will fire before any of them run; this gate is a plain program with a deterministic answer. See <a href="wiki-workflows.html">Typed workflows</a>.</p>
-</section><section><h2 id="fresco-script--visual-app-document">Fresco Script · Visual app document</h2>
-<p>One program describes a whole interface as JSON: metrics, panels and actions. Fresco Lite renders it, and every action comes back to the program as data.</p>
-<p><a download="" href="assets/guides/visual-app.fres">Download visual-app.fres</a></p>
-<div class="sample"><div class="bar">visual-app.fres<button type="button">Copy</button></div><pre class="visual-app.fres" tabindex="0"><code>(import (std json))
+<p>Run <code>cedr --safe release-ai-gate.cedr 40</code> to get <code>workflow=valid total=42</code>. On a workflow file, <code>cedr --safe --typecheck</code> reports how many model calls the program will fire before any of them run; this gate is a plain program with a deterministic answer. See <a href="wiki-workflows.html">Typed workflows</a>.</p>
+</section><section><h2 id="cedron--visual-app-document">Cedron · Visual app document</h2>
+<p>One program describes a whole interface as JSON: metrics, panels and actions. Cedron Lab Lite renders it, and every action comes back to the program as data.</p>
+<p><a href="assets/guides/visual-app.cedr">Download visual-app.cedr</a></p>
+<div class="sample"><div class="bar">visual-app.cedr<button type="button">Copy</button></div><pre class="visual-app.cedr" tabindex="0"><code>(import (std json))
 
 (define report
   (json-parse
@@ -95,25 +95,25 @@
       \"actions\":[{\"id\":\"rerun\",\"label\":\"Run checks\",\"primary\":true}]}"))
 
 (json-encode report)</code></pre></div>
-<p>Run <code>fres --safe visual-app.fres</code> to print the JSON document. Open <a href="agent.html">Fresco Lite</a> to preview and edit it as an app.</p>
-</section><section><h2 id="fresco--commit-title-hook">Fresco · Commit title hook</h2>
+<p>Run <code>cedr --safe visual-app.cedr</code> to print the JSON document. Open <a href="agent.html">Cedron Lab Lite</a> to preview and edit it as an app.</p>
+</section><section><h2 id="cedron-lab--commit-title-hook">Cedron Lab · Commit title hook</h2>
 <p>One setting and one hook. Titles must start with <code>APP-</code> and stay within the limit, checked from the terminal, the UI or Scheduler.</p>
-<p><a download="" href="assets/guides/commit-hook.fres">Download commit-hook.fres</a></p>
-<div class="sample"><div class="bar">commit-hook.fres<button type="button">Copy</button></div><pre class="commit-hook.fres" tabindex="0"><code>(plugin "commit-hook"
+<p><a href="assets/guides/commit-hook.cedr">Download commit-hook.cedr</a></p>
+<div class="sample"><div class="bar">commit-hook.cedr<button type="button">Copy</button></div><pre class="commit-hook.cedr" tabindex="0"><code>(plugin "commit-hook"
   (version "0.1.0")
   (setting limit "20")
   (hook check (title)
-    (let ((limit (string-&gt;number (fresco/setting "limit"))))
+    (let ((limit (string-&gt;number (cedron-lab/setting "limit"))))
       (cond
         ((not (string-prefix? title "APP-")) "Start with APP-")
         ((&gt; (string-length title) limit)
          (string-append "Over limit by " (number-&gt;string (- (string-length title) limit))))
         (else "OK")))))</code></pre></div>
-<p>Run <code>fresco plugin check commit-hook.fres</code>, then <code>fresco plugin try commit-hook.fres check "APP-42 Fix login"</code> to get <code>OK</code>.</p>
-</section><section><h2 id="fresco--panel-hook">Fresco · Panel hook</h2>
-<p>A native Fresco page: one input, one verdict card, events typed as data. Save as <code>panel-hook.fres</code>, check it, then try the event locally.</p>
-<p><a download="" href="assets/guides/panel-hook.fres">Download panel-hook.fres</a></p>
-<div class="sample"><div class="bar">panel-hook.fres<button type="button">Copy</button></div><pre class="panel-hook.fres" tabindex="0"><code>(plugin "panel-check"
+<p>Run <code>cedron-lab plugin check commit-hook.cedr</code>, then <code>cedron-lab plugin try commit-hook.cedr check "APP-42 Fix login"</code> to get <code>OK</code>.</p>
+</section><section><h2 id="cedron-lab--panel-hook">Cedron Lab · Panel hook</h2>
+<p>A native Cedron Lab page: one input, one verdict card, events typed as data. Save as <code>panel-hook.cedr</code>, check it, then try the event locally.</p>
+<p><a href="assets/guides/panel-hook.cedr">Download panel-hook.cedr</a></p>
+<div class="sample"><div class="bar">panel-hook.cedr<button type="button">Copy</button></div><pre class="panel-hook.cedr" tabindex="0"><code>(plugin "panel-check"
   (version "0.1.0")
   (page "Commit guard" ui)
   (hook ui (event value)
@@ -126,9 +126,9 @@
                    (string-prefix? (trim value) "APP-"))
               "OK"
               "Start with APP-"))))))</code></pre></div>
-<p>Run <code>fresco plugin check panel-hook.fres</code> and <code>fresco plugin try panel-hook.fres ui check "APP-42 Fix login"</code>.</p>
+<p>Run <code>cedron-lab plugin check panel-hook.cedr</code> and <code>cedron-lab plugin try panel-hook.cedr ui check "APP-42 Fix login"</code>.</p>
 <p>Browse the <a href="wiki-catalog.html">plugin catalog</a> for thirty more examples, the <a href="wiki-script-spec.html">language specification</a> for the grammar, or open the <a href="handbook.html">handbook</a> for command details.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-library.html"><small>Previous</small>Full documentation index</a><a href="wiki-first-fix.html"><small>Next</small>01 · Validate the invoice</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#fresco-script--typed-ai-workflow">Fresco Script · Typed AI workflow</a><a href="#fresco-script--visual-app-document">Fresco Script · Visual app document</a><a href="#fresco--commit-title-hook">Fresco · Commit title hook</a><a href="#fresco--panel-hook">Fresco · Panel hook</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#cedron--typed-ai-workflow">Cedron · Typed AI workflow</a><a href="#cedron--visual-app-document">Cedron · Visual app document</a><a href="#cedron-lab--commit-title-hook">Cedron Lab · Commit title hook</a><a href="#cedron-lab--panel-hook">Cedron Lab · Panel hook</a></aside></div></body></html>

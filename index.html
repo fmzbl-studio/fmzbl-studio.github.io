@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FMZBL Lab · Language, runtime and workspace for agentic software</title>
-<meta name="description" content="An independent software studio in Montevideo. FMZBL Lab designed its own language, its own runtime and its own workspace for agentic software, end to end: Fresco, Fresco Script and Fresco Lite.">
+<meta name="description" content="An independent software studio in Montevideo. FMZBL Lab designed its own language, its own runtime and its own workspace for agentic software, end to end: Cedron Lab, Cedron and Cedron Lab Lite.">
 <meta property="og:title" content="FMZBL Lab · Language, runtime and workspace for agentic software"><meta property="og:description" content="FMZBL Lab is an independent software studio in Montevideo, Uruguay, building tools for teams that work alongside AI agents.">
 <link rel="canonical" href="https://fmzbl.com/">
 <link rel="icon" href="assets/mark.svg">
@@ -53,34 +53,34 @@
 <div class="bite-body">
 <p>One studio, three layers: the workspace where agents are directed, the language they are directed in, and the runtime that carries it from the terminal to the browser tab. Each product page opens with a live example.</p>
 <ul class="product-list">
-<li><a href="fresco.html"><img src="assets/fresco.svg" width="46" height="46" alt=""><span><strong>Fresco</strong><small>Workspace for directing AI agents</small></span></a></li>
-<li><a href="script.html"><img src="assets/fresco-script.svg" width="46" height="46" alt=""><span><strong>Fresco Script</strong><small>Language and runtime for agentic software</small></span></a></li>
-<li><a href="lite.html"><img src="assets/fresco.svg" width="46" height="46" alt=""><span><strong>Fresco Lite</strong><small>Browser workspace, same runtime in WebAssembly</small></span></a></li>
-<li><a href="plugins.html"><img src="assets/fresco-script.svg" width="46" height="46" alt=""><span><strong>Plugins</strong><small>Tools and checks written in Fresco Script</small></span></a></li>
+<li><a href="cedron-lab.html"><img src="assets/cedron-lab.svg" width="46" height="46" alt=""><span><strong>Cedron Lab</strong><small>Workspace for directing AI agents</small></span></a></li>
+<li><a href="script.html"><img src="assets/cedron.svg" width="46" height="46" alt=""><span><strong>Cedron</strong><small>Language and runtime for agentic software</small></span></a></li>
+<li><a href="lite.html"><img src="assets/cedron-lab.svg" width="46" height="46" alt=""><span><strong>Cedron Lab Lite</strong><small>Browser workspace, same runtime in WebAssembly</small></span></a></li>
+<li><a href="plugins.html"><img src="assets/cedron.svg" width="46" height="46" alt=""><span><strong>Plugins</strong><small>Tools and checks written in Cedron</small></span></a></li>
 </ul>
-<p class="bite-more"><span>Strength through composition</span><a class="under" href="platform.html">Tools and integrations</a><a class="under" href="fresco-script.html">Fresco Script guide</a></p>
+<p class="bite-more"><span>Strength through composition</span><a class="under" href="platform.html">Tools and integrations</a><a class="under" href="cedron.html">Cedron guide</a></p>
 </div>
 </details></li>
 
 <li><details class="bite" id="see">
 <summary><span class="bite-title">See it</span></summary>
 <div class="bite-body">
-<p>Fresco Script carries a symbolic engine. Inside <code>o[ ]o</code>, an unknown stays unknown: you hand Orbit a calculation and it follows it, distributes it, or runs it backward to the answer.</p>
-<figure class="sample"><figcaption>orbit-solve.fres</figcaption>
+<p>Cedron carries a symbolic engine. Inside <code>o[ ]o</code>, an unknown stays unknown: you hand Orbit a calculation and it follows it, distributes it, or runs it backward to the answer.</p>
+<figure class="sample"><figcaption>orbit-solve.cedr</figcaption>
 <pre><code><span class="c">; add 2, then multiply by 3</span>
 <span class="c">o[(-&gt; x (+ 2) (* 3))]o</span>
 <span class="c">; work backward from 21</span>
 <span class="c">o[(&lt;- 21)]o</span></code></pre></figure>
 <div class="io"><p><span class="type">Out</span><code>x = 5</code></p></div>
-<p class="bite-more"><span>Same language, harder questions</span><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="fresco-script.html#orbit">Try Orbit live</a></p>
+<p class="bite-more"><span>Same language, harder questions</span><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="cedron.html#orbit">Try Orbit live</a></p>
 </div>
 </details></li>
 
 <li><details class="bite" id="workbench">
 <summary><span class="bite-title">Inside the runtime</span></summary>
 <div class="bite-body">
-<p id="bench">The Fresco Script runtime, compiled to WebAssembly, running in this tab. Scripts solve equations and validate data, typed AI workflows show the route a prompt takes before a model sees it, visual apps draw their interface beside the code. Nothing to install.</p>
-<p class="bite-more"><span>More editors</span><a class="under" href="playgrounds.html">All playgrounds</a><a class="under" href="fresco-start.html">Release readiness workshop</a></p>
+<p id="bench">The Cedron runtime, compiled to WebAssembly, running in this tab. Scripts solve equations and validate data, typed AI workflows show the route a prompt takes before a model sees it, visual apps draw their interface beside the code. Nothing to install.</p>
+<p class="bite-more"><span>More editors</span><a class="under" href="playgrounds.html">All playgrounds</a><a class="under" href="cedron-start.html">Release readiness workshop</a></p>
 </div>
 </details></li>
 
@@ -88,8 +88,8 @@
 <summary><span class="bite-title">Go deeper</span></summary>
 <div class="bite-body">
 <ul class="deep-list">
-<li><a href="wiki-script-spec.html"><span><strong>Fresco Script language specification</strong><small>Grammar, evaluation rules, symbolic state (Orbit) and limits</small></span></a></li>
-<li><a href="wiki-fresco-docs-index.html"><span><strong>Fresco documentation</strong><small>API, plugins, workflows, storage and architecture</small></span></a></li>
+<li><a href="wiki-script-spec.html"><span><strong>Cedron language specification</strong><small>Grammar, evaluation rules, symbolic state (Orbit) and limits</small></span></a></li>
+<li><a href="wiki-cedron-lab-docs-index.html"><span><strong>Cedron Lab documentation</strong><small>API, plugins, workflows, storage and architecture</small></span></a></li>
 <li><a href="wiki.html"><span><strong>Wiki</strong><small>Routes through the products, the language and the plugin catalog</small></span></a></li>
 <li><a href="handbook.html"><span><strong>Handbook</strong><small>Choose the right command, check its output, fix what went wrong</small></span></a></li>
 <li><a href="versions.html"><span><strong>Releases</strong><small>Downloads for each platform, version 0.1.0 and later builds</small></span></a></li>

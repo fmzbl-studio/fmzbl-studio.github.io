@@ -12,7 +12,7 @@
       output.textContent = message
       done()
     }
-    output.textContent='Loading Fresco Script…'
+    output.textContent='Loading Cedron…'
     let timer = setTimeout(()=>finish('Load timed out. Check your connection and try again.'),30000)
     worker.onerror=()=>finish('Unable to start the browser runtime.')
     worker.onmessage=({data})=>{
@@ -54,7 +54,7 @@
       const panel = document.createElement('div')
       panel.className = 'repl'
       panel.hidden = true
-      panel.innerHTML = `<label>Fresco Script<textarea spellcheck="false"></textarea></label>
+      panel.innerHTML = `<label>Cedron<textarea spellcheck="false"></textarea></label>
         <button type="button" class="run">Run</button><button type="button" class="reset">Reset</button>
         <output aria-live="polite">Run to see the final expression’s result.</output>`
       sample.append(panel)
@@ -94,9 +94,9 @@
   host.innerHTML=`<div class="repl">
   <label>Folder prefix<input maxlength="100" value="release/"></label>
   <label>Review task<input maxlength="180" value="Verify the release checklist and rollback plan"></label>
-  <label>Changed paths, one per line<textarea rows="3" spellcheck="false">release/invoice-batch.fres
+  <label>Changed paths, one per line<textarea rows="3" spellcheck="false">release/invoice-batch.cedr
 docs/release-notes.md</textarea></label>
-  <button class="run" type="button">Preview tasks</button><button type="button" class="save">Save my-review.fres</button>
+  <button class="run" type="button">Preview tasks</button><button type="button" class="save">Save my-review.cedr</button>
   <output aria-live="polite">Preview the rule before installing.</output>
   <details><summary>Generated source</summary><pre><code></code></pre></details></div>`
   const [folder,task]=host.querySelectorAll('input'), paths=host.querySelector('textarea')
@@ -130,5 +130,5 @@ docs/release-notes.md</textarea></label>
     run.textContent='Stop'
     stop=launch('(string-join (map (lambda (path) '+expr+') args) "\\n")',inputs,out,()=>{stop=null;run.textContent='Preview tasks'})
   }
-  download.onclick=()=>save(code.textContent,'my-review.fres')
+  download.onclick=()=>save(code.textContent,'my-review.cedr')
 })()

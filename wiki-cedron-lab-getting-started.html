@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing CI batch · a first project in Cedron Lab · FMZBL Lab wiki</title>
+<meta name="description" content="The missing CI batch · a first project in Cedron Lab — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-getting-started.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="the-missing-ci-batch--a-first-project-in-cedron-lab">The missing CI batch · a first project in Cedron Lab</h1>
+<p class="lead">A CI runner schedules six tests per batch. Its estimator allocates four batches for 24 tests. Add one test and it still allocates four. In this workshop you'll reproduce the bug, repair the calculation, then leave a test another engineer can run.</p>
+<p>Cedron Lab is the workspace. Cedron is the language you'll use to write the CI batching rule. A plugin gives Cedron Lab a reusable action such as checking your change title. Scheduler can review the fix if you connect a model. The rest of this workshop works offline once you have the tools and example files.</p>
+<ul>
+<li><a href="wiki-cedron-lab-getting-started.html#part-1-install-cedron-lab">Install both commands</a> if you're new.</li>
+<li><a href="wiki-cedron-lab-getting-started.html#part-2-open-the-desktop-app">Open a practice project</a> if Cedron Lab is installed.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/GETTING_STARTED.md#part-4-a-first-look-at-cedr">Skip to the bug</a> if you only want to run code.</li>
+<li><a href="cedron-start.html">Use the illustrated workshop</a> for screenshots and downloadable desktop panels.</li>
+</ul>
+<section><h2 id="start-without-writing-code">Start without writing code</h2>
+<p>The team calls this ticket <code>CI-42</code>. Try the <a href="cedron-start.html#no-code">change title checker</a> in your browser. Enter <code>CI-42 Batch tests by worker count</code>. It exceeds the 20-character limit. Try <code>CI-42 Batch tests</code> instead. The browser preview keeps the input in the page. Part 3 installs the same rule in your project.</p>
+</section><section><h2 id="part-1-install-cedron-lab">Part 1: Install Cedron Lab</h2>
+<p>Use the desktop installer if you want to follow the illustrated steps. The 0.1.0 terminal release can run the command-line exercises. Both installers fetch current source, set up Rust if needed, replace earlier Cargo installs of <code>cedron-lab</code> and <code>cedr</code>, and add a launcher.</p>
+<h3 id="linux-and-macos">Linux and macOS</h3>
+<p>On macOS run <code>xcode-select --install</code> in Terminal if you need Command Line Tools. On Debian or Ubuntu install the native build dependencies first.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>sudo apt update
+sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libgl1-mesa-dri</code></pre></div>
+<p>Download the installer in a folder where you can create a new file.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>curl -fsSLo install-cedron-lab.sh https://fmzbl.com/install/cedron-lab.sh
+cat install-cedron-lab.sh</code></pre></div>
+<p>After reading it, run <code>sh install-cedron-lab.sh</code>. Allow time for a full build.</p>
+<h3 id="windows-x64">Windows x64</h3>
+<p>The original 0.1.0 release contains a Windows executable but no bundled installer. Use the PowerShell build below to get the current desktop and runner together.</p>
+<p>Install <a target="_blank" rel="noopener" href="https://git-scm.com/downloads/win">Git</a> and the <a target="_blank" rel="noopener" href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> including Desktop development with C++ and a Windows SDK. In a new PowerShell window, download and inspect the source installer.</p>
+<div class="sample"><div class="bar">powershell<button type="button">Copy</button></div><pre class="powershell" tabindex="0"><code>Invoke-WebRequest https://fmzbl.com/install/cedron-lab.ps1 -OutFile install-cedron-lab.ps1
+Get-Content .\install-cedron-lab.ps1</code></pre></div>
+<p>Run <code>.\install-cedron-lab.ps1</code> if your system permits local scripts.</p>
+<h3 id="build-from-a-checkout">Build from a checkout</h3>
+<p>If you already have stable Rust and the native dependencies, you can install the workspace from the root of this checkout. The second command installs the standalone runner separately.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo install --path . --locked --features visual --bin cedron-lab
+cargo install --git https://github.com/fmzbl-studio/cedron.git --locked --bin cedr</code></pre></div>
+<h3 id="verify-the-installation">Verify the installation</h3>
+<p>Open a new terminal and run both commands.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab --version
+cedr --version</code></pre></div>
+<p>This exercise was checked with 0.1.0. Later versions may show different features. Look for <code>visual</code> in the Cedron Lab feature list before starting the desktop walkthrough. See <a href="wiki-updates.html">Updates</a> for release options.</p>
+</section><section><h2 id="part-2-open-the-desktop-app">Part 2: Open the desktop app</h2>
+<p>Create a fresh folder. If you already have a folder with this name, use another name throughout.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cd ~
+mkdir ci-batching
+cd ci-batching
+cedron-lab bundle init</code></pre></div>
+<p>Look for <code>BUNDLE</code> and the folder path. The hidden <code>.bundle</code> directory gives this project its own settings and plugin store. Plain directories can otherwise share the same store. Run initialization once.</p>
+<p>Launch the desktop with <code>cedron-lab visual</code>. Confirm the top bar points to <code>ci-batching</code>. Leave the launch terminal open and use a second one in the same folder for the remaining commands. If you prefer a terminal, continue in the initialized directory without opening the desktop.</p>
+</section><section><h2 id="part-3-install-and-run-your-first-plugin">Part 3: Install and run your first plugin</h2>
+<p>Choose one installation route. Both use the <code>commit-check</code> plugin. It checks titles you submit. Installing it alone does not enforce a Git commit policy.</p>
+<h3 id="desktop-route">Desktop route</h3>
+<ol type="1">
+<li>Choose <strong>Activity → Plugins → Project → Simple</strong>. Under <strong>Install a plugin</strong>, expand <strong>Explore examples</strong> and choose <strong>Commit Check</strong>.</li>
+<li>Open <strong>Review source</strong>. Check the ID <code>commit-check</code> and empty list of capabilities. Choose <strong>Install</strong>.</li>
+<li>Select <strong>commit-check</strong> under <strong>Installed</strong>. Switch to <strong>Advanced</strong>. Under <strong>Try a hook</strong>, enter <code>Fix CI batching</code> in <strong>Check a commit title</strong> and select <strong>Run</strong>. The default prefix is blank and the limit is 72. The result should be <code>OK</code>.</li>
+<li>In <strong>Configuration</strong>, set <code>prefix</code> to <code>CI-</code> and <code>limit</code> to <code>20</code>. Choose <strong>Save settings</strong>. Repeat the title. Expect <code>Start with CI-</code>.</li>
+</ol>
+<h3 id="terminal-route">Terminal route</h3>
+<p>If you have this repository locally, copy <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/examples/plugins/commit-check.cedr">commit-check.cedr</a> to <code>ci-batching</code>. Otherwise download that example from the repository.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>curl -fsSLo commit-check.cedr https://raw.githubusercontent.com/fmzbl-studio/cedron-lab/v0.1.0/examples/plugins/commit-check.cedr</code></pre></div>
+<p>In Windows PowerShell, use <code>curl.exe</code> for the download. Read the source before trying it. Run these commands from the project folder.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check commit-check.cedr
+cedron-lab plugin try commit-check.cedr check "Fix CI batching"
+cedron-lab plugin install commit-check.cedr
+cedron-lab plugin set commit-check prefix CI-
+cedron-lab plugin set commit-check limit 20</code></pre></div>
+<p>The first two commands should print <code>commit-check ok</code> and <code>OK</code>. The trial uses defaults. The installed copy reads your project settings.</p>
+<h3 id="check-the-saved-rule">Check the saved rule</h3>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin settings commit-check
+cedron-lab plugin run commit-check check "Fix CI batching"
+cedron-lab plugin run commit-check check "CI-42 Batch tests"
+cedron-lab plugin run commit-check check "CI-42 Batch"</code></pre></div>
+<p>Expect the following output.</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>limit="20"
+prefix="CI-"
+Start with CI-
+Over limit by 1
+OK</code></pre></div>
+<p>Try <code>CI-99 Batch</code> as well. It passes even though it names another ticket. The rule tests the prefix and length. A human still has to verify which ticket the change belongs to.</p>
+</section><section><h2 id="what-just-happened">What just happened?</h2>
+<p>A <strong>hook</strong> names an action in a plugin. The desktop form and terminal both called <code>check</code> with a single title. The settings changed the outcome without changing the source. This plugin requests no additional <strong>capabilities</strong>. By comparison, a task board requests <code>state</code> to save its entries.</p>
+<p>Use <code>cedron-lab plugin reset commit-check</code> to restore the original settings, <code>cedron-lab plugin disable commit-check</code> to pause it or <code>cedron-lab plugin remove commit-check</code> to remove this project copy.</p>
+</section><section><h2 id="part-4-a-first-look-at-cedron">Part 4: A first look at Cedron</h2>
+<h3 id="reproduce-the-bug">Reproduce the bug</h3>
+<p>Open <strong>Scripts → New .cedr</strong> or a text editor. Save these three expressions as <code>estimate.cedr</code> inside your practice folder.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define tests (string-&gt;number (car args)))
+(define workers (string-&gt;number (cadr args)))
+(quotient tests workers)</code></pre></div>
+<p>The first two lines convert text arguments to numbers. The last expression counts complete batches. Try two adjacent suite sizes.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron check estimate.cedr
+cedron run estimate.cedr 24 6
+cedron run estimate.cedr 25 6</code></pre></div>
+<p>The check accepts three expressions. Both runs print <code>4</code>. The second suite needs five batches. A program can be valid Cedron and still calculate the wrong answer.</p>
+<h3 id="repair-the-calculation">Repair the calculation</h3>
+<p>Replace only the last line. Save this version as <code>round.cedr</code>.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(quotient (+ tests (- workers 1)) workers)</code></pre></div>
+<p>For six workers, adding five takes 24 to 29 and 25 to 30. Dividing by six now produces four batches for the first suite and five for the second.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron run round.cedr 24 6
+cedron run round.cedr 25 6
+cedr --safe round.cedr 25 6</code></pre></div>
+<p>Expect <code>4</code>, <code>5</code> and <code>5</code>. The last command uses the standalone interpreter. In the desktop editor you can also enter <code>25 6</code> in <strong>Optional run arguments</strong> and select <strong>Run</strong>.</p>
+<h3 id="check-bad-input-before-dividing">Check bad input before dividing</h3>
+<p>The repaired expression still assumes two valid numbers. Save this more complete version as <code>batches.cedr</code> or <a href="assets/guides/batches.cedr">download the reference</a>.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define (batches tests workers)
+  (if (and (exact-integer? tests) (&gt;= tests 0)
+           (exact-integer? workers) (&gt; workers 0))
+      (quotient (+ tests (- workers 1)) workers)
+      "Enter a whole test count of zero or more and a positive whole worker count."))
+
+(if (= (length args) 2)
+    (apply batches (map string-&gt;number args))
+    "Enter the test count and workers per batch.")</code></pre></div>
+<p>Run <code>cedron run batches.cedr 24 6</code>, replacing the final two arguments for each row. The first three cases check the result. The remaining cases check the explanation the caller receives.</p>
+<table>
+<thead>
+<tr>
+<th>Arguments</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>24 6</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>25 6</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>0 6</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>25 0</code></td>
+<td>Requests a positive whole worker count</td>
+</tr>
+<tr>
+<td><code>typo 6</code></td>
+<td>Requests valid whole numbers</td>
+</tr>
+<tr>
+<td><code>25</code></td>
+<td>Requests both inputs</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="ask-scheduler-to-review-your-evidence">Ask Scheduler to review your evidence</h2>
+<p>This step is optional. On Home select a local model or configure a hosted provider under <strong>Settings → API keys</strong>. A hosted provider may receive project context and charge for requests. Keep credentials out of chat.</p>
+<p>Turn off <strong>Auto-accept</strong>. Choose <strong>Access → Answer only</strong> beside <strong>Ask</strong>. This disables tools for Scheduler and Portfolio workers. Paste this request followed by the final program.</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Review the CI batch calculation for ticket CI-42.
+Predict the results for 24 6, 25 6, 0 6 and 25 0.
+Quote the expression behind each prediction.
+Suggest one more boundary case and label it as untested.</code></pre></div>
+<p>Compare the reply with your own runs. For another check, try <code>25 1</code>. A single worker per batch means exactly 25 batches. Include the inputs and observed outputs in your handoff so the next person can repeat the test.</p>
+</section><section><h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="cedron-start.html#orchestrator">Delegate a file edit</a> and compare the candidate against your own fix.</li>
+<li><a href="cedron-start.html#first-panel">Build a desktop panel</a> to track an open question, copy a checklist or record time.</li>
+<li><a href="wiki-cedron-lab-workshop.html">Build a plugin</a> or consult the <a href="wiki-cedron-plugins-reference.html">plugin reference</a>.</li>
+<li><a href="wiki-script-reference-complete.html">Explore Cedron</a> and <a href="cedron.html#play">try the language in your browser</a>.</li>
+</ul>
+</section><section><h2 id="troubleshooting-quick-reference">Troubleshooting quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Next check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A command is missing</td>
+<td>Reopen the terminal. Check Cargo's bin directory on PATH and inspect the final installer messages.</td>
+</tr>
+<tr>
+<td>Desktop unavailable</td>
+<td>Confirm <code>visual</code> in <code>cedron-lab --version</code> and check that your terminal resolves the newly installed command.</td>
+</tr>
+<tr>
+<td>The form is missing</td>
+<td>Select <strong>commit-check</strong> under <strong>Installed</strong> and switch to <strong>Advanced → Try a hook</strong>.</td>
+</tr>
+<tr>
+<td>A setting had no effect</td>
+<td>Confirm <strong>Project</strong> scope, <strong>Save settings</strong>, then run <code>cedron-lab plugin settings commit-check</code> from the same folder.</td>
+</tr>
+<tr>
+<td>A script is missing</td>
+<td>Check the folder, save the editor contents and look for an extra <code>.txt</code> extension.</td>
+</tr>
+<tr>
+<td>Scheduler cannot inspect the file</td>
+<td>In <strong>Answer only</strong>, paste the source with your request.</td>
+</tr>
+</tbody>
+</table>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-ai.html"><small>Previous</small>AI workflows</a><a href="wiki-cedron-lab-knowledge.html"><small>Next</small>Knowledge</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/GETTING_STARTED.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#start-without-writing-code">Start without writing code</a><a href="#part-1-install-cedron-lab">Part 1: Install Cedron Lab</a><a href="#part-2-open-the-desktop-app">Part 2: Open the desktop app</a><a href="#part-3-install-and-run-your-first-plugin">Part 3: Install and run your first plugin</a><a href="#what-just-happened">What just happened?</a><a href="#part-4-a-first-look-at-cedron">Part 4: A first look at Cedron</a><a href="#ask-scheduler-to-review-your-evidence">Ask Scheduler to review your evidence</a><a href="#where-to-go-next">Where to go next</a><a href="#troubleshooting-quick-reference">Troubleshooting quick reference</a></aside></div></body></html>

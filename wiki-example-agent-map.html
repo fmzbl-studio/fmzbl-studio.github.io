@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-agent-map.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -58,24 +58,24 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="agent-map">Agent Map</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
-<p class="lead">Install in a single project. The <strong>observe</strong> permission is declared so the panel can read workspace status when embedded in Fresco; the plugin itself only stores the reports you send it. Use test data first.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install manifest.fres
-fresco plugin set agent-map title 'Build monitor'
-fresco plugin set agent-map plan 'Design'
-fresco plugin set agent-map build 'Compiler'
-fresco plugin set agent-map verify 'QA'
-fresco plugin emit pipeline.status plan passed 'Dependencies checked'
-fresco plugin emit pipeline.status build running 'Compiling the application'
-fresco plugin emit pipeline.status verify idle 'Waiting for a build'
-fresco plugin run agent-map report</code></pre></div>
-<p>Open <strong>Agent Map</strong> above the Fresco workspace. Click the middle node to see the compiler's last message. Use Dock right, Workspace or Separate window. The initial mount defaults to desktop. The last selection persists.</p>
-<p>Your producer sends three strings to pipeline.status or on-agent. Valid stage IDs are plan, build and verify. Valid statuses are idle, running, passed and failed. Detail is at most 500 characters. Fresco Script AI increments the report number. The panel reads saved reports every two seconds. There is no heartbeat timeout. A stage shows its last reported status until you publish another update. The report tool reads those statuses. The on-agent tool writes a report.</p>
+<p class="lead">Install in a single project. The <strong>observe</strong> permission is declared so the panel can read workspace status when embedded in Cedron; the plugin itself only stores the reports you send it. Use test data first.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install manifest.cedr
+cedron plugin set agent-map title 'Build monitor'
+cedron plugin set agent-map plan 'Design'
+cedron plugin set agent-map build 'Compiler'
+cedron plugin set agent-map verify 'QA'
+cedron plugin emit pipeline.status plan passed 'Dependencies checked'
+cedron plugin emit pipeline.status build running 'Compiling the application'
+cedron plugin emit pipeline.status verify idle 'Waiting for a build'
+cedron plugin run agent-map report</code></pre></div>
+<p>Open <strong>Agent Map</strong> above the Cedron workspace. Click the middle node to see the compiler's last message. Use Dock right, Workspace or Separate window. The initial mount defaults to desktop. The last selection persists.</p>
+<p>Your producer sends three strings to pipeline.status or on-agent. Valid stage IDs are plan, build and verify. Valid statuses are idle, running, passed and failed. Detail is at most 500 characters. Cedron AI increments the report number. The panel reads saved reports every two seconds. There is no heartbeat timeout. A stage shows its last reported status until you publish another update. The report tool reads those statuses. The on-agent tool writes a report.</p>
 <p>See the <a href="wiki-plugin-ui-reference.html">drawing API</a> and <a href="wiki-plugin-framework-reference.html">framework guide</a>.</p>
 <section><h2 id="license">License</h2>
-<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/agent-map">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/agent-map/manifest.fres">Open agent-map/manifest.fres</a></p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; A producer supplies lifecycle events explicitly. Each installation tracks
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/agent-map">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/agent-map/manifest.cedr">Open agent-map/manifest.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; A producer supplies lifecycle events explicitly. Each installation tracks
 ; one pipeline. The desktop and dock read the same persistent event stream.
 (plugin "agent-map"
   (version "0.1.0")
@@ -97,20 +97,20 @@ fresco plugin run agent-map report</code></pre></div>
       ((not (member status '("running" "passed" "failed" "idle"))) "Unknown status")
       ((&gt; (string-length detail) 500) "Limit detail to 500 characters")
       (else
-        (let ((serial (fresco/ai "(= x (&amp;) |(+ x 1)|)" (fresco/get "count" "0"))))
-          (fresco/put stage status)
-          (fresco/put (string-append stage "-detail") detail)
-          (fresco/put "older" (fresco/get "previous" ""))
-          (fresco/put "previous" (fresco/get "latest" ""))
-          (fresco/put "latest" (string-append serial " · " (fresco/setting stage) " · " status " · " detail))
-          (fresco/put "count" serial)))))
+        (let ((serial (cedron-lab/ai "(= x (&amp;) |(+ x 1)|)" (cedron-lab/get "count" "0"))))
+          (cedron-lab/put stage status)
+          (cedron-lab/put (string-append stage "-detail") detail)
+          (cedron-lab/put "older" (cedron-lab/get "previous" ""))
+          (cedron-lab/put "previous" (cedron-lab/get "latest" ""))
+          (cedron-lab/put "latest" (string-append serial " · " (cedron-lab/setting stage) " · " status " · " detail))
+          (cedron-lab/put "count" serial)))))
   (hook report ()
     (define (line key)
-      (string-append (fresco/setting key) " · " (fresco/get key "idle") " · "
-                     (fresco/get (string-append key "-detail") "No report")))
+      (string-append (cedron-lab/setting key) " · " (cedron-lab/get key "idle") " · "
+                     (cedron-lab/get (string-append key "-detail") "No report")))
     (string-append (line "plan") "\n" (line "build") "\n" (line "verify")))
   (hook ui (event value)
-    (define (status stage) (fresco/get stage "idle"))
+    (define (status stage) (cedron-lab/get stage "idle"))
     (define (tint state)
       (cond ((string=? state "failed") "#ff8978")
             ((string=? state "running") "#ffc857")
@@ -122,7 +122,7 @@ fresco plugin run agent-map report</code></pre></div>
           (list "rect" 0 0 174 96 "#203144")
           (list "rect" 0 0 174 4 ink)
           (list "circle" 20 31 5 ink)
-          (list "text" 34 20 18 "#f5f8ff" (fresco/setting key))
+          (list "text" 34 20 18 "#f5f8ff" (cedron-lab/setting key))
           (list "text" 14 56 18 ink (status key)))))
     (define (pick)
       (cond ((member event '("plan" "build" "verify")) event)
@@ -133,43 +133,43 @@ fresco plugin run agent-map report</code></pre></div>
                    (let ((x (string-&gt;number (substring value 6 i))))
                      (cond ((not x) "plan") ((&lt; x 215) "plan") ((&lt; x 425) "build") (else "verify")))
                    (loop (+ i 1)))))
-            (else (fresco/get "selected" "plan"))))
+            (else (cedron-lab/get "selected" "plan"))))
     (let ((selected (pick))
           (mount (if (member event '("right" "desktop" "workspace")) event
-                     (fresco/get "view" (fresco/setting "mount")))))
-      (if (member event '("right" "desktop" "workspace")) (fresco/put "view" event) #f)
-      (if (not (string=? selected (fresco/get "selected" "plan"))) (fresco/put "selected" selected) #f)
+                     (cedron-lab/get "view" (cedron-lab/setting "mount")))))
+      (if (member event '("right" "desktop" "workspace")) (cedron-lab/put "view" event) #f)
+      (if (not (string=? selected (cedron-lab/get "selected" "plan"))) (cedron-lab/put "selected" selected) #f)
       (list mount
         (list "refresh" 2000)
-        (list "heading" (fresco/setting "title"))
+        (list "heading" (cedron-lab/setting "title"))
         (list "label" (string-append "Scheduler · "
-          (cond ((equal? (fresco/read "/state/scheduler/active") "true") "working")
-                ((fresco/read "/state/scheduler/active") "idle") (else "unavailable"))
-          "    /    Active runs · " (or (fresco/read "/state/runs_active") "—")
-          "    /    Actions · " (or (fresco/read "/state/actions_active") "—")))
-        (list "small" (string-append (fresco/get "count" "0") " reports · Last reported status · Refreshes every 2 seconds"))
+          (cond ((equal? (cedron-lab/read "/state/scheduler/active") "true") "working")
+                ((cedron-lab/read "/state/scheduler/active") "idle") (else "unavailable"))
+          "    /    Active runs · " (or (cedron-lab/read "/state/runs_active") "—")
+          "    /    Actions · " (or (cedron-lab/read "/state/actions_active") "—")))
+        (list "small" (string-append (cedron-lab/get "count" "0") " reports · Last reported status · Refreshes every 2 seconds"))
         (list "canvas" 640 144 "map"
           (list "rect" 0 0 640 144 "#101b29")
           (list "path" 3 "#6d91ad" 90 72 550 72)
           (list "polygon" "#a6b7ca" 211 66 222 72 211 78)
           (list "polygon" "#a6b7ca" 421 66 432 72 421 78)
           (card "plan" 23) (card "build" 233) (card "verify" 443))
-        (list "row" (list "button" "plan" (fresco/setting "plan"))
-                    (list "button" "build" (fresco/setting "build"))
-                    (list "button" "verify" (fresco/setting "verify")))
+        (list "row" (list "button" "plan" (cedron-lab/setting "plan"))
+                    (list "button" "build" (cedron-lab/setting "build"))
+                    (list "button" "verify" (cedron-lab/setting "verify")))
         (list "card"
-          (list "color" (tint (status selected)) (string-append (fresco/setting selected) " · " (status selected)))
-          (list "label" (fresco/get (string-append selected "-detail") "Waiting for a report."))
-          (list "link" "runs" "Inspect Fresco runs"))
+          (list "color" (tint (status selected)) (string-append (cedron-lab/setting selected) " · " (status selected)))
+          (list "label" (cedron-lab/get (string-append selected "-detail") "Waiting for a report."))
+          (list "link" "runs" "Inspect Cedron runs"))
         (list "strong" "Recent activity")
-        (list "label" (fresco/get "latest" "Send a report with fresco plugin emit on-agent plan running 'Reading requirements'"))
-        (list "label" (fresco/get "previous" ""))
-        (list "label" (fresco/get "older" ""))
+        (list "label" (cedron-lab/get "latest" "Send a report with cedron plugin emit on-agent plan running 'Reading requirements'"))
+        (list "label" (cedron-lab/get "previous" ""))
+        (list "label" (cedron-lab/get "older" ""))
         (list "row" (list "button" "right" "Dock right")
                     (list "button" "desktop" "Separate window")
                     (list "button" "workspace" "Workspace")
-                    (list "copy" "Copy last report" (fresco/get "latest" "No report")))))))</code></pre></div>
+                    (list "copy" "Copy last report" (cedron-lab/get "latest" "No report")))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-cell-studio.html"><small>Previous</small>Cell Studio</a><a href="wiki-example-credit-budget.html"><small>Next</small>credit-budget</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/agent-map/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/agent-map/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

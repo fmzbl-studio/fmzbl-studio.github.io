@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco Script architecture and compatibility review · FMZBL Lab wiki</title>
-<meta name="description" content="Fresco Script architecture and compatibility review — FMZBL Lab wiki reference.">
+<title>Cedron architecture and compatibility review · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron architecture and compatibility review — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-script-compatibility.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,18 +48,18 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
-<article><h1 id="fresco-script-architecture-and-compatibility-review">Fresco Script architecture and compatibility review</h1>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
+<article><h1 id="cedron-architecture-and-compatibility-review">Cedron architecture and compatibility review</h1>
 <section><h2 id="what-to-build-on">What to build on</h2>
-<p>Use <code>Program</code> for an entry point that receives data as <code>args</code>. Use a <code>Runtime</code> when a host needs several procedures or persistent definitions. Keep OS and model operations in the host. This makes the same calculation usable in an offline script, a Fresco hook and a test.</p>
+<p>Use <code>Program</code> for an entry point that receives data as <code>args</code>. Use a <code>Runtime</code> when a host needs several procedures or persistent definitions. Keep OS and model operations in the host. This makes the same calculation usable in an offline script, a Cedron hook and a test.</p>
 <table>
 <thead>
 <tr>
@@ -72,53 +72,53 @@
 <tr>
 <td>Reader and Steel VM</td>
 <td>Host values cross as data. Interactive definitions survive later macros without repeating commands.</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/embedding.rs">Embedding</a>, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/full_scheme.rs">Scheme</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/embedding.rs">Embedding</a>, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/full_scheme.rs">Scheme</a></td>
 </tr>
 <tr>
 <td>Module loader</td>
 <td>Resolve imports once per graph traversal. Install definitions in dependency order. Retain at most 256 parsed versions.</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/module.rs">Modules</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/module.rs">Modules</a></td>
 </tr>
 <tr>
 <td>Scheduler</td>
 <td>Preserve declaration order among ready tasks. Pass only direct results, including false values. Stop after an exception.</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/stdlib_next.rs">Agent and retry tests</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/stdlib_next.rs">Agent and retry tests</a></td>
 </tr>
 <tr>
 <td>Typed AI engine</td>
 <td>Parse, resolve, infer signatures and cost, then execute with an explicit host. A cost floor alone cannot enforce a spending limit.</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/ai_engine.rs">Engine</a>, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/typecheck.rs">typed regions</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/ai_engine.rs">Engine</a>, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/typecheck.rs">typed regions</a></td>
 </tr>
 <tr>
 <td>Standalone runner</td>
 <td>Keep options before the entry path. Local typed runs reject model calls. Echo runs use the prompt as synthetic output.</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/cli.rs">CLI</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/cli.rs">CLI</a></td>
 </tr>
 <tr>
 <td>OS host</td>
 <td>Bound output and time spent waiting for a process, including pipes held open by descendants.</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/tests/os_host.rs">OS host</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/os_host.rs">OS host</a></td>
 </tr>
 <tr>
-<td>Fresco integration</td>
+<td>Cedron integration</td>
 <td>Plugins, workflows and Project share module installation. The host selects entry hooks and grants capabilities.</td>
-<td>Fresco workspace tests for <code>fresco-plugin</code>, including source bundles and workflow inputs</td>
+<td>Cedron workspace tests for <code>cedron-plugin</code>, including source bundles and workflow inputs</td>
 </tr>
 </tbody>
 </table>
 </section><section><h2 id="workflow-hosts">Workflow hosts</h2>
-<p>Use the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/README.md#inspect-a-typed-workflow">command mapping</a> for files. Rust hosts can use <code>fresco_script::ai::engine</code> for <code>Image</code>, <code>tree_scored</code>, parallel orchestration, journals, context selection and memory. The standalone REPL keeps Scheme definitions and runs each standalone workflow with a fresh record. Typed workflow hosts control model access and inputs.</p>
+<p>Use the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/README.md#inspect-a-typed-workflow">command mapping</a> for files. Rust hosts can use <code>cedron::ai::engine</code> for <code>Image</code>, <code>tree_scored</code>, parallel orchestration, journals, context selection and memory. The standalone REPL keeps Scheme definitions and runs each standalone workflow with a fresh record. Typed workflow hosts control model access and inputs.</p>
 </section><section><h2 id="remaining-risks-and-deployment-choices">Remaining risks and deployment choices</h2>
 <ol type="1">
 <li><strong>Module initialization can perform work.</strong> Checking a Scheme file skips its entry hook, but imported definitions are evaluated. The hook watchdog does not bound library loading. Keep initializers pure. Use process isolation and resource limits for code you cannot trust.</li>
 <li><strong>Choose the runtime for the lifetime of the program.</strong> Interactive hosts should use <code>Runtime::new_session</code>. The default VM can replay definitions when it first needs kernel macros. Its pre-upgrade history grows with the number of definitions. A fresh runtime also isolates a failed install.</li>
 <li><strong>A process timeout bounds the caller's wait.</strong> A child may start descendants that outlive it. The OS host does not supervise a whole process tree. A blocked pipe worker may live until the last writer exits.</li>
 <li><strong>Workflow output needs review.</strong> An echo trace contains input text. Keep sensitive data out of examples. Use explicit model-call and concurrency limits with a real provider. The pure agent scheduler runs callbacks sequentially and leaves retries and persistence to the host.</li>
-<li><strong>The bundled and independent runners can drift.</strong> Compare source, examples and tests when updating Fresco. Preserve host-specific changes deliberately. In particular, the checkouts differ in the seeded random stream implementation. Avoid relying on identical sequences across them.</li>
+<li><strong>The bundled and independent runners can drift.</strong> Compare source, examples and tests when updating Cedron. Preserve host-specific changes deliberately. In particular, the checkouts differ in the seeded random stream implementation. Avoid relying on identical sequences across them.</li>
 </ol>
 </section><section><h2 id="verification">Verification</h2>
-<p>Run the <a href="wiki-script-architecture.html#testing-and-quality-gates">workspace checks</a>. In Fresco, run <code>cargo test --locked -p fresco-plugin</code> and <code>cargo check --locked -p fresco-workflow -p fresco-project -p fres</code>. In the plugin catalog, <code>sh ci/check.sh --compile</code> validates every manifest and project against the selected Fresco binary. Set <code>FRESCO</code> to its absolute path. Use <code>sh test.sh</code> separately for installation, state changes and fixture outputs. Compilation alone cannot establish those behaviors.</p>
+<p>Run the <a href="wiki-script-architecture.html#testing-and-quality-gates">workspace checks</a>. In Cedron, run <code>cargo test --locked -p cedron-plugin</code> and <code>cargo check --locked -p cedron-workflow -p cedron-project -p cedr</code>. In the plugin catalog, <code>sh ci/check.sh --compile</code> validates every manifest and project against the selected Cedron binary. Set <code>CEDRON</code> to its absolute path. Use <code>sh test.sh</code> separately for installation, state changes and fixture outputs. Compilation alone cannot establish those behaviors.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-plugin-design.html"><small>Previous</small>Plugin architecture specification</a><a href="wiki-script-changelog.html"><small>Next</small>Language changelog</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/AUDIT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/AUDIT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#what-to-build-on">What to build on</a><a href="#workflow-hosts">Workflow hosts</a><a href="#remaining-risks-and-deployment-choices">Remaining risks and deployment choices</a><a href="#verification">Verification</a></aside></div></body></html>

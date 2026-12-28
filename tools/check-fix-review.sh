@@ -1,13 +1,13 @@
 #!/bin/sh
 # Run against a private installation so a local project is never changed.
 set -eu
-source_file=$(cd "$(dirname "$0")/../assets/guides" && pwd)/release-desk.fres
+source_file=$(cd "$(dirname "$0")/../assets/guides" && pwd)/release-desk.cedr
 sandbox=$(mktemp -d)
 trap 'rm -rf "$sandbox"' EXIT
-export FRESCO_SESSION_DIR="$sandbox/sessions" FRESCO_CATALOG="$sandbox/project"
-mkdir -p "$FRESCO_SESSION_DIR" "$FRESCO_CATALOG"
+export CEDRON_SESSION_DIR="$sandbox/sessions" CEDRON_CATALOG="$sandbox/project"
+mkdir -p "$CEDRON_SESSION_DIR" "$CEDRON_CATALOG"
 cd "$sandbox"
-plugin() { "${FRESCO:-fresco}" plugin "$@"; }
+plugin() { "${CEDRON:-cedron-lab}" plugin "$@"; }
 send() {
     plugin run fix-review ui "$1" "${2:-}" > page
     expect '("workspace"'

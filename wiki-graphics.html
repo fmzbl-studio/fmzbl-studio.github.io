@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco Graphics core and Fresco Script bindings · FMZBL Lab wiki</title>
-<meta name="description" content="Fresco Graphics core and Fresco Script bindings — FMZBL Lab wiki reference.">
+<title>Cedron Lab Graphics core and Cedron bindings · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab Graphics core and Cedron bindings — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-graphics.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,18 +48,18 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html" aria-current="page">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
-<article><h1 id="fresco-graphics-core-and-fresco-script-bindings">Fresco Graphics core and Fresco Script bindings</h1>
-<p class="lead">Fresco Script can draw custom graphics directly with the Fresco graphics core. A script builds a scene from paths, shapes, text, images, gradients and groups, shows it in a plugin panel or window, or renders it to SVG, HTML, PNG or PPM. The live widget handles clicks and drags with node hit testing.</p>
-<p>The graphics core gives Fresco and Fresco Script first-class access to a complete 2D vector/raster scene model rather than a fixed menu or widget helper. Custom paths are the primitive; built-in shapes, gradients, text, filters, clips, masks, inline pixels and groups all reduce to the same canonical scene and renderer pipeline.</p>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
+<article><h1 id="cedron-lab-graphics-core-and-cedron-bindings">Cedron Lab Graphics core and Cedron bindings</h1>
+<p class="lead">Cedron can draw custom graphics directly with the Cedron Lab graphics core. A script builds a scene from paths, shapes, text, images, gradients and groups, shows it in a plugin panel or window, or renders it to SVG, HTML, PNG or PPM. The live widget handles clicks and drags with node hit testing.</p>
+<p>The graphics core gives Cedron Lab and Cedron first-class access to a complete 2D vector/raster scene model rather than a fixed menu or widget helper. Custom paths are the primitive; built-in shapes, gradients, text, filters, clips, masks, inline pixels and groups all reduce to the same canonical scene and renderer pipeline.</p>
 <section><h2 id="architecture">Architecture</h2>
 <p>Two workspace crates implement the core and its scripting surface:</p>
 <table>
@@ -71,21 +71,21 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fresco-graphics</code> (<code>lib fresco_graphics</code>)</td>
+<td><code>cedron-graphics</code> (<code>lib cedron_graphics</code>)</td>
 <td>Std-only, <code>#![forbid(unsafe_code)]</code> graphics library: geometry, colors/paints, paths/shapes, typography, styling, scene/display list, neutral value + JSON model, SVG/HTML renderers, software rasterizer + PNG encoder, bounded snapshots. AGPL-3.0-only, edition 2021.</td>
 </tr>
 <tr>
-<td><code>fresco-graphics-script</code></td>
-<td>Capability-checked <code>graphics/*</code> <code>HostDispatch</code> bindings (<code>bindings.rs</code>), Fresco Script value conversion (<code>value.rs</code>), <code>GraphicsHost</code>/<code>GraphicsCapabilities</code>, and the pure Fresco Script prelude <code>std/graphics</code>.</td>
+<td><code>cedron-graphics-script</code></td>
+<td>Capability-checked <code>graphics/*</code> <code>HostDispatch</code> bindings (<code>bindings.rs</code>), Cedron value conversion (<code>value.rs</code>), <code>GraphicsHost</code>/<code>GraphicsCapabilities</code>, and the pure Cedron prelude <code>std/graphics</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>The pure Fresco Script prelude is embedded in the main <code>fresco-script</code> mirror as <code>fresco-script/src/std/graphics.fres</code> and registered in <code>fresco-script/src/module.rs</code> as <code>std/graphics</code>, so <code>(import (std graphics))</code> works in any <code>Program</code>/<code>Runtime</code> that registers the <code>graphics/*</code> bindings. The same source is mirrored at <code>fresco-graphics-script/src/std/graphics.fres</code> for hosts embedding the crate directly.</p>
+<p>The pure Cedron prelude is embedded in the main <code>cedron</code> mirror as <code>cedron/src/std/graphics.cedr</code> and registered in <code>cedron/src/module.rs</code> as <code>std/graphics</code>, so <code>(import (std graphics))</code> works in any <code>Program</code>/<code>Runtime</code> that registers the <code>graphics/*</code> bindings. The same source is mirrored at <code>cedron-graphics-script/src/std/graphics.cedr</code> for hosts embedding the crate directly.</p>
 <p>The dependency direction is:</p>
-<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Fresco Script -&gt; (std graphics) prelude -&gt; graphics/* host bindings
-    -&gt; fresco-graphics core (scene model, queries, renderers)</code></pre></div>
-<p>The existing <code>fresco-computer::scene</code>/<code>render</code> model remains public and unchanged. It is a smaller, pixel/integer-oriented scene model for live overlay and computer-control snapshots. The rich <code>fresco-graphics</code> model is canonical for new drawing work; a follow-up adapter can convert <code>fresco-computer::scene::Scene</code> into <code>fresco_graphics::Scene</code> (and back) without breaking existing tests or callers.</p>
-</section><section><h2 id="core-types-fresco-graphics">Core types (<code>fresco-graphics</code>)</h2>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Cedron -&gt; (std graphics) prelude -&gt; graphics/* host bindings
+    -&gt; cedron-graphics core (scene model, queries, renderers)</code></pre></div>
+<p>The existing <code>cedron-computer::scene</code>/<code>render</code> model remains public and unchanged. It is a smaller, pixel/integer-oriented scene model for live overlay and computer-control snapshots. The rich <code>cedron-graphics</code> model is canonical for new drawing work; a follow-up adapter can convert <code>cedron-computer::scene::Scene</code> into <code>cedron_graphics::Scene</code> (and back) without breaking existing tests or callers.</p>
+</section><section><h2 id="core-types-cedron-graphics">Core types (<code>cedron-graphics</code>)</h2>
 <table>
 <thead>
 <tr>
@@ -144,20 +144,20 @@
 </tr>
 </tbody>
 </table>
-<h3 id="scene-representation-in-fresco-script">Scene representation in Fresco Script</h3>
-<p>Canonical maps cross the Fresco Script boundary as alists of <code>(symbol . value)</code> pairs (keys may also be strings on input), lists as proper lists, and raw pixel buffers as bytevectors <code>#u8(...)</code>. Optional absent fields may be omitted or set to <code>#f</code>. <code>Value::Null</code> crosses back to <code>#f</code>.</p>
+<h3 id="scene-representation-in-cedron">Scene representation in Cedron</h3>
+<p>Canonical maps cross the Cedron boundary as alists of <code>(symbol . value)</code> pairs (keys may also be strings on input), lists as proper lists, and raw pixel buffers as bytevectors <code>#u8(...)</code>. Optional absent fields may be omitted or set to <code>#f</code>. <code>Value::Null</code> crosses back to <code>#f</code>.</p>
 <p>Example node map built by the prelude:</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list (cons 'kind "path")
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list (cons 'kind "path")
       (cons 'path (list (cons 'commands commands)))
       (cons 'style (list (cons 'fill fill)
                          (cons 'stroke stroke)
                          (cons 'fill_rule "nonzero")))
       (cons 'id "shape-1"))</code></pre></div>
-<p>Because compact Fresco Script list forms like <code>('M 0 0)</code> are ambiguous with alists, path commands use canonical maps: <code>move-to</code>/<code>line-to</code> carry <code>point</code>, <code>quad-to</code> carries <code>control</code>+<code>point</code>, <code>cubic-to</code> carries <code>control1</code>+<code>control2</code>+<code>point</code>, <code>arc-to</code> carries <code>rx</code>, <code>ry</code>, <code>rotation</code>, <code>large-arc</code>, <code>sweep</code>, <code>point</code>, and <code>close</code> has only <code>type</code>. <code>Path::from_value</code> still accepts compact command lists and SVG path strings from Rust/JSON callers.</p>
-</section><section><h2 id="fresco-script-bindings-graphics">Fresco Script bindings (<code>graphics/*</code>)</h2>
-<p>All bindings are registered with <code>fresco-graphics-script::BINDINGS</code> (maximum arity 3) and wrapped by <code>GraphicsHost</code>:</p>
-<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>use fresco_graphics_script::{BINDINGS, GraphicsCapabilities, GraphicsHost};
-use fresco_script::{Program, Runtime};
+<p>Because compact Cedron list forms like <code>('M 0 0)</code> are ambiguous with alists, path commands use canonical maps: <code>move-to</code>/<code>line-to</code> carry <code>point</code>, <code>quad-to</code> carries <code>control</code>+<code>point</code>, <code>cubic-to</code> carries <code>control1</code>+<code>control2</code>+<code>point</code>, <code>arc-to</code> carries <code>rx</code>, <code>ry</code>, <code>rotation</code>, <code>large-arc</code>, <code>sweep</code>, <code>point</code>, and <code>close</code> has only <code>type</code>. <code>Path::from_value</code> still accepts compact command lists and SVG path strings from Rust/JSON callers.</p>
+</section><section><h2 id="cedron-bindings-graphics">Cedron bindings (<code>graphics/*</code>)</h2>
+<p>All bindings are registered with <code>cedron-graphics-script::BINDINGS</code> (maximum arity 3) and wrapped by <code>GraphicsHost</code>:</p>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>use cedron_graphics_script::{BINDINGS, GraphicsCapabilities, GraphicsHost};
+use cedron::{Program, Runtime};
 use std::sync::Arc;
 
 let caps = GraphicsCapabilities::default(); // no file writes
@@ -187,7 +187,7 @@ let program = Program::with_runtime(source, &amp;runtime)?;</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p><code>GraphicsCapabilities::default()</code> denies writes. <code>GraphicsCapabilities::with_write(max_bytes)</code> enables bounded snapshot writes. <code>allow_file_paths</code> is reserved and false by default: the core loads no external files; images must be inline RGBA bytevectors (<code>Image</code> nodes), which renderers embed as PNG data URIs. Snapshot file writes are gated before <code>fresco_graphics::snapshot</code> is called.</p>
+<p><code>GraphicsCapabilities::default()</code> denies writes. <code>GraphicsCapabilities::with_write(max_bytes)</code> enables bounded snapshot writes. <code>allow_file_paths</code> is reserved and false by default: the core loads no external files; images must be inline RGBA bytevectors (<code>Image</code> nodes), which renderers embed as PNG data URIs. Snapshot file writes are gated before <code>cedron_graphics::snapshot</code> is called.</p>
 <p>All inputs are validated with structured diagnostics (<code>GraphicsError { code, message, path }</code>), all SVG/HTML text and attributes are escaped, and CSS injected via <code>RenderOptions::extra_css</code> rejects <code>&lt;/</code> and NUL. No untrusted source is evaluated as code and no shell command is used for pure rendering.</p>
 <h3 id="binding-reference">Binding reference</h3>
 <table>
@@ -376,8 +376,8 @@ let program = Program::with_runtime(source, &amp;runtime)?;</code></pre></div>
 </tr>
 </tbody>
 </table>
-</section><section><h2 id="fresco-script-api-import-std-graphics">Fresco Script API (<code>(import (std graphics))</code>)</h2>
-<p>The prelude is pure Fresco Script over the bindings; scripts may bypass it and call <code>graphics/*</code> directly. Helpers use key/value option rest arguments collected by <code>(g/opts 'key value ...)</code> or passed directly as alternating keys/values.</p>
+</section><section><h2 id="cedron-api-import-std-graphics">Cedron API (<code>(import (std graphics))</code>)</h2>
+<p>The prelude is pure Cedron over the bindings; scripts may bypass it and call <code>graphics/*</code> directly. Helpers use key/value option rest arguments collected by <code>(g/opts 'key value ...)</code> or passed directly as alternating keys/values.</p>
 <h3 id="helpers-and-colors">Helpers and colors</h3>
 <ul>
 <li><code>(g/opts key value ...)</code> → alist of option pairs.</li>
@@ -403,7 +403,7 @@ let program = Program::with_runtime(source, &amp;runtime)?;</code></pre></div>
 </ul>
 <h3 id="images-and-typography">Images and typography</h3>
 <ul>
-<li><code>(g/image-data width height rgba-bytevector)</code>, <code>(g/solid-image width height color)</code> (pure Fresco Script fill of an RGBA bytevector).</li>
+<li><code>(g/image-data width height rgba-bytevector)</code>, <code>(g/solid-image width height color)</code> (pure Cedron fill of an RGBA bytevector).</li>
 <li><code>(g/typography alist)</code>, <code>(g/type . key-values)</code>, <code>(g/text-layout text typography)</code>. Typography keys: <code>family</code>, <code>size</code>, <code>weight</code> (100..900), <code>style</code> (<code>normal</code>/<code>italic</code>/<code>oblique</code>), <code>letter_spacing</code>, <code>line_height</code>, <code>align</code> (<code>left</code>/<code>center</code>/<code>right</code>/<code>justify</code>), <code>baseline</code> (<code>alphabetic</code>/<code>top</code>/<code>middle</code>/<code>bottom</code>/<code>hanging</code>), <code>wrap</code> (<code>none</code>/<code>word</code>/<code>character</code>), <code>max_width</code>.</li>
 </ul>
 <h3 id="nodes">Nodes</h3>
@@ -438,7 +438,7 @@ let program = Program::with_runtime(source, &amp;runtime)?;</code></pre></div>
 <h3 id="png-snapshots-and-converters">PNG snapshots and converters</h3>
 <p><code>SnapshotOptions::prefer_converter</code> optionally tries locally installed <code>rsvg-convert</code>, <code>inkscape</code> or ImageMagick <code>convert</code> (15 second timeout per attempt) to convert the SVG into PNG. If none is available or conversion fails, snapshot transparently falls back to the pure-std software rasterizer. Converter tools are external optional programs and are never executed for pure <code>render_svg</code>/<code>render_png</code>/<code>render_html</code> calls. Tests rely only on the pure rasterizer.</p>
 <h3 id="extending-backends">Extending backends</h3>
-<p>A backend consumes a validated <code>Scene</code> (call <code>scene.validate()</code> first) and walks <code>scene.ordered()</code> or <code>Scene::ordered_children</code> for deterministic paint order. Nodes expose <code>transform</code>, <code>opacity</code>, <code>blend</code>, <code>clip</code>, <code>mask</code>, <code>filters</code>, metadata and <code>NodeKind</code>; vector content is available through <code>Node::vector_paths()</code>/<code>Shape::to_paths()</code>, text through <code>layout_text</code>, and raster/byte content through <code>Image</code>/<code>png::encode_png</code>. New bindings over a backend should be added to <code>fresco-graphics-script::BINDINGS</code>, classified in <code>capability()</code> (<code>Capability::Pure</code> unless they touch ambient authority), and gated in <code>GraphicsHost::apply</code> before dispatch.</p>
+<p>A backend consumes a validated <code>Scene</code> (call <code>scene.validate()</code> first) and walks <code>scene.ordered()</code> or <code>Scene::ordered_children</code> for deterministic paint order. Nodes expose <code>transform</code>, <code>opacity</code>, <code>blend</code>, <code>clip</code>, <code>mask</code>, <code>filters</code>, metadata and <code>NodeKind</code>; vector content is available through <code>Node::vector_paths()</code>/<code>Shape::to_paths()</code>, text through <code>layout_text</code>, and raster/byte content through <code>Image</code>/<code>png::encode_png</code>. New bindings over a backend should be added to <code>cedron-graphics-script::BINDINGS</code>, classified in <code>capability()</code> (<code>Capability::Pure</code> unless they touch ambient authority), and gated in <code>GraphicsHost::apply</code> before dispatch.</p>
 </section><section><h2 id="limits-and-diagnostics">Limits and diagnostics</h2>
 <p>Limits are generous for large custom drawings while bounded:</p>
 <table>
@@ -518,22 +518,22 @@ let program = Program::with_runtime(source, &amp;runtime)?;</code></pre></div>
 <p>Diagnostics carry a stable <code>code</code> (<code>invalid</code>, <code>limit</code>, <code>parse</code>, <code>unsupported</code>, <code>io</code>), a message, and when available a location path such as <code>scene.nodes[2].style.fill</code>.</p>
 </section><section><h2 id="examples-and-tests">Examples and tests</h2>
 <ul>
-<li><code>examples/graphics_demo.fres</code> builds custom paths, gradients, text, inline pixels, groups, clips and filters, renders SVG/HTML/PNG, computes bounds and hit-tests, and is executed by <code>fresco-graphics-script</code> integration tests.</li>
-<li><code>fresco-graphics/tests/core.rs</code> covers transforms/inversion, geometry, colors/paints/strokes/filters validation, paths/shapes, serialization round-trip, ordering/groups/queries, SVG/HTML escaping and features, software PNG/PPM/snapshot output, and limit/malformed diagnostics.</li>
-<li><code>fresco-graphics-script/tests/integration.rs</code> runs real <code>fres</code> <code>Runtime</code>/<code>Program</code> instances with registered bindings and a temporary capability host: imports <code>(std graphics)</code>, executes the demo, calls low-level bindings directly, builds/queries/renders scenes, snapshots to a private temp directory, and verifies capability denial without <code>graphics-write</code>.</li>
+<li><code>examples/graphics_demo.cedr</code> builds custom paths, gradients, text, inline pixels, groups, clips and filters, renders SVG/HTML/PNG, computes bounds and hit-tests, and is executed by <code>cedron-graphics-script</code> integration tests.</li>
+<li><code>cedron-graphics/tests/core.rs</code> covers transforms/inversion, geometry, colors/paints/strokes/filters validation, paths/shapes, serialization round-trip, ordering/groups/queries, SVG/HTML escaping and features, software PNG/PPM/snapshot output, and limit/malformed diagnostics.</li>
+<li><code>cedron-graphics-script/tests/integration.rs</code> runs real <code>cedr</code> <code>Runtime</code>/<code>Program</code> instances with registered bindings and a temporary capability host: imports <code>(std graphics)</code>, executes the demo, calls low-level bindings directly, builds/queries/renders scenes, snapshots to a private temp directory, and verifies capability denial without <code>graphics-write</code>.</li>
 </ul>
 <p>Run focused checks with:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo test --offline --locked -p fresco-graphics -p fresco-graphics-script
-cargo clippy --offline --locked -p fresco-graphics -p fresco-graphics-script --all-targets -- -D warnings</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo test --offline --locked -p cedron-graphics -p cedron-graphics-script
+cargo clippy --offline --locked -p cedron-graphics -p cedron-graphics-script --all-targets -- -D warnings</code></pre></div>
 </section><section><h2 id="host-integration-follow-ups">Host integration follow-ups</h2>
 <p>The crates are intentionally host-independent. To wire them into live hosts:</p>
 <ol type="1">
-<li><strong><code>fresco-plugin</code> / <code>fresco-project</code> / <code>fresco-computer-script</code> hosts</strong>: add <code>fresco-graphics-script</code> as a dependency, extend binding registration with <code>fresco_graphics_script::BINDINGS</code>, and wrap the existing host in <code>GraphicsHost::with_inner(caps, Arc::new(host))</code>. Grant <code>graphics-write</code> only for hosts that explicitly permit snapshot output (for example under a configured workspace/snapshot directory).</li>
-<li><strong>Standalone <code>fresco-script</code> mirror</strong>: sync <code>std/graphics.fres</code> to the standalone repository and register <code>std/graphics</code> in its module table; behavior is already embedded in the main mirror.</li>
-<li><strong>Plugin UI / live canvas</strong>: consume <code>fresco_graphics::Scene</code> from the native visual/plugin UI (or render SVG/PNG snapshots), and add a small adapter from <code>fresco-computer::scene::Scene</code> to <code>fresco_graphics::Scene</code> for existing computer-control drawing flows. Live overlay/TTL handling can use node <code>ttl</code>/<code>layer</code> metadata.</li>
+<li><strong><code>cedron-plugin</code> / <code>cedron-project</code> / <code>cedron-computer-script</code> hosts</strong>: add <code>cedron-graphics-script</code> as a dependency, extend binding registration with <code>cedron_graphics_script::BINDINGS</code>, and wrap the existing host in <code>GraphicsHost::with_inner(caps, Arc::new(host))</code>. Grant <code>graphics-write</code> only for hosts that explicitly permit snapshot output (for example under a configured workspace/snapshot directory).</li>
+<li><strong>Standalone <code>cedron</code> mirror</strong>: sync <code>std/graphics.cedr</code> to the standalone repository and register <code>std/graphics</code> in its module table; behavior is already embedded in the main mirror.</li>
+<li><strong>Plugin UI / live canvas</strong>: consume <code>cedron_graphics::Scene</code> from the native visual/plugin UI (or render SVG/PNG snapshots), and add a small adapter from <code>cedron-computer::scene::Scene</code> to <code>cedron_graphics::Scene</code> for existing computer-control drawing flows. Live overlay/TTL handling can use node <code>ttl</code>/<code>layer</code> metadata.</li>
 <li><strong>File/image loading</strong>: external image loading is intentionally absent; if needed later, add an explicitly capability-gated reader with size/dimension caps and keep inline RGBA as the default/preferred path.</li>
 </ol>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-core.html"><small>Previous</small>Core API</a><a href="wiki-plugin-design.html"><small>Next</small>Plugin architecture specification</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/GRAPHICS.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#core-types-fresco-graphics">Core types ( fresco-graphics )</a><a href="#fresco-script-bindings-graphics">Fresco Script bindings ( graphics/* )</a><a href="#fresco-script-api-import-std-graphics">Fresco Script API ( (import (std graphics)) )</a><a href="#renderers-and-backends">Renderers and backends</a><a href="#limits-and-diagnostics">Limits and diagnostics</a><a href="#examples-and-tests">Examples and tests</a><a href="#host-integration-follow-ups">Host integration follow-ups</a></aside></div></body></html>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/GRAPHICS.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#core-types-cedron-graphics">Core types ( cedron-graphics )</a><a href="#cedron-bindings-graphics">Cedron bindings ( graphics/* )</a><a href="#cedron-api-import-std-graphics">Cedron API ( (import (std graphics)) )</a><a href="#renderers-and-backends">Renderers and backends</a><a href="#limits-and-diagnostics">Limits and diagnostics</a><a href="#examples-and-tests">Examples and tests</a><a href="#host-integration-follow-ups">Host integration follow-ups</a></aside></div></body></html>

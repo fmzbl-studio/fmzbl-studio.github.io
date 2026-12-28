@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -eu
-program=${1:-invoice-batch.fres}
+program=${1:-invoice-batch.cedr}
 check() {
-  actual=$(fres --safe "$program" $2)
+  actual=$(cedr --safe "$program" $2)
   if [ "$actual" != "$3" ]; then
     printf 'FAIL [%s]: expected [%s], got [%s]\n' "$2" "$3" "$actual" >&2
     exit 1

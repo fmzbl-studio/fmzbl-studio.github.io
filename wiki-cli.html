@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-cli.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,31 +48,31 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="command-line">Command line</h1>
 <section><h2 id="programs-and-cli">Programs and CLI</h2>
 <p>A program is one or more top-level forms. The last remaining entry expression is the result. The entry hook receives one parameter <code>args</code>, a proper list of strings from the command line. Top-level <code>(import ...)</code>/<code>(include ...)</code> directives are removed from the entry forms after resolving their modules.</p>
-<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>fres [OPTIONS] FILE.fres [ARG ...]
-fres [OPTIONS] - [ARG ...]
-fres [OPTIONS] --eval EXPR [ARG ...]
-fres [OPTIONS] --repl
-fres --fingerprint FILE.fres
-fres --typecheck FILE.fres
-fres --ai-tree FILE.fres
-fres --ai-canvas FILE.fres
-fres --ai-format FILE.fres</code></pre></div>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cedr [OPTIONS] FILE.cedr [ARG ...]
+cedr [OPTIONS] - [ARG ...]
+cedr [OPTIONS] --eval EXPR [ARG ...]
+cedr [OPTIONS] --repl
+cedr --fingerprint FILE.cedr
+cedr --typecheck FILE.cedr
+cedr --ai-tree FILE.cedr
+cedr --ai-canvas FILE.cedr
+cedr --ai-format FILE.cedr</code></pre></div>
 <h3 id="symbolic-expressions">Symbolic expressions</h3>
 <p>See the <a href="wiki-script-spec.html">language specification</a> for the grammar and evaluation rules. The Scheme reader accepts <code>o[form ...]o[form ...]o</code> as one expression. The equivalent <code>(orbit-run '((form ...) (form ...)))</code> takes a list of stages and returns the last symbolic result as ordinary data. See the <a href="wiki-orbit.html">Orbit operator reference</a> for binding, solving and verification rules.</p>
 <h3 id="strings-prompts-and-entry-selection">Strings, prompts and entry selection</h3>
-<p><code>fres FILE.fres</code>, <code>fres -</code>, <code>fres --eval EXPR</code>, the REPL and <code>--typecheck</code> use the first significant form. Leading whitespace and semicolon comments are ignored. Workflow entries include <code>(~ …)</code>, <code>(_ …)</code>, <code>(# module)</code>, <code>(&amp;)</code>, <code>($ …)</code>, <code>(% …)</code>, numeric planes <code>|…|</code>, braced groups and explicit prompt or text literals. Shared forms such as <code>=</code> and <code>-&gt;</code> use workflow syntax with a numeric plane, unnamed inlet or explicit prompt. Ordinary calls and definitions use Scheme. The unified parser recognises both and never asks the user to select an execution mode; it never retries failed execution in another language.</p>
+<p><code>cedr FILE.cedr</code>, <code>cedr -</code>, <code>cedr --eval EXPR</code>, the REPL and <code>--typecheck</code> use the first significant form. Leading whitespace and semicolon comments are ignored. Workflow entries include <code>(~ …)</code>, <code>(_ …)</code>, <code>(# module)</code>, <code>(&amp;)</code>, <code>($ …)</code>, <code>(% …)</code>, numeric planes <code>|…|</code>, braced groups and explicit prompt or text literals. Shared forms such as <code>=</code> and <code>-&gt;</code> use workflow syntax with a numeric plane, unnamed inlet or explicit prompt. Ordinary calls and definitions use Scheme. The unified parser recognises both and never asks the user to select an execution mode; it never retries failed execution in another language.</p>
 <table>
 <thead>
 <tr>
@@ -111,24 +111,24 @@ fres --ai-format FILE.fres</code></pre></div>
 <h3 id="cli-options">CLI options</h3>
 <ul>
 <li><code>--check</code>: parse, resolve/validate imports and compile without calling the entry hook. Module definitions needed to compile the entry are evaluated.</li>
-<li><code>--typecheck FILE</code> (alias <code>--ai-typecheck</code>) selects the same entry syntax as execution. It checks workflow signatures and minimum model-call costs, or compiles Scheme and checks embedded workflow regions. It skips the entry hook. Module initializers may run. Module lookup checks the entry file directory and <code>FRESCO_SCRIPT_AI_PATH</code> (plus its <code>modules/</code> subdirectory), with embedded AI workflow <code>std/*</code> modules included.</li>
-<li><code>fres FILE</code> is the single execution command. The unified classifier recognises ordinary Scheme, typed AI workflows and embedded typed regions and runs them through one path without user-selected modes or force flags. One literal input argument supplies the unnamed <code>(&amp;)</code> inlet for workflows. Diagnostics and missing output produce a nonzero exit code.</li>
+<li><code>--typecheck FILE</code> (alias <code>--ai-typecheck</code>) selects the same entry syntax as execution. It checks workflow signatures and minimum model-call costs, or compiles Scheme and checks embedded workflow regions. It skips the entry hook. Module initializers may run. Module lookup checks the entry file directory and <code>CEDRON_SCRIPT_AI_PATH</code> (plus its <code>modules/</code> subdirectory), with embedded AI workflow <code>std/*</code> modules included.</li>
+<li><code>cedr FILE</code> is the single execution command. The unified classifier recognises ordinary Scheme, typed AI workflows and embedded typed regions and runs them through one path without user-selected modes or force flags. One literal input argument supplies the unnamed <code>(&amp;)</code> inlet for workflows. Diagnostics and missing output produce a nonzero exit code.</li>
 <li><code>--ai-tree FILE</code> draws the parsed expression. <code>--ai-canvas FILE</code> resolves imports and annotates the diagram with signatures and cost. It returns a nonzero exit code on diagnostics.</li>
 <li><code>--ai-format FILE</code> writes canonical typed workflow syntax to standard output, discarding comments. The <code>--ai-*</code> inspection commands accept <code>-</code> for stdin and use the typed grammar directly. <code>--typecheck -</code> auto-detects either grammar, including Scheme with embedded typed regions.</li>
 <li><code>--fingerprint FILE</code>: resolve imports and print deterministic provenance (<code>schema</code>, <code>language</code>, <code>language_version</code>, <code>engine</code>, <code>engine_version</code>, <code>source=ks-...</code>, <code>dependency NAME=ks-...</code>). Does not execute the hook.</li>
 <li><code>--safe</code>: no OS capabilities (script runs sandboxed; script result still prints normally).</li>
-<li><code>--allow LIST</code>: comma/whitespace list of <code>fs</code>, <code>fs-read</code>, <code>fs-write</code>, <code>process</code>, <code>env</code>, <code>net</code>, <code>time</code>, <code>random</code>, <code>terminal</code>, <code>all</code>, <code>safe</code>/<code>none</code>. Overrides earlier capability flags. Desktop bindings belong to Fresco hosts.</li>
+<li><code>--allow LIST</code>: comma/whitespace list of <code>fs</code>, <code>fs-read</code>, <code>fs-write</code>, <code>process</code>, <code>env</code>, <code>net</code>, <code>time</code>, <code>random</code>, <code>terminal</code>, <code>all</code>, <code>safe</code>/<code>none</code>. Overrides earlier capability flags. Desktop bindings belong to Cedron hosts.</li>
 <li>Default CLI capabilities: all eight standard capabilities. Scripts run with user OS privileges.</li>
-<li><code>--timeout SECS</code>: positive integer seconds for the cooperative per-call deadline. Standalone CLI default is <strong>30 s</strong>; <code>FRESCO_SCRIPT_TIMEOUT</code> is read when the flag is omitted and the flag overrides it. Embedded/plugin hook default remains <strong>2 s</strong> (<code>runtime::DEFAULT_HOOK_TIMEOUT</code>). OS host <code>os/run</code> process timeout (default 10 s, configurable separately with <code>OsHost::with_process_timeout</code>) is independent.</li>
+<li><code>--timeout SECS</code>: positive integer seconds for the cooperative per-call deadline. Standalone CLI default is <strong>30 s</strong>; <code>CEDRON_SCRIPT_TIMEOUT</code> is read when the flag is omitted and the flag overrides it. Embedded/plugin hook default remains <strong>2 s</strong> (<code>runtime::DEFAULT_HOOK_TIMEOUT</code>). OS host <code>os/run</code> process timeout (default 10 s, configurable separately with <code>OsHost::with_process_timeout</code>) is independent.</li>
 <li><code>-</code>: read source from stdin. <code>--help</code>/<code>-h</code>, <code>--version</code>/<code>-V</code>.</li>
 <li><code>--eval EXPR</code> / <code>-e EXPR</code>: evaluate inline source (relative imports resolve from the current directory). Everything after <code>EXPR</code> is <code>args</code> data, even if it starts with <code>-</code>. <code>--check</code> compiles inline source without running it.</li>
 <li><code>--repl</code>: interactive REPL. Prompts/banner appear only on a TTY. Forms can span multiple lines (balanced-paren/string scanner); definitions and loaded modules persist in one runtime; errors print to stderr and do not exit. Commands: <code>:help</code>/<code>:h</code>, <code>:load FILE</code>, <code>:eval EXPR</code>, <code>:quit</code>/<code>:q</code>. REPL expression evaluation uses the engine reader directly (so character and float temporaries work inside a form) and prints written values; <code>--repl</code> cannot be combined with a script file, <code>--check</code> or <code>--fingerprint</code>.</li>
 <li>A leading <code>#!</code> line (shebang) is ignored in source read by the CLI.</li>
 <li>Options are parsed before the file/<code>--</code>; everything after the file is <code>args</code> data. Arguments are never interpolated into source.</li>
-<li>Output: top-level string printed literally plus newline; other values print with <code>write</code>. Errors go to stderr prefixed with the invoked program name (for example <code>fres: </code>) and exit code 1.</li>
-<li>Source extension convention: <code>.fres</code> for all Fresco Script and typed AI workflow source; the former separate AI workflow extension is retired. <code>fresco.fres</code> is the conventional user-init-like script (personal helpers/defaults) and <code>config.fres</code> the conventional project/portfolio configuration script; the standalone CLI never auto-loads either.</li>
+<li>Output: top-level string printed literally plus newline; other values print with <code>write</code>. Errors go to stderr prefixed with the invoked program name (for example <code>cedr: </code>) and exit code 1.</li>
+<li>Source extension convention: <code>.cedr</code> for all Cedron and typed AI workflow source; the former separate AI workflow extension is retired. <code>cedron.cedr</code> is the conventional user-init-like script (personal helpers/defaults) and <code>config.cedr</code> the conventional project/portfolio configuration script; the standalone CLI never auto-loads either.</li>
 </ul>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-orbit.html"><small>Previous</small>Orbit expressions</a><a href="wiki-values.html"><small>Next</small>Values and forms</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/REFERENCE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#programs-and-cli">Programs and CLI</a></aside></div></body></html>

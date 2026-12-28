@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-script-changelog.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,24 +48,24 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="changelog">Changelog</h1>
-<p class="lead">All notable changes to Fresco Script are documented here. The crate and embedded Fresco Script standard modules follow <a target="_blank" rel="noopener" href="https://semver.org/">Semantic Versioning</a>: <code>PACKAGE_VERSION</code> and <code>STDLIB_VERSION</code> are exported from <code>fresco_script::version</code> and both are <code>0.1.0</code> (first public release). Renames or removals from the portable surface are major changes; additive modules/procedures are minor; compatible fixes and documentation are patch changes.</p>
+<p class="lead">All notable changes to Cedron are documented here. The crate and embedded Cedron standard modules follow <a target="_blank" rel="noopener" href="https://semver.org/">Semantic Versioning</a>: <code>PACKAGE_VERSION</code> and <code>STDLIB_VERSION</code> are exported from <code>cedron::version</code> and both are <code>0.1.0</code> (first public release). Renames or removals from the portable surface are major changes; additive modules/procedures are minor; compatible fixes and documentation are patch changes.</p>
 <section><h2 id="unreleased">Unreleased</h2>
 <ul>
-<li><p>Added <a href="wiki-orbit.html">Orbit</a> symbolic S-expressions and <code>orbit-run</code> for bounded arithmetic, pipeline inversion, constraint solving, pattern rewrites and operator discovery. See <code>examples/orbit.fres</code>.</p></li>
+<li><p>Added <a href="wiki-orbit.html">Orbit</a> symbolic S-expressions and <code>orbit-run</code> for bounded arithmetic, pipeline inversion, constraint solving, pattern rewrites and operator discovery. See <code>examples/orbit.cedr</code>.</p></li>
 <li><p>Added <code>std/orbit</code> with algebra, rules and search modules, symbolic pipeline helpers in <code>std/flow</code> and <code>slope-at</code> in <code>std/math</code>. The Scheme module limit is now 96 so the complete standard library fits.</p></li>
 </ul>
 </section><section><h2 id="010---2026-12-23">[0.1.0] - 2026-12-23</h2>
-<p>Run scripts and workflows with <code>fres FILE.fres</code>. The same entry rules apply to stdin, <code>--eval</code>, the REPL and <code>--typecheck</code>. Fresco Script is one unified language: Scheme forms, typed AI workflows and embedded typed regions are recognised automatically and run with one command.</p>
+<p>Run scripts and workflows with <code>cedr FILE.cedr</code>. The same entry rules apply to stdin, <code>--eval</code>, the REPL and <code>--typecheck</code>. Cedron is one unified language: Scheme forms, typed AI workflows and embedded typed regions are recognised automatically and run with one command.</p>
 <ul>
 <li>Write workflow prompts as <code>p"…"</code> and literal text as <code>s"…"</code>. Use triple quotes after the prefix for multiline text, JSON and backslashes. Scheme strings and apostrophe quotation retain their usual meaning.</li>
 <li>Call local workflows from Scheme with <code>ai-run</code> in <code>std/ai</code>. A text inlet passes data separately from program source. The offline host has no model access; prompts run only through a model host.</li>
@@ -73,35 +73,35 @@
 <li>Import Scheme complex, inexact, read and write libraries. Use two-argument <code>atan</code>, Unicode decimal digits and port-open predicates. Port operations honor ranges and report EOF correctly for positive-length string reads.</li>
 <li>Use the bundled UI modules and offline agent, model, memory and prompt helpers. See the <a href="wiki-script-reference-complete.html">reference</a> and <a href="wiki-cookbook.html">cookbook</a>.</li>
 </ul>
-<p>Fresco Script targets R7RS-small. Library exports share a prelude, strings are immutable and sandboxed programs require explicit host access for effects.</p>
-<p>First public release of the standalone Fresco Script runtime, CLI, portable Fresco Script standard modules, AI workflow bridge and <code>fresco_script::version</code>/<code>module</code> libraries described below.</p>
+<p>Cedron targets R7RS-small. Library exports share a prelude, strings are immutable and sandboxed programs require explicit host access for effects.</p>
+<p>First public release of the standalone Cedron runtime, CLI, portable Cedron standard modules, AI workflow bridge and <code>cedron::version</code>/<code>module</code> libraries described below.</p>
 <h3 id="added">Added</h3>
 <ul>
-<li><strong>Module and library system</strong> (<code>fresco_script::module</code>): shared <code>fresco_script_ai::ModuleName</code>/<code>ModuleResolver</code> types, <code>Module</code>/<code>ModuleGraph</code>/ <code>LoadedProgram</code>, content-addressed fingerprints and cache statistics, cycle/duplicate/missing/limit diagnostics, top-level <code>(import "lib/util")</code>, <code>(import (std list))</code> and <code>(include "lib/util.fres")</code> directives, <code>Program::with_resolver</code>/<code>compile_with_resolver</code>, bounded <code>FsResolver</code> for the CLI (canonical root, symlink/traversal/size/UTF-8 checks), embedded <code>std/list</code>, <code>std/vector</code>, <code>std/string</code>, <code>std/flow</code>, <code>std/json</code>, <code>std/io</code>, <code>std/os</code> and portable <code>std</code> aggregate, plus module provenance.</li>
-<li><strong>Versioning and transactional revisions</strong> (<code>fresco_script::version</code>): Semantic Version 2.0.0 <code>Version</code> (parse/display/ordering/precedence, compatibility, change classification, progression validation), <code>PACKAGE_VERSION</code>/<code>STDLIB_VERSION</code>, AI-engine-derived FNV-1a <code>Fingerprint</code> (<code>ks-</code>/<code>lf-</code> ids), canonical source/dependency fingerprints, deterministic <code>Provenance</code> with render/parse/fingerprint, and pure <code>RevisionHistory</code> (propose bound to parent fingerprint, approve/reject, apply, rollback, append-only events and statuses).</li>
-<li><strong>AI workflow attachment</strong> (<code>fresco_script::ai</code>): depends on the real <code>fresco-script-ai</code> crate (pinned git revision standalone; vendored path in Fresco) and re-exports parse/format/module resolution/records/orchestration/fingerprint APIs plus <code>fnv1a64</code>, <code>stem_id</code>, <code>learned_id</code>, <code>orchestrate_source</code> and <code>resolve_checked</code>. No FNV constants or AI module validation are duplicated.</li>
+<li><strong>Module and library system</strong> (<code>cedron::module</code>): shared <code>cedron_ai::ModuleName</code>/<code>ModuleResolver</code> types, <code>Module</code>/<code>ModuleGraph</code>/ <code>LoadedProgram</code>, content-addressed fingerprints and cache statistics, cycle/duplicate/missing/limit diagnostics, top-level <code>(import "lib/util")</code>, <code>(import (std list))</code> and <code>(include "lib/util.cedr")</code> directives, <code>Program::with_resolver</code>/<code>compile_with_resolver</code>, bounded <code>FsResolver</code> for the CLI (canonical root, symlink/traversal/size/UTF-8 checks), embedded <code>std/list</code>, <code>std/vector</code>, <code>std/string</code>, <code>std/flow</code>, <code>std/json</code>, <code>std/io</code>, <code>std/os</code> and portable <code>std</code> aggregate, plus module provenance.</li>
+<li><strong>Versioning and transactional revisions</strong> (<code>cedron::version</code>): Semantic Version 2.0.0 <code>Version</code> (parse/display/ordering/precedence, compatibility, change classification, progression validation), <code>PACKAGE_VERSION</code>/<code>STDLIB_VERSION</code>, AI-engine-derived FNV-1a <code>Fingerprint</code> (<code>ks-</code>/<code>lf-</code> ids), canonical source/dependency fingerprints, deterministic <code>Provenance</code> with render/parse/fingerprint, and pure <code>RevisionHistory</code> (propose bound to parent fingerprint, approve/reject, apply, rollback, append-only events and statuses).</li>
+<li><strong>AI workflow attachment</strong> (<code>cedron::ai</code>): depends on the real <code>cedron-ai</code> crate (pinned git revision standalone; vendored path in Cedron) and re-exports parse/format/module resolution/records/orchestration/fingerprint APIs plus <code>fnv1a64</code>, <code>stem_id</code>, <code>learned_id</code>, <code>orchestrate_source</code> and <code>resolve_checked</code>. No FNV constants or AI module validation are duplicated.</li>
 <li><strong>Replaceable engine library loading</strong>: <code>Engine::eval</code>, <code>backend_name</code> and <code>backend_version</code> with defaults; <code>Runtime::eval</code>; full Steel implementation in the same sandbox so imported modules and plugin libraries can define macros/functions visible to later hooks.</li>
-<li><strong>Standalone OS/application host</strong> (<code>fresco_script::os_host</code>): explicit <code>Capabilities</code> (<code>fs-read</code>, <code>fs-write</code>, <code>process</code>, <code>env</code>, <code>net</code>, <code>time</code>, <code>random</code>, <code>terminal</code>), <code>OsHost</code> with optional canonical-root confinement, bounds/timeouts, file/dir/process/env/clock/random/stdio/TCP/HTTP bindings, and no <code>unsafe</code> code.</li>
+<li><strong>Standalone OS/application host</strong> (<code>cedron::os_host</code>): explicit <code>Capabilities</code> (<code>fs-read</code>, <code>fs-write</code>, <code>process</code>, <code>env</code>, <code>net</code>, <code>time</code>, <code>random</code>, <code>terminal</code>), <code>OsHost</code> with optional canonical-root confinement, bounds/timeouts, file/dir/process/env/clock/random/stdio/TCP/HTTP bindings, and no <code>unsafe</code> code.</li>
 <li><strong>Configurable invocation deadline</strong>: <code>Engine::{set_timeout,timeout}</code>, <code>Runtime::{new_with_timeout,new_with_timeout_ms,set_timeout,set_timeout_ms, with_timeout,with_timeout_ms,timeout}</code> and <code>Program</code> equivalents; embedded hook default stays 2 seconds (<code>runtime::DEFAULT_HOOK_TIMEOUT</code>), CLI default 30 seconds, timeout errors name the configured duration.</li>
-<li><strong>General-purpose CLI</strong>: OS capabilities enabled by default with <code>--safe</code>, <code>--allow LIST</code>, and <code>--timeout SECS</code> (or <code>FRESCO_SCRIPT_TIMEOUT</code>), <code>--fingerprint FILE</code>, shebang support, module imports relative to the entry file, stdin/args/stdout/stderr behavior and existing <code>--check</code>/<code>--version</code>/help flags. OS host process timeouts remain separate.</li>
+<li><strong>General-purpose CLI</strong>: OS capabilities enabled by default with <code>--safe</code>, <code>--allow LIST</code>, and <code>--timeout SECS</code> (or <code>CEDRON_SCRIPT_TIMEOUT</code>), <code>--fingerprint FILE</code>, shebang support, module imports relative to the entry file, stdin/args/stdout/stderr behavior and existing <code>--check</code>/<code>--version</code>/help flags. OS host process timeouts remain separate.</li>
 <li><strong>Language and stdlib additions</strong>: moved/reused list/string/vector/AI workflow helpers into embedded modules while keeping bare prelude compatibility; added <code>flatten</code>, <code>list-index</code>, <code>zip</code>, <code>string-repeat</code>, <code>string-blank?</code>, JSON encoder/decoder, ANSI/terminal helpers, <code>let*</code>, <code>letrec</code> (mutual), <code>do</code>, <code>case</code>, <code>when</code>, <code>unless</code>, <code>cond =&gt;</code>, basic quasiquote, top-level <code>define-syntax</code> hoisting, <code>call/cc</code>, exception handlers, <code>sort</code>/<code>list-sort</code>/ <code>vector-sort</code>, and <code>vector</code> returning portable immutable vectors.</li>
-<li><strong>Examples and tests</strong>: expanded unit/integration/property/module/version/ AI workflow/OS-host/CLI/example suites; added <code>snake.fres</code>, <code>tcp_echo.fres</code>, <code>json_config.fres</code>, <code>embed_os.rs</code>; CI workflow renamed to <code>ci.yml</code> with fmt/check/clippy/test and example smoke checks.</li>
+<li><strong>Examples and tests</strong>: expanded unit/integration/property/module/version/ AI workflow/OS-host/CLI/example suites; added <code>snake.cedr</code>, <code>tcp_echo.cedr</code>, <code>json_config.cedr</code>, <code>embed_os.rs</code>; CI workflow renamed to <code>ci.yml</code> with fmt/check/clippy/test and example smoke checks.</li>
 <li><strong>Project documentation/OSS files</strong>: <code>LICENSING.md</code>, <code>CONTRIBUTOR_AGREEMENT.md</code>, <code>SECURITY.md</code>, <code>CODE_OF_CONDUCT.md</code>, issue/PR templates and rewritten README/reference/architecture/contributing docs.</li>
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>
 <li>Reader errors include 1-based form indices; boundary errors identify unsupported values; <code>define</code> validation reports duplicate/invalid parameter names; CLI validates options before file arguments.</li>
 <li><code>write</code> escapes newlines/tabs/control characters for readable round trips.</li>
-<li><code>.fres</code> is the uniform source/example extension; <code>fresco.fres</code> and <code>config.fres</code> conventions are documented.</li>
+<li><code>.cedr</code> is the uniform source/example extension; <code>cedron.cedr</code> and <code>config.cedr</code> conventions are documented.</li>
 <li>Removed mutable <code>make-vector</code> from the portable primitive inventory; added immutable <code>vector</code> constructor wrapper.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
 <li><p>Symbol equality/comparison is stable across quoted/dotted data via the base wrapper using AI workflow-independent VM primitives.</p></li>
-<li><p>Removed a parenthesis error in the pure Fresco Script JSON decoder and verified module macro/definition loading before hooks.</p></li>
-<li><p>Initial standalone Fresco Script runner, portable Lisp library, Steel adapter and Rust embedding interface.</p></li>
+<li><p>Removed a parenthesis error in the pure Cedron JSON decoder and verified module macro/definition loading before hooks.</p></li>
+<li><p>Initial standalone Cedron runner, portable Lisp library, Steel adapter and Rust embedding interface.</p></li>
 </ul>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-script-compatibility.html"><small>Previous</small>Compatibility and testing</a><a href="wiki-script-licensing.html"><small>Next</small>Licensing</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/CHANGELOG.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/CHANGELOG.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#unreleased">Unreleased</a><a href="#010---2026-12-23">[0.1.0] - 2026-12-23</a></aside></div></body></html>

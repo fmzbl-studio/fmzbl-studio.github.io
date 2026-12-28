@@ -48,7 +48,12 @@ for name, doc in docs.items():
             assert unquote(url.fragment) in docs[filename].ids, (name, link)
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    import os
+    brave = "/usr/bin/brave-browser"
+    if os.path.exists(brave):
+        browser = pw.chromium.launch(executable_path=brave, args=["--no-sandbox", "--headless=new"])
+    else:
+        browser = pw.chromium.launch()
     page = browser.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -62,13 +67,13 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            assert " ".join(page.inner_text("h1").split()) == "Tools for working with coding agents."
+            assert " ".join(page.inner_text("h1").split()) == "FMZBL Lab"
             page.click('#pause')
             assert page.locator('figure.paused').count() == 1
             page.emulate_media(reduced_motion='reduce')
             assert not page.locator('#pause').is_visible()
             page.emulate_media(reduced_motion='no-preference')
-        if name == 'fresco-start.html':
+        if name == 'cedron-start.html':
             page.fill('#trial input','APP-42 Round up')
             assert 'OK' in page.inner_text('#trial output')
         if page.locator('.layout aside').count():

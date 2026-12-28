@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco wiki · FMZBL Lab wiki</title>
-<meta name="description" content="Fresco wiki — FMZBL Lab wiki reference.">
+<title>Cedron Lab wiki · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab wiki — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,28 +48,28 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Start here</div>
-<article><h1 id="fresco-wiki">Fresco wiki</h1>
+<article><h1 id="cedron-lab-wiki">Cedron Lab wiki</h1>
 <div class="home-intro">
 <p class="eyebrow">Documentation</p>
 <p class="lead">One studio, one language, one runtime. This wiki documents them.</p>
-<p>Fresco is the desktop workspace where you direct agents and the evidence stays beside the code. Fresco Script is the language beneath it: a Scheme with a symbolic engine that solves backward through Orbit, a type and cost checker for AI workflows, and one runtime that runs the same source in the terminal, on the desktop and in a browser tab. The plugin system extends Fresco in that same language. The commands, modules, APIs and limits are documented here, each page tied to the source it describes.</p>
+<p>Cedron Lab is the desktop workspace where you direct agents and the evidence stays beside the code. Cedron is the language beneath it: a Scheme with a symbolic engine that solves backward through Orbit, a type and cost checker for AI workflows, and one runtime that runs the same source in the terminal, on the desktop and in a browser tab. The plugin system extends Cedron Lab in that same language. The commands, modules, APIs and limits are documented here, each page tied to the source it describes.</p>
 <div class="home-actions"><a class="action" href="wiki-library.html">Documentation index <span aria-hidden="true"><i aria-hidden="true" class="lab-diagonal"></i></span></a><a href="wiki-script-spec.html">Language specification <span aria-hidden="true"><i aria-hidden="true" class="lab-diagonal"></i></span></a></div>
 </div>
 <section><h2 id="start-with-a-project">Start with a project</h2>
 <p>Three routes, ordered by how much you want the stack to do for you. Each one starts with a live example in the browser and ends at the reference you need next.</p>
 <div class="cards path-cards">
-<a class="card" href="fresco-script.html#play"><small>01 / LANGUAGE</small><h3>Write your first Fresco Script</h3><p>Solve for an unknown with Orbit, then run a real program in the page. No install.</p><span class="card-link">Open the language guide <i aria-hidden="true" class="lab-diagonal"></i></span></a>
-<a class="card" href="fresco-start.html"><small>02 / WORKSPACE</small><h3>Ship a release in Fresco</h3><p>Thirteen steps from a commit rule to a hand-off record, with the desktop chapters where each check lives.</p><span class="card-link">Open the workspace guide <i aria-hidden="true" class="lab-diagonal"></i></span></a>
-<a class="card" href="plugins.html"><small>03 / EXTENSIONS</small><h3>Teach Fresco your rules</h3><p>A hook, a native panel and a typed workflow, each written in the same language and testable from the terminal.</p><span class="card-link">Open the plugin workshop <i aria-hidden="true" class="lab-diagonal"></i></span></a>
+<a class="card" href="cedron.html#play"><small>01 / LANGUAGE</small><h3>Write your first Cedron</h3><p>Solve for an unknown with Orbit, then run a real program in the page. No install.</p><span class="card-link">Open the language guide <i aria-hidden="true" class="lab-diagonal"></i></span></a>
+<a class="card" href="cedron-start.html"><small>02 / WORKSPACE</small><h3>Ship a release in Cedron Lab</h3><p>Thirteen steps from a commit rule to a hand-off record, with the desktop chapters where each check lives.</p><span class="card-link">Open the workspace guide <i aria-hidden="true" class="lab-diagonal"></i></span></a>
+<a class="card" href="plugins.html"><small>03 / EXTENSIONS</small><h3>Teach Cedron Lab your rules</h3><p>A hook, a native panel and a typed workflow, each written in the same language and testable from the terminal.</p><span class="card-link">Open the plugin workshop <i aria-hidden="true" class="lab-diagonal"></i></span></a>
 </div>
 </section><section><h2 id="follow-one-fix">Follow one fix</h2>
 <p>The skills compound: one failing calculation becomes a test, the test becomes a reviewed diff, the diff becomes a release record. These four chapters share one project so each decision has context.</p>
@@ -81,12 +81,12 @@
 </ol>
 </section><section><h2 id="browse-the-reference">Browse the reference</h2>
 <div class="cards topic-cards">
-<a class="card" href="wiki-workspace.html"><small>FRESCO</small><h3>Projects and work</h3><p>Workspace, projects, agents, portfolio, settings, runs, storage, and updates.</p><span class="card-link">7 guides <i aria-hidden="true" class="lab-diagonal"></i></span></a>
-<a class="card" href="wiki-learn.html"><small>FRESCO SCRIPT</small><h3>Language and runtime</h3><p>First program, values, modules, standard library, workflows, and embedding.</p><span class="card-link">Language guides <i aria-hidden="true" class="lab-diagonal"></i></span></a>
-<a class="card" href="wiki-catalog.html"><small>EXTEND FRESCO</small><h3>Plugins and APIs</h3><p>Thirty examples plus plugin APIs, hooks, panels, configuration, and graphics.</p><span class="card-link">8 guides · 30 examples <i aria-hidden="true" class="lab-diagonal"></i></span></a>
+<a class="card" href="wiki-workspace.html"><small>CEDRON</small><h3>Projects and work</h3><p>Workspace, projects, agents, portfolio, settings, runs, storage, and updates.</p><span class="card-link">7 guides <i aria-hidden="true" class="lab-diagonal"></i></span></a>
+<a class="card" href="wiki-learn.html"><small>CEDRON SCRIPT</small><h3>Language and runtime</h3><p>First program, values, modules, standard library, workflows, and embedding.</p><span class="card-link">Language guides <i aria-hidden="true" class="lab-diagonal"></i></span></a>
+<a class="card" href="wiki-catalog.html"><small>EXTEND CEDRON</small><h3>Plugins and APIs</h3><p>Thirty examples plus plugin APIs, hooks, panels, configuration, and graphics.</p><span class="card-link">8 guides · 30 examples <i aria-hidden="true" class="lab-diagonal"></i></span></a>
 <a class="card" href="handbook.html"><small>QUICK LOOKUP</small><h3>Commands and releases</h3><p>Keep the command handbook, playground, plugin triage, and release history close.</p><span class="card-link">Open quick links <i aria-hidden="true" class="lab-diagonal"></i></span></a>
 </div>
-<p>Browse the <a href="wiki-library.html">full documentation library</a> for complete language references and specifications, runtime and category notes, and the public Fresco and plugin manuals.</p>
+<p>Browse the <a href="wiki-library.html">full documentation library</a> for complete language references and specifications, runtime and category notes, and the public Cedron Lab and plugin manuals.</p>
 </section><section><h2 id="find-something-specific">Find something specific</h2>
 <p>Search pages, headings, and code from any wiki page with <kbd>/</kbd>. The index includes guide sections and all plugin examples. For runnable projects, see the <a href="playgrounds.html">playgrounds</a>; for a command lookup, open the <a href="handbook.html">command handbook</a>.</p>
 </section></article>

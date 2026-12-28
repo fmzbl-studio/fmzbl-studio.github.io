@@ -30,7 +30,7 @@
   const SAMPLE = {
     root: 'note-desk',
     manifest: `; Sample plugin. Read as text; never executed.
-(include "lib/helper.fres")
+(include "lib/helper.cedr")
 
 (plugin "note-desk"
   (api 1)
@@ -42,10 +42,10 @@
   (tool draft "Format a note with the saved prefix.")
   (tool count "Return the stored note count as text.")
   (hook draft (text)
-    (format-note (fresco/setting "prefix") text))
+    (format-note (cedron-lab/setting "prefix") text))
   (hook count ()
-    (fresco/get "note-count" "0")))`,
-    helper: `; Shared helper included by plugin.fres.
+    (cedron-lab/get "note-count" "0")))`,
+    helper: `; Shared helper included by plugin.cedr.
 (define (format-note prefix text)
   (string-append prefix ": " text))`
   };
@@ -83,7 +83,7 @@
   }
 
   function shellArg(value) {
-    const s = String(value || 'plugin.fres');
+    const s = String(value || 'plugin.cedr');
     if (/^[A-Za-z0-9_./-]+$/.test(s)) return s;
     return '"' + s.replace(/(["\\$`])/g, '\\$1') + '"';
   }
@@ -518,7 +518,7 @@
             d.statusLabel = probs.length ? 'Suspicious path' : 'Review';
           } else {
             let target = normalized;
-            if (!target.endsWith('.fres') && recMap.has(target + '.fres')) target += '.fres';
+            if (!target.endsWith('.cedr') && recMap.has(target + '.cedr')) target += '.cedr';
             if (recMap.has(target)) {
               d.targetText = 'file ' + target + ' — present in the loaded bundle';
             } else {
@@ -547,9 +547,9 @@
         if (!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*$/.test(imp.raw) && !probs.length) {
           probs.push('not a valid module name (use ASCII letters, digits, "-" and "_" separated by "/")');
         }
-        if (imp.raw.endsWith('.fres')) probs.push('import names are module names; the host appends .fres (use include for file paths)');
+        if (imp.raw.endsWith('.cedr')) probs.push('import names are module names; the host appends .cedr (use include for file paths)');
         for (const prob of probs) d.issues.push(['Import ', { code: imp.display }, ' has a suspicious path: ' + prob + '.']);
-        const target = imp.raw + '.fres';
+        const target = imp.raw + '.cedr';
         const prefix = imp.form ? imp.form + ' → ' : '';
         if (probs.length) {
           d.status = 'warn';
@@ -576,12 +576,12 @@
   /* ---------- Package reading ---------- */
   async function readRecord(path, file) {
     const size = typeof file.size === 'number' ? file.size : 0;
-    const isFres = /\.fres$/i.test(path);
+    const isFres = /\.cedr$/i.test(path);
     const rec = {
       path, size, depth: pathDepth(path), isFres, text: null, tree: null,
       scanErrors: [], topForms: 0, readSkipped: false, readError: null, invalidUtf8: false
     };
-    const cap = isFres ? LIMITS.fresReadBytes : LIMITS.assetReadBytes;
+    const cap = isFres ? LIMITS.cedrReadBytes : LIMITS.assetReadBytes;
     if (size > cap) { rec.readSkipped = true; return rec; }
     try {
       const buffer = await file.arrayBuffer();
@@ -669,20 +669,20 @@
     if (pkg.mode === 'file') {
       entry = records[0] || null;
     } else {
-      entry = records.find(r => r.path === 'plugin.fres') || null;
+      entry = records.find(r => r.path === 'plugin.cedr') || null;
       if (!entry) {
         const rootFres = records.filter(r => r.isFres && !r.path.includes('/'));
         if (rootFres.length === 1) {
           entry = rootFres[0];
-          entryIssues.push(['No ', { code: 'plugin.fres' }, ' at the bundle root; inspected ', { code: entry.path }, ' instead. A directory project uses ', { code: 'plugin.fres' }, ' as its entry.']);
+          entryIssues.push(['No ', { code: 'plugin.cedr' }, ' at the bundle root; inspected ', { code: entry.path }, ' instead. A directory project uses ', { code: 'plugin.cedr' }, ' as its entry.']);
         } else {
           const candidates = records.filter(r => r.isFres && r.tree && r.tree.items.some(f => f.type === 'list' && headOf(f) === 'plugin'));
           if (candidates.length) {
             candidates.sort((a, b) => a.depth - b.depth || a.path.localeCompare(b.path));
             entry = candidates[0];
-            entryIssues.push(['No ', { code: 'plugin.fres' }, ' at the bundle root; inspected ', { code: entry.path }, ' because it contains a ', { code: '(plugin ...)' }, ' form.']);
+            entryIssues.push(['No ', { code: 'plugin.cedr' }, ' at the bundle root; inspected ', { code: entry.path }, ' because it contains a ', { code: '(plugin ...)' }, ' form.']);
           } else {
-            entryIssues.push(['No ', { code: 'plugin.fres' }, ' or other entry manifest was found in the loaded files.']);
+            entryIssues.push(['No ', { code: 'plugin.cedr' }, ' or other entry manifest was found in the loaded files.']);
           }
         }
       }
@@ -695,7 +695,7 @@
       manifest = readManifest(null);
     } else if (!entry.isFres) {
       manifest = readManifest(null);
-      manifestIssues.push(['Entry ', { code: entry.path }, ' does not have a .fres extension; Fresco plugin manifests are Fresco Script .fres files.']);
+      manifestIssues.push(['Entry ', { code: entry.path }, ' does not have a .cedr extension; Cedron Lab plugin manifests are Cedron .cedr files.']);
     } else if (!entry.tree) {
       manifest = readManifest(null);
       manifestIssues.push(['Entry ', { code: entry.path }, ' could not be read' + (entry.readError ? ' (' + entry.readError + ')' : '') + ', so its manifest was not parsed.']);
@@ -729,7 +729,7 @@
     const warnCount = manifestIssues.length + limitIssues.length + directiveWarnCount + syntaxWarnCount;
 
     let modeLabel;
-    if (pkg.mode === 'file') modeLabel = entry && !entry.isFres ? 'Single file' : 'Single .fres file';
+    if (pkg.mode === 'file') modeLabel = entry && !entry.isFres ? 'Single file' : 'Single .cedr file';
     else if (pkg.mode === 'sample') modeLabel = 'Sample project folder';
     else if (pkg.mode === 'folder') modeLabel = 'Project folder';
     else modeLabel = 'Project files';
@@ -737,7 +737,7 @@
     let commandPath = pkg.commandPath || '';
     let pathNote = pkg.pathNote || '';
     if (!commandPath) {
-      commandPath = entry ? entry.path : 'plugin.fres';
+      commandPath = entry ? entry.path : 'plugin.cedr';
       if (!pathNote) pathNote = 'The path shown is the entry name this bench loaded. Replace it with the real file or folder path on your machine.';
     }
     if (!pathNote) {
@@ -747,7 +747,7 @@
 
     let entrySyntaxLabel;
     if (!entry) entrySyntaxLabel = 'No entry';
-    else if (!entry.isFres) entrySyntaxLabel = 'Not a .fres file';
+    else if (!entry.isFres) entrySyntaxLabel = 'Not a .cedr file';
     else if (entry.readSkipped) entrySyntaxLabel = 'Not parsed (over the 1 MiB read cap)';
     else if (entry.readError) entrySyntaxLabel = 'Could not read';
     else if (entry.scanErrors.length) entrySyntaxLabel = 'Issue on line ' + entry.scanErrors[0].line;
@@ -863,7 +863,7 @@
     if (limitIssues.length) limitsCard.appendChild(issueList(limitIssues));
     limitsCard.appendChild(h('p', { class: 'r-note' },
       'Host limits: 128 files, 256 KiB per file, 1 MiB total, 8 directory levels and 64 distinct imported modules. Depth counts folders above each file, so ',
-      h('code', null, 'plugin.fres'), ' at the root is depth 0. Symlinks and special files are not visible through the browser File API; the host rejects them, along with absolute paths, ',
+      h('code', null, 'plugin.cedr'), ' at the root is depth 0. Symlinks and special files are not visible through the browser File API; the host rejects them, along with absolute paths, ',
       h('code', null, '.'), ', ', h('code', null, '..'), ', backslashes and escapes.'));
     frag.appendChild(limitsCard);
 
@@ -887,7 +887,7 @@
     } else {
       capCard.appendChild(h('p', { class: 'decl-empty' },
         manifest.found
-          ? 'No capabilities declared. Pure Fresco Script needs none; gated host procedures will be denied at runtime.'
+          ? 'No capabilities declared. Pure Cedron needs none; gated host procedures will be denied at runtime.'
           : 'No capabilities could be read because no plugin manifest was found.'));
     }
     frag.appendChild(capCard);
@@ -960,7 +960,7 @@
     if (!directives.length) {
       const hasReadableFres = records.some(r => r.isFres && r.tree);
       dirCard.appendChild(h('p', { class: 'decl-empty' },
-        hasReadableFres ? 'No import or include forms were found in the loaded .fres files.' : 'No readable .fres files to scan for imports or includes.'));
+        hasReadableFres ? 'No import or include forms were found in the loaded .cedr files.' : 'No readable .cedr files to scan for imports or includes.'));
     } else {
       const ul = h('ul', { class: 'dir-list' });
       for (const d of directives) {
@@ -981,9 +981,9 @@
     /* Syntax balance */
     const syntaxCard = card('Syntax balance', fresRecords.length + (fresRecords.length === 1 ? ' file' : ' files'));
     syntaxCard.appendChild(h('p', { class: 'r-lede' },
-      'Each .fres file is scanned as s-expressions. Comments (;) and string contents are skipped when balancing parentheses, with backslash escapes honored. This checks parenthesis and string balance only; it is not full script validation.'));
+      'Each .cedr file is scanned as s-expressions. Comments (;) and string contents are skipped when balancing parentheses, with backslash escapes honored. This checks parenthesis and string balance only; it is not full script validation.'));
     if (!fresRecords.length) {
-      syntaxCard.appendChild(h('p', { class: 'decl-empty' }, 'No .fres files were found in the loaded package, so there was nothing to balance.'));
+      syntaxCard.appendChild(h('p', { class: 'decl-empty' }, 'No .cedr files were found in the loaded package, so there was nothing to balance.'));
     } else {
       const ul = h('ul', { class: 'syntax-list' });
       for (const rec of fresRecords) {
@@ -1030,7 +1030,7 @@
       for (const rec of records.slice(0, MAX_FILE_ROWS)) {
         const tags = [];
         if (entry && rec === entry) tags.push(h('span', { class: 'file-tag entry' }, 'entry'));
-        if (rec.isFres) tags.push(h('span', { class: 'file-tag' }, 'fres'));
+        if (rec.isFres) tags.push(h('span', { class: 'file-tag' }, 'cedr'));
         if (pathProblems(rec.path).length) tags.push(h('span', { class: 'file-tag warn' }, 'path'));
         if (rec.size > LIMITS.fileBytes) tags.push(h('span', { class: 'file-tag warn' }, 'over 256 KiB'));
         if (rec.depth > LIMITS.depth) tags.push(h('span', { class: 'file-tag warn' }, 'too deep'));
@@ -1057,7 +1057,7 @@
   }
 
   function renderHandoff(model) {
-    const command = 'fresco plugin check ' + shellArg(model.commandPath);
+    const command = 'cedron-lab plugin check ' + shellArg(model.commandPath);
     const copyStatus = h('span', { class: 'copy-status', role: 'status', 'aria-live': 'polite' });
     const copyBtn = h('button', { type: 'button', class: 'small-btn copy-btn' }, 'Copy command');
     copyBtn.addEventListener('click', () => copyCommand(command, copyStatus));
@@ -1065,7 +1065,7 @@
     return h('section', { class: 'handoff', 'aria-labelledby': 'handoff-title' },
       h('p', { class: 'kicker' }, 'Next step'),
       h('h3', { id: 'handoff-title' }, 'Confirm with the host before installing.'),
-      h('p', null, 'Run the host validator on the same file or folder. It checks the manifest, hook definitions, modules and bundle rules with the real Fresco parser.'),
+      h('p', null, 'Run the host validator on the same file or folder. It checks the manifest, hook definitions, modules and bundle rules with the real Cedron Lab parser.'),
       h('div', { class: 'cmd-row' },
         h('pre', { class: 'cmd', tabindex: '0', 'aria-label': 'Host check command' }, h('code', null, command)),
         copyBtn, copyStatus),
@@ -1075,9 +1075,9 @@
         h('a', { href: 'wiki-plugin-api.html' }, 'Plugin API reference →')),
       h('ul', { class: 'handoff-notes' },
         h('li', null, 'Host hooks are not executed in this browser. No plugin code was run, and no file left this tab.'),
-        h('li', null, 'A standalone browser WebAssembly runtime cannot run plugin manifests; open Fresco or use the ', h('code', null, 'fresco'), ' CLI to check and try hooks.'),
+        h('li', null, 'A standalone browser WebAssembly runtime cannot run plugin manifests; open Cedron Lab or use the ', h('code', null, 'cedron-lab'), ' CLI to check and try hooks.'),
         h('li', null, 'Symlinks and special files are not visible through the browser File API, so this bench cannot detect them. The host rejects symlinks, absolute paths, ', h('code', null, '..'), ', ', h('code', null, '.'), ', backslashes and escapes.'),
-        h('li', null, 'Static triage, not a security audit. Review the source in Fresco before installing.')));
+        h('li', null, 'Static triage, not a security audit. Review the source in Cedron Lab before installing.')));
   }
 
   async function copyCommand(text, statusEl) {
@@ -1178,8 +1178,8 @@
     ui.sampleCode.textContent = SAMPLE.manifest;
     ui.sampleHelper.textContent = SAMPLE.helper;
     const files = [
-      { path: 'plugin.fres', file: new File([SAMPLE.manifest], 'plugin.fres', { type: 'text/plain' }) },
-      { path: 'lib/helper.fres', file: new File([SAMPLE.helper], 'helper.fres', { type: 'text/plain' }) }
+      { path: 'plugin.cedr', file: new File([SAMPLE.manifest], 'plugin.cedr', { type: 'text/plain' }) },
+      { path: 'lib/helper.cedr', file: new File([SAMPLE.helper], 'helper.cedr', { type: 'text/plain' }) }
     ];
     handlePackage({
       mode: 'sample',
@@ -1243,7 +1243,7 @@
       for (const file of files) entries.push({ isFile: true, name: file.webkitRelativePath || file.name, __fallback: true, __file: file });
     }
     if (!entries.length) {
-      setStatus('No files were found in that drop. Try a .fres file or a project folder.', true);
+      setStatus('No files were found in that drop. Try a .cedr file or a project folder.', true);
       return;
     }
 

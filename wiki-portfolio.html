@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-portfolio.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html" aria-current="page">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,17 +48,17 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
 <article><h1 id="portfolio">Portfolio</h1>
-<p class="lead">Fresco organizes long-running agents and shared rules as a hierarchy: a <strong>Portfolio</strong> (also called a <strong>Bundle</strong>) contains <strong>Zones</strong> (projects); an Zone contains <strong>Units</strong> (Directors); an Unit contains <strong>Associates</strong> (workers, agents). <strong>Scheduler</strong> (the Regulator) coordinates work across that hierarchy.</p>
+<p class="lead">Cedron Lab organizes long-running agents and shared rules as a hierarchy: a <strong>Portfolio</strong> (also called a <strong>Bundle</strong>) contains <strong>Zones</strong> (projects); an Zone contains <strong>Units</strong> (Directors); an Unit contains <strong>Associates</strong> (workers, agents). <strong>Scheduler</strong> (the Regulator) coordinates work across that hierarchy.</p>
 <section><h2 id="vocabulary">Vocabulary</h2>
 <p>The user-facing names are Portfolio, Bundle, Zone, Director and Unit, Worker and Associate, Scheduler and Generator.</p>
 <table>
@@ -91,7 +91,7 @@
 </tr>
 <tr>
 <td>Scheduler</td>
-<td>The Fresco agent that inspects the hierarchy, works on requests, and proposes changes.</td>
+<td>The Cedron Lab agent that inspects the hierarchy, works on requests, and proposes changes.</td>
 </tr>
 <tr>
 <td>Directive</td>
@@ -123,7 +123,7 @@
 </tr>
 <tr>
 <td>Unknown / Playbook</td>
-<td>A saved Fresco Script program that plans changes to the Portfolio.</td>
+<td>A saved Cedron program that plans changes to the Portfolio.</td>
 </tr>
 <tr>
 <td>Effect / Seal</td>
@@ -137,60 +137,60 @@
 </table>
 <p>The hierarchy describes ownership and scope. Scheduler coordinates across Portfolios; it is not an Associate inside an Unit. A Power is a manager Associate in an Unit, not another hierarchy level.</p>
 </section><section><h2 id="commands">Commands</h2>
-<p>The current shell entry points are <code>fresco bundle</code>, <code>fresco portfolio</code>, and <code>fresco project</code> for the Bundle CLI, and <code>fresco scheduler</code> for Scheduler. In the terminal app, the corresponding commands are <code>/bundle</code> and <code>/scheduler</code>.</p>
-<p>Use <code>help</code> for the current command list and <code>guide</code> for the Fresco Script framework:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco bundle help
-fresco bundle guide
-fresco scheduler --help</code></pre></div>
+<p>The current shell entry points are <code>cedron-lab bundle</code>, <code>cedron-lab portfolio</code>, and <code>cedron-lab project</code> for the Bundle CLI, and <code>cedron-lab scheduler</code> for Scheduler. In the terminal app, the corresponding commands are <code>/bundle</code> and <code>/scheduler</code>.</p>
+<p>Use <code>help</code> for the current command list and <code>guide</code> for the Cedron framework:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab bundle help
+cedron-lab bundle guide
+cedron-lab scheduler --help</code></pre></div>
 </section><section><h2 id="start-with-a-project">Start with a project</h2>
 <p>From a project directory, initialize its Bundle, then check and run its declared Playbooks:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco bundle init
-fresco bundle check
-fresco bundle test
-fresco bundle up</code></pre></div>
-<p><code>init</code> creates <code>.bundle/</code>. It contains the manifest, Fresco Script modules, saved Playbooks, tests, and ignored runtime state:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab bundle init
+cedron-lab bundle check
+cedron-lab bundle test
+cedron-lab bundle up</code></pre></div>
+<p><code>init</code> creates <code>.bundle/</code>. It contains the manifest, Cedron modules, saved Playbooks, tests, and ignored runtime state:</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>.bundle/
-  manifest.fres
+  manifest.cedr
   modules/
   playbooks/
   tests/
   state/       # local runtime state; ignored by git</code></pre></div>
 <p><code>check</code> validates modules, Playbooks, and tests. <code>test</code> runs the planner tests. <code>up</code> plans the declared world and applies it. Use <code>plan</code> to preview a saved Unknown and <code>cast</code> to apply it:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco bundle unknown new release-check
-fresco bundle plan release-check
-fresco bundle cast release-check --yes</code></pre></div>
-<p>The manifest is Fresco Script too. It can declare project metadata, dependencies, and a default model:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab bundle unknown new release-check
+cedron-lab bundle plan release-check
+cedron-lab bundle cast release-check --yes</code></pre></div>
+<p>The manifest is Cedron too. It can declare project metadata, dependencies, and a default model:</p>
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>((# bundle/manifest)
  (project "bookshop" "Run the bookshop services.")
  (depends "platform" "../platform")
  (default-model "ollama:qwen3"))</code></pre></div>
-<p>Modules in a dependency's <code>modules/</code> directory are importable by module path. <code>fresco bundle deps</code> fetches pinned Git dependencies; a Git dependency must include a revision.</p>
+<p>Modules in a dependency's <code>modules/</code> directory are importable by module path. <code>cedron-lab bundle deps</code> fetches pinned Git dependencies; a Git dependency must include a revision.</p>
 <p>For an existing Portfolio, inspect the map, list its Units, and check background work:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco bundle status
-fresco bundle units
-fresco bundle health
-fresco bundle generator raise</code></pre></div>
-<p><code>raise</code> starts or wakes the Generator host. Once awake, <code>revive --all</code> resumes paused, held, or failed Associates and <code>rest</code> pauses the host. <code>fresco scheduler</code> can also inspect and control work across the Bundle.</p>
-<p>The project selected for a command is resolved in this order: <code>--root DIR</code>, <code>FRESCO_BUNDLE</code>, the nearest parent directory containing <code>.bundle/</code>, then the machine's own Bundle. <code>--root home</code> selects the machine-wide registry. The older flags <code>--mv</code>, <code>--in</code>, and <code>--director</code> remain in use for selecting a Bundle, Zone, and Unit.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab bundle status
+cedron-lab bundle units
+cedron-lab bundle health
+cedron-lab bundle generator raise</code></pre></div>
+<p><code>raise</code> starts or wakes the Generator host. Once awake, <code>revive --all</code> resumes paused, held, or failed Associates and <code>rest</code> pauses the host. <code>cedron-lab scheduler</code> can also inspect and control work across the Bundle.</p>
+<p>The project selected for a command is resolved in this order: <code>--root DIR</code>, <code>CEDRON_BUNDLE</code>, the nearest parent directory containing <code>.bundle/</code>, then the machine's own Bundle. <code>--root home</code> selects the machine-wide registry. The older flags <code>--mv</code>, <code>--in</code>, and <code>--director</code> remain in use for selecting a Bundle, Zone, and Unit.</p>
 </section><section><h2 id="scheduler">Scheduler</h2>
-<p>Scheduler shares one conversation across the CLI and the app. It can inspect current work, use Fresco tools, and propose Playbooks. Preview a tool-free plan with <code>--plan</code>; <code>--yes</code> accepts proposed Unknown changes:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco scheduler --plan "Review the open Bundle and report blocked work."
-fresco scheduler "Inspect the open Bundle and summarize its active work."
-fresco scheduler --yes "Add a Power to monitor the release checks."
-fresco scheduler stop</code></pre></div>
-<p><code>fresco regulator</code> is an accepted alias and routes to the same handler.</p>
+<p>Scheduler shares one conversation across the CLI and the app. It can inspect current work, use Cedron Lab tools, and propose Playbooks. Preview a tool-free plan with <code>--plan</code>; <code>--yes</code> accepts proposed Unknown changes:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab scheduler --plan "Review the open Bundle and report blocked work."
+cedron-lab scheduler "Inspect the open Bundle and summarize its active work."
+cedron-lab scheduler --yes "Add a Power to monitor the release checks."
+cedron-lab scheduler stop</code></pre></div>
+<p><code>cedron-lab regulator</code> is an accepted alias and routes to the same handler.</p>
 <p><code>--new</code> starts a fresh conversation. Proposed changes that are not accepted remain unapplied. Without <code>--yes</code>, review the proposed changes in the app or the command output before accepting them.</p>
-</section><section><h2 id="fresco-script-programs-and-compatibility">Fresco Script programs and compatibility</h2>
-<p>Playbooks are Fresco Script programs. Existing programs continue to import the <code>bundle/...</code> modules and use forms such as <code>create</code>, <code>emanate</code>, <code>add_rule</code>, <code>grant-guidance</code>, and <code>peer</code>. Do not rename those paths or forms when updating the terminology in prose:</p>
+</section><section><h2 id="cedron-programs-and-compatibility">Cedron programs and compatibility</h2>
+<p>Playbooks are Cedron programs. Existing programs continue to import the <code>bundle/...</code> modules and use forms such as <code>create</code>, <code>emanate</code>, <code>add_rule</code>, <code>grant-guidance</code>, and <code>peer</code>. Do not rename those paths or forms when updating the terminology in prose:</p>
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>((# bundle/core)
  (create "Ledger" "Maintain the accounting service.")
  (add_rule "verified" "Changes require a passing test."))</code></pre></div>
-<p>A repository Bundle still uses <code>.bundle/manifest.fres</code> and <code>FRESCO_BUNDLE</code>; catalogue data and saved runtime state also retain their existing paths and names. No path conversion is needed to use the shell entry points. The older commands, flags, Fresco Script modules, forms, and saved projects remain supported.</p>
-<p>For scheduling and Registry details, see <a href="wiki-runs.html">Detached runs</a>, <a href="wiki-settings.html">Configuration</a>, and <a href="wiki-fresco-telegram.html">Scheduler on Telegram</a>.</p>
+<p>A repository Bundle still uses <code>.bundle/manifest.cedr</code> and <code>CEDRON_BUNDLE</code>; catalogue data and saved runtime state also retain their existing paths and names. No path conversion is needed to use the shell entry points. The older commands, flags, Cedron modules, forms, and saved projects remain supported.</p>
+<p>For scheduling and Registry details, see <a href="wiki-runs.html">Detached runs</a>, <a href="wiki-settings.html">Configuration</a>, and <a href="wiki-cedron-lab-telegram.html">Scheduler on Telegram</a>.</p>
 <hr/>
-<p>Reconciled 2026-12-16 07:13Z by Plan Lead: the canonical-first text and the alias table above are confirmed against the surface the tree prints (<code>src/project_cmd.rs:43</code>, <code>fresco-project/src/command.rs:607</code>).</p>
-<p>Corrected 2026-12-16 07:19Z by Plan Lead: the two citations above were first written at 07:13Z as <code>command.rs:608</code>; the arm <code>"agent" | "worker" | "associate" if word(1) == "rm" || word(1) == "delete"</code> sits at <code>fresco-project/src/command.rs:607</code> (working tree and HEAD), so <code>:608</code> was off by one. The <code>src/project_cmd.rs:43</code> alias arm is unchanged and re-verified.</p>
+<p>Reconciled 2026-12-16 07:13Z by Plan Lead: the canonical-first text and the alias table above are confirmed against the surface the tree prints (<code>src/project_cmd.rs:43</code>, <code>cedron-project/src/command.rs:607</code>).</p>
+<p>Corrected 2026-12-16 07:19Z by Plan Lead: the two citations above were first written at 07:13Z as <code>command.rs:608</code>; the arm <code>"agent" | "worker" | "associate" if word(1) == "rm" || word(1) == "delete"</code> sits at <code>cedron-project/src/command.rs:607</code> (working tree and HEAD), so <code>:608</code> was off by one. The <code>src/project_cmd.rs:43</code> alias arm is unchanged and re-verified.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-project.html"><small>Previous</small>Projects and agents</a><a href="wiki-settings.html"><small>Next</small>Settings</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/PORTFOLIO.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#vocabulary">Vocabulary</a><a href="#commands">Commands</a><a href="#start-with-a-project">Start with a project</a><a href="#scheduler">Scheduler</a><a href="#fresco-script-programs-and-compatibility">Fresco Script programs and compatibility</a></aside></div></body></html>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/PORTFOLIO.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#vocabulary">Vocabulary</a><a href="#commands">Commands</a><a href="#start-with-a-project">Start with a project</a><a href="#scheduler">Scheduler</a><a href="#cedron-programs-and-compatibility">Cedron programs and compatibility</a></aside></div></body></html>

@@ -30,7 +30,7 @@
 <p>This is a hypothetical test. We keep shipments fixed and allow requests to rise independently at each site. Both plans can cover some extra requests before either gains an advantage. The records do not show whether any of these requests existed.</p>
 </div>
 <details><summary>See the records and assumptions</summary>
-<p>We matched site IDs and programs under sponsor 01530 in the <a href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2">Texas Department of Agriculture’s 2024 summer meal claims</a>. We included sites with positive June lunch counts and service days that also reported 22 lunch days in July.</p>
+<p>We matched site IDs and programs under sponsor 01530 in the <a target="_blank" rel="noopener" href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2">Texas Department of Agriculture’s 2024 summer meal claims</a>. We included sites with positive June lunch counts and service days that also reported 22 lunch days in July.</p>
 <p>We assumed the July schedule was known, each site started empty and each box supplied 12 lunches. We applied the selected increase to each June daily average, rounded up, then used Orbit to calculate whole boxes for 22 days. The initial supply covers the original estimates at 0%. Change the box count to test supply limits. The planner holds surplus beyond the adjusted estimate in reserve. The equal split uses only shipped boxes and assigns leftover boxes in ascending site ID order.</p>
 <p>Each gap counts July lunches above the simulated delivery at that site. Surplus stays at its destination. The records describe lunches served. They cannot tell us how many people went hungry, what supplies were delivered or how sites managed stock. This independent exercise evaluates one scenario.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Site comparison"><table><thead><tr><th>Site</th><th>June lunches</th><th>June days</th><th>July lunches</th><th>Plan boxes</th><th>Plan gap</th><th>Equal gap</th><th>Proportional gap</th></tr></thead><tbody id="observations"></tbody></table></div>
@@ -73,6 +73,6 @@
 <details><summary>How the boxes are shared</summary>
 <p>Orbit works backward from daily use × days. It subtracts stock and divides by box size. Round up to whole boxes, with zero as the minimum. Stock stays where it is.</p>
 <p>Each next box goes to the pantry with the fewest days left until all reach the target or the delivery runs out. Ties favor the larger gain in days, then the first row. Extra boxes stay in reserve. Coverage assumes steady use and immediate delivery. Check local priorities, storage and travel before dispatch.</p>
-<p>Run this calculation in the <a href="fresco-script.html#play">script editor</a>. Each answer is the box count before rounding, in pantry order. A negative answer means surplus.</p>
+<p>Run this calculation in the <a href="cedron.html#play">script editor</a>. Each answer is the box count before rounding, in pantry order. A negative answer means surplus.</p>
 <pre id="source"></pre><pre id="answer"></pre></details>
 </main></body></html>

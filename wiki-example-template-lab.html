@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-template-lab.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -59,21 +59,21 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="template-lab">Template Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Render and check <code>{{variable}}</code> prompt or message templates, and optionally keep reusable templates in plugin state. Variables arrive as <code>key=value</code> lines.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin check template-lab
-fresco plugin try template-lab render "$(cat template-lab/input.txt)" "$(cat template-lab/vars.txt)"
-fresco plugin try template-lab check "$(cat template-lab/input.txt)" 'name=Ada
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check template-lab
+cedron plugin try template-lab render "$(cat template-lab/input.txt)" "$(cat template-lab/vars.txt)"
+cedron plugin try template-lab check "$(cat template-lab/input.txt)" 'name=Ada
 extra=1'
-fresco plugin install template-lab
-fresco plugin run template-lab save welcome "$(cat template-lab/input.txt)"
-fresco plugin run template-lab list
-fresco plugin run template-lab load welcome</code></pre></div>
+cedron plugin install template-lab
+cedron plugin run template-lab save welcome "$(cat template-lab/input.txt)"
+cedron plugin run template-lab list
+cedron plugin run template-lab load welcome</code></pre></div>
 <p><code>render</code> refuses templates with missing variables or unclosed <code>{{</code> braces and otherwise substitutes values. <code>check</code> reports used, missing and unused variables and the exact status. Use <code>expected.txt</code> for the rendered sample and <code>expected_check.txt</code> for the incomplete check sample.</p>
-<p>Saved templates require <code>(capability state)</code>. <code>save</code> validates a 1-64 character name (<code>letters</code>, digits, <code>_</code>, <code>-</code>) and a template up to 16 KiB, stores it in this installation's private state and updates an index. <code>load</code> reads one by name; <code>list</code> prints saved names. State is plaintext runtime data shared by a Global installation, so do not save secrets. Rendering and checking need no model call and read no files. Directory project layout: <code>plugin.fres</code> imports <code>lib/templates.fres</code> (using embedded <code>std/template</code>) and <code>lib/report.fres</code>.</p>
+<p>Saved templates require <code>(capability state)</code>. <code>save</code> validates a 1-64 character name (<code>letters</code>, digits, <code>_</code>, <code>-</code>) and a template up to 16 KiB, stores it in this installation's private state and updates an index. <code>load</code> reads one by name; <code>list</code> prints saved names. State is plaintext runtime data shared by a Global installation, so do not save secrets. Rendering and checking need no model call and read no files. Directory project layout: <code>plugin.cedr</code> imports <code>lib/templates.cedr</code> (using embedded <code>std/template</code>) and <code>lib/report.cedr</code>.</p>
 <section><h2 id="license">License</h2>
-<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/template-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/template-lab/plugin.fres">Open template-lab/plugin.fres</a></p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Prompt and message template laboratory with optional saved templates.
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/template-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/template-lab/plugin.cedr">Open template-lab/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Prompt and message template laboratory with optional saved templates.
 (import "lib/templates")
 (import "lib/report")
 (plugin "template-lab"
@@ -101,28 +101,28 @@ fresco plugin run template-lab load welcome</code></pre></div>
       ((string=? (trim template) "") "Paste a template")
       ((&gt; (string-length template) 16384) "Template is too large (max 16 KiB)")
       (else
-        (let* ((existed (not (string=? (fresco/get (string-append "template/" name) "") "")))
-               (index (fresco/get "index" ""))
+        (let* ((existed (not (string=? (cedron-lab/get (string-append "template/" name) "") "")))
+               (index (cedron-lab/get "index" ""))
                (names (split-names index))
                (next (if (member name names) names (append names (list name)))))
-          (fresco/put (string-append "template/" name) template)
-          (fresco/put "index" (string-join next ","))
+          (cedron-lab/put (string-append "template/" name) template)
+          (cedron-lab/put "index" (string-join next ","))
           (if existed
               (string-append "Updated template " name)
               (string-append "Saved template " name))))))
   (hook load (name)
     (if (not (valid-name? name))
         "Use a name of 1-64 letters, digits, underscores or hyphens"
-        (let ((saved (fresco/get (string-append "template/" name) "")))
+        (let ((saved (cedron-lab/get (string-append "template/" name) "")))
           (if (string=? saved "")
               (string-append "No saved template named " name)
               saved))))
   (hook list ()
-    (let ((names (split-names (fresco/get "index" ""))))
+    (let ((names (split-names (cedron-lab/get "index" ""))))
       (if (null? names)
           "No saved templates"
           (string-join (map (lambda (name) (string-append "- " name)) names) "\n")))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-number-lines.html"><small>Previous</small>number-lines</a><a href="wiki-example-desktop-demo.html"><small>Next</small>Desktop demo</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/template-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/template-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

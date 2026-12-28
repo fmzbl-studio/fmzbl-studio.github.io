@@ -3,7 +3,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch()
+    browser = playwright.chromium.launch(executable_path="/usr/bin/brave-browser", args=["--no-sandbox","--headless=new"])
     page = browser.new_page(viewport={"width": 320, "height": 840})
     page.goto(sys.argv[1].rstrip("/") + "/pantry.html")
     with page.expect_download() as download:

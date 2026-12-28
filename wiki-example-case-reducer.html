@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-case-reducer.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,9 +48,9 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
@@ -59,22 +59,22 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="case-reducer">Case Reducer</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Minimize a failing text fixture. Start from an input known to reproduce a failure. Each trial removes a contiguous block of lines. Keep the deletion when the same failure remains. Otherwise test the next block and eventually shrink the block size to one line. The result is locally minimal under single-line deletion when the reproducer is deterministic.</p>
-<section><h2 id="in-fresco">In Fresco</h2>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fresco plugin install case-reducer/manifest.fres
-fresco plugin run case-reducer start "$(cat case-reducer/input.txt)"
-fresco plugin run case-reducer status
-fresco plugin run case-reducer candidate</code></pre></div>
-<p>The first candidate is empty. Run your reproducer on it. Use <code>fresco plugin run case-reducer verdict 1 pass</code> with the actual step number. Use fail only for the target failure. Repeat with the next step and candidate. A stale step is rejected. On done, read <code>fresco plugin run case-reducer best</code>. Scheduler can read status, candidate and best and record verdicts. Starting a new reduction replaces the current one. State is local plaintext. Use one installation per simultaneous reduction.</p>
+<section><h2 id="in-cedron">In Cedron</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install case-reducer/manifest.cedr
+cedron plugin run case-reducer start "$(cat case-reducer/input.txt)"
+cedron plugin run case-reducer status
+cedron plugin run case-reducer candidate</code></pre></div>
+<p>The first candidate is empty. Run your reproducer on it. Use <code>cedron plugin run case-reducer verdict 1 pass</code> with the actual step number. Use fail only for the target failure. Repeat with the next step and candidate. A stale step is rejected. On done, read <code>cedron plugin run case-reducer best</code>. Scheduler can read status, candidate and best and record verdicts. Starting a new reduction replaces the current one. State is local plaintext. Use one installation per simultaneous reduction.</p>
 </section><section><h2 id="automatic-trials">Automatic trials</h2>
-<p>The optional Fresco Script helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>fres</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>FRESCO_SCRIPT_TIMEOUT</code>). No Fresco installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres case-reducer/reduce.fres case-reducer/input.txt mismatch -- \
+<p>The optional Cedron helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>cedr</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>). No Cedron installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr case-reducer/reduce.cedr case-reducer/input.txt mismatch -- \
   sh -c 's=$(cat); case "$s" in *OPEN*CLOSE*) echo mismatch &gt;&amp;2; exit 7;; *) exit 0;; esac'</code></pre></div>
-<p>The output matches expected.txt. Use a separate output path to preserve the original. Fresco Script strings are UTF-8 text; the helper rejects NUL and inputs larger than 65,536 bytes. Unlike shell command substitution, the helper keeps trailing newlines. A very long fixture or slow command can exceed the process and invocation limits. Source: <code>reduce.fres</code>.</p>
+<p>The output matches expected.txt. Use a separate output path to preserve the original. Cedron strings are UTF-8 text; the helper rejects NUL and inputs larger than 65,536 bytes. Unlike shell command substitution, the helper keeps trailing newlines. A very long fixture or slow command can exceed the process and invocation limits. Source: <code>reduce.cedr</code>.</p>
 </section><section><h2 id="license">License</h2>
-<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available from BUSYCAPY SAS; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/tree/main/case-reducer">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/manifest.fres">Open case-reducer/manifest.fres</a></p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="fres" tabindex="0"><code>; Minimize one known failing text fixture by deleting contiguous groups of lines.
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/case-reducer">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/case-reducer/manifest.cedr">Open case-reducer/manifest.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Minimize one known failing text fixture by deleting contiguous groups of lines.
 ; Fail means the SAME failure still occurs. A different failure counts as pass.
 (plugin "case-reducer"
   (version "0.1.0")
@@ -87,19 +87,19 @@ fresco plugin run case-reducer candidate</code></pre></div>
   (tool best "Read the smallest confirmed failing input found so far.")
   (tool status "Read the pending step number or done.")
   (tool verdict "Record step number and fail for the same failure or pass otherwise. Returns next step number or done.")
-  (hook best () (fresco/get "best" ""))
-  (hook status () (fresco/get "status" "idle"))
-  (hook candidate () (fresco/get "candidate" ""))
+  (hook best () (cedron-lab/get "best" ""))
+  (hook status () (cedron-lab/get "status" "idle"))
+  (hook candidate () (cedron-lab/get "candidate" ""))
   (hook start (fixture)
     (if (string=? fixture "") "Supply a known failing fixture"
-        (let ((id (number-&gt;string (+ 1 (string-&gt;number (fresco/get "serial" "0"))))))
-          (fresco/put "best" fixture)
-          (fresco/put "candidate" "")
-          (fresco/put "serial" id)
-          (fresco/put "width" "0")
-          (fresco/put "offset" "0")
+        (let ((id (number-&gt;string (+ 1 (string-&gt;number (cedron-lab/get "serial" "0"))))))
+          (cedron-lab/put "best" fixture)
+          (cedron-lab/put "candidate" "")
+          (cedron-lab/put "serial" id)
+          (cedron-lab/put "width" "0")
+          (cedron-lab/put "offset" "0")
           ; Test empty input first. The first candidate is intentionally empty.
-          (fresco/put "status" id))))
+          (cedron-lab/put "status" id))))
   (hook verdict (step result)
     ; Offsets are positions in the original string. Never rebuild line endings.
     (define (skip text pos lines)
@@ -110,8 +110,8 @@ fresco plugin run case-reducer candidate</code></pre></div>
       (let loop ((i 0) (n 0))
         (if (&gt;= i (string-length text)) n (loop (skip text i 1) (+ n 1)))))
     (define (done text)
-      (fresco/put "candidate" text)
-      (fresco/put "status" "done"))
+      (cedron-lab/put "candidate" text)
+      (cedron-lab/put "status" "done"))
     (define (propose text offset width)
       (let ((size (string-length text)))
         (cond
@@ -120,29 +120,29 @@ fresco plugin run case-reducer candidate</code></pre></div>
            (if (= width 1) (done text) (propose text 0 (quotient (+ width 1) 2))))
           (else
             (let ((end (skip text offset width))
-                  (id (number-&gt;string (+ 1 (string-&gt;number (fresco/get "serial" "0"))))))
-              (fresco/put "candidate" (string-append (substring text 0 offset) (substring text end size)))
-              (fresco/put "offset" (number-&gt;string end))
-              (fresco/put "width" (number-&gt;string width))
-              (fresco/put "serial" id)
-              (fresco/put "status" id))))))
-    (let ((pending (fresco/get "status" "idle")))
+                  (id (number-&gt;string (+ 1 (string-&gt;number (cedron-lab/get "serial" "0"))))))
+              (cedron-lab/put "candidate" (string-append (substring text 0 offset) (substring text end size)))
+              (cedron-lab/put "offset" (number-&gt;string end))
+              (cedron-lab/put "width" (number-&gt;string width))
+              (cedron-lab/put "serial" id)
+              (cedron-lab/put "status" id))))))
+    (let ((pending (cedron-lab/get "status" "idle")))
       (cond
         ((or (string=? pending "idle") (string=? pending "done")) pending)
         ((not (string=? pending step)) "Stale step. Read status and candidate again.")
         ((string=? result "fail")
-         (let ((text (fresco/get "candidate" "")))
-           (fresco/put "best" text)
+         (let ((text (cedron-lab/get "candidate" "")))
+           (cedron-lab/put "best" text)
            (if (string=? text "") (done text)
                (propose text 0 (quotient (+ (line-count text) 1) 2)))))
         ((string=? result "pass")
-         (let ((text (fresco/get "best" "")) (width (string-&gt;number (fresco/get "width" "0"))))
+         (let ((text (cedron-lab/get "best" "")) (width (string-&gt;number (cedron-lab/get "width" "0"))))
            (if (= width 0)
                (if (= (line-count text) 1) (done text)
                    (propose text 0 (quotient (+ (line-count text) 1) 2)))
-               (propose text (string-&gt;number (fresco/get "offset" "0")) width))))
+               (propose text (string-&gt;number (cedron-lab/get "offset" "0")) width))))
         (else "Use pass or fail")))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-release-desk.html"><small>Previous</small>Release Desk</a><a href="wiki-example-workflow-lint.html"><small>Next</small>Workflow Lint</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-plugins/blob/main/case-reducer/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#in-fresco">In Fresco</a><a href="#automatic-trials">Automatic trials</a><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/case-reducer/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#in-cedron">In Cedron</a><a href="#automatic-trials">Automatic trials</a><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

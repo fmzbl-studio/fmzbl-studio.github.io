@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron Lab features and build matrix · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab features and build matrix — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-features.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron-lab-features-and-build-matrix">Cedron Lab features and build matrix</h1>
+<p class="lead">This page describes the Cargo features of the root <code>cedron-lab</code> package and the workspace crates that provide its optional layers. Internal workspace path dependencies are pinned to version <code>0.1.0</code>.</p>
+<section><h2 id="root-cedron-lab-features">Root <code>cedron-lab</code> features</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Adds</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app</code></td>
+<td>yes</td>
+<td>Project, computer control, Cedron workspace, self-update, and the plugin desktop/graphics/native-window hosts</td>
+<td>Optional application layer. Without it the line REPL still runs with shell-out model backends.</td>
+</tr>
+<tr>
+<td><code>tui</code></td>
+<td>yes</td>
+<td>Fullscreen ratatui terminal app</td>
+<td>Implies <code>app</code>. Without it the terminal uses the plain line REPL.</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td>yes</td>
+<td>OpenAI, Anthropic, OpenRouter and other HTTP provider support</td>
+<td>Enables <code>cedron-agent/api</code>; forwards to Project, self-update and workflow only when those optional dependencies are enabled.</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>yes</td>
+<td><code>cedron-lab workflow</code> and the <code>cedron-workflow</code> runner with its plugin host</td>
+<td>Independent of <code>app</code>, <code>tui</code>, <code>api</code>, and the GUI stack.</td>
+</tr>
+<tr>
+<td><code>gui</code></td>
+<td>no</td>
+<td>Native Cedron Lab desktop host (<code>cedron-lab visual</code>) via <code>cedron-visual</code>, plus its plugin graphics/window hosts</td>
+<td>Does not enable the terminal app stack (<code>tui</code>) or self-update/Telegram.</td>
+</tr>
+<tr>
+<td><code>gui-script</code></td>
+<td>no</td>
+<td><code>gui</code> plus the embedded Cedron graphics/window/UI runtime contract</td>
+<td>The native visual host already embeds those plugin hosts, so this currently selects the same dependency set as <code>gui</code>.</td>
+</tr>
+<tr>
+<td><code>visual</code></td>
+<td>no</td>
+<td>Backward-compatible alias for <code>gui</code></td>
+<td>Deprecated. Prefer <code>gui</code>.</td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td>no</td>
+<td>Cedron Lab's own Chromium, web tools, and the Visual web pane when <code>gui</code> is enabled</td>
+<td>Adds no external crates.</td>
+</tr>
+<tr>
+<td><code>telegram</code></td>
+<td>no</td>
+<td><code>cedron-lab telegram</code> and the Telegram bot/configuration UI</td>
+<td>Pulls <code>cedron-telegram</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>default</code> is <code>["tui", "api", "app", "workflow"]</code>, which builds the full terminal binary with workflow support and without the optional desktop feature. The desktop feature remains opt-in exactly as before through <code>--features gui</code> or <code>--features visual</code>.</p>
+</section><section><h2 id="lean-feature-combinations">Lean feature combinations</h2>
+<h3 id="plain-line-repl-and-shell-out-backends">Plain line REPL and shell-out backends</h3>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo check --offline --locked --no-default-features</code></pre></div>
+<p>With no default features, <code>cedron-lab</code> is the plain line REPL with no terminal UI, no HTTP provider crates, no Project, no workspace editor, no self-update and no desktop stack. The model backends are the shell-out <code>claude</code> CLI and <code>ollama</code>. Commands that need the full application report that they require the <code>app</code> feature.</p>
+<h3 id="workflow-only">Workflow only</h3>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo check --offline --locked --no-default-features --features workflow
+cargo run --offline --locked --no-default-features --features workflow -- workflow --help
+cargo tree -p cedron-lab --offline --locked --no-default-features --features workflow -e normal</code></pre></div>
+<p>This build contains <code>cedron-core</code>, <code>cedron-agent</code>, <code>cedron-plugin</code> (base host), <code>cedr</code>, <code>cedron-ai</code>, <code>cedron-roster</code> (through the agent), and <code>cedron-workflow</code>. It does not pull <code>cedron-project</code>, <code>cedron-workspace</code>, <code>cedron-computer</code>, <code>cedron-update</code>, <code>cedron-visual</code>, <code>cedron-window</code>, <code>ratatui</code>, <code>crossterm</code>, <code>eframe</code> or <code>egui</code>. <code>cedron-lab workflow</code> dispatches before config, plugin-session and update startup.</p>
+<p>To keep workflow-only lean, the <code>cedron-plugin</code> dependency disables its default desktop, graphics and window features. Those hosts remain enabled in the default <code>cedron-lab</code> app and GUI builds.</p>
+<h3 id="gui-only">GUI only</h3>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo check --offline --locked --no-default-features --features gui
+cargo check --offline --locked --no-default-features --features gui-script
+cargo tree -p cedron-lab --offline --locked --no-default-features --features gui -e normal</code></pre></div>
+<p>This builds <code>cedron-lab visual</code> through <code>cedron-visual</code> without <code>ratatui</code>, <code>crossterm</code>, <code>cedron-update</code> or <code>cedron-telegram</code>. As its own crate, <code>cedron-visual</code> still depends on Project, the agent, <code>cedron-plugin</code>, <code>cedron-workspace</code> and the native window backend, which is expected for the desktop host. <code>gui-script</code> names the Cedron graphics/window/UI runtime contract explicitly and currently selects the same dependency set.</p>
+<p>The legacy spelling still works:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo check --offline --locked --no-default-features --features visual</code></pre></div>
+</section><section><h2 id="workspace-crate-features">Workspace crate features</h2>
+<table>
+<thead>
+<tr>
+<th>Crate</th>
+<th>Feature</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cedron-window</code></td>
+<td><code>native</code></td>
+<td>yes</td>
+<td>Real egui/eframe viewport host with <code>eframe</code>, <code>rfd</code> and <code>arboard</code>. Off keeps the portable window model, mock backend, capture and Cedron bindings.</td>
+</tr>
+<tr>
+<td><code>cedron-plugin</code></td>
+<td><code>computer</code></td>
+<td>yes</td>
+<td>Desktop computer bindings and preludes.</td>
+</tr>
+<tr>
+<td><code>cedron-plugin</code></td>
+<td><code>graphics</code></td>
+<td>yes</td>
+<td>Pure Cedron 2D graphics bindings, preludes and plugin <code>ui</code> module.</td>
+</tr>
+<tr>
+<td><code>cedron-plugin</code></td>
+<td><code>window</code></td>
+<td>via <code>window-native</code></td>
+<td>Portable window bindings without the native viewport backend.</td>
+</tr>
+<tr>
+<td><code>cedron-plugin</code></td>
+<td><code>window-native</code></td>
+<td>yes</td>
+<td><code>window</code> plus <code>cedron-window/native</code>.</td>
+</tr>
+<tr>
+<td><code>cedron-workflow</code></td>
+<td><code>api</code></td>
+<td>no</td>
+<td>HTTP providers through <code>cedron-agent/api</code>.</td>
+</tr>
+<tr>
+<td><code>cedron-workflow</code></td>
+<td><code>plugins</code></td>
+<td>no</td>
+<td>Plugin registry and hook host bindings for <code>.cedr</code> workflows.</td>
+</tr>
+<tr>
+<td><code>cedron-visual</code></td>
+<td><code>browser</code></td>
+<td>no</td>
+<td>Browser tools and the Visual web pane.</td>
+</tr>
+<tr>
+<td><code>cedron-project</code></td>
+<td><code>api</code></td>
+<td>no</td>
+<td>HTTP model routes.</td>
+</tr>
+<tr>
+<td><code>cedron-update</code></td>
+<td><code>api</code></td>
+<td>yes</td>
+<td>HTTP release feed and download client.</td>
+</tr>
+</tbody>
+</table>
+<p><code>cedron-window-script</code> depends on <code>cedron-window</code> with default features off so the pure bindings never require a desktop backend. <code>cedron-window</code> defaults to <code>native</code>, and <code>cedron-plugin</code>/<code>cedron-project</code>/<code>cedron-visual</code> app and GUI builds enable the native host explicitly.</p>
+</section><section><h2 id="version-alignment">Version alignment</h2>
+<p>All internal <code>cedron-*</code> and <code>cedron-ai</code> path dependencies, including the root <code>[workspace.dependencies]</code> entries, declare <code>version = "0.1.0"</code>. External dependency versions are unchanged.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-cost.html"><small>Previous</small>Cost transparency</a><a href="wiki-cedron-lab-director.html"><small>Next</small>Director hierarchy</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/FEATURES.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#root-cedron-lab-features">Root cedron-lab features</a><a href="#lean-feature-combinations">Lean feature combinations</a><a href="#workspace-crate-features">Workspace crate features</a><a href="#version-alignment">Version alignment</a></aside></div></body></html>

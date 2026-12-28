@@ -5,7 +5,7 @@ self.onmessage = async ({data}) => {
     let module = data.module
     if (!module) {
       const response = await fetch(new URL('./runtime_bg.wasm', import.meta.url))
-      if (!response.ok) throw new Error('Could not load Fresco Script. Please try again.')
+      if (!response.ok) throw new Error('Could not load Cedron. Please try again.')
       module = WebAssembly.compileStreaming && response.headers.get('content-type') === 'application/wasm'
         ? await WebAssembly.compileStreaming(response)
         : await WebAssembly.compile(await response.arrayBuffer())

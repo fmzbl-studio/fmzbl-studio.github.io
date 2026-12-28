@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-core.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,18 +48,18 @@
 <a href="wiki-core.html" aria-current="page">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Fresco</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
 <article><h1 id="core-script-api">Core Script API</h1>
-<p class="lead">Fresco Script programs can inspect and operate the core of Fresco: settings, projects, Directors, rules, histories, sessions, memory, runs, processes, plugins, storage and workspace status. Read operations report state; writes go through the same Rust APIs and transactions as the rest of Fresco, and each call declares the capabilities it needs.</p>
-<p>The Core Script API gives Fresco Script broad, explicit access to the core of Fresco while keeping Rust as the authoritative engine. Scripts reach projects, Directors, rules, histories, sessions, memory, runs, processes, plugins, storage, workspace status and other core surfaces through one typed operation catalog. Every operation has a declared argument schema, read or write class, required capabilities and limits. The host validates every argument, checks the grant set, dispatches to a backend and records denials and mutations in its audit trail.</p>
+<p class="lead">Cedron programs can inspect and operate the core of Cedron Lab: settings, projects, Directors, rules, histories, sessions, memory, runs, processes, plugins, storage and workspace status. Read operations report state; writes go through the same Rust APIs and transactions as the rest of Cedron Lab, and each call declares the capabilities it needs.</p>
+<p>The Core Script API gives Cedron broad, explicit access to the core of Cedron Lab while keeping Rust as the authoritative engine. Scripts reach projects, Directors, rules, histories, sessions, memory, runs, processes, plugins, storage, workspace status and other core surfaces through one typed operation catalog. Every operation has a declared argument schema, read or write class, required capabilities and limits. The host validates every argument, checks the grant set, dispatches to a backend and records denials and mutations in its audit trail.</p>
 <p>The low-level host bindings are:</p>
 <table>
 <thead>
@@ -71,58 +71,58 @@
 </thead>
 <tbody>
 <tr>
-<td><code>(fresco/api topic)</code></td>
+<td><code>(cedron-lab/api topic)</code></td>
 <td>none</td>
 <td>Return catalog metadata, operation schemas, required capabilities and the current host's grants. No host state is read or changed.</td>
 </tr>
 <tr>
-<td><code>(fresco/core operation args-list)</code></td>
+<td><code>(cedron-lab/core operation args-list)</code></td>
 <td>operation-defined</td>
-<td>Validate and execute one operation from the catalog. <code>args-list</code> is a Fresco Script list of positional arguments.</td>
+<td>Validate and execute one operation from the catalog. <code>args-list</code> is a Cedron list of positional arguments.</td>
 </tr>
 </tbody>
 </table>
-<p>The bundled pure Fresco Script wrapper libraries live at <code>fresco-script/src/std/fresco/core.fres</code> (<code>(import (std fresco core))</code>) and <code>fresco-script/src/std/fresco/plugins.fres</code> (<code>(import (std fresco plugins))</code>) once registered by the host module table. The core module provides <code>fresco-core-*</code> procedures, structured result helpers and clear failures when an operation is unknown or not permitted. The plugins module builds session plugin lifecycle helpers on the generic core bindings.</p>
+<p>The bundled pure Cedron wrapper libraries live at <code>cedron/src/std/cedron-lab/core.cedr</code> (<code>(import (std cedron-lab core))</code>) and <code>cedron/src/std/cedron-lab/plugins.cedr</code> (<code>(import (std cedron-lab plugins))</code>) once registered by the host module table. The core module provides <code>cedron-core-*</code> procedures, structured result helpers and clear failures when an operation is unknown or not permitted. The plugins module builds session plugin lifecycle helpers on the generic core bindings.</p>
 <section><h2 id="example">Example</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std fresco core))
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std cedron-lab core))
 
 ; Inspect the catalog without any capability.
-(fresco-core-info)
-(fresco-core-operations)
-(fresco-core-permitted? "project/list")
-(fresco-core-required-capabilities "project/list")
+(cedron-core-info)
+(cedron-core-operations)
+(cedron-core-permitted? "project/list")
+(cedron-core-required-capabilities "project/list")
 
 ; Read the active project and its rules.
-(fresco-core-project-state "")
-(fresco-core-project-rules "" 20)
+(cedron-core-project-state "")
+(cedron-core-project-rules "" 20)
 
 ; Pure planning never changes state.
 (define plan
-  (fresco-core-project-plan-playbook
+  (cedron-core-project-plan-playbook
     ""
     ""
     "((add_rule \"ship-tested\" \"Ship tested changes.\"))"))
 
 ; Transactional writes require core-write plus project-write.
-(fresco-core-project-add_rule "" "ship-tested" "" "Ship tested changes.")
-(fresco-core-project-remember "" "Warden" "checked" "build" "all green")
+(cedron-core-project-add_rule "" "ship-tested" "" "Ship tested changes.")
+(cedron-core-project-remember "" "Warden" "checked" "build" "all green")
 
 ; ModelCall through the same Rust planner and transactional delivery used by the CLI
 ; and window. Director-scoped effects are queued; project-scoped effects apply now.
-(fresco-core-project-cast-playbook
+(cedron-core-project-cast-playbook
   ""
   ""
   "((add_rule \"ship-tested\" \"Ship tested changes.\"))")
 
 ; Check a plugin manifest without installing it.
-(fresco-core-plugin-check "(plugin \"x\" (hook run () \"ok\"))")
+(cedron-core-plugin-check "(plugin \"x\" (hook run () \"ok\"))")
 
 ; Session recall and kept notes are bounded reads and explicit writes.
-(fresco-core-sessions 10)
-(fresco-core-memory-recall "" "deploy" 4096)</code></pre></div>
-<h3 id="session-plugin-lifecycle-from-fresco-script">Session plugin lifecycle from Fresco Script</h3>
-<p>With <code>core-read</code>, <code>core-write</code>, <code>plugins</code> and <code>plugins-write</code>, a Fresco Script program can load a plugin into the current run's ephemeral session, inspect it, invoke its hook, replace it, unload it or clear the session. The pure <code>std/fresco/plugins</code> module wraps the generic <code>fresco/core</code> operation binding with no plugin-specific host code:</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std fresco plugins))
+(cedron-core-sessions 10)
+(cedron-core-memory-recall "" "deploy" 4096)</code></pre></div>
+<h3 id="session-plugin-lifecycle-from-cedron">Session plugin lifecycle from Cedron</h3>
+<p>With <code>core-read</code>, <code>core-write</code>, <code>plugins</code> and <code>plugins-write</code>, a Cedron program can load a plugin into the current run's ephemeral session, inspect it, invoke its hook, replace it, unload it or clear the session. The pure <code>std/cedron-lab/plugins</code> module wraps the generic <code>cedron-lab/core</code> operation binding with no plugin-specific host code:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std cedron-lab plugins))
 
 (define source
   "(plugin \"labels\" (version \"0.1.0\")
@@ -142,12 +142,12 @@
         (plugin-session-output
           (plugin-session-run "labels" "tag" (list "hello")))
         (plugin-session-unload "labels")))</code></pre></div>
-<p><code>plugin-session-load-project</code> and <code>plugin-session-update-project</code> accept a list of <code>(path text)</code> pairs (or alternating path/text strings) for directory projects. <code>plugin-try</code> and <code>plugin-try-project</code> run a fresh in-memory hook without installing. <code>plugin-session-list</code>, <code>plugin-session-enable</code>, <code>plugin-session-disable</code>, <code>plugin-session-clear</code> and <code>plugin-ok?</code> complete the API. Session plugins are visible immediately to the running Fresco host, GUI, TUI, CLI and Scheduler catalog refresh through the shared session directory.</p>
+<p><code>plugin-session-load-project</code> and <code>plugin-session-update-project</code> accept a list of <code>(path text)</code> pairs (or alternating path/text strings) for directory projects. <code>plugin-try</code> and <code>plugin-try-project</code> run a fresh in-memory hook without installing. <code>plugin-session-list</code>, <code>plugin-session-enable</code>, <code>plugin-session-disable</code>, <code>plugin-session-clear</code> and <code>plugin-ok?</code> complete the API. Session plugins are visible immediately to the running Cedron Lab host, GUI, TUI, CLI and Scheduler catalog refresh through the shared session directory.</p>
 <p>Low-level form:</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(fresco/core "project/list" (list "" 20))
-(fresco/api "operation:project/list")
-(fresco/api "capabilities")
-(fresco/api "granted")</code></pre></div>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(cedron-lab/core "project/list" (list "" 20))
+(cedron-lab/api "operation:project/list")
+(cedron-lab/api "capabilities")
+(cedron-lab/api "granted")</code></pre></div>
 </section><section><h2 id="capabilities">Capabilities</h2>
 <p>Existing capabilities are unchanged. The Core API adds world-read and world-write flags with explicit domain capabilities. A read operation requires <code>core-read</code> plus its domain read capability. A write operation requires <code>core-write</code> plus its domain write capability. Writes are never granted by <code>read-only</code>, <code>config</code> or <code>portfolio</code>, and those startup defaults are not widened.</p>
 <table>
@@ -160,15 +160,15 @@
 <tbody>
 <tr>
 <td><code>config-read</code></td>
-<td>Existing <code>fresco/get</code> and Core API <code>config/*</code> metadata operations.</td>
+<td>Existing <code>cedron-lab/get</code> and Core API <code>config/*</code> metadata operations.</td>
 </tr>
 <tr>
 <td><code>config-runtime</code></td>
-<td>Existing <code>fresco/set</code> process-local overrides.</td>
+<td>Existing <code>cedron-lab/set</code> process-local overrides.</td>
 </tr>
 <tr>
 <td><code>config-write</code></td>
-<td>Existing <code>fresco/save</code> persistent settings writes.</td>
+<td>Existing <code>cedron-lab/save</code> persistent settings writes.</td>
 </tr>
 <tr>
 <td><code>paths</code></td>
@@ -176,15 +176,15 @@
 </tr>
 <tr>
 <td><code>notify</code></td>
-<td>Existing <code>fresco/notify</code> notices.</td>
+<td>Existing <code>cedron-lab/notify</code> notices.</td>
 </tr>
 <tr>
 <td><code>ai</code></td>
-<td>Existing bounded <code>fresco/ai</code> evaluation.</td>
+<td>Existing bounded <code>cedron-lab/ai</code> evaluation.</td>
 </tr>
 <tr>
 <td><code>app</code></td>
-<td>Existing <code>fresco/app</code> reviewed inbox calls and Core API <code>app/state</code> read-only snapshot.</td>
+<td>Existing <code>cedron-lab/app</code> reviewed inbox calls and Core API <code>app/state</code> read-only snapshot.</td>
 </tr>
 <tr>
 <td><code>plugins</code></td>
@@ -272,9 +272,9 @@
 </tr>
 </tbody>
 </table>
-<p><code>all</code> includes every capability above. <code>none</code> grants nothing. Capability names can be combined with <code>parse_list</code> using commas or whitespace. <code>fresco/api</code> never requires a capability because it only returns schema and grant metadata.</p>
+<p><code>all</code> includes every capability above. <code>none</code> grants nothing. Capability names can be combined with <code>parse_list</code> using commas or whitespace. <code>cedron-lab/api</code> never requires a capability because it only returns schema and grant metadata.</p>
 </section><section><h2 id="bindings-and-operation-catalog">Bindings and operation catalog</h2>
-<p><code>CORE_BINDINGS</code> in <code>fresco-project/src/script_core.rs</code> describes the two host bindings:</p>
+<p><code>CORE_BINDINGS</code> in <code>cedron-project/src/script_core.rs</code> describes the two host bindings:</p>
 <table>
 <thead>
 <tr>
@@ -286,13 +286,13 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fresco/api</code></td>
+<td><code>cedron-lab/api</code></td>
 <td>1</td>
 <td>topic text up to 256 bytes</td>
 <td><code>CoreApi::catalog_topic</code></td>
 </tr>
 <tr>
-<td><code>fresco/core</code></td>
+<td><code>cedron-lab/core</code></td>
 <td>2</td>
 <td>operation text up to 128 bytes plus argument list of at most 12 values</td>
 <td><code>CoreApi::execute</code> -&gt; <code>CoreBackend::execute</code></td>
@@ -349,7 +349,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>system/info</code> returns API version, package version, platform and backend name. <code>system/context</code> returns the explicit context paths. <code>config/list</code>, <code>config/describe</code>, <code>config/default</code> and <code>config/validate</code> read the compiled <code>fresco_core::config</code> inventory; they never write configuration. Existing <code>fresco/get</code>, <code>fresco/set</code> and <code>fresco/save</code> keep their previous behavior and capability requirements.</p>
+<p><code>system/info</code> returns API version, package version, platform and backend name. <code>system/context</code> returns the explicit context paths. <code>config/list</code>, <code>config/describe</code>, <code>config/default</code> and <code>config/validate</code> read the compiled <code>cedron_core::config</code> inventory; they never write configuration. Existing <code>cedron-lab/get</code>, <code>cedron-lab/set</code> and <code>cedron-lab/save</code> keep their previous behavior and capability requirements.</p>
 <h3 id="portfolio-and-project">Portfolio and Project</h3>
 <table>
 <thead>
@@ -551,7 +551,7 @@
 </tr>
 </tbody>
 </table>
-<p>The session store is the context root's explicit sessions directory, not the process default. <code>sessions/inspect</code> limits returned turns and caps total text at 64 KiB, setting <code>truncated</code> when the cap is reached. <code>memory/recall</code> uses the existing <code>fresco_core::recall::relevant</code> implementation with a clamped character budget. <code>memory/keep</code> calls <code>fresco_core::recall::keep</code>; index <code>-1</code> adds a note, and a non-negative index supersedes that note.</p>
+<p>The session store is the context root's explicit sessions directory, not the process default. <code>sessions/inspect</code> limits returned turns and caps total text at 64 KiB, setting <code>truncated</code> when the cap is reached. <code>memory/recall</code> uses the existing <code>cedron_core::recall::relevant</code> implementation with a clamped character budget. <code>memory/keep</code> calls <code>cedron_core::recall::keep</code>; index <code>-1</code> adds a note, and a non-negative index supersedes that note.</p>
 <h3 id="runs-and-processes">Runs and processes</h3>
 <table>
 <thead>
@@ -613,7 +613,7 @@
 </tr>
 </tbody>
 </table>
-<p>Run records and process records are read from the explicit context directories. <code>sessions/inspect</code> and <code>processes/inspect</code> bound output; process log tails are read with <code>fresco_core::storage::tail_bytes</code> capped at 32 KiB. Process controls look up the record inside the context root and then call the existing <code>fresco_core::processes::{stop_pid, pause_pid, resume_pid}</code> signal helpers. Ids must be single safe path components.</p>
+<p>Run records and process records are read from the explicit context directories. <code>sessions/inspect</code> and <code>processes/inspect</code> bound output; process log tails are read with <code>cedron_core::storage::tail_bytes</code> capped at 32 KiB. Process controls look up the record inside the context root and then call the existing <code>cedron_core::processes::{stop_pid, pause_pid, resume_pid}</code> signal helpers. Ids must be single safe path components.</p>
 <h3 id="workspace-plugins-storage-and-status-surfaces">Workspace, plugins, storage and status surfaces</h3>
 <table>
 <thead>
@@ -771,29 +771,29 @@
 </tr>
 </tbody>
 </table>
-<p><code>workspace/status</code> reports the root layout derived from the explicit context. <code>workspace/tabs</code> and <code>app/state</code> read a window's <code>state.json</code> snapshot under the context process directory and never send a command. <code>workspace/scheduler</code> calls the existing <code>fresco-project::scheduler::state</code> snapshot and truncates at 64 KiB. Plugin operations inspect the layered registry built from the context's project and global plugin directories plus the current ephemeral session layer. The session layer comes from <code>FRESCO_PLUGIN_SESSION_DIR</code> when the host provides one; an isolated context uses its own <code>&lt;context&gt;/sessions/plugin-session</code> directory so tests and embedders never touch user state. Session plugins shadow project, global and bundled copies for this run and are never persisted into project or global registries. <code>plugins/check</code> parses and validates the manifest structure, name and at least one hook without installing or compiling the plugin; full hook compilation remains with the plugin registry and CLI. The <code>plugins/session-*</code> operations manage only the ephemeral session layer. Project and global mutations remain explicit CLI, app or Rust actions. <code>plugins/try</code> compiles and runs one hook from a supplied single-file or project bundle with fresh state, and <code>plugins/run</code> invokes a hook on the effective installed copy with session precedence. Both validate manifests, limits, unique names, paths and declared capabilities exactly like the registry and CLI. <code>storage/status</code> and <code>storage/plan</code> scan only the explicit context root areas with the default policy; cleanup is not exposed. Browser and Telegram status are read-only setting checks with no network call and no secret output. <code>updates/status</code> reads the update state cache file under the context home and the running package version without checking the network. <code>app/state</code> is a snapshot; all mutating app, approval, plugin administration, browser, Telegram and update install actions remain on the existing reviewed inbox, CLI or Rust paths.</p>
+<p><code>workspace/status</code> reports the root layout derived from the explicit context. <code>workspace/tabs</code> and <code>app/state</code> read a window's <code>state.json</code> snapshot under the context process directory and never send a command. <code>workspace/scheduler</code> calls the existing <code>cedron-project::scheduler::state</code> snapshot and truncates at 64 KiB. Plugin operations inspect the layered registry built from the context's project and global plugin directories plus the current ephemeral session layer. The session layer comes from <code>CEDRON_PLUGIN_SESSION_DIR</code> when the host provides one; an isolated context uses its own <code>&lt;context&gt;/sessions/plugin-session</code> directory so tests and embedders never touch user state. Session plugins shadow project, global and bundled copies for this run and are never persisted into project or global registries. <code>plugins/check</code> parses and validates the manifest structure, name and at least one hook without installing or compiling the plugin; full hook compilation remains with the plugin registry and CLI. The <code>plugins/session-*</code> operations manage only the ephemeral session layer. Project and global mutations remain explicit CLI, app or Rust actions. <code>plugins/try</code> compiles and runs one hook from a supplied single-file or project bundle with fresh state, and <code>plugins/run</code> invokes a hook on the effective installed copy with session precedence. Both validate manifests, limits, unique names, paths and declared capabilities exactly like the registry and CLI. <code>storage/status</code> and <code>storage/plan</code> scan only the explicit context root areas with the default policy; cleanup is not exposed. Browser and Telegram status are read-only setting checks with no network call and no secret output. <code>updates/status</code> reads the update state cache file under the context home and the running package version without checking the network. <code>app/state</code> is a snapshot; all mutating app, approval, plugin administration, browser, Telegram and update install actions remain on the existing reviewed inbox, CLI or Rust paths.</p>
 </section><section><h2 id="safety-model">Safety model</h2>
 <ul>
-<li>Rust owns the authoritative operations. The default backend calls existing <code>fresco-core</code> and <code>fresco-project</code> APIs; it does not bypass locks, approval flows, capability checks, planner typing or transactional writers.</li>
+<li>Rust owns the authoritative operations. The default backend calls existing <code>cedron-core</code> and <code>cedron-project</code> APIs; it does not bypass locks, approval flows, capability checks, planner typing or transactional writers.</li>
 <li>Every operation is catalogued with an argument schema. The host validates operation names (up to 128 bytes), argument count (at most 12), text sizes, integer ranges and list shapes before dispatch.</li>
-<li>Capability checks use the full required bit mask. A denial is audited as <code>deny fresco/core &lt;operation&gt;: missing capability &lt;names&gt;</code> and the backend is not called.</li>
+<li>Capability checks use the full required bit mask. A denial is audited as <code>deny cedron-lab/core &lt;operation&gt;: missing capability &lt;names&gt;</code> and the backend is not called.</li>
 <li>Write operations are audited on success as <code>mutation &lt;operation&gt;</code> and on failure as <code>mutation failed &lt;operation&gt;: &lt;error&gt;</code>. Effect records continue to carry the audit lines returned by the host.</li>
 <li>Read operations are bounded. Limits are clamped or rejected against schema bounds; text output is truncated only where documented and reports a <code>truncated</code> flag.</li>
-<li>The default backend derives all paths from the explicit script <code>Context</code> (<code>home</code> and optional project) through <code>CoreRoots</code>. Tests and embedders can use a private temporary home or project without touching the user's real Fresco state. No operation changes process environment variables or global roots.</li>
+<li>The default backend derives all paths from the explicit script <code>Context</code> (<code>home</code> and optional project) through <code>CoreRoots</code>. Tests and embedders can use a private temporary home or project without touching the user's real Cedron Lab state. No operation changes process environment variables or global roots.</li>
 <li><code>project/playbook-plan</code> is pure. <code>project/playbook-cast</code>, <code>project/*</code> writes, <code>portfolio/*</code> writes, <code>memory/keep</code>, <code>processes/*</code> controls and <code>plugins/session-*</code>/<code>plugins/try</code>/<code>plugins/run</code> require both <code>core-write</code> and the matching domain write capability (<code>plugins-write</code> for plugin writes). Safe defaults (<code>READ_ONLY</code>, <code>CONFIG</code>, <code>PORTFOLIO</code>) gain no plugin write authority.</li>
 <li>Per-call script execution still has the host's cooperative deadline. The default stays two seconds; <code>run_source_with_timeout</code> is available for hosts that intentionally grant a longer bounded deadline to scripts performing heavier core queries.</li>
 </ul>
 </section><section><h2 id="backend-extension">Backend extension</h2>
 <p><code>CoreBackend</code> is the service seam:</p>
 <div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>pub trait CoreBackend: Send + Sync {
-    fn backend_name(&amp;self) -&gt; &amp;str { "fresco-core" }
+    fn backend_name(&amp;self) -&gt; &amp;str { "cedron-core" }
     fn execute(&amp;self, op: CoreOp, args: &amp;CoreArgs) -&gt; Result&lt;Value, String&gt;;
 }</code></pre></div>
-<p><code>FrescoCoreBackend</code> is the default implementation over <code>CoreRoots</code>. Embedders can construct a <code>Host</code> with <code>Host::with_core(context, grants, config_backend, core_backend)</code> or call <code>CoreApi::execute</code> directly with their own backend, grant set and audit closure. The operation schema, argument validation, capability boundary and audit behavior are shared, so a live host or plugin host does not need to duplicate them.</p>
+<p><code>CedronCoreBackend</code> is the default implementation over <code>CoreRoots</code>. Embedders can construct a <code>Host</code> with <code>Host::with_core(context, grants, config_backend, core_backend)</code> or call <code>CoreApi::execute</code> directly with their own backend, grant set and audit closure. The operation schema, argument validation, capability boundary and audit behavior are shared, so a live host or plugin host does not need to duplicate them.</p>
 <p>Recommended integration for the plugin host and live hosts:</p>
 <ul>
-<li>Add <code>fresco/api</code> (arity 1) and <code>fresco/core</code> (arity 2) to the plugin binding table, map plugin manifest capabilities to <code>Capabilities</code>, and route calls through <code>CoreApi::execute</code> with the plugin's audit sink.</li>
-<li>Register <code>std/fresco/core</code> and <code>std/fresco/plugins</code> in the embedded module table so <code>(import (std fresco core))</code> and <code>(import (std fresco plugins))</code> resolve. Both files are pure Fresco Script and depend only on the two host bindings.</li>
+<li>Add <code>cedron-lab/api</code> (arity 1) and <code>cedron-lab/core</code> (arity 2) to the plugin binding table, map plugin manifest capabilities to <code>Capabilities</code>, and route calls through <code>CoreApi::execute</code> with the plugin's audit sink.</li>
+<li>Register <code>std/cedron-lab/core</code> and <code>std/cedron-lab/plugins</code> in the embedded module table so <code>(import (std cedron-lab core))</code> and <code>(import (std cedron-lab plugins))</code> resolve. Both files are pure Cedron and depend only on the two host bindings.</li>
 <li>A live visual host that has richer window, browser or Telegram APIs can provide a <code>CoreBackend</code> implementation for those operations; the default backend intentionally exposes only safe snapshots and never bypasses modal confirmation, launch review, effect approval or plugin administration review.</li>
 </ul>
 </section><section><h2 id="limits-summary">Limits summary</h2>
@@ -861,5 +861,5 @@
 </table>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-config-script.html"><small>Previous</small>Script configuration</a><a href="wiki-graphics.html"><small>Next</small>Graphics</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco/blob/main/docs/CORE_SCRIPT_API.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CORE_SCRIPT_API.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#example">Example</a><a href="#capabilities">Capabilities</a><a href="#bindings-and-operation-catalog">Bindings and operation catalog</a><a href="#safety-model">Safety model</a><a href="#backend-extension">Backend extension</a><a href="#limits-summary">Limits summary</a></aside></div></body></html>

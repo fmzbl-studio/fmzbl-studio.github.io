@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Following an agent’s work · FMZBL Lab wiki</title>
+<meta name="description" content="Following an agent’s work — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-narration.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="following-an-agents-work">Following an agent’s work</h1>
+<p class="lead">The chat timeline in Cedron Lab shows short progress updates while a task runs. A step has a number, a tool label, a description and a visible state:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queued</td>
+<td><code>○</code></td>
+<td>Recorded for later, not started yet</td>
+</tr>
+<tr>
+<td>Running</td>
+<td><code>▶</code></td>
+<td>In progress now</td>
+</tr>
+<tr>
+<td>Done</td>
+<td><code>✓</code></td>
+<td>Finished; the detail is the observed outcome</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td><code>✗</code></td>
+<td>Failed, refused or unavailable</td>
+</tr>
+</tbody>
+</table>
+<p>A text step reads, for example, “<code>▶ Step 3 · Command  Running the tests. · running</code>”. A test result belongs in a later update once the command returns, for example “<code>✓ Step 3 · Command  Tests passed. · done</code>” or “<code>✗ Step 3 · Command  Tests failed. · failed</code>”. Terminal and desktop/Scheduler surfaces use the same symbols, labels and state words.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal and desktop chat</td>
+<td>Public updates and tool labels. Agent messages and periodic progress updates are framed in a boxed <strong>agent</strong> or <strong>progress</strong> message rather than loose trace lines. Expand the trace when you need the actual command, diff or output.</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>The current activity, elapsed time and a history of steps. Steps show the same state symbols and words. Long runs fold older steps; narration and completed work use the same boxed stream renderer as ordinary chats.</td>
+</tr>
+<tr>
+<td>Plugin runs</td>
+<td>The Plugins page frames hook results as a <strong>plugin result</strong> box using the same shared formatter. Install/review flows accept <code>.cedr</code> files.</td>
+</tr>
+<tr>
+<td>Scripts workspace</td>
+<td>The dedicated Scripts workspace (visual rail/command palette and TUI <code>/scripts</code>) shows check/run output in a clear panel with <code>✓</code>/<code>✗</code> state symbols. It browses and saves <code>.cedr</code> files including <code>config.cedr</code>, <code>cedron.cedr</code>, examples and plugins.</td>
+</tr>
+<tr>
+<td>Inbox and Home</td>
+<td>Questions, requests for help and decisions that need you. Open an item to read why your input matters. Replies stay with their thread.</td>
+</tr>
+<tr>
+<td>Final answer</td>
+<td>The result of the task, separate from progress and periodic updates.</td>
+</tr>
+</tbody>
+</table>
+<section><h2 id="writing-progress">Writing progress</h2>
+<p>Say what changed, what remains uncertain and what you are checking next. Use an observed result when you have one. “The build failed in the parser. I’m checking how it handles empty input.” is useful when the failure actually occurred. A pause alone provides no evidence of success or failure.</p>
+<p>An action with no public explanation gets a description based on its tool. The command formatter recognizes common tools, including Cargo, Git and Cedron Lab plugins (<code>.cedr</code> files are Cedron plugins). It treats a command as text and never runs it. For example, setting a plugin option yields “Updating plugin settings.” The value stays out of the summary.</p>
+</section><section><h2 id="privacy-and-evidence">Privacy and evidence</h2>
+<p>The conductor keeps provider reasoning separate from the assistant’s visible reply. A silent tool call gets a factual description. A reasoning-only Ollama response can trigger a retry within the original deadline. If it still yields no answer, the caller reports the error.</p>
+<p>The terminal’s optional progress summarizer receives the request, the last summary and public activity descriptions. The desktop uses the same activity vocabulary. All shared narration helpers strip inline <code>&lt;think&gt;</code> blocks and other private reasoning before producing visible text. Scheduler activity ignores legacy worker fields for thoughts and raw output. Inbox rendering strips inline thinking blocks from Scheduler messages while preserving the person’s own literal words; the shared desktop reply renderer does the same.</p>
+<p>Command summaries are a display convenience. They cannot guarantee secrecy if a filename or public sentence itself contains credentials. Keep secrets out of prompts, commands and filenames. Detailed traces and tool receipts can contain arguments, file contents and tool output. Treat them as sensitive when exporting or sharing them.</p>
+</section><section><h2 id="shared-helpers-and-maintaining-the-protocol">Shared helpers and maintaining the protocol</h2>
+<p>Use the shared functions in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-agent/src/progress.rs">progress.rs</a>:</p>
+<ul>
+<li><code>StepState</code> (<code>symbol</code>, <code>label</code>, <code>of_detail</code>) gives every surface the same queued/running/done/failed vocabulary.</li>
+<li><code>narration_view</code> / <code>narration_line</code> project one narration line (stripping <code>say</code> and private thinking) into the structured or plain form used by terminal, desktop/Scheduler and plugin runs.</li>
+<li><code>frame_lines</code> builds the wrapped Unicode message boxes used for agent updates, progress paragraphs and plugin results.</li>
+<li><code>paragraph</code>, <code>doing</code>, <code>command</code>, <code>activity</code>, <code>Status</code> and <code>Narrator</code> remain the public text policy for tool descriptions and summaries.</li>
+</ul>
+<p>Keep the wire spelling of tool kinds stable and give new kinds a human label and a description. Add a test with a distinctive argument and verify that it stays out of the summary. Preserve explicit public narration and test silent calls separately.</p>
+<p>Run the focused tests from the repository root.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>TMPDIR="$PWD/target/test-scratch" cargo test --offline --locked -p cedron-agent --features api --lib -- progress:: backend::tests::private_text backend::tests::an_unclosed conductor::tests::a_bare_tool_call
+TMPDIR="$PWD/target/test-scratch" cargo test --offline --locked -p cedron-visual --lib -- progress:: inbox::tests::inbox_strips portfolio::converse::tests::a_step_reads director::render::tests::assistant_replies plugins::tests::simple_mode
+TMPDIR="$PWD/target/test-scratch" cargo test --offline --locked -p cedron-lab --bin cedron-lab -- progress_reads_the_stream context_reduction_meter a_status_line_escapes</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-memdex.html"><small>Previous</small>Memdex</a><a href="wiki-cedron-lab-portfolio.html"><small>Next</small>Portfolio reference</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/NARRATION.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#writing-progress">Writing progress</a><a href="#privacy-and-evidence">Privacy and evidence</a><a href="#shared-helpers-and-maintaining-the-protocol">Shared helpers and maintaining the protocol</a></aside></div></body></html>

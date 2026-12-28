@@ -1,6 +1,6 @@
 # Turn a diff into a review plan
 
-A review starts with a question nobody likes answering: which changed files actually need a human look? A Fresco plugin answers it in one line. Feed it the output of `git diff --cached --name-only` and every path comes back with a task. A hook in Fresco Script prepares the checklist, and the same hook runs from the terminal, the UI and Scheduler tools.
+A review starts with a question nobody likes answering: which changed files actually need a human look? A Cedron Lab plugin answers it in one line. Feed it the output of `git diff --cached --name-only` and every path comes back with a task. A hook in Cedron prepares the checklist, and the same hook runs from the terminal, the UI and Scheduler tools.
 
 The rule below is short enough to read in a minute. It is a pattern worth copying: change paths in, tasks out, with the policy kept next to the project instead of in someone's head.
 
@@ -8,56 +8,56 @@ The steps go in order. First try the rule on one path, then read the code that p
 
 ## Make it yours
 
-Give the rule a folder and a task. The browser runs the matching expression in Fresco Script on the paths below. No repository access is needed. The exported file adds a Fresco hook around the same rule. It works independently of the longer example later on this page.
+Give the rule a folder and a task. The browser runs the matching expression in Cedron on the paths below. No repository access is needed. The exported file adds a Cedron Lab hook around the same rule. It works independently of the longer example later on this page.
 
 <div id="route-builder"></div>
 
-Save the generated file in a practice folder. Use the current Fresco CLI to check the manifest and call it on a path. Change the sample path to match your own rule.
+Save the generated file in a practice folder. Use the current Cedron Lab CLI to check the manifest and call it on a path. Change the sample path to match your own rule.
 
 ```sh
-fresco plugin check my-review.fres
-fresco plugin try my-review.fres run release/invoice-batch.fres
+cedron-lab plugin check my-review.cedr
+cedron-lab plugin try my-review.cedr run release/invoice-batch.cedr
 ```
 
-To review a staged diff with this version, install it with `fresco plugin install my-review.fres` in a project where the name is available. Run `git diff --cached --name-only | fresco plugin pipe my-review run`. A file outside the rule receives a general review task. You can uninstall it with `fresco plugin remove my-review`.
+To review a staged diff with this version, install it with `cedron-lab plugin install my-review.cedr` in a project where the name is available. Run `git diff --cached --name-only | cedron-lab plugin pipe my-review run`. A file outside the rule receives a general review task. You can uninstall it with `cedron-lab plugin remove my-review`.
 
 ## Try a single path
 
-Download [review-route.fres](assets/guides/review-route.fres). Run these commands in the folder where you saved it. The path at the end is sample text. The plugin never opens that file.
+Download [review-route.cedr](assets/guides/review-route.cedr). Run these commands in the folder where you saved it. The path at the end is sample text. The plugin never opens that file.
 
 ```sh
-fresco plugin check review-route.fres
-fresco plugin try review-route.fres run release/invoice-batch.fres
+cedron-lab plugin check review-route.cedr
+cedron-lab plugin try review-route.cedr run release/invoice-batch.cedr
 ```
 
 Expect the following output.
 
 ```text
 review-route ok
-- [ ] Verify the release checklist and rollback plan — release/invoice-batch.fres
+- [ ] Verify the release checklist and rollback plan — release/invoice-batch.cedr
 ```
 
 The separator in the task line is an em dash typed by the plugin itself. That punctuation appears on a few pages where the output is quoted literally; the prose around it avoids the character.
 
 ## Read the rule
 
-{{source:review-route.fres}}
+{{source:review-route.cedr}}
 
 The outer `let` defines a small prefix checker. It compares the lengths first so a one-character path is safe to test. The first matching branch wins. The last branch asks for a human decision on unfamiliar files. Only blank lines disappear.
 
 ## Connect it to Git
 
-Check the project registry with `fresco plugin list`. If another plugin already uses this name, try this in a fresh project. Install from the repository root where you want to run the command.
+Check the project registry with `cedron-lab plugin list`. If another plugin already uses this name, try this in a fresh project. Install from the repository root where you want to run the command.
 
 ```sh
-fresco plugin install review-route.fres
-printf '%s\n' release/invoice-batch.fres docs/release-notes.md check-invoice.sh | fresco plugin pipe review-route run
+cedron-lab plugin install review-route.cedr
+printf '%s\n' release/invoice-batch.cedr docs/release-notes.md check-invoice.sh | cedron-lab plugin pipe review-route run
 ```
 
 The preview should give you three tasks. Now run it on the actual staged change from [the invoice validation exercise](wiki-first-fix.html), in the same repository.
 
 ```sh
-git diff --cached --name-only | fresco plugin pipe review-route run
+git diff --cached --name-only | cedron-lab plugin pipe review-route run
 ```
 
 Copy the output into your review description. If it’s empty, run `git status --short`. The command only sees staged changes. To review the last commit instead, use `git diff --name-only HEAD~1 HEAD` on a branch with at least two commits.
@@ -68,7 +68,7 @@ This is a line-based review aid. Git may quote unusual paths. A rename, generate
 
 Suppose the team adds a payments service under `release/payments/`. Put these clauses before the general release rule. The more specific prefix must come first.
 
-```fres
+```cedr
 ((starts? "release/payments/") "Check duplicate charges and failed refunds")
 ((starts? "design/") "Check keyboard navigation and narrow screens")
 ```
@@ -76,12 +76,12 @@ Suppose the team adds a payments service under `release/payments/`. Put these cl
 Bump the manifest version to `0.2.0`. Test both the new case and a neighboring file before updating the installed copy.
 
 ```sh
-fresco plugin try review-route.fres run release/payments/refund.fres
-fresco plugin try review-route.fres run release/invoice-batch.fres
-fresco plugin update review-route.fres
+cedron-lab plugin try review-route.cedr run release/payments/refund.cedr
+cedron-lab plugin try review-route.cedr run release/invoice-batch.cedr
+cedron-lab plugin update review-route.cedr
 ```
 
-The first case should mention refunds and the second should still mention the release checklist. To remove this project installation, run `fresco plugin remove review-route`.
+The first case should mention refunds and the second should still mention the release checklist. To remove this project installation, run `cedron-lab plugin remove review-route`.
 
 ## Save the evidence
 

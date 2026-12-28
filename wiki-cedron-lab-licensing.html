@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron Lab licensing review · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab licensing review — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-licensing.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin triage</a>
+<a href="museum.html">Debugging exhibits</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron-lab-licensing-review">Cedron Lab licensing review</h1>
+<p class="lead"><a href="./">fmzbl lab</a> is operated by <strong>BUSYCAPY SAS</strong> of Uruguay. The lab publishes this project under AGPL-3.0-only. For separate commercial terms, <a href="mailto:hello@fmzbl.com">contact BUSYCAPY SAS</a>.</p>
+<p>See the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/README.md#license">public and commercial options</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/CONTRIBUTING.md#contribution-licensing">contribution policy</a>.</p>
+<section><h2 id="commercial-licensing">Commercial licensing</h2>
+<p>The separate commercial license offered by BUSYCAPY SAS is a general-purpose proprietary alternative to the AGPLv3, not limited to a particular use case, industry, deployment model or client category. Fees, term, support, warranties and third-party exclusions belong in the separate written agreement; only material BUSYCAPY SAS owns or can sublicense is covered.</p>
+<p>BUSYCAPY SAS reserves the right to decline requests for services, separate commercial licenses or permissions beyond those granted by the AGPL, subject to applicable rule and existing agreements. Anyone may use the software commercially under the AGPL without separate approval, provided they comply with its terms.</p>
+</section><section><h2 id="rights-and-provenance">Rights and provenance</h2>
+<p>The original publication credited Facundo Mendizabal as its sole Git author. He confirmed ownership of Cedron Lab, Cedron and local Cedron changes and authorized BUSYCAPY SAS to grant proprietary sublicenses for that work. This records his representation, not an assignment of copyright. The available history does not establish independent provenance for every file. No other commit authors or signed third-party relicensing grants were identified.</p>
+<p>Previous AGPL-3.0-or-later grants remain valid. The bundled Cedron AI workflow engine (<code>cedron/engine</code>) retains its AGPL-3.0-only terms and notices. Cedron Lab uses the version 3 option. Any proprietary agreement must explicitly cover the Cedron code it includes.</p>
+</section><section><h2 id="dependency-review">Dependency review</h2>
+<p>All 525 registry packages in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/Cargo.lock">Cargo.lock</a> were screened by declared license across platforms. No missing declarations were found. Most offer permissive terms. Preserve applicable notices, license texts, attributions and modification notices. Honor all parts of AND expressions and document the selected alternative for OR expressions.</p>
+<ul>
+<li>For bitmaps 2.1.0, im-rc 15.1.0 and sized-chunks 0.6.5 (MPL-2.0+), preserve notices and make covered source, including modifications, available under the MPL when distributing binaries. Tell recipients how to obtain it. See <a target="_blank" rel="noopener" href="https://www.mozilla.org/MPL/2.0/">MPL sections 3.1–3.3</a>.</li>
+<li>Inter, Inter Tight, JetBrains Mono, IBM Plex and EB Garamond ship with SIL OFL 1.1 notices. Include these when distributing embedded fonts. For epaint_default_fonts 0.29.1 also preserve the upstream font notices, including Ubuntu Font Licence, OFL, MIT and Bitstream Vera terms.</li>
+<li>Repository tooling is Rust or Cedron; no Python development environment is required. Earlier auxiliary Python tools (pyte, wcwidth, tiktoken, Pillow and Playwright) were removed from the project toolchain. Review any separately installed external tools and browser binaries before bundling them.</li>
+</ul>
+<p>This metadata review does not clear a specific binary for distribution. Before shipping either edition, verify bundled native code, assets, notices and source delivery for the selected build. Separately review downloaded plugins, collections, external tools and unpinned dependencies. Commercial terms cannot waive independent third-party obligations.</p>
+</section><section><h2 id="release-checks">Release checks</h2>
+<p>Run <code>cargo run --locked -p cedron-qa --bin cedron-qa -- license</code> to regenerate <code>artifacts/licensing/inventory.csv</code> and <code>evidence.zip</code>. These local review files cover all locked registry dependencies, including optional and build dependencies. The initial scan found 63 packages without a matching notice filename. Check blank rows against upstream sources at the exact version. Review the other files too, since a filename alone cannot establish coverage. Assemble notices for what ships, including nested material such as ring's BoringSSL code. The evidence archive is not a distribution notice bundle.</p>
+<ul>
+<li><strong>Commercial speech integration requires clearance.</strong> <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-agent/src/speaking.rs">Cedron Lab speech</a> loads <a target="_blank" rel="noopener" href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0-or-later) in-process and registers callbacks. Do not assume dynamic loading avoids copyleft. Before proprietary distribution, obtain appropriate rights, exclude the integration from that build or obtain legal clearance for the specific arrangement. AGPLv3 section 13 addresses combinations with GPLv3 code and preserves the GPL terms on that code.</li>
+<li>Check installed versions of ALSA (LGPL-2.1-or-later), PocketSphinx and SphinxBase (BSD variants), voice data and models separately. Review linking, replacement, source and attribution obligations where applicable.</li>
+<li>For AGPL binaries, provide corresponding source under section 6. For modified versions supporting remote network interaction, prominently offer interacting users the corresponding source at no charge under section 13. Preserve existing notices and mark modifications as required.</li>
+<li>Before signing a proprietary deal, document the scope of the owner's authorization in a signed instrument covering Cedron Lab and Cedron revisions, verify all subsequent contributor grants, and have Uruguayan counsel assess formalities and registration under <a target="_blank" rel="noopener" href="https://www.impo.com.uy/bases/leyes/9739-1937/8">Rule 9,739, article 8</a>. The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CONTRIBUTOR_AGREEMENT.md">agreement template</a> can identify existing work by an attached schedule. Have counsel review it before signature. Specify covered versions, permitted uses, redistribution, third-party exclusions, fees, term, support, warranties and liability in the separate customer agreement. No customer rights arise from this checklist.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-licensing.html"><small>Previous</small>Licensing</a><a href="wiki-cedron-lab-agent-guide.html"><small>Next</small>Authoring scripts for agents</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/LICENSING.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#commercial-licensing">Commercial licensing</a><a href="#rights-and-provenance">Rights and provenance</a><a href="#dependency-review">Dependency review</a><a href="#release-checks">Release checks</a></aside></div></body></html>

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-orbit.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,19 +48,19 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="orbit">Orbit</h1>
-<p class="lead">Orbit lets a Fresco program work with S-expressions that contain unknown values and functions. Try <code>fres examples/orbit.fres</code>. It prints <code>(((x 7) (y 3)) 5 25)</code>.</p>
+<p class="lead">Orbit lets a Cedron program work with S-expressions that contain unknown values and functions. Try <code>cedr examples/orbit.cedr</code>. It prints <code>(((x 7) (y 3)) 5 25)</code>.</p>
 <section><h2 id="follow-an-expression">Follow an expression</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(-&gt; x (+ 2) (* 3))]o
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(-&gt; x (+ 2) (* 3))]o
 ; (* (+ x 2) 3)
 
 o[(-&gt; x (+ 2) (* 3))]o[(expand)]o
@@ -70,16 +70,16 @@ o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o
 ; 5</code></pre></div>
 <p>The first form builds a pipeline. The second distributes multiplication. The third asks which input produces 21. You can also give the inverse steps directly in the order to undo them, as in <code>o[(&lt;- 21 (* 3) (+ 2))]o</code>.</p>
 <p>Write <code>o[</code>, <code>]o[</code> and <code>]o</code> without spaces inside the delimiters. Each stage holds zero or more forms. Forms run left to right and share bindings, constraints and the previous result. Use <code>(&amp;)</code> to insert that result into another expression. Empty stages keep it. A nested Orbit starts with a copy of the enclosing bindings and constraints and returns only its result.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(define x 4)
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(define x 4)
   (+ x o[(define x 7) x]o)]o
 ; 11</code></pre></div>
 <p>All names inside the delimiters are symbolic. To supply a computed Scheme value, construct the stages as data and call the same interpreter directly.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(let ((n 21))
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(let ((n 21))
   (orbit-run `(((= (-&gt; x (+ 2) (* 3)) ,n)) ((solve x)))))
 ; 5</code></pre></div>
 <p>The reader lowers <code>o[x]o[y]o</code> to <code>(orbit-run '((x) (y)))</code>. This also describes what <code>read_all</code> and quotation see. Outside Orbit, Scheme and workflow syntax keep their existing meanings.</p>
 </section><section><h2 id="solve-and-check-constraints">Solve and check constraints</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o
 ; ((x 7) (y 3))
 
 o[(and (&gt; x 0) (&lt; x 10))]o[(= (square x) 25)]o[(solve x)]o
@@ -88,7 +88,7 @@ o[(and (&gt; x 0) (&lt; x 10))]o[(= (square x) 25)]o[(solve x)]o
 <p>The solver uses exact elimination for affine equalities over rational numbers. It also tests real roots of direct square equations with exact integer roots. Inequalities filter candidates. They do not generate an interval solution. Use <code>(inspect)</code> for the recorded constraints, <code>(verify)</code> to evaluate them under the current bindings, or <code>(!)</code> to require that all evaluate to true. Verification can return an unresolved expression. Both checks require at least one constraint.</p>
 <p>Orbit can also look up numeric facts about opaque calls using equalities between argument names. For example, <code>o[(= (foo x) 10)]o[(= x y)]o[(solve (foo y))]o</code> returns 10 without executing or defining <code>foo</code>. This lookup compares recorded facts and aliases only. It does not prove consistency of the entire system.</p>
 </section><section><h2 id="discover-an-operator">Discover an operator</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (?f 2) 4)
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (?f 2) 4)
   (= (?f 3) 9)]o[(discover ?f)]o[(!)]o[(?f 5)]o
 ; 25
 
@@ -97,7 +97,7 @@ o[(= (?op 2 3) 5)
 ; +</code></pre></div>
 <p>Place the unknown call on one side of an equality. Discovery tries unary powers 1 through 6 or binary <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>expt</code> in that order. It returns and binds the first candidate satisfying all recorded constraints. A match establishes agreement with the examples only. An unsuccessful search returns the original discovery request. No model or external service runs.</p>
 </section><section><h2 id="teach-a-rewrite">Teach a rewrite</h2>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(pair a a)]o[(=&gt; (pair ?x ?x) (same ?x))]o
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(pair a a)]o[(=&gt; (pair ?x ?x) (same ?x))]o
 ; (same a)
 
 o[(match (point 2 3)
@@ -168,7 +168,7 @@ o[(match (point 2 3)
 <p>Arithmetic uses checked 64-bit rational components. Integer powers fold for exponents 0 through 63. Unsupported numbers and operations generally remain symbolic. Division by zero, overflow and unsupported inverse steps report errors. A chain shares a 50,000-unit work budget, a depth limit of 64 and a 16,384-node result limit. Scopes allow up to 256 bindings and 256 facts. Linear elimination accepts at most 64 equations and 64 variables.</p>
 </section><section><h2 id="standard-library">Standard library</h2>
 <p>Import <code>"std/orbit"</code> for all three symbolic libraries, or import a single module. The aggregate <code>"std"</code> includes them too. These procedures accept Scheme data, which makes symbolic operations reusable inside ordinary functions.</p>
-<div class="sample"><div class="bar">Fresco Script<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/orbit")
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/orbit")
 (import "std/math")
 (import "std/flow")
 
@@ -216,5 +216,5 @@ o[(match (point 2 3)
 <p>Bindings are lists of name/value pairs. Rules and clauses are lists of pattern/replacement pairs. Normalization repeats an ordered pass until the expression stops changing, raising an error if the positive pass limit expires. Example rows contain one or two inputs followed by one output. Line fitting requires distinct x coordinates. See the <a href="wiki-script-spec.html">language specification</a> for the evaluation rules.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-learn.html"><small>Previous</small>Your first program</a><a href="wiki-cli.html"><small>Next</small>Command line</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/ORBIT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/ORBIT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#follow-an-expression">Follow an expression</a><a href="#solve-and-check-constraints">Solve and check constraints</a><a href="#discover-an-operator">Discover an operator</a><a href="#teach-a-rewrite">Teach a rewrite</a><a href="#operator-reference">Operator reference</a><a href="#standard-library">Standard library</a></aside></div></body></html>

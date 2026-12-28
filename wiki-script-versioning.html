@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresco Script versioning and releases · FMZBL Lab wiki</title>
-<meta name="description" content="Fresco Script versioning and releases — FMZBL Lab wiki reference.">
+<title>Cedron versioning and releases · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron versioning and releases — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-script-versioning.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Fresco Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -17,15 +17,15 @@
 <a href="wiki-review-route.html">02 · Route the review</a>
 <a href="wiki-release-desk.html">03 · Build a release panel</a>
 <a href="wiki-release-notes.html">04 · Draft release notes</a>
-<h2>Fresco</h2>
-<a href="wiki-workspace.html">Working in Fresco</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
 <a href="wiki-project.html">Projects and agents</a>
 <a href="wiki-portfolio.html">Portfolio</a>
 <a href="wiki-settings.html">Settings</a>
 <a href="wiki-runs.html">Detached runs</a>
 <a href="wiki-storage.html">Storage</a>
 <a href="wiki-updates.html">Updates</a>
-<h2>Fresco Script</h2>
+<h2>Cedron</h2>
 <a href="wiki-learn.html">Your first program</a>
 <a href="wiki-script-spec.html">Language specification</a>
 <a href="wiki-script-reference-complete.html">Full reference</a>
@@ -38,7 +38,7 @@
 <a href="wiki-workflows.html">Typed workflows</a>
 <a href="wiki-embedding.html">Embed in Rust</a>
 <a href="wiki-limits.html">Runtime limits</a>
-<h2>Extend Fresco</h2>
+<h2>Extend Cedron Lab</h2>
 <a href="wiki-catalog.html">Plugin catalog</a>
 <a href="wiki-commit.html">Commit title workshop</a>
 <a href="wiki-plugin-api.html">Plugin API</a>
@@ -48,42 +48,42 @@
 <a href="wiki-core.html">Core API</a>
 <a href="wiki-graphics.html">Graphics</a>
 <h2>Quick links</h2>
-<a href="agent.html">Fresco Lite</a>
+<a href="agent.html">Cedron Lab Lite</a>
 <a href="handbook.html">Command handbook</a>
-<a href="fresco-script.html#play">Playground</a>
+<a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
 <a href="inspect.html">Plugin triage</a>
 <a href="museum.html">Debugging exhibits</a>
 <a href="versions.html">Releases</a></nav></aside>
-<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Fresco Script</div>
-<article><h1 id="fresco-script-versioning-and-releases">Fresco Script versioning and releases</h1>
-<p class="lead">Fresco Script follows <a target="_blank" rel="noopener" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>. The current public release line is <code>0.1.0</code>.</p>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
+<article><h1 id="cedron-versioning-and-releases">Cedron versioning and releases</h1>
+<p class="lead">Cedron follows <a target="_blank" rel="noopener" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>. The current public release line is <code>0.1.0</code>.</p>
 <section><h2 id="source-of-truth">Source of truth</h2>
 <ul>
 <li><code>VERSION</code> holds the canonical release version (<code>MAJOR.MINOR.PATCH</code>).</li>
-<li><code>Cargo.toml</code> (<code>fresco-script</code>) exports <code>PACKAGE_VERSION</code>; <code>fresco_script::version</code> also exports <code>STDLIB_VERSION</code> for the embedded Fresco Script libraries.</li>
+<li><code>Cargo.toml</code> (<code>cedron</code>) exports <code>PACKAGE_VERSION</code>; <code>cedron::version</code> also exports <code>STDLIB_VERSION</code> for the embedded Cedron libraries.</li>
 <li><code>--version</code> / <code>-V</code> and <code>--fingerprint FILE</code> report the package version and deterministic language/engine/source/dependency provenance.</li>
-<li><code>CHANGELOG.md</code> records releases; <code>src/std/*.fres</code> modules are pinned to the stdlib version declared by <code>src/version.rs</code>. The bundled <code>engine/</code> crate (<code>fresco-script-ai</code>) carries the same release version and is published inside the Fresco Script repository and source archive.</li>
+<li><code>CHANGELOG.md</code> records releases; <code>src/std/*.cedr</code> modules are pinned to the stdlib version declared by <code>src/version.rs</code>. The bundled <code>engine/</code> crate (<code>cedron-ai</code>) carries the same release version and is published inside the Cedron repository and source archive.</li>
 </ul>
 </section><section><h2 id="compatibility-policy">Compatibility policy</h2>
 <ul>
-<li><strong>Major (<code>X.Y.Z</code> to <code>X+1.0.0</code>)</strong>: incompatible language, module/import or host contract changes, removals from the portable Fresco Script surface or public Rust API.</li>
+<li><strong>Major (<code>X.Y.Z</code> to <code>X+1.0.0</code>)</strong>: incompatible language, module/import or host contract changes, removals from the portable Cedron surface or public Rust API.</li>
 <li><strong>Minor (<code>X.Y.Z</code> to <code>X.Y+1.0</code>)</strong>: additive language forms, standard-library modules/procedures, OS host operations, CLI options and compatible extensions.</li>
 <li><strong>Patch (<code>X.Y.Z</code> to <code>X.Y.Z+1</code>)</strong>: compatible fixes, diagnostics, docs and maintenance.</li>
 </ul>
-<p><code>fresco_script::version</code> provides SemVer parsing/ordering, engine-derived FNV-1a fingerprints (<code>ks-</code>/<code>lf-</code> ids), <code>Provenance</code> records and <code>RevisionHistory</code> for transactional source revisions. Plugins consume the same version module for their own SemVer and source/bundle provenance.</p>
+<p><code>cedron::version</code> provides SemVer parsing/ordering, engine-derived FNV-1a fingerprints (<code>ks-</code>/<code>lf-</code> ids), <code>Provenance</code> records and <code>RevisionHistory</code> for transactional source revisions. Plugins consume the same version module for their own SemVer and source/bundle provenance.</p>
 </section><section><h2 id="release-process">Release process</h2>
 <ol type="1">
 <li>Update <code>VERSION</code>, <code>Cargo.toml</code>, <code>PACKAGE_VERSION</code>/<code>STDLIB_VERSION</code>, <code>CHANGELOG.md</code> and version references in documentation.</li>
 <li>Run <code>cargo fmt --all -- --check</code>, <code>cargo check --locked --workspace --all-targets</code>, <code>cargo clippy --locked --workspace --all-targets -- -D warnings</code>, <code>cargo test --locked --workspace</code> and exercise both the standalone CLI and the workspace copy.</li>
 <li>Commit the release snapshot and create tag <code>vX.Y.Z</code>.</li>
 <li>Push the tag. The <code>release</code> workflow builds platform binaries, creates a source tarball with <code>.sha256</code> checksums, and publishes a GitHub Release with all artifacts.</li>
-<li>Fresco Script is a language and programming tool, so updates are manual: fetch the release binary/source or use <code>cargo install --path . --locked</code>. There is no background self-update. When embedded in Fresco, the Fresco release bundles its matching Fresco Script runtime.</li>
+<li>Cedron is a language and programming tool, so updates are manual: fetch the release binary/source or use <code>cargo install --path . --locked</code>. There is no background self-update. When embedded in Cedron, the Cedron release bundles its matching Cedron runtime.</li>
 </ol>
 </section><section><h2 id="release-artifacts">Release artifacts</h2>
-<p>Each <code>vX.Y.Z</code> release publishes raw binaries named <code>fres-&lt;version&gt;-&lt;target&gt;</code> with matching <code>.sha256</code> files for Linux, macOS and Windows targets plus <code>fres-&lt;version&gt;-source.tar.gz</code> and its checksum. The installer installs the <code>fres</code> binary. Verify downloads with the checksum files before installing. License and contribution terms are in <code>LICENSE</code>, <code>LICENSING.md</code> and <code>CONTRIBUTING.md</code>.</p>
+<p>Each <code>vX.Y.Z</code> release publishes raw binaries named <code>cedr-&lt;version&gt;-&lt;target&gt;</code> with matching <code>.sha256</code> files for Linux, macOS and Windows targets plus <code>cedr-&lt;version&gt;-source.tar.gz</code> and its checksum. The installer installs the <code>cedr</code> binary. Verify downloads with the checksum files before installing. License and contribution terms are in <code>LICENSE</code>, <code>LICENSING.md</code> and <code>CONTRIBUTING.md</code>.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-script-spec.html"><small>Previous</small>Language specification</a><a href="wiki-script-architecture.html"><small>Next</small>Runtime architecture</a></nav>
-<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fresco-script/blob/main/docs/VERSIONING.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/VERSIONING.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
 <aside class="toc"><h2>On this page</h2><a href="#source-of-truth">Source of truth</a><a href="#compatibility-policy">Compatibility policy</a><a href="#release-process">Release process</a><a href="#release-artifacts">Release artifacts</a></aside></div></body></html>

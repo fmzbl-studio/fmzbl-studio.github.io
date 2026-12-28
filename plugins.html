@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fresco plugins: build a commit title guard · FMZBL Lab</title>
-<meta name="description" content="Fresco plugins are Fresco Script programs that carry rules, tools and panels with your project. Build a reusable commit title guard step by step: write the hook, test it, install it, pipe Git history and tune settings.">
-<meta property="og:title" content="Fresco plugins: build a commit title guard · FMZBL Lab">
-<meta property="og:description" content="Fresco plugins are Fresco Script programs that carry rules, tools and panels with your project. Build a reusable commit title guard step by step.">
+<title>Cedron Lab plugins: build a commit title guard · FMZBL Lab</title>
+<meta name="description" content="Cedron Lab plugins are Cedron programs that carry rules, tools and panels with your project. Build a reusable commit title guard step by step: write the hook, test it, install it, pipe Git history and tune settings.">
+<meta property="og:title" content="Cedron Lab plugins: build a commit title guard · FMZBL Lab">
+<meta property="og:description" content="Cedron Lab plugins are Cedron programs that carry rules, tools and panels with your project. Build a reusable commit title guard step by step.">
 <link rel="canonical" href="https://fmzbl.com/plugins.html">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
@@ -53,10 +53,10 @@
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main" class="support-page">
-<section class="hero" aria-label="Fresco plugins">
+<section class="hero" aria-label="Cedron Lab plugins">
   <div>
-    <h1>Plugins are Fresco, programmed.</h1>
-    <p>Fresco's behaviour is programmable. A plugin is a Fresco Script program: rules, tools and native panels, versioned with the project and enforced wherever the project does its work. This workshop takes one of them, a commit title guard, from the first line to a working plugin.</p>
+    <h1>Plugins are Cedron Lab, programmed.</h1>
+    <p>Cedron Lab's behaviour is programmable. A plugin is a Cedron program: rules, tools and native panels, versioned with the project and enforced wherever the project does its work. This workshop takes one of them, a commit title guard, from the first line to a working plugin.</p>
     <div class="actions"><a class="solid" href="#the-idea">Read the idea <span aria-hidden="true">↓</span></a><a class="under" href="wiki-catalog.html">Browse the plugin catalog</a><a class="under" href="inspect.html">Inspect a plugin</a></div>
   </div>
 </section>
@@ -66,9 +66,9 @@
     <li><details class="bite" id="the-idea" open>
       <summary><span class="bite-title">Why plugins</span></summary>
       <div class="bite-body">
-        <p>Fresco plugins are written in <a href="fresco-script.html">Fresco Script</a>, the same language as automations, typed AI workflows and visual apps. One file can add a native panel, a tool an agent or a person can call, and hooks that react to project events, all checked and installed from the terminal.</p>
+        <p>Cedron Lab plugins are written in <a href="cedron.html">Cedron</a>, the same language as automations, typed AI workflows and visual apps. One file can add a native panel, a tool an agent or a person can call, and hooks that react to project events, all checked and installed from the terminal.</p>
         <p>A plugin lives in its own source with a version number and settings, so a team shares it like code instead of copying a habit from person to person.</p>
-        <p class="bite-more"><span>Go deeper</span><a class="under" href="wiki-plugin-api.html">Plugin API</a><a class="under" href="wiki-framework.html">Hooks and events</a><a class="under" href="wiki-plugin-design.html">Plugin design spec</a><a class="under" href="wiki-fresco-plugins-reference.html">Plugins reference</a><a class="under" href="wiki-catalog.html">30 working plugins</a><a class="under" href="inspect.html">Inspect one first</a></p>
+        <p class="bite-more"><span>Go deeper</span><a class="under" href="wiki-plugin-api.html">Plugin API</a><a class="under" href="wiki-framework.html">Hooks and events</a><a class="under" href="wiki-plugin-design.html">Plugin design spec</a><a class="under" href="wiki-cedron-plugins-reference.html">Plugins reference</a><a class="under" href="wiki-catalog.html">30 working plugins</a><a class="under" href="inspect.html">Inspect one first</a></p>
       </div>
     </details></li>
 
@@ -93,9 +93,9 @@
       <summary><span class="bite-title">Write the plugin</span></summary>
       <div class="bite-body">
         <p>Open a terminal in an empty folder and create a plugin named <code>title-guard</code>. Then replace the starter file with the source below.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin new title-guard</code></pre></div>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin new title-guard</code></pre></div>
         <p>The manifest declares two settings, a page, a tool and one <code>check</code> hook. Settings are read at call time, so users can tune the rule without editing code.</p>
-        <div class="sample"><div class="bar">title-guard.fres</div><pre><code>(plugin &quot;title-guard&quot;
+        <div class="sample"><div class="bar">title-guard.cedr</div><pre><code>(plugin &quot;title-guard&quot;
   (version &quot;0.1.0&quot;)
   (setting prefix &quot;APP-&quot;)
   (setting limit &quot;20&quot;)
@@ -106,8 +106,8 @@
       (and (&lt; i (string-length title))
            (or (string=? (substring title i (+ i 1)) ch)
                (contains? ch (+ i 1)))))
-    (let ((prefix (fresco/setting &quot;prefix&quot;))
-          (limit (string-&gt;number (fresco/setting &quot;limit&quot;)))
+    (let ((prefix (cedron-lab/setting &quot;prefix&quot;))
+          (limit (string-&gt;number (cedron-lab/setting &quot;limit&quot;)))
           (size (string-length title)))
       (cond
         ((not (and (integer? limit) (&gt; limit 0))) &quot;Set a positive integer limit&quot;)
@@ -133,10 +133,10 @@
       <summary><span class="bite-title">Test locally</span></summary>
       <div class="bite-body">
         <p>Check the manifest, then run the hook on valid and invalid titles. These commands leave the project registry unchanged.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check title-guard.fres
-fresco plugin try title-guard.fres check "APP-42 Fix login"
-fresco plugin try title-guard.fres check "Fix login"
-fresco plugin try title-guard.fres check "APP-42 Round seats up"</code></pre></div>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin check title-guard.cedr
+cedron-lab plugin try title-guard.cedr check "APP-42 Fix login"
+cedron-lab plugin try title-guard.cedr check "Fix login"
+cedron-lab plugin try title-guard.cedr check "APP-42 Round seats up"</code></pre></div>
         <p>Expect <code>title-guard ok</code> followed by <code>OK</code>, <code>Start with APP-</code> and <code>Over limit by 1</code>. If you see the original text unchanged, confirm you saved over the starter file.</p>
         <details><summary>Check the boundary</summary>
         <p>Try a title of exactly 20 characters and one of 21. The exact limit passes; the longer title reports <code>Over limit by 1</code>. Change the limit setting to <code>72</code> to see the same hook accept longer titles.</p></details>
@@ -147,13 +147,13 @@ fresco plugin try title-guard.fres check "APP-42 Round seats up"</code></pre></d
       <summary><span class="bite-title">Install and run</span></summary>
       <div class="bite-body">
         <p>Install the plugin in the current project. If <code>title-guard</code> already exists there, use a new practice project so you do not overwrite it. Then call the installed plugin by name.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin install title-guard.fres
-fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin install title-guard.cedr
+cedron-lab plugin run title-guard check "APP-42 Fix login"</code></pre></div>
         <p>Expect <code>OK</code>. The hook is now available in the project UI and as a Scheduler tool.</p>
         <h3>Run against Git history</h3>
         <p>The <code>pipe</code> command calls the hook once per input line. Feed it recent commit subjects to audit a branch before opening a pull request.</p>
-        <div class="sample"><div class="bar">Bash or Zsh</div><pre><code>git log --format=%s -5 | fresco plugin pipe title-guard check</code></pre></div>
-        <div class="sample"><div class="bar">PowerShell</div><pre><code>git log --format=%s -5 | fresco plugin pipe title-guard check</code></pre></div>
+        <div class="sample"><div class="bar">Bash or Zsh</div><pre><code>git log --format=%s -5 | cedron-lab plugin pipe title-guard check</code></pre></div>
+        <div class="sample"><div class="bar">PowerShell</div><pre><code>git log --format=%s -5 | cedron-lab plugin pipe title-guard check</code></pre></div>
         <p>Review every non-<code>OK</code> result and rewrite invalid subjects before merge. This command checks the output; it does not block Git commits unless you install a Git hook adapter. The catalog plugin <a href="wiki-example-commit-check.html">Commit Check</a> includes that optional adapter.</p>
       </div>
     </details></li>
@@ -162,16 +162,16 @@ fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
       <summary><span class="bite-title">Tune the rule</span></summary>
       <div class="bite-body">
         <p>Project settings override the manifest defaults. Change the prefix and limit for a different repository, then rerun the same hook.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin set title-guard prefix REL-
-fresco plugin set title-guard limit 30
-fresco plugin run title-guard check "REL-7 Prepare release"
-fresco plugin reset title-guard</code></pre></div>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin set title-guard prefix REL-
+cedron-lab plugin set title-guard limit 30
+cedron-lab plugin run title-guard check "REL-7 Prepare release"
+cedron-lab plugin reset title-guard</code></pre></div>
         <p>The first run returns <code>OK</code>; <code>reset</code> restores the manifest defaults.</p>
         <h3>Update the source</h3>
-        <p>When the team rule changes, edit <code>title-guard.fres</code>, bump <code>(version "0.1.0")</code> to <code>"0.2.0"</code>, check the file and update the installed copy. The installed version keeps running until you update it, so you can test changes safely.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin check title-guard.fres
-fresco plugin update title-guard.fres
-fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
+        <p>When the team rule changes, edit <code>title-guard.cedr</code>, bump <code>(version "0.1.0")</code> to <code>"0.2.0"</code>, check the file and update the installed copy. The installed version keeps running until you update it, so you can test changes safely.</p>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin check title-guard.cedr
+cedron-lab plugin update title-guard.cedr
+cedron-lab plugin run title-guard check "APP-42 Fix login"</code></pre></div>
       </div>
     </details></li>
 
@@ -179,10 +179,10 @@ fresco plugin run title-guard check "APP-42 Fix login"</code></pre></div>
       <summary><span class="bite-title">Keep or remove</span></summary>
       <div class="bite-body">
         <p>Disable the plugin temporarily or bring it back without reinstalling.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin disable title-guard
-fresco plugin enable title-guard</code></pre></div>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin disable title-guard
+cedron-lab plugin enable title-guard</code></pre></div>
         <p>To remove only the installation created for this workshop, uninstall it from the project. The source file stays in your working folder.</p>
-        <div class="sample"><div class="bar">Terminal</div><pre><code>fresco plugin remove title-guard</code></pre></div>
+        <div class="sample"><div class="bar">Terminal</div><pre><code>cedron-lab plugin remove title-guard</code></pre></div>
         <p class="bite-more"><span>Next</span><a class="under" href="inspect.html">Inspect a downloaded plugin</a><a class="under" href="wiki-catalog.html">Plugin catalog</a><a class="under" href="wiki-plugin-api.html">Plugin API</a><a class="under" href="wiki-recipes.html">Code examples</a><a class="under" href="handbook.html">Command handbook</a></p>
       </div>
     </details></li>

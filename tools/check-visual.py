@@ -1,10 +1,10 @@
-"""Check the Fresco Script visual sandbox (templates, renderer, worker, layout).
+"""Check the Cedron visual sandbox (templates, renderer, worker, layout).
 
 Starts a local http.server on a free port for the repository, loads a
 same-origin harness page, runs every template in assets/play/visual-templates.json
 through assets/play/worker.js, renders the result with visual-preview.js and
 exercises the documented interactions and responsive widths. When the local
-fres binary is available, every template is also executed with `fres --safe`.
+cedr binary is available, every template is also executed with `cedr --safe`.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES_PATH = ROOT / "assets" / "play" / "visual-templates.json"
-FRES = Path.home() / "code" / "fresco-script" / "target" / "debug" / "fres"
+FRES = Path.home() / "code" / "cedron" / "target" / "debug" / "cedr"
 WIDTHS = [320, 390, 760, 1280]
 TONES = {"ok", "warn", "bad", "neutral"}
 PANEL_TYPES = {"checklist", "bars", "table", "form", "timeline", "log"}
@@ -35,7 +35,7 @@ HARNESS_HTML = """<!doctype html>
 </head><body><div id="mount"></div></body></html>"""
 
 
-# ---- Fresco Script document validation --------------------------------------
+# ---- Cedron document validation --------------------------------------
 
 def validate_doc(doc, where):
     assert isinstance(doc, dict), f"{where}: document must be an object"
@@ -133,35 +133,35 @@ def start_server():
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
 
-# ---- Fresco Script CLI checks ------------------------------------------------
+# ---- Cedron CLI checks ------------------------------------------------
 
 def run_fres(path, request=None):
     cmd = [str(FRES), "--safe", str(path)]
     if request is not None:
         cmd.append(json.dumps(request))
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
-    assert proc.returncode == 0, f"fres failed for {path.name} {request!r}: {proc.stderr.strip()}"
-    assert not proc.stderr.strip(), f"fres stderr for {path.name}: {proc.stderr.strip()}"
+    assert proc.returncode == 0, f"cedr failed for {path.name} {request!r}: {proc.stderr.strip()}"
+    assert not proc.stderr.strip(), f"cedr stderr for {path.name}: {proc.stderr.strip()}"
     try:
         doc = json.loads(proc.stdout)
     except json.JSONDecodeError as error:
-        raise AssertionError(f"fres output for {path.name} is not JSON: {proc.stdout[:200]!r}") from error
-    validate_doc(doc, f"fres {path.name} {request or 'view'}")
+        raise AssertionError(f"cedr output for {path.name} is not JSON: {proc.stdout[:200]!r}") from error
+    validate_doc(doc, f"cedr {path.name} {request or 'view'}")
     return doc
 
 
-def fres_checks(templates):
+def cedr_checks(templates):
     if not FRES.is_file():
-        print(f"fres: skipped (not found at {FRES})")
+        print(f"cedr: skipped (not found at {FRES})")
         return
-    print(f"fres: {FRES}")
+    print(f"cedr: {FRES}")
     with tempfile.TemporaryDirectory() as tmp:
         paths = {}
         for tpl in templates:
-            path = Path(tmp) / f"{tpl['id']}.fres"
+            path = Path(tmp) / f"{tpl['id']}.cedr"
             path.write_text(tpl["source"], encoding="utf-8")
             compiled = subprocess.run([str(FRES), "--check", str(path)], capture_output=True, text=True, timeout=20)
-            assert compiled.returncode == 0, f"fres --check {tpl['id']}: {compiled.stderr.strip()}"
+            assert compiled.returncode == 0, f"cedr --check {tpl['id']}: {compiled.stderr.strip()}"
             paths[tpl["id"]] = path
 
         # release-desk
@@ -174,7 +174,7 @@ def fres_checks(templates):
         assert approved["badge"]["tone"] == "ok" and "approved" in approved["badge"]["text"].lower(), approved["badge"]
         assert "Approval recorded" in [item["label"] for item in panel_of(approved, "checklist")["items"]]
         assert "Release approved" in [item["title"] for item in panel_of(approved, "timeline")["items"]]
-        print("fres release-desk: view, rerun, approve ok")
+        print("cedr release-desk: view, rerun, approve ok")
 
         # invoice-review
         path = paths["invoice-review"]
@@ -195,7 +195,7 @@ def fres_checks(templates):
         assert {field["id"]: field["value"] for field in form["fields"]} == {"amounts": "1250 abc 75", "note": "Line 2 pending"}
         reset = run_fres(path, {"action": "reset", "fields": {"amounts": "1 2"}})
         assert reset["badge"]["tone"] == "neutral" and panel_of(reset, "form")["fields"][0]["value"] == "1250 300 75"
-        print("fres invoice-review: view, validate valid/invalid, reset ok")
+        print("cedr invoice-review: view, validate valid/invalid, reset ok")
 
         # commit-guard
         path = paths["commit-guard"]
@@ -213,7 +213,7 @@ def fres_checks(templates):
         assert boundary["badge"]["tone"] == "ok"
         over = run_fres(path, {"action": "check", "fields": {"title": "APP-12345678901234567"}})
         assert over["badge"]["tone"] == "bad"
-        print("fres commit-guard: view, pass, prefix fail, length fail, boundary ok")
+        print("cedr commit-guard: view, pass, prefix fail, length fail, boundary ok")
 
 
 # ---- Browser harness ---------------------------------------------------------
@@ -352,7 +352,7 @@ def mount(page, tpl, request):
 def browser_checks(base, templates):
     by_id = {tpl["id"]: tpl for tpl in templates}
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path="/usr/bin/brave-browser", args=["--no-sandbox","--headless=new"])
         page = browser.new_page(viewport={"width": 1280, "height": 900})
         page.set_default_timeout(15000)
         errors = []
@@ -585,11 +585,11 @@ def main():
         source = tpl["source"]
         assert "(import (std json))" in source, f"{tpl['id']}: must import (std json)"
         assert "(json-encode" in source, f"{tpl['id']}: must return JSON with json-encode"
-        for forbidden in ("fresco/", "os/", "read-file", "write-file", "exec"):
+        for forbidden in ("cedron-lab/", "os/", "read-file", "write-file", "exec"):
             assert forbidden not in source, f"{tpl['id']}: host binding {forbidden}"
     print("templates:", ", ".join(f"{tpl['id']} ({tpl['name']})" for tpl in templates))
 
-    fres_checks(templates)
+    cedr_checks(templates)
 
     server, base = start_server()
     try:
