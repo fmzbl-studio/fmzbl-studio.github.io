@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Cedron Lite">
+  <rect width="64" height="64" rx="15" fill="#131C20"/>
+  <g fill="#76DBFF">
+    <path d="M10 38C10 23 20 13 35 13H56C52 22 46 26 35 26H30C21 26 16 31 10 38Z"/>
+  </g>
+  <g fill="#F8F6E9">
+    <path d="M11 44C17 34 25 30 35 30H45C39 46 27 52 11 52Z"/>
+  </g>
+</svg>

@@ -6,7 +6,8 @@
   const products = [
     ['cedron-lab.html','Cedron Lab','Desktop and terminal workspace','cedron-lab'],
     ['script.html','Cedron','Language and runtime','cedron'],
-    ['lite.html','Cedron Lab Lite','Browser workspace','cedron-lab']
+    ['lite.html','Cedron Lab Lite','Browser workspace','cedron-lite'],
+    ['plugins.html','Cedron Plugins','Project tools and rules','cedron-plugins']
   ]
   const navLink = (href,label,active=page===href) =>
     `<a href="${href}"${active?' aria-current="page"':''}>${label}</a>`

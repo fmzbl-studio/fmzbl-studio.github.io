@@ -15,6 +15,8 @@ with sync_playwright() as pw:
     page.goto(base)
     for name in ['cedron-lab','script','lite']:
         page.locator('.lab-products summary').click()
+        expect(page.locator('.lab-products img')).to_have_count(4)
+        assert len(set(page.locator('.lab-products img').evaluate_all('els => els.map(el => el.src)'))) == 4
         page.locator(f'.lab-products a[href="{name}.html"]').click()
         expect(page.locator('.mast h1 img')).to_be_visible()
         assert page.locator('.mast .intro').inner_text()
@@ -23,6 +25,8 @@ with sync_playwright() as pw:
     page.click('#inverse button')
     expect(page.locator('#inverse output')).to_have_text('x = 8')
     page.goto(base+'index.html#workbench')
+    if not page.locator('#workbench').evaluate('el => el.open'):
+        page.click('#workbench > summary')
     page.click('[data-primary="script"]')
     expect(page.locator('[data-result="script"]')).to_have_text('((x 7) (y 3))', timeout=15000)
     page.click('[data-id="orbit-library"]')
