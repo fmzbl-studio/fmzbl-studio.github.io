@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedron · FMZBL Lab</title>
+<meta name="description" content="A language for describing what a program must achieve, even when the steps to get there are still open.">
+<meta property="og:title" content="Cedron · FMZBL Lab"><meta property="og:description" content="A language for describing what a program must achieve, even when the steps to get there are still open.">
+<link rel="canonical" href="https://fmzbl.com/script.html">
+<link rel="icon" href="assets/cedron.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="launch.js"></script><script defer src="commons.js"></script>
+<style>
+.script-bites{margin:clamp(48px,6vw,96px) 0 clamp(56px,7vw,104px)}
+.script-bites .bite-body{max-width:860px}
+.script-bites .bite-body>p{max-width:62ch;margin-bottom:22px;color:#494944;letter-spacing:-.01em}
+.script-bites .specimen{max-width:640px;margin:26px 0 30px;border-radius:10px}
+.script-bites .specimen .source-bar{justify-content:flex-start;gap:18px}
+.script-bites .bite-body>pre,.script-bites .sample pre{background:#1c1c1b;color:var(--paper);border-radius:10px;padding:clamp(16px,2vw,26px);margin:22px 0;max-width:760px;overflow-x:auto;font:clamp(12px,1.05vw,14.5px)/1.65 var(--mono);white-space:pre}
+.script-bites pre code{font:inherit;background:none;padding:0;color:inherit}
+.script-bites .sample{max-width:760px;background:#1c1c1b;color:var(--paper);border-radius:10px;margin:22px 0;overflow:hidden;padding:0}
+.script-bites .sample pre{padding:18px 22px 22px;white-space:pre;overflow-x:auto;max-width:100%}
+.script-bites .sample figcaption{font:11px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ff907e;padding:16px 22px 0}
+.script-bites .story-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:26px 0 24px}
+.script-bites .story-steps>div{padding:22px 22px 26px 0}
+.script-bites .story-steps>div+div{border-left:1px solid var(--rule);padding-left:22px}
+.script-bites .story-steps h3{font-size:clamp(23px,2.1vw,30px);margin-bottom:10px}
+.script-bites .story-steps p{color:#494944;font-size:15px;line-height:1.55;margin:0}
+@media(max-width:760px){
+.script-bites .story-steps{grid-template-columns:1fr}
+.script-bites .story-steps>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+}
+</style>
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="cards/feature.css"></head><body class="lab-home script" data-app>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main"><section class="mast showcase">
+<div><h1><img src="assets/cedron.svg" width="64" height="64" alt="">Cedron</h1>
+<p class="intro">A language for describing what a program must achieve, even when the steps to get there are still open.</p></div>
+<div><p class="intro">In the Cedron playground, the Orbit operator keeps an expression symbolic, solves for an unknown and verifies each answer.</p>
+<div class="actions"><a class="solid" href="orbit.html">Explore Orbit →</a><a class="under" href="cedron.html#play">Edit a program</a><a class="under" href="wiki-learn.html">Cedron wiki →</a></div></div>
+</section>
+<div class="product-art" aria-hidden="true"></div>
+
+<section id="cards" aria-labelledby="cards-heading"><div><h2 id="cards-heading">Cards</h2><p>Write with a quiet AI editor. Cards reviews the sentence at your cursor, offers small edits you accept one at a time, and speaks through the Flock, a 78-card editorial deck. Orbit recalculates the next writing session as your draft grows.</p>
+<div class="install-box" id="cards-install"><strong>Install Cards</strong><p><a href="/cards/">Open Cards →</a> · <a href="/cards/install.html">Installation guide →</a> · <a href="/cards/cards.zip" download>Get the plugin ↓</a></p><p>Add Cards to your home screen from <strong>File → Install Cards</strong>, or run <code>cedron-lab plugin install cards</code> in Cedron Lab.</p></div></div>
+<a href="/cards/"><img src="assets/cards.png" width="1370" height="850" loading="lazy" alt="Cards writing workspace with its local editor and editorial deck"></a></section>
+<nav class="bites script-bites" aria-label="Start here">
+<ol>
+<li><details class="bite" id="orbit">
+<summary><span class="num">01</span><span class="bite-title">Solve backward.</span><span class="bite-note">Orbit</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>Most programs start with an input and calculate an answer. Orbit runs the same expression the other way. Inside <code>o[ ]o</code> an unknown stays symbolic: the engine follows the pipeline, simplifies it, differentiates it, or solves it and hands back the input.</p>
+<div class="sample"><figcaption>Orbit · solve backward</figcaption><pre><code>o[(-> x (+ 2) (* 3))]o[(<- 21)]o</code></pre></div>
+<p>The interpreter discovers an operator from two examples (<code>o[(discover ?f)]o</code>), keeps systems of equations exact as rationals, checks a proposed answer with <code>(!)</code> and teaches rewrites with <code>(=&gt; pattern replacement)</code>. <code>std/orbit</code> exposes all of it to ordinary functions.</p>
+<p class="bite-more"><span>Harder questions</span><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#beyond">Constraints, discovery, derivatives</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="beyond">
+<summary><span class="num">02</span><span class="bite-title">What else the engine does.</span><span class="bite-note">Symbolic operations</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>Orbit does more than invert one pipeline. It works on systems of equations, on unknown functions and on derivatives:</p>
+<pre><code>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o
+
+o[(= (?f 2) 4)
+  (= (?f 3) 9)]o[(discover ?f)]o[(!)]o[(?f 5)]o
+
+(import "std/orbit")
+(import "std/math")
+(orbit-line-through 1 5 3 9)
+(slope-at '(expt x 3) 'x 2)
+(orbit-predict '((2 4) (3 9)) 5)</code></pre>
+<p><code>(solve x y)</code> eliminates unknowns exactly over the rationals and verifies the solution before binding it. <code>(discover ?f)</code> searches for a rule that satisfies every example, then <code>(?f 5)</code> applies it. <code>std/orbit</code> and the <code>std/math</code> derivative expose the same algebra to ordinary functions: a line through two points, a slope, a prediction from examples.</p>
+<p class="bite-more"><span>Read the vocabulary</span><a class="under" href="wiki-script-reference-complete.html">Complete reference</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="workflows">
+<summary><span class="num">03</span><span class="bite-title">Inspect an AI workflow before it runs.</span><span class="bite-note">Typed workflows</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>A Cedron program can describe an AI workflow: prompts as <code>p"..."</code> literals, branches as <code>-&gt;</code> stages, a declared signature and an inlet. The same <code>cedr</code> command that runs the file also checks it. <code>cedr --typecheck</code> reports the types a prompt carries and a minimum model-call cost, and <code>--ai-tree</code> draws the route, all before a model is connected.</p>
+<div class="sample"><figcaption>Inspect a branch without calling anything</figcaption><pre><code>$ cedr --safe --ai-tree review.cedr
+□ mediator square
+├─ ○ "Compare the two reviews and list unresolved risks."
+├─ → forward
+│  ├─ ○ "Inspect the change for missing tests."
+│  └─ ○ "Propose the smallest regression test."
+└─ → forward
+   ├─ ○ "Inspect the change for compatibility risks."
+   └─ ○ "Identify which callers could break."</code></pre></div>
+<p>The checker is also a library. Call <code>(ai-typecheck source)</code> from inside a program, or declare typed regions with <code>(ai-types …)</code> and let <code>--typecheck</code> report them alongside the compile. The standalone runner refuses model access unless a host provides it. A workflow becomes something you can review in code review like any other expression.</p>
+<p class="bite-more"><span>Go deeper</span><a class="under" href="wiki-workflows.html">Typed workflows</a><a class="under" href="wiki-cookbook.html">Cookbook</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="one-runtime">
+<summary><span class="num">04</span><span class="bite-title">The same source, everywhere.</span><span class="bite-note">Where it runs</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>The same runtime ships three ways, and the source does not change between them.</p>
+<div class="story-steps">
+<div><h3>Terminal</h3><p><code>cedr</code> runs a file, passes arguments as <code>args</code>, pipes a report or starts a REPL. The CLI grants OS capabilities by default; <code>--safe</code> withholds them all.</p></div>
+<div><h3>Cedron Lab plugins</h3><p>Hooks, native panels and Scheduler tools are Cedron. A plugin declares its capabilities, and the same hook answers from the UI and from <code>cedron-lab plugin run</code>.</p></div>
+<div><h3>Browser</h3><p>The WebAssembly build runs the playground and Cedron Lab Lite in this tab. No install, no account, the same symbolic engine.</p></div>
+</div>
+<p>The Rust crate is the fourth host. It embeds the same runtime with an empty capability set by default, so the host decides which files, processes and networks a program can reach.</p>
+<p class="bite-more"><span>Reference</span><a class="under" href="wiki-embedding.html">Embed in Rust</a><a class="under" href="wiki-cli.html">Command line</a></p>
+</div>
+</details></li>
+
+
+</ol>
+</nav></main>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+</body></html>

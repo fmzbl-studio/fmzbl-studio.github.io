@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plugin catalog · FMZBL Lab wiki</title>
+<meta name="description" content="Plugin catalog · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-catalog.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
+<article><h1 id="plugin-catalog">Plugin catalog</h1>
+<p class="lead">Explore <a href="collection.html">Cedron Collection</a> for standalone apps and plugins. Each catalog entry includes instructions and the plugin source.</p>
+<section><h2 id="set-up-the-examples">Set up the examples</h2>
+<p>The examples use paths relative to the catalog root. Clone this snapshot once and run the commands from that folder.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git clone https://github.com/fmzbl-studio/cedron-collection.git
+cd cedron-collection</code></pre></div>
+<p>Read a manifest before installing it. For the difference between trying one hook and keeping a plugin in your project, see <a href="collection.html">the workshop</a>.</p>
+</section><section><h2 id="cedron-collection-products">Cedron Collection products</h2>
+<ul>
+<li><strong><a href="wiki-example-cards.html">Cards</a></strong> · Cards is a quiet writing studio for projects, Cards, drafts, research, tasks and writing sessions.</li>
+<li><strong><a href="wiki-example-agent-core.html">Agent Core</a></strong> · A reusable, pure-Cedron agent engine for Cedron Collection: an MCP-style tool, resource and prompt registry plus a deterministic observe → plan → act → verify loop, session/workspace memory, checkpoints, confirmations, audit, and an application-control protocol.</li>
+<li><strong><a href="wiki-example-writing-engine.html">Writing Engine</a></strong> · Reusable pure-Cedron writing engine and portable Card format library for Cards, Cedron Lab plugins and standalone scripts.</li>
+<li><strong><a href="wiki-example-wasm-forge.html">WebAssembly Forge</a></strong> · Pure-Cedron WebAssembly target showcase for Cedron Lab, built on the engine's <code>std/wasm</code> package.</li>
+<li><strong><a href="wiki-example-asm-studio.html">Assembly Studio</a></strong> · Pure-Cedron compilation target workbench for Cedron Lab, built on the engine's <code>std/asm</code> package.</li>
+<li><strong><a href="wiki-example-orbit-lab.html">Orbit Lab</a></strong> · Interactive pure-Cedron symbolic solving, constraint verification and pattern discovery showcase for Cedron Lab.</li>
+<li><strong><a href="wiki-example-lab-kernel.html">Lab Kernel</a></strong> · Pure-Cedron policy libraries shared by Cedron Lab.</li>
+<li><strong><a href="wiki-example-geometry-lab.html">Geometry Lab</a></strong> · Geometry Lab is a standalone and Cedron Lab plugin geometry playground for studying geometry by building constructions, measuring them and checking theorems with exact symbolic receipts.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-limits.html"><small>Previous</small>Runtime limits</a><a href="wiki-commit.html"><small>Next</small>Commit title workshop</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/tree/main/wiki-src">Edit this guide</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#set-up-the-examples">Set up the examples</a><a href="#cedron-collection-products">Cedron Collection products</a></aside></div></body></html>

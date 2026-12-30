@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing Cedron with the pure-Cedron suite · FMZBL Lab wiki</title>
+<meta name="description" content="Testing Cedron with the pure-Cedron suite · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-testing.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron · Runtime</div>
+<article><h1 id="testing-cedron-with-the-pure-cedron-suite">Testing Cedron with the pure-Cedron suite</h1>
+<p class="lead">Cedron 0.1.0 carries a tracked, executable test suite written in Cedron itself under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/cedron"><code>tests/cedron/</code></a>. The suites use the pure <code>std/test</code> framework and run on the standalone <code>cedr</code> binary. A small Rust host runner (<code>tests/cedron_suite.rs</code>) discovers the suite files, runs each in its own <code>cedr</code> process, parses <code>ok</code>/<code>skip</code>/<code>FAIL</code> and assertion totals, checks coverage of every embedded standard module, and prints the module -&gt; tests mapping. No test logic lives in Rust; Rust only drives <code>cedr</code> and audits the results and documentation.</p>
+<section><h2 id="commands">Commands</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code># Run all pure-Cedron suites and print the coverage mapping (about 1-2 min;
+# CEDRON_TEST_JOBS controls parallel suites, default 4).
+cargo test --locked --test cedron_suite -- --nocapture
+
+# Same runner as part of the normal workspace gates.
+cargo test --locked --workspace
+
+# Run one suite directly with the language binary.
+cargo run --locked --quiet --bin cedr -- tests/cedron/core_values.cedr
+
+# Run the pure workflow fixtures directly.
+cargo run --locked --quiet --bin cedr -- tests/cedron/workflows/math.cedr
+cargo run --locked --quiet --bin cedr -- --typecheck tests/cedron/workflows/typed.cedr
+
+# Existing standalone test examples and category suites still work.
+cargo run --locked --quiet --bin cedr -- examples/test_suite.cedr
+cargo run --locked --quiet --bin cedr -- --safe tests/category/routes.cedr</code></pre></div>
+<p>The runner can also be invoked with a single job for deterministic timing: <code>CEDRON_TEST_JOBS=1 cargo test --locked --test cedron_suite -- --nocapture</code>.</p>
+</section><section><h2 id="suite-layout">Suite layout</h2>
+<p>Each top-level <code>tests/cedron/*.cedr</code> file is a suite that imports <code>"std/test"</code>, registers tests with <code>define-test</code>, and ends with <code>(run-report)</code>. Helper modules used to test local imports live under <code>tests/cedron/lib/</code>; workflow fixtures live under <code>tests/cedron/workflows/</code>. The runner ignores subdirectories when discovering suites.</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Focus groups</th>
+<th>Snapshot (passed / skipped / assertions)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core_values.cedr</code></td>
+<td>core numeric tower, values, strings, collections, hash/sets, ports, records, streams/promises/transducers, deterministic property table</td>
+<td>11 / 0 / 122</td>
+</tr>
+<tr>
+<td><code>core_forms.cedr</code></td>
+<td>closures, tail calls, forms, control, match, macros (<code>syntax-rules</code>, <code>syntax-case</code>, local syntax), arrows, parameters/dynamic-wind/continuations, exceptions/guard/try</td>
+<td>11 / 0 / 78</td>
+</tr>
+<tr>
+<td><code>orbit.cedr</code></td>
+<td>reader lowerings, arithmetic/simplify/expand/differentiate, solver/verify/inspect, functions/scopes/composition, rewriting/matching, discovery, <code>std/orbit</code> algebra/rules/search libraries, inert host calls, unsupported-stage gaps, limits</td>
+<td>13 / 0 / 121</td>
+</tr>
+<tr>
+<td><code>modules.cedr</code></td>
+<td>local imports, prefixes, namespace-list imports, <code>include</code>, transitive macros, <code>std</code> aggregate, aggregate identities</td>
+<td>3 / 0 / 22</td>
+</tr>
+<tr>
+<td><code>workflows.cedr</code></td>
+<td>local workflow execution, inlet <code>(&amp;)</code>, gates/declarations, typecheck reports, <code>ai-types</code>, offline prompt rejection</td>
+<td>3 / 0 / 30</td>
+</tr>
+<tr>
+<td><code>property.cedr</code></td>
+<td>deterministic LCG tables, list/sort/fold invariants, JSON/CSV/UTF-8/hex/base64/sexp/diff round trips, regex tables, date civil/epoch round trips, schema bounds, hash/id determinism, heap/tree/graph invariants, schedule monotonicity</td>
+<td>12 / 0 / 460</td>
+</tr>
+<tr>
+<td><code>std_core.cedr</code></td>
+<td><code>std/list</code>, <code>vector</code>, <code>string</code>, <code>char</code>, <code>math</code>, <code>predicate</code>, <code>fold</code>, <code>sort</code>, <code>zip</code>, <code>group</code>, <code>alist</code>, <code>map</code>, <code>set</code>, <code>flow</code></td>
+<td>14 / 0 / 229</td>
+</tr>
+<tr>
+<td><code>std_data.cedr</code></td>
+<td><code>std/json</code>, <code>format</code>, <code>template</code>, <code>date</code>, <code>cli</code>, <code>path</code>, <code>ansi</code>, <code>color</code>, <code>bytes</code>, <code>async</code>, <code>regex</code>, <code>csv</code>, <code>statistics</code></td>
+<td>14 / 0 / 262</td>
+</tr>
+<tr>
+<td><code>std_algo.cedr</code></td>
+<td><code>std/option</code>, <code>result</code>, <code>lazy</code>, <code>schema</code>, <code>event</code>, <code>state-machine</code>, <code>retry</code>, <code>heap</code>, <code>deque</code>, <code>tree</code>, <code>graph</code>, <code>parser</code>, <code>sexp</code>, <code>diff</code>, <code>similarity</code></td>
+<td>15 / 0 / 248</td>
+</tr>
+<tr>
+<td><code>std_ai.cedr</code></td>
+<td><code>std/prompt</code>, <code>model</code>, <code>agent</code>, <code>memory</code>, <code>eval</code>, <code>log</code>, <code>hash</code>, <code>id</code>, <code>schedule</code>, <code>jsonl</code></td>
+<td>10 / 0 / 213</td>
+</tr>
+<tr>
+<td><code>std_lab.cedr</code></td>
+<td><code>std/cedron-lab</code> plus text/policy/routing/validate/prompt/orchestrate/core/plugins pure helpers, <code>std/category/finite</code>, <code>markov</code>, <code>routes</code></td>
+<td>12 / 0 / 108</td>
+</tr>
+<tr>
+<td><code>std_ui.cedr</code></td>
+<td><code>std/ui</code> aggregate and all twelve <code>std/ui/*</code> modules: core, theme, a11y, route, form, chart, layout, widgets, overlays, navigation, component, ascii</td>
+<td>13 / 0 / 94</td>
+</tr>
+<tr>
+<td><code>std_host.cedr</code></td>
+<td>pure-safe surface of <code>std/io</code>, <code>os</code>, <code>time</code>, <code>process</code>, <code>terminal</code>, <code>http</code>, <code>graphics</code>, <code>window</code>, plus missing-host-binding errors</td>
+<td>8 / 0 / 121</td>
+</tr>
+<tr>
+<td><code>std_targets.cedr</code></td>
+<td><code>std/wasm</code> aggregate and layers, <code>std/asm</code> aggregate and core/x86_64/aarch64/wasm32/elf/solve/flow</td>
+<td>13 / 0 / 55</td>
+</tr>
+<tr>
+<td><code>std_test.cedr</code></td>
+<td><code>std/test</code> metadata, labels, summary helpers, assertion macros, one skipped test</td>
+<td>2 / 1 / 23</td>
+</tr>
+</tbody>
+</table>
+<p>Snapshot from 2026-12-29: <strong>15 suites, 154 passed, 1 skipped, 0 failed, 2186 assertions</strong>. Counts are a snapshot; the runner prints live values on every run. Suite files run sequentially inside each <code>cedr</code> process and are isolated from one another.</p>
+</section><section><h2 id="coverage-inventory">Coverage inventory</h2>
+<p>Core language areas required by the runner (<code>REQUIRED_GROUPS</code>):</p>
+<ul>
+<li><code>core/numeric</code>, <code>core/values</code>, <code>core/strings</code>, <code>core/collections</code>, <code>core/ports</code>, <code>core/records</code>, <code>core/streams</code>: numeric tower, booleans, characters, strings, symbols, pairs/lists, vectors, bytevectors, hash tables/sets, records, ports, promises/streams/transducers and deterministic tables.</li>
+<li><code>core/forms</code>, <code>core/control</code>, <code>core/macros</code>, <code>core/closures</code>, <code>core/tailcalls</code>, <code>core/arrows</code>, <code>core/dynamic</code>, <code>core/exceptions</code>: definitions, lexical closures, proper tail calls, binding/control forms, quasiquote, pattern matching, macros, <code>-&gt;</code>/<code>-&gt;&gt;</code>, parameters/dynamic-wind, continuations and every error-handling form.</li>
+<li><code>orbit</code>, <code>workflows</code>, <code>modules</code>, <code>property</code>: the specified Orbit operator stages and errors, local workflow/typecheck surface, local/aggregate module imports, and deterministic property/round-trip tables.</li>
+<li>All 102 embedded catalog modules in <code>src/module/catalog.rs</code> have a group named exactly after the module path; the runner fails if any is missing. Aggregate groups <code>std/ui</code> and <code>std/cedron-lab</code> are also required. The runner prints each group and its registered tests.</li>
+</ul>
+<h3 id="module---suite-mapping">Module -&gt; suite mapping</h3>
+<p>The runner's live output is authoritative for module -&gt; individual test names. The static mapping below shows which suite owns each catalog module:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Suite file(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std/category/finite</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/category/markov</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/category/routes</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/list</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/vector</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/string</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/char</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/math</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/predicate</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/fold</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/sort</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/zip</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/group</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/alist</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/map</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/set</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/orbit</code></td>
+<td><code>orbit.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/orbit/algebra</code></td>
+<td><code>orbit.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/orbit/rules</code></td>
+<td><code>orbit.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/orbit/search</code></td>
+<td><code>orbit.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/flow</code></td>
+<td><code>std_core.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ai</code></td>
+<td><code>workflows.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/json</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/format</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/template</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/date</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/test</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std_test.cedr</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>std/cli</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/path</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ansi</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/color</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/bytes</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/async</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/regex</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/csv</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/statistics</code></td>
+<td><code>std_data.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/option</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/result</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/lazy</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/schema</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/event</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/state-machine</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/retry</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/heap</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/deque</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/tree</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/graph</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/parser</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/sexp</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/diff</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/prompt</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/model</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/similarity</code></td>
+<td><code>std_algo.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/agent</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/memory</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/eval</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/log</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/hash</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/id</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/schedule</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/jsonl</code></td>
+<td><code>std_ai.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/text</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/policy</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/routing</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/validate</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/prompt</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/orchestrate</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/core</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/cedron-lab/plugins</code></td>
+<td><code>std_lab.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/core</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/theme</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/a11y</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/route</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/form</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/chart</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/layout</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/widgets</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/overlays</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/navigation</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/component</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/ui/ascii</code></td>
+<td><code>std_ui.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/graphics</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/window</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/io</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/os</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/time</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/process</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/terminal</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/http</code></td>
+<td><code>std_host.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/wasm</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/wasm/leb128</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/wasm/opcodes</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/wasm/builder</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/wasm/compiler</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/core</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/x86_64</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/aarch64</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/wasm32</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/elf</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/solve</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm/flow</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+<tr>
+<td><code>std/asm</code></td>
+<td><code>std_targets.cedr</code></td>
+</tr>
+</tbody>
+</table>
+<p>Aggregates: <code>std</code> is exercised in <code>modules.cedr</code>; <code>std/ui</code> in <code>std_ui.cedr</code>; <code>std/cedron-lab</code> in <code>std_lab.cedr</code>; <code>std/orbit</code> in <code>orbit.cedr</code>.</p>
+</section><section><h2 id="writing-tests-in-cedron">Writing tests in Cedron</h2>
+<ul>
+<li>Import <code>"std/test"</code> and register tests with <code>(define-test (group name) ...)</code> or <code>(define-test "name" ...)</code>. Use <code>define-test-skipped</code> for pending assertions.</li>
+<li>Group names for standard modules MUST equal the module path (for example <code>std/list</code>), because the runner derives the coverage map from report labels and checks the catalog against it. Core/domain groups use the <code>core/...</code> prefix or the names <code>orbit</code>, <code>workflows</code>, <code>modules</code>, <code>property</code>.</li>
+<li>Use <code>assert</code>, <code>assert-true</code>, <code>assert-false</code>, <code>assert-equal</code>/<code>assert-eq</code>, <code>assert-not-equal</code> and <code>assert-error</code>. <code>assert-error</code> succeeds on any raised error, including missing host bindings.</li>
+<li>Compare structural data containing rationals or complex numbers with a recursive numeric comparator (<code>tree=?</code> in the suites). The 0.1.0 Steel <code>equal?</code> backend does not equate rationals or complexes nested in composite pairs/vectors, so plain <code>assert-equal</code> on nested numeric lists gives false negatives even when written forms match.</li>
+<li>Keep tests pure-safe: no filesystem writes, process execution, network, terminal output, model calls or clock-dependent assertions. The host suite uses read-only clock queries and synthetic result data; host effects are covered by the Rust OS-host/CLI tests instead.</li>
+<li>Do not print to stdout from tests; the runner parses the <code>std/test</code> report lines on stdout.</li>
+<li>The suite is deterministic: property tables use fixed LCG seeds and explicit boundary values.</li>
+</ul>
+</section><section><h2 id="standard-library-semantics-audit-and-known-gaps">Standard-library semantics audit and known gaps</h2>
+<p>The pure suite intentionally pins current 0.1.0 behavior, including places where implementation and earlier wording differ. These are the audited gaps/quirks:</p>
+<ol type="1">
+<li><strong>Orbit stage vocabulary.</strong> <code>integrate</code>, <code>substitute</code>, <code>normalize</code> and <code>witness</code> are not Orbit stages in 0.1.0. They remain inert symbolic calls (tested in <code>orbit.cedr</code>); <code>orbit-at</code>/symbolic <code>let</code> cover substitution and <code>std/orbit/rules</code> <code>orbit-normalize</code> covers repeated rule normalization. No symbolic integration or witness stage exists.</li>
+<li><strong>Missing template keys.</strong> <code>std/template</code> renders a missing <code>{{key}}</code> as <code>#false</code> instead of an empty string. The test pins <code>"Hi #false"</code>.</li>
+<li><strong>CLI <code>--</code> terminator.</strong> <code>std/cli</code> <code>cli-parse</code> accepts <code>--</code>, but a positional currently resets the literal flag so only the first token after <code>--</code> is reliably protected. The test uses one token after <code>--</code>.</li>
+<li><strong>List/sort/fold edges.</strong> <code>std/list</code> <code>interleave</code> returns interleaved items in reverse order; <code>unzip</code> (in <code>std/list</code> and <code>std/zip</code>) expects dotted pairs while <code>zip</code> produces proper two-element lists; <code>std/sort</code> <code>bottom</code> sorts with the reversed comparator; <code>std/fold</code> <code>fold-map</code> expects the callback to return <code>(new-accumulator value)</code> and collects the second item. Tests pin these shapes and document them so they are not mistaken for uncovered behavior.</li>
+<li><strong>Async argument order.</strong> <code>std/async</code> <code>async-sequence</code> takes <code>(callbacks value)</code>, while <code>async-map</code> takes <code>(values callback)</code>.</li>
+<li><strong>State-machine predicate.</strong> <code>std/state-machine</code> <code>machine-transition?</code> returns <code>#f</code> for default transitions (fields initialized to <code>#f</code> rather than <code>()</code>); explicit procedures produce <code>#t</code>.</li>
+<li><strong>Retry predicate truthiness.</strong> <code>std/retry</code> <code>retry-policy?</code> returns the last association pair rather than <code>#t</code>; tests use it as a truthy predicate.</li>
+<li><strong>Nested numeric equality.</strong> <code>equal?</code> does not equate rationals or complex numbers nested inside pairs/vectors; all suites use numeric comparison helpers where needed.</li>
+<li><strong>Missing path-kind.</strong> The standalone host reports an OS error for <code>os/path-kind</code> on a missing path rather than returning <code>#f</code>; the suite limits <code>std/os</code> testing to lexical helpers and procedure availability.</li>
+<li><strong>Repeated module import with prefix.</strong> Importing the same local module both unprefixed and with a prefix can fail when the module defines a macro; the module suite uses distinct helper modules for each import style.</li>
+<li><strong>Host-only surfaces.</strong> <code>std/graphics</code>, <code>std/window</code>, <code>std/cedron-lab/core</code> and <code>std/cedron-lab/plugins</code> effectful calls report missing bindings in the standalone CLI; tests cover pure builders/helpers and assert the missing-binding errors. Model-backed prompts and external workflow modules are rejected offline by design.</li>
+</ol>
+</section><section><h2 id="specification-and-reference-completeness-audit">Specification and reference completeness audit</h2>
+<ul>
+<li><code>docs/SPEC.md</code> now specifies source/reader rules, value and numeric models, all special forms and control/exception/dynamic-state rules, records, workflow entries and embedded typechecking, module resolution and limits, the complete Orbit grammar/operators/stages/limits and the explicit absent stages, the host capability boundary and error/timeout model.</li>
+<li><code>docs/REFERENCE.md</code> documents the CLI, value model, language forms, modules, pure/host module APIs, AI workflow bridge, Rust embedding API and limits. Section 10 records the known 0.1.0 gaps above. Section 11 is a generated export index listing every public definition in <code>src/std/**/*.cedr</code> (3058 definitions across 102 catalog modules, excluding <code>%</code>-prefixed private helpers); <code>tests/cedron_suite.rs</code> contains a documentation audit test that scans the embedded catalog sources and fails if any public export or module is missing from <code>REFERENCE.md</code>, or if a catalog module is missing from this document.</li>
+<li>Earlier reference wording that promised empty-string template misses, unconditional <code>--</code> protection, or Orbit integration/witness stages has been corrected or explicitly qualified rather than silently left stale.</li>
+<li>Remaining documentation gap: the export index lists names and module grouping, not per-helper prose for every UI/graphics/window helper. The grouped API descriptions in section 4 of <code>REFERENCE.md</code> remain the semantic guide for those families.</li>
+</ul>
+</section><section><h2 id="remaining-test-gaps">Remaining test gaps</h2>
+<p>Honest boundaries of this step:</p>
+<ul>
+<li>The pure suite asserts module-level coverage (every one of the 102 embedded modules has tests) and substantial API coverage, but it is not exhaustive per exported function. Coverage is mapped group -&gt; tests, not line/branch coverage; optional <code>cargo llvm-cov</code> remains the tool for instruction coverage.</li>
+<li>The <code>std/test</code> failure-reporting path (intentional failing assertion, failure text, non-zero exit code) is verified by <code>examples/test_suite.cedr</code> and Rust <code>tests/stdlib_extended.rs</code>, not inside the always-passing pure runner (which would otherwise fail itself). The pure suite covers metadata/summary helpers, all assertion macros and a skipped test.</li>
+<li>Host-effect behavior (filesystem writes/confined paths, process execution, TCP/HTTP loopback, terminal raw mode, random seeding, graphics/window rendering and snapshots, Cedron Lab Core API calls) is exercised by the existing Rust <code>tests/os_host.rs</code>, <code>tests/cli.rs</code>, <code>tests/superpowers.rs</code> and UI/architecture tests. The pure suite intentionally exercises only pure-safe helpers, pure builders and missing-binding diagnostics.</li>
+<li>Model-backed workflow calls and external workflow modules need a host <code>ModelHost</code>/resolver; the standalone suite verifies local workflow execution, typechecking/cost reports, embedded <code>std/ai</code> helpers, prompt rejection and fixture execution instead.</li>
+<li>Module rejection paths (cycles, duplicate exports, oversized/missing modules, symlink escapes) are covered in Rust <code>tests/module.rs</code>; pure Cedron cannot catch top-level import compile errors inside a test.</li>
+<li>Known gaps in items 1-11 above remain implementation limitations, not test omissions; each is pinned or documented so future fixes update both code and tests deliberately.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-optimization.html"><small>Previous</small>Runtime optimization</a><a href="wiki-script-category-finite.html"><small>Next</small>Finite category</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/TESTING.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#commands">Commands</a><a href="#suite-layout">Suite layout</a><a href="#coverage-inventory">Coverage inventory</a><a href="#writing-tests-in-cedron">Writing tests in Cedron</a><a href="#standard-library-semantics-audit-and-known-gaps">Standard-library semantics audit and known gaps</a><a href="#specification-and-reference-completeness-audit">Specification and reference completeness audit</a><a href="#remaining-test-gaps">Remaining test gaps</a></aside></div></body></html>

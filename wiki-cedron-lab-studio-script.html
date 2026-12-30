@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron · Scan a transmission · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron · Scan a transmission · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-studio-script.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron--scan-a-transmission">Cedron · Scan a transmission</h1>
+<p class="lead">Four readings arrive from a lunar receiver. You need to know which signals are strong enough to answer and which readings are damaged. Write a small program that prints a log you can read at a glance.</p>
+<section><h2 id="try-one-comparison">Try one comparison</h2>
+<p>Install the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron#start-here-your-first-program">standalone Cedron runner</a>. You can complete this lesson without the Cedron Lab app. Open Terminal or PowerShell in a practice folder and run each line.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --version
+cedr --safe --eval '(&gt;= 70 70)'</code></pre></div>
+<p>After the version, look for <code>#t</code>, which means true. The operation comes first inside the parentheses. Here you're asking whether 70 is greater than or equal to 70. Change the first number to 69 and you'll see <code>#f</code> for false.</p>
+</section><section><h2 id="turn-the-comparison-into-a-log">Turn the comparison into a log</h2>
+<p>Save this as a plain text file called <code>scan.cedr</code> in the same folder.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define (classify reading)
+  (let ((power (string-&gt;number reading)))
+    (cond
+      ((not power) "Check the sensor")
+      ((&gt;= power 70) "Open channel")
+      (else "Keep listening"))))
+
+(define (log-reading reading)
+  (displayln (string-append reading " | " (classify reading))))
+
+(for-each log-reading args)</code></pre></div>
+<p>The last line drives the program. Each word you type after the filename becomes an item in <code>args</code>. For each item, <code>log-reading</code> prints the original text beside the decision from <code>classify</code>. A damaged reading like <code>static</code> fails the number conversion and gets its own message.</p>
+</section><section><h2 id="replay-the-transmission">Replay the transmission</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --safe --check scan.cedr
+cedr --safe scan.cedr 69 70 static 92</code></pre></div>
+<p>The check should finish quietly. The second command should print this log.</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>69 | Keep listening
+70 | Open channel
+static | Check the sensor
+92 | Open channel
+#t</code></pre></div>
+<p>The final <code>#t</code> is the return value of <code>for-each</code>. If you only see <code>#t</code>, check that you included readings after the filename. Keep <code>--safe</code> before the filename. This program needs no network access, file operations or AI model.</p>
+</section><section><h2 id="find-the-quietest-signal">Find the quietest signal</h2>
+<p>Try raising the threshold in <code>classify</code> to 90. Run the same four readings again. Now only 92 opens the channel. Add 89 and 90 to the end of the command to check the new boundary.</p>
+<p>Want to call the same rule inside the app? <a href="wiki-cedron-lab-studio.html">Build a local Cedron Lab plugin</a>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-studio.html"><small>Previous</small>Catch a signal</a><a href="wiki-plugin-framework-reference.html"><small>Next</small>Plugin framework</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/studio/cedron.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#try-one-comparison">Try one comparison</a><a href="#turn-the-comparison-into-a-log">Turn the comparison into a log</a><a href="#replay-the-transmission">Replay the transmission</a><a href="#find-the-quietest-signal">Find the quietest signal</a></aside></div></body></html>

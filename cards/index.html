@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cards · Writing workspace</title>
+<meta name="theme-color" content="#183f36"><meta name="description" content="A local writing workspace for Cards, drafts, research, tasks, project goals and a pure-Cedron writing engine. Built with Cedron.">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="mark.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="desk.css">
+<script defer src="/launch.js"></script><script type="module" src="ui.js"></script><script type="module" src="flock-ui.js"></script><script type="module" src="editor.js"></script><script type="module" src="desk.js"></script><script type="module" src="ca.js"></script></head>
+<body>
+<header><a class="brand" href="/collection.html"><img src="mark.svg" width="36" alt="">Cards</a>
+<button id="library">Library</button><button id="plan">Plan</button><button id="agentOpen" title="Chat with the Cards editor agent and control the workspace" aria-haspopup="dialog">Chat</button><button id="caOpen" title="Visualize the cellular automata structure behind your text">Matrix</button><button id="settings" title="Cards settings">Settings</button>
+<span id="status" role="status"></span>
+<button id="theme" title="Switch between field paper and dark mode" aria-label="Toggle dark mode">Night</button>
+<button id="fullscreen">Full screen</button>
+<button id="focus">Focus</button>
+<button id="files" class="primary">File ↓</button>
+</header>
+<main>
+<aside id="left">
+<div class="row"><h2>Project</h2><button id="create">＋ New</button></div>
+<select id="projects" aria-label="Projects"></select>
+<details><summary>Manage projects</summary>
+<button id="rename">Rename</button><button id="archive">Archive</button>
+<label><input type="checkbox" id="archived"> Show archived</label></details>
+<hr>
+<input type="search" id="search" placeholder="Search text or tags" aria-label="Search this project">
+<div class="row actions"><button id="newCard">＋ Card</button><button id="newDraft">＋ Draft</button><button id="newTemplate">＋ Template</button></div>
+<div id="documents"></div>
+<label class="bin"><input type="checkbox" id="trash"> Show trash</label>
+</aside>
+<p id="empty" hidden></p>
+<section id="editor">
+<div class="row top"><span id="kind"></span><span id="words"></span><button id="snapshot">Snapshot</button><button id="history">History</button></div>
+<input id="title" aria-label="Card title" placeholder="Untitled" autocomplete="off">
+<input id="tags" aria-label="Tags" placeholder="Add tags, separated by commas">
+<div class="row tools" role="toolbar" aria-label="Markdown">
+<button data-format="**" aria-label="Bold" title="Bold (Ctrl+B)"><b>B</b></button>
+<button data-format="*" aria-label="Italic" title="Italic (Ctrl+I)"><i>I</i></button>
+<button data-line="## " aria-label="Heading">H₂</button>
+<button data-line="- " aria-label="List">• List</button>
+<button data-line="> " aria-label="Quote">“ ”</button>
+<button id="preview">Preview</button></div>
+<textarea id="draft" aria-label="Card text" placeholder="Start writing…" spellcheck="true"></textarea>
+<article id="reading" hidden></article>
+<section id="suggestion" hidden aria-label="Suggested edit">
+<div class="suggestionHead"><div id="editCard" aria-hidden="true"></div>
+<div class="suggestionTitle"><strong id="editTitle"></strong><small id="editCardPrompt"></small></div>
+<button id="skip">Dismiss</button></div>
+<div id="diff"></div>
+<div class="row"><small id="explanation"></small><button class="primary" id="accept">Accept edit</button></div>
+</section>
+<section id="studio" hidden aria-label="Writing studio proposal">
+<div class="suggestionHead"><div class="suggestionTitle"><strong id="studioTitle">Proposed next section</strong><small id="studioMeta"></small></div><button id="studioDismiss" type="button">Dismiss</button></div>
+<div id="studioTags" class="studioTags"></div>
+<article id="studioProposal" class="studioProposal"></article>
+<ul id="studioRationale" class="studioRationale"></ul>
+<div class="row"><button id="studioAlt" type="button">Alternative</button><span class="grow"></span><button class="primary" id="studioAccept" type="button">Insert proposal</button></div>
+</section>
+<section id="analysis" hidden aria-label="Writing analysis">
+<div class="row"><strong id="analysisLabel">Writing analysis</strong><button id="analysisClose" type="button">Close</button></div>
+<p id="analysisSummary"></p>
+<p id="analysisScores" class="analysisScores"></p>
+<ul id="analysisNotes" class="analysisNotes"></ul>
+</section>
+<div class="row studioBar" role="group" aria-label="Writing studio controls">
+<span class="studioLabel">Writing studio</span>
+<select id="predictMode" aria-label="Prediction mode">
+<option value="auto">Auto</option><option value="verse">Verse</option><option value="paragraph">Paragraph</option><option value="narrative">Narrative</option><option value="essay">Essay</option><option value="outline">Outline</option><option value="descriptive">Description</option><option value="persuasive">Persuasive</option><option value="argument">Argument</option><option value="informative">Informative</option>
+</select>
+<select id="predictLength" aria-label="Desired length">
+<option value="auto">Auto length</option><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option>
+</select>
+<button id="predict" class="primary" type="button" title="Predict the next section with the pure-Cedron writing engine">Predict next section</button>
+<button id="analyze" type="button" title="Run writing-engine grammar, style, readability and structure analysis">Analyze</button>
+<button id="review" type="button" title="Ask for a recommendation for the current sentence or selection">Ask for recommendation</button>
+<span id="studioStatus" role="status"></span>
+</div>
+<div class="row assistant"><button id="deck" title="Draw a prompt from the Flock editorial deck">Flock · 78</button><button id="configure" title="Configure the editing assistant">✦ Editor</button>
+<button type="button" data-agent-open title="Chat with the Cards editor agent and control the workspace">Chat agent</button>
+<span id="editorStatus" role="status">Off</span><button id="pauseAI" hidden>Pause</button><button id="undoAI" hidden>Undo edit</button></div>
+<div class="row bottom"><span id="local">This device only</span><a href="install.html">Install</a><button id="remove">Move to trash</button></div>
+</section>
+<aside id="right">
+<section class="schedule"><h2>Writing plan</h2>
+<span id="count"></span><progress id="progress" value="0" aria-label="Draft progress"></progress>
+<div class="row"><label>Word goal<input id="goal" type="number" min="1" max="1000000" required></label><label>Sessions left<input id="sessions" type="number" min="1" max="365" required></label></div>
+<p id="pace"></p><small>Orbit counts drafts only</small></section>
+<div class="row taskHead"><h2>Tasks</h2><span id="taskCount"></span><select id="taskFilter" aria-label="Filter tasks"><option value="all">All</option><option value="open">Open</option><option value="done">Done</option></select></div>
+<form id="taskForm">
+<input id="task" placeholder="Add a task…" aria-label="Task" required>
+<input type="date" id="due" aria-label="Due date">
+<select id="priority" aria-label="Priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select>
+<button class="primary">Add</button></form>
+<div id="tasks"></div>
+<section class="agentContextPanel">
+<h2>Agent context</h2>
+<p>Notes for the agent about this project: audience, voice, facts to keep in mind.</p>
+<textarea id="agentContext" rows="4" placeholder="Who is this for? What should the agent know?" aria-label="Context for the agent"></textarea>
+</section>
+
+</aside>
+</main>
+<dialog id="agentChat" class="agentChatDialog" aria-labelledby="agentTitle">
+<div class="agentChatBody">
+<div class="agentChatHead"><div><small>Cedron · Agent Core</small><h2 id="agentTitle">Plan and chat with Cards</h2></div><button type="button" id="agentClose" class="agentClose" aria-label="Close agent chat">Close</button></div>
+<p class="agentIntro">Ask writing questions, plan a change, or control Cards. Conversation memory keeps the last 12 messages. The deterministic offline agent uses the pure-Cedron agent-core loop with audit and confirmation for edits and deletes. No network or model runs by default.</p>
+<div id="agentTranscript" class="agentTranscript" aria-live="polite"></div>
+<section id="agentPending" class="agentPending" hidden aria-label="Confirmation required">
+<strong>Confirmation required</strong>
+<p>This action has not run. Approve to execute it or deny to discard it.</p>
+<pre id="agentPendingAction"></pre>
+<pre id="agentPreview" hidden></pre>
+<div class="row"><button id="agentApprove" type="button" class="primary">Approve</button><button id="agentDeny" type="button">Deny</button></div>
+</section>
+<form id="agentForm" class="agentForm">
+<input id="agentInput" autocomplete="off" aria-label="Message to Cards agent" placeholder="Plan, ask a question, or describe an edit first…">
+<button id="agentSend" class="primary">Send</button>
+</form>
+<div class="row agentTools">
+<button id="agentSummarize" type="button">Summarize</button>
+<button id="agentNew" type="button">New chat</button>
+<button id="agentCancel" type="button">Cancel</button>
+<span id="agentStatus" role="status"></span>
+</div>
+<details class="agentAudit"><summary>Plan &amp; audit</summary><pre id="agentAudit"></pre></details>
+</div>
+</dialog>
+<dialog id="preferences" aria-labelledby="prefTitle">
+<form id="prefForm">
+<div class="row"><img src="mark.svg" width="44" alt=""><span>Cards &nbsp; / &nbsp; Settings</span><button type="button" id="closeSettings">Close</button></div>
+<h2 id="prefTitle">Settings</h2>
+<p>Choose how Cards looks and how the editor helps you. Recommendations never change your writing automatically; compare each suggestion before accepting it. The Cedron writing engine also surfaces grammar, style, readability and structure feedback.</p>
+<label>Appearance<select id="prefTheme"><option value="light">Field paper</option><option value="dark">Night bench</option></select></label>
+<label>Assistant<select id="engine">
+<option value="lite">Local AI · LFM2.5 350M · 229 MB</option>
+<option value="balanced">Local AI · Qwen2.5 0.5B · 398 MB</option>
+<option value="rules">Cedron checks only · no model</option>
+<option value="off">Off</option></select></label>
+<div class="row"><label>Editing style<select id="styleMode"><option value="proofread">Proofread</option><option value="clarity">Clarify</option><option value="concise">Shorten</option></select></label>
+<label>Review timing<select id="idle"><option value="1200">After 1.2 s</option><option value="2500" selected>After 2.5 s</option><option value="5000">After 5 s</option><option value="0">On request</option></select></label></div>
+<label><input type="checkbox" id="notesAI"> Include Cards in automatic reviews</label>
+<label><input type="checkbox" id="autoSuggest"> Show editor recommendations while I write</label>
+<p id="privacy"></p>
+<p class="prefNote">Recommendations only: nothing is inserted or changed unless you click <strong>Accept edit</strong>. Use <strong>Ask for recommendation</strong> whenever you want feedback.</p>
+<div class="row"><button type="button" id="noAI">Write without AI</button><button class="primary" id="saveAI">Enable</button></div>
+</form></dialog>
+<dialog id="flock" aria-labelledby="flockTitle">
+<div class="flockHead"><div><small>Cedron · Editorial deck</small><h2 id="flockTitle">The Flock</h2>
+<p>Seventy-eight illustrated prompts for the pause between sentences. Draw one for a fresh angle. The editor also speaks through these cards when it offers a change.</p></div>
+<button type="button" id="flockClose">Close</button></div>
+<div class="flockBar"><div class="flockFilters" role="group" aria-label="Card families">
+<button type="button" data-family="all" class="active">All 78</button>
+<button type="button" data-family="Guides">Guides</button>
+<button type="button" data-family="Feathers">Feathers</button>
+<button type="button" data-family="Tides">Tides</button>
+<button type="button" data-family="Seeds">Seeds</button>
+<button type="button" data-family="Signals">Signals</button></div>
+<button type="button" class="primary" id="flockDraw">Draw a card</button></div>
+<section id="flockReading" aria-live="polite"></section>
+<div id="flockGrid" class="flockGrid"></div>
+</dialog>
+<dialog id="versions"><form method="dialog"><button>Close</button></form><h2>Version history</h2><div id="versionList"></div></dialog>
+<dialog id="templates" aria-labelledby="templatesTitle">
+<form method="dialog"><button>Close</button></form>
+<h2 id="templatesTitle">Start from a template</h2>
+<p>Choose a page to begin with. You can change everything.</p>
+<div id="templateList" class="templateList"></div>
+</dialog>
+<dialog id="renderDialog" aria-labelledby="renderTitle">
+<form method="dialog"><button>Close</button></form>
+<h2 id="renderTitle">Render &amp; export</h2>
+<p>Render Cards as portable Card format, Markdown, plain text, or PDF via the browser print dialog. Card parsing, validation and rendering run in the pure-Cedron engine.</p>
+<label>Scope<select id="renderScope">
+<option value="workspace">Whole workspace</option>
+<option value="project" selected>Current project</option>
+<option value="selected">Selected Cards</option>
+<option value="card">Current Card</option>
+</select></label>
+<fieldset id="renderPick" hidden><legend>Choose Cards</legend><div id="renderCards"></div></fieldset>
+<label>Format<select id="renderFormat">
+<option value="card">Card format (.card.cedr / .cards.cedr)</option>
+<option value="markdown">Markdown (.md)</option>
+<option value="text">Plain text (.txt)</option>
+<option value="pdf">PDF (browser print)</option>
+</select></label>
+<div class="row"><button type="button" id="renderDownload">Export file</button><button type="button" id="renderPrint">Print / Save PDF</button></div>
+<p id="renderNote" role="status"></p>
+<pre id="renderPreview" hidden></pre>
+</dialog>
+
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+<form method="dialog"><button>Close</button></form>
+<h2 id="aboutTitle">About Cards</h2>
+<pre id="aboutBody" class="aboutBody"></pre>
+</dialog>
+<dialog id="fileMenu"><form method="dialog"><button>Close</button></form><h2>Files, help &amp; installation</h2>
+<p>Projects stay in this browser. Save a backup before switching devices or clearing site data.</p>
+<button id="renderOpen" class="primary">Render &amp; export…</button>
+<button id="export">Export project as Markdown</button>
+<button id="backup">Back up workspace as Cards file</button>
+<label>Import Markdown, text or Cards files<input type="file" id="import" accept=".md,.txt,.markdown,.card.cedr,.cards.cedr,.cedr,.json"></label>
+<hr>
+<h3>Help</h3>
+<button id="aboutCards">About Cards</button>
+<button id="openStarter">Open starter card</button>
+<hr>
+<button id="install">Install Cards</button><a href="install.html">Installation guide →</a><p id="instructions" hidden>Choose Install app from your browser menu, or Share → Add to Home Screen on iPhone or iPad.</p>
+<p id="offline" role="status"></p>
+<a href="cards.zip" download>Download Cedron Lab plugin &amp; CLI ↓</a>
+<p>Extract the archive and run <code>cedron-lab plugin install cards</code> from its parent folder. The plugin keeps separate local projects.</p>
+<button type="button" id="settingsMenu">Settings…</button>
+<a href="/wiki-example-cards.html">Cards wiki guide ↗</a>
+<a href="https://github.com/fmzbl-studio/cedron-collection/tree/main/cards" target="_blank" rel="noopener">Source &amp; guide ↗</a></dialog>
+</body></html>

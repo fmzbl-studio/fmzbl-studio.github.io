@@ -1,0 +1,9 @@
+(define (cents? n)
+  (and (integer? n) (>= n 0)))
+
+(define amounts (map string->number args))
+(define valid (filter cents? amounts))
+
+(if (pair? amounts)
+    (fold-left + 0 valid)
+    0)

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedron Lab · FMZBL Lab</title>
+<meta name="description" content="Cedron Lab is a desktop workspace for directing AI agents across projects, with a Field Guide shell declared in pure Cedron.">
+<meta property="og:title" content="Cedron Lab · FMZBL Lab"><meta property="og:description" content="A desktop workspace for directing AI agents across projects, with a Field Guide shell declared in pure Cedron.">
+<link rel="canonical" href="https://fmzbl.com/cedron-lab.html">
+<link rel="icon" href="assets/cedron-lab.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script>
+<style>
+.cedron-lab .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink)}
+.cedron-lab .band.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8%;align-items:start}
+.cedron-lab .band.detail>*{min-width:0}
+.cedron-lab .band p{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:54ch;margin-top:16px}
+.cedron-lab .band .under{display:inline-block;margin-top:22px;font-size:16px}
+.cedron-lab .story-steps{display:grid;gap:28px}
+.cedron-lab .story-steps h3{font-size:clamp(24px,2vw,32px)}
+.cedron-lab .story-steps p{font-size:16px;line-height:1.5;margin-top:6px}
+.cedron-lab .specimen{margin-top:0;padding-top:22px}
+.cedron-lab .specimen .source-bar{justify-content:flex-start}
+.cedron-lab .record:first-of-type{margin-top:22px}
+.cedron-lab .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.cedron-lab .index a{display:block;padding:26px 0 28px;border-bottom:1px solid var(--rule);min-width:0}
+.cedron-lab .index a:nth-last-child(-n+2){border-bottom:0}
+.cedron-lab .index h3{font-size:clamp(24px,2vw,32px);line-height:1.1}
+.cedron-lab .index p{margin-top:8px;font-size:16px;line-height:1.5}
+
+.cedron-lab .lab-gallery{display:grid;gap:14px}
+.cedron-lab .lab-gallery a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 10px 28px #12352518}
+.cedron-lab .lab-gallery img{display:block;width:100%;height:auto}
+@media(max-width:760px){
+ .cedron-lab .band{padding:38px 0}
+ .cedron-lab .band.detail{grid-template-columns:1fr;gap:30px}
+ .cedron-lab .index{grid-template-columns:1fr;margin-top:30px;border-bottom:0}
+ .cedron-lab .index a{padding:20px 0}
+ .cedron-lab .index a:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+ .cedron-lab .index a:last-child{border-bottom:0}
+}
+</style>
+<link rel="stylesheet" href="showcase.css">
+</head><body class="lab-home cedron-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main"><section class="mast showcase">
+<div><h1><img src="assets/cedron-lab.svg" width="64" height="64" alt="">Cedron Lab</h1>
+<p class="intro">A desktop workspace for directing AI agents across projects. Its Field Guide shell is declared in pure Cedron and rendered natively.</p></div>
+<div><p class="intro">Light field paper is the default, with a night bench one click away. Conversations, source, canvas and runs share one window, and each project keeps its own instructions and history.</p>
+<div class="actions"><a class="solid" href="versions.html">Releases →</a><a class="under" href="cedron-start.html">Getting started</a><a class="under" href="wiki-cedron-lab-getting-started.html">Cedron Lab wiki →</a></div></div>
+</section>
+<div class="product-art" aria-hidden="true"></div>
+<a class="product-image cedron-lab" href="assets/cedron-lab-field.png"><img src="assets/cedron-lab-field.png" loading="lazy" alt="Cedron Lab Field Guide home in light field paper"></a>
+<section class="band detail" id="field-guide"><div><h2>Field Guide</h2><p>A light-first identity built on field paper, Flock motifs and hairlines. The whole shell and its pages live in <code>cedron-visual/src/field.cedr</code>; buttons and navigation return to the native host as actions.</p><a class="under" href="wiki-cedron-lab-identity.html">Read the visual identity →</a></div>
+<div class="lab-gallery"><a href="assets/cedron-lab-runs.png"><img src="assets/cedron-lab-runs.png" width="1280" height="820" loading="lazy" alt="Cedron Lab Runs pane inside the Field Guide shell"></a><a href="assets/cedron-lab-night.png"><img src="assets/cedron-lab-night.png" width="1280" height="820" loading="lazy" alt="Cedron Lab Field Guide home in the night bench theme"></a></div></section>
+<section class="band detail" id="reproduce"><div><h2>Project continuity</h2></div>
+<div><p>Cedron Lab keeps an agent’s actions alongside the files it worked on. A colleague returning to the project can trace a change to the original request and review the work in context.</p>
+<p>Recurring procedures can become plugins, giving the team a common way to carry out the work across projects.</p></div>
+</section><section class="band"><h2>Explore Cedron Lab</h2><div class="index">
+<a href="wiki-project.html"><h3>Projects and agents</h3><p>How Cedron Lab works with a repository and the agents in it.</p></a>
+<a href="collection.html"><h3>Cedron Collection</h3><p>Explore standalone apps and extensions for Cedron Lab.</p></a>
+<a href="script.html"><h3>Cedron</h3><p>Discover a function from examples and solve for an unknown.</p></a>
+<a href="handbook.html"><h3>Command handbook</h3><p>Look up a terminal command or troubleshoot an installation.</p></a>
+</div></section></main>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+</body></html>

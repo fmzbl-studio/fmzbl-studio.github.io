@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture · FMZBL Lab wiki</title>
+<meta name="description" content="Architecture · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-architecture.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
+<article><h1 id="architecture">Architecture</h1>
+<p class="lead">Cedron is one language and one repository with clean internal layers: a full Cedron runtime, a native typed AI workflow/orchestration engine, module loading, versioning and explicit host capabilities. Embedded runtimes keep the complete Cedron data/language surface while receiving zero ambient OS or model authority. The standalone CLI composes the same runtime with an explicit standard OS host.</p>
+<section><h2 id="symbolic-evaluation">Symbolic evaluation</h2>
+<p>The shared reader normalizes text literals and lowers Orbit delimiters using Steel tokens before parsing erases bracket shape. Sources without <code>o[</code> skip the extra token pass. The Steel binding converts quoted stages to portable values. The interpreter in <code>src/orbit</code> has no host or VM handle; the Steel binding converts quoted data directly into Orbit's expression tree and back to avoid an intermediate portable-value allocation pass.</p>
+<p>Immutable expression lists share storage across scopes. The evaluator owns bindings, constraints and a shared work budget. The flow module applies stages to already evaluated terms. Algebra handles local reductions, the pattern module handles captures, and search performs sparse elimination and candidate checks in temporary scopes. Only verified unique solutions or selected discovery candidates update the enclosing bindings.</p>
+</section><section><h2 id="layers">Layers</h2>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>                         +-----------------------------------------+
+  Rust host / CLI -----&gt; | Program                                 |
+                         | source, modules, provenance, hook       |
+                         +-------------------+---------------------+
+                                             |
+          +----------------------------------+----------------------------------+
+          |                                  |                                  |
+  +-------v-----------+          +-----------v-----------+          +-----------v-----------+
+  | module            |          | Runtime               |          | version               |
+  | ModuleName/Graph  |          | Engine + HostDispatch |          | Version/Fingerprint   |
+  | Std/Fs resolvers  |          | read/eval/timeouts    |          | Provenance/Revisions  |
+  +-------+-----------+          +-----------+-----------+          +-----------------------+
+          |                                  |
+          |                     +------------v--------------+
+          |                     | SteelEngine               |
+          |                     | full safe Steel prelude   |
+          |                     | base.cedr + std prelude   |
+          |                     | kernel upgrade, watchdog  |
+          |                     +------------+--------------+
+          |                                  |
+  +-------v-----------+          +-----------v-----------+
+  | cedron-ai    |&lt;---------+ HostDispatch          |
+  | engine crate      |  ai API  | empty | custom | OsHost|
+  | typed workflows,  |          +-----------------------+
+  | types, agents,    |
+  | memory, models    |
+  +-------------------+</code></pre></div>
+</section><section><h2 id="workspace-layout">Workspace layout</h2>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Cargo.toml              root package `cedron`; workspace members `.` and `engine`
+src/
+  lib.rs                public Value model, full writer, re-exports
+  adapter.rs            full Cedron datum &lt;-&gt; Value conversion and read_all
+  native_json.rs        native SteelVal JSON encoder/decoder for std/json
+  runtime.rs            replaceable Engine trait, Runtime, HostDispatch, timeouts
+  steel_backend.rs      full safe Steel runtime, sandbox deny layer, lazy prelude, kernel upgrade
+  program.rs            compiled entry hook, module evaluation, provenance
+  module/catalog.rs     embedded sources and public extension paths
+  module/namespace.rs   import prefixes and lexical scopes per consumer
+  module.rs             module graph, std resolver, FsResolver, module errors
+  ai.rs                 re-exported AI engine surface and source/value bridges
+  ai_regions.rs         embedded workflow region extraction
+  version.rs            SemVer, fingerprints, provenance, revision history
+  cli/
+    mod.rs              run orchestration, entry-point dispatch, main()
+    args.rs             option parsing, help/version text, timeout parsing
+    host.rs             capability selection and runtime/host composition
+    input.rs            source reading, module root and AI entry-dir logic
+    typecheck.rs        `.cedr` --typecheck auto-detection (Cedron + typed AI workflows)
+    workflow.rs         entry selection, workflow resolution, diagrams and formatting
+    repl.rs             interactive session, input completeness, :commands
+  os_host/
+    mod.rs              OsHost, bindings table, dispatch, offline ai/typecheck and ai/run
+    capabilities.rs     Capabilities flags, token parser and display
+    args.rs             shared binding argument validation/diagnostics
+    fs.rs               confined file, directory and path bindings
+    env.rs              environment and working-directory bindings
+    process.rs          bounded child-process execution
+    net.rs              TCP handle table, bounded HTTP client bindings
+    terminal.rs         standard streams, tty size and raw mode
+    time.rs             wall/monotonic clocks and bounded sleep
+    random.rs           seedable pseudo-random bindings
+  std/                  embedded Cedron standard modules and optional integrations
+  base.cedr             R7RS/full Cedron compatibility library over safe Steel primitives
+engine/                 workspace crate `cedron-ai` (native typed AI engine)
+  src/lib.rs            language, syntax, evaluation, types, agents, memory, stdlib
+  src/syntax.rs         lexer, parser, formatter, macro expansion
+  src/category.rs       static category/type inference, costs and diagnostics
+  src/eval.rs           deterministic/model orchestration and ModelHost contract
+  src/agents/           agent graphs, runtime limits, observers, modules
+  src/memdex.rs         symbolic/indexed memory and observation
+  src/std/              embedded typed AI standard modules
+tests/                  unit, integration, CLI, architecture and end-to-end tests
+  cedron/*.cedr         pure-Cedron suites (std/test) for core, Orbit, workflows, std modules
+  cedron_suite.rs       host runner + module coverage and docs export-index audits
+
+In the Cedron workspace mirror, `std/graphics` binds to the host's `graphics/*`
+dispatch (`cedron-graphics` and `cedron-graphics-script`), and `std/cedron-lab/core`
+binds to the capability-checked Core Script API (`cedron-lab/api`, `cedron-lab/core`).
+The standalone `cedr` CLI embeds the module definitions; calls that need
+host bindings report a clear missing-binding or capability diagnostic.
+docs/                   reference, cookbook, architecture and versioning policies</code></pre></div>
+<p>Each file owns one seam. The CLI composes <code>Program</code>, <code>Runtime</code>, <code>FsResolver</code> and <code>OsHost</code>; it never implements Cedron or filesystem confinement itself. The OS host validates binding arguments and capability grants and never parses flags or formats CLI diagnostics. The AI engine is independent of Cedron syntax and host OS effects; <code>src/ai.rs</code> and <code>src/ai_regions.rs</code> are the explicit bridge between the two layers. The workspace build extends the same layout with <code>desktop.rs</code> and <code>computer_dsl.rs</code> and composes the desktop host inside <code>cli/host.rs</code>; the standalone crate has no desktop dependency.</p>
+</section><section><h2 id="value-model-and-full-cedron-boundary">Value model and full Cedron boundary</h2>
+<p><code>Value</code> covers Cedron data crossing the host boundary:</p>
+<ul>
+<li><code>Nil</code>, <code>Bool</code>, fixed <code>Int(i64)</code>, <code>Float(f64)</code></li>
+<li><code>BigInt</code> (canonical decimal), <code>Rational</code>/<code>BigRational</code>, <code>Complex</code></li>
+<li><code>Char</code>, <code>Str</code>, <code>Sym</code></li>
+<li><code>Pair</code> (proper/improper lists), <code>Vec</code> (mutable/immutable vector snapshots)</li>
+<li><code>ByteVector</code> (bytevector snapshots)</li>
+</ul>
+<p><code>read_all</code> uses the Steel parser to accept full Cedron datum syntax and turns each form into <code>Value</code>; errors carry 1-based form positions. <code>write</code> renders every variant in readable Cedron syntax, including finite/infinite/NaN floats, named characters, rationals, complex values and bytevectors. Ports, procedures, continuations, hash tables, streams and other VM objects stay internal to Cedron and produce clear boundary diagnostics rather than panics. <code>Runtime</code> APIs convert host arguments without interpolation into source code.</p>
+</section><section><h2 id="entry-selection-and-literal-handling">Entry selection and literal handling</h2>
+<p><code>language.rs</code> classifies entries before evaluation into Scheme or typed workflow shape; embedded typed regions stay inside Scheme and use <code>std/ai</code>. File and inline execution share <code>execute_source</code>. The REPL and typechecker use the same classifier. <code>ai.rs</code> runs local workflows with a caller-selected resolver. The CLI resolves workflow files relative to the entry. The <code>ai/run</code> host binding restricts embedded workflows to built-in modules. Both receive a fresh record and an optional text inlet.</p>
+<p>The workflow lexer retains UTF-8 byte offsets. The Scheme adapter checks Steel token boundaries before converting prefixed text. Both readers use the same raw delimiter scanner. The workflow AST reuses quoted prompts for inert strings. Canonical engine formatting and learned-function identifiers remain independent of the CLI formatter.</p>
+</section><section><h2 id="full-cedron-runtime">Full Cedron runtime</h2>
+<p><code>steel_backend.rs</code> constructs a fast raw Steel VM, registers Steel's safe built-in modules (<code>hash</code>, sets, lists, strings, vectors, immutable vectors, streams, transducers, numbers, equality, ordering, JSON, syntax, bytevectors, ports, meta, reader) and installs ambient-authority modules as empty: <code>steel/process</code>, <code>steel/time</code>, <code>steel/random</code>, <code>steel/filesystem</code> and <code>steel/threads</code>. Dynamic evaluation, environment, FFI, dylib, loader and module-introspection names are removed and overwritten with explicit error stubs so neither direct references nor <code>require-builtin</code> can recover ambient authority. The complete Cedron surface is supplied by the safe Steel primitives plus <code>base.cedr</code> and the <code>std/list</code>, <code>std/vector</code>, <code>std/string</code> and <code>std/flow</code> preludes. Only <code>define-syntax</code> forms are compiled eagerly; portable definitions are loaded on demand from a dependency-indexed prelude unit table, and module registration skips portable prelude names so lazy loading is deterministic. Loaded prelude definitions enter the replay history for kernel upgrades. See <code>docs/OPTIMIZATION.md</code> for the startup, compiler, VM, list, JSON, Orbit and host-dispatch optimizations and the benchmark harness.</p>
+<p>Programs that use <code>syntax-case</code>, <code>with-syntax</code> or <code>quasisyntax</code> transparently upgrade to a kernel-backed Steel VM and replay previous definitions. <code>let-syntax</code> and <code>letrec-syntax</code> are expanded into uniquely-named top-level macro definitions with scoped body rewriting across <code>Program</code>, library <code>eval</code> and REPL <code>eval_value</code>. <code>Engine</code> keeps VM types private and enforces the cooperative call deadline per invocation; <code>Runtime::with_engine</code> remains replaceable.</p>
+</section><section><h2 id="native-ai-engine-engine-cedron-ai">Native AI engine (<code>engine/</code>, <code>cedron-ai</code>)</h2>
+<p><code>cedron-ai</code> is a std-only, unsafe-forbidden workspace crate. It provides typed AI workflows, parsing/formatting, macros, module resolution, records, indexed memory, context trees, model graphs, agents, static category/type inference, provable model-call cost floors, orchestration limits and the <code>ModelHost</code> model-call contract. <code>src/ai.rs</code> re-exports the host API and bridges:</p>
+<ul>
+<li><code>ModuleName</code>/<code>ModuleResolver</code> canonical shared types;</li>
+<li>FNV-1a learned/stem ids shared with <code>version::Fingerprint</code>;</li>
+<li><code>parse</code>/<code>format</code>/<code>orchestrate_source</code>/<code>resolve_checked</code>/<code>solve_source</code>/ <code>typecheck_source</code> plus <code>typecheck</code>, <code>solve</code>, <code>signatures</code>, <code>check_categorical</code>, <code>normalize_categorical</code> and their public types;</li>
+<li><code>source_from_forms</code>, <code>source_from_value</code> and <code>typecheck_value</code> for Cedron alist reports.</li>
+</ul>
+<p>Cedron code reaches <code>ai/typecheck</code> and <code>ai/run</code> through bindings in <code>OsHost</code> with no capability, including <code>--safe</code>. <code>std/ai</code> provides the <code>ai-types</code> macro, <code>ai-run</code> and <code>ai-typecheck</code> helpers. <code>std/ai</code> is loaded on demand so the pure prelude stays host-independent. <code>ai_regions</code> extracts <code>(ai-types ...)</code> and literal workflow checks and calls from <code>.cedr</code> source for static checking without executing either language. The standalone CLI's <code>cedr --typecheck FILE.cedr</code> auto-detects typed AI workflow source and Cedron source (including embedded AI regions).</p>
+</section><section><h2 id="module-and-library-system">Module and library system</h2>
+<p><code>ModuleGraph::load_program_with_reader</code> parses entry source with the full Cedron reader, strips top-level <code>import</code>/<code>include</code> directives, recursively loads dependencies through the host <code>ModuleResolver</code>, validates definitions-only module shape, detects cycles, duplicate exports, missing/ invalid/oversized modules and the 64-module limit, and returns modules in deterministic topological order with content fingerprints and transitive dependencies. <code>StdModules</code>/<code>WithStd</code> serve embedded <code>std/*</code> modules without filesystem authority. The CLI <code>FsResolver</code> maps <code>&lt;a&gt;/&lt;b&gt;</code> to <code>&lt;entry-dir&gt;/a/b.cedr</code>, canonicalizes paths, rejects symlink escapes, and enforces the 256 KiB source and 64-module bounds. Module names use the shared <code>cedron_ai::ModuleName</code> validation.</p>
+<p><code>Runtime::install_modules</code> installs these definitions in dependency order for programs, interactive imports, plugins, workflows and Project scripts. Each host owns its entry forms. Module initialization can evaluate code. A failed install leaves earlier definitions in place, so use a fresh runtime when an install needs to be atomic. A long-lived graph retains up to 256 parsed versions and evicts the oldest insertion first.</p>
+<p>Use <code>Runtime::new_session</code> for a REPL. It starts with the macro expander loaded, so evaluating a later macro never replays earlier interactive commands. The default <code>Runtime::new</code> defers that cost until a program needs kernel macros and retains earlier definitions for replay until then. Keep effectful work in hooks, outside library initialization.</p>
+</section><section><h2 id="versioning-and-revisions">Versioning and revisions</h2>
+<p><code>version.rs</code> provides SemVer parsing/ordering/compatibility, content fingerprints (<code>ks-&lt;16hex&gt;</code> and <code>lf-&lt;16hex&gt;</code>), provenance rendering/parsing and pure transactional <code>RevisionHistory</code> with propose/approve/reject/apply/rollback and append-only events. Hosts persist and review revisions; the library itself has no filesystem authority.</p>
+</section><section><h2 id="host-capability-model">Host capability model</h2>
+<p><code>OsHost</code> is optional and std-only. Its bindings are grouped by capability: <code>fs-read</code>/<code>fs-write</code> (confined files, directories, metadata, walk), <code>process</code> (direct argv commands, bounded output/timeouts, no shell interpolation), <code>env</code>, <code>net</code> (bounded TCP and plain HTTP), <code>time</code>, <code>random</code> and <code>terminal</code>. <code>OsHost::confined(root, caps)</code> rejects absolute paths, <code>..</code> and symlink escapes. All failures are diagnostics, never panics. The built-in host uses only safe Rust standard-library APIs; Windows/graphics/raw FFI remain custom <code>HostDispatch</code> bindings.</p>
+</section><section><h2 id="testing-and-quality-gates">Testing and quality gates</h2>
+<p>The repository validates with:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo fmt --all -- --check
+cargo check --locked --workspace --all-targets
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo test --locked --workspace</code></pre></div>
+<p>Test surfaces include full Cedron language coverage (<code>tests/full_scheme.rs</code>), value conversion/property round trips, language/edge/stdlib suites, module loader limits, architecture invariants, CLI/e2e flows, OS host capabilities, embedding, versioning, AI engine unit tests and typed region checking. The pure-Cedron suite (<code>tests/cedron/*.cedr</code>, runner <code>tests/cedron_suite.rs</code>) covers every core value type, special form, Orbit stage, workflow surface, local import style and all 89 embedded standard modules with deterministic property tables; <code>docs/TESTING.md</code> records commands, the module -&gt; tests coverage inventory, spec/reference audit and known gaps.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-versioning.html"><small>Previous</small>Versioning and compatibility</a><a href="wiki-script-assembly.html"><small>Next</small>Assembly and operators</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/ARCHITECTURE.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#symbolic-evaluation">Symbolic evaluation</a><a href="#layers">Layers</a><a href="#workspace-layout">Workspace layout</a><a href="#value-model-and-full-cedron-boundary">Value model and full Cedron boundary</a><a href="#entry-selection-and-literal-handling">Entry selection and literal handling</a><a href="#full-cedron-runtime">Full Cedron runtime</a><a href="#native-ai-engine-engine-cedron-ai">Native AI engine ( engine/ , cedron-ai )</a><a href="#module-and-library-system">Module and library system</a><a href="#versioning-and-revisions">Versioning and revisions</a><a href="#host-capability-model">Host capability model</a><a href="#testing-and-quality-gates">Testing and quality gates</a></aside></div></body></html>

@@ -1,0 +1,128 @@
+; Cards's local editorial pass. No model output is ever evaluated as code.
+(import "std/json")
+
+; Use a conservative two source characters per token and keep a mode-specific
+; allowance for insertions. This estimates a ceiling, not a tokenizer count.
+(define capacity o[(* 2 (- budget allowance))]o)
+(define (token-budget n mode)
+  (if (<= n 0)
+      48
+      (let ((slack (cond ((equal? mode "clarity") 36)
+                         ((equal? mode "proofread") 24)
+                         (else 12))))
+        (max 48 (ceiling (orbit-run `(((define allowance ,slack)
+                                         (= ,capacity ,n))
+                                        ((solve budget)) ((!)) (budget))))))))
+
+; Restrict the tool to plain prose in one paragraph. Reject formatting rather
+; than flattening Markdown, URLs, tables or code during whitespace cleanup.
+(define (formatted? text)
+  (or (any (lambda (s) (string-contains? text s))
+           '("\n" "\r" "\t" "`" "*" "_" "#" "[" "]" "{" "}" "<" ">" "|"
+             "://" "www." "@" "\\" "=" "~~" "//" "();"))
+      (string-prefix? text "    ")
+      (any (lambda (s) (string-prefix? (trim-start text) s))
+           '("- " "+ " "~~~" "function " "import " "SELECT " "def " "return "))
+      (let ((words (string-words text)))
+        (and (pair? words)
+             (char-numeric? (string-ref (car words) 0))
+             (or (string-suffix? (car words) ".") (string-suffix? (car words) ")"))))))
+
+; Avoid ambiguous repetitions such as "had had" and "that that". Keep the
+; first word's casing and preserve the selection's boundary whitespace.
+(define (clean text)
+  (define common '("the" "an" "of" "to" "for" "from" "with" "and" "on" "by" "at" "into"))
+  (define core (trim text))
+  (define left (- (string-length text) (string-length (trim-start text))))
+  (define right (string-length (trim-end text)))
+  (define tokens (filter (lambda (s) (not (string-empty? s))) (string-split core " ")))
+  (let loop ((rest tokens) (prev "") (out '()))
+    (if (null? rest)
+        (string-append (substring text 0 left) (string-join (reverse out) " ")
+                       (substring text right (string-length text)))
+        (let* ((word (car rest)) (lower (string-downcase word))
+               (repeat (and (equal? word lower) (equal? prev lower) (member lower common))))
+          (loop (cdr rest) lower (if repeat out (cons word out)))))))
+
+; Keep complete numeric tokens in order, including signs, percentages, decimal
+; points, dates and currency marks. Ignore only trailing sentence punctuation.
+(define (strip-end word)
+  (let loop ((n (string-length word)))
+    (if (and (> n 0) (member (string-ref word (- n 1)) (string->list ".,!?;:")))
+        (loop (- n 1)) (substring word 0 n))))
+(define (numbers words)
+  (define markers '("$" "€" "£" "¥" "USD" "EUR" "GBP" "UYU" "+" "-" "−" "%"))
+  (define units '("kg" "g" "mg" "lb" "lbs" "km" "mi" "m" "cm" "mm" "ml" "L"
+                  "MB" "GB" "TB" "°C" "°F" "am" "pm" "AM" "PM"
+                  "seconds" "minutes" "hours" "days" "weeks" "months" "years"
+                  "dollars" "euros" "pesos" "percent"))
+  (let loop ((left words) (prev-number #f) (out '()))
+    (if (null? left) (reverse out)
+        (let* ((word (strip-end (car left)))
+               (numeric (any char-numeric? (string->list word))))
+          (loop (cdr left) numeric
+                (if (or numeric (member word markers) (and prev-number (member word units)))
+                    (cons word out) out))))))
+(define (negations words)
+  (filter (lambda (word)
+            (or (member word '("not" "no" "never" "without" "cannot" "none" "neither" "nor"))
+                (string-suffix? word "n't") (string-suffix? word "n’t"))) words))
+
+; Multiset intersection bounds how much of either text was replaced. Counting
+; each occurrence once prevents a repeated filler word inflating the score.
+(define (overlap a b)
+  (let loop ((xs (sort a string<?)) (ys (sort b string<?)) (n 0))
+    (cond ((or (null? xs) (null? ys)) n)
+          ((equal? (car xs) (car ys)) (loop (cdr xs) (cdr ys) (+ n 1)))
+          ((string<? (car xs) (car ys)) (loop (cdr xs) ys n))
+          (else (loop xs (cdr ys) n)))))
+(define (review before after mode)
+  (define old (string-words before))
+  (define new (string-words after))
+  (define (normalize words) (map (lambda (w) (string-downcase (strip-end w))) words))
+  (define a (normalize old))
+  (define b (normalize new))
+  (define n (string-length before))
+  (define m (string-length after))
+  (define concise (equal? mode "concise"))
+  (define proof (equal? mode "proofread"))
+  (cond
+    ((or (string-blank? after) (formatted? after))
+     "The suggestion is empty or contains formatting.")
+    ((not (equal? (numbers old) (numbers new))) "The suggestion changes a number or its units.")
+    ((not (equal? (negations a) (negations b))) "The suggestion changes a negation.")
+    ((or (> m (+ 12 (* n (if proof 1.25 1.55))))
+         (< m (* n (cond (proof 0.70) (concise 0.30) (else 0.45)))))
+     "The suggestion changes too much of the passage.")
+    ((and concise (> m n)) "The suggestion is longer than the selection.")
+    ((< (overlap a b) (* (max (length a) (length b)) (cond (proof 0.60) (concise 0.25) (else 0.35))))
+     "Too little of the original wording remains.")
+    (else "")))
+
+(define (editor before mode after)
+  (define n (string-length before))
+  (define problem
+    (cond ((not (member mode '("proofread" "clarity" "concise"))) "Choose an editing mode.")
+          ((or (= n 0) (> n 600) (string-blank? before)) "Select 1 to 600 characters of prose.")
+          ((formatted? before) "Select plain prose within one paragraph, without markup or code.")
+          ((> (string-length after) 960) "The suggestion exceeds the editing limit.")
+          (else "")))
+  (define cleaned (if (string-empty? problem) (clean before) before))
+  (define quick (if (equal? cleaned before) "" cleaned))
+  (define reason
+    (if (or (not (string-empty? problem)) (string-empty? after) (equal? quick after))
+        problem (review before after mode)))
+  (define hint
+    (cond ((not (string-empty? problem)) problem)
+          ((not (string-empty? quick))
+           (if (< (length (string-words cleaned)) (length (string-words before)))
+               "Remove repeated words and tidy spacing." "Remove extra spaces."))
+          ((equal? mode "concise") "Keep the main point and cut filler.")
+          ((equal? mode "clarity") "Make the wording clearer while preserving meaning.")
+          (else "Check grammar, punctuation and spelling.")))
+  (json-encode
+    (json-object (cons "hint" hint) (cons "quick" quick)
+                 (cons "budget" (token-budget (min 600 n) mode))
+                 (cons "safe" (string-empty? reason)) (cons "reason" reason))))
+(if (= (length args) 3) (apply editor args)
+    (error "Expected selection, mode and candidate. Use an empty candidate for preflight."))

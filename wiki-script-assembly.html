@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pure-Cedron assembly · FMZBL Lab wiki</title>
+<meta name="description" content="Pure-Cedron assembly · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-assembly.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron · Runtime</div>
+<article><h1 id="pure-cedron-assembly">Pure-Cedron assembly</h1>
+<p class="lead">Cedron includes a pure-Cedron assembly programming layer under <code>src/std/asm/</code>. Programs are ordinary Cedron data (tagged lists), not text parsed by an external assembler. Encoders, relocations, sections, ELF64 and WebAssembly emission, constraint solving and rewrite pipelines all run in Cedron itself. The only Rust addition is a small capability-gated executable-memory runner (<code>os/jit-call</code>) for actually calling assembled x86-64 functions.</p>
+<p>Import everything with:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std asm))
+;; or (import "std/asm"), or a single target such as
+;; (import "std/asm/x86_64")</code></pre></div>
+<section><h2 id="ir">IR</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(asm-module x86-64
+  (text
+    (label add)
+    (add rax rdi)
+    (add rax rsi)
+    (ret))
+  (data
+    (label msg)
+    (asciiz "hello")))</code></pre></div>
+<p>Expands to <code>(asm-program x86-64 (section text ...) (section data ...))</code>. Items are <code>(label name)</code>, <code>(global name)</code>, <code>(db ...)</code>, <code>(dw ...)</code>, <code>(dd ...)</code>, <code>(dq ...)</code>, <code>(ascii "text")</code>, <code>(asciiz "text")</code>, <code>(align n)</code> and target instructions <code>(mnemonic operand ...)</code>. Programs can be built with <code>asm-make-program</code>, <code>asm-make-section</code>, <code>asm-label</code>, <code>asm-insn</code>, etc., printed with <code>asm-format-program</code>, validated with <code>asm-validate-program</code>, and rewritten as data.</p>
+<p>Assembly results are alists:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(asm-result-target result)
+(asm-result-sections result)
+(asm-result-section result 'text)
+(asm-result-text-bytes result)
+(asm-result-labels result 'text)
+(asm-result-relocs result 'text)
+(asm-result-label-offset result 'text 'add)
+(asm-result-symbol-address result 'add)</code></pre></div>
+<p><code>asm-result-apply-relocations</code> resolves <code>rel32</code>, <code>abs32</code>, <code>abs64</code> records in a flat image. ELF emission uses section virtual addresses directly.</p>
+</section><section><h2 id="targets">Targets</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Representation</th>
+<th>Implemented surface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std/asm/x86_64</code></td>
+<td>little-endian bytes, REX/ModRM/SIB</td>
+<td>8/16/32/64-bit integer GPRs, <code>mov</code> (reg/imm/mem, RIP-relative, <code>(imm sym)</code> relocations), ALU <code>add/sub/and/or/xor/cmp</code>, <code>test</code>, <code>imul</code>, <code>mul/imul/div/idiv</code>, <code>inc/dec/neg/not</code>, shifts, <code>push/pop</code>, <code>lea</code>, <code>movzx/movsx/movsxd</code>, <code>jmp/call/jcc</code> local labels or relocations, <code>ret</code>, <code>syscall</code>, <code>nop</code>, <code>int3</code>, <code>leave</code>, <code>cqo/cdq</code>, <code>ud2</code></td>
+</tr>
+<tr>
+<td><code>std/asm/aarch64</code></td>
+<td>fixed 32-bit LE words</td>
+<td><code>x/w</code> registers and <code>sp/xzr</code>, <code>mov</code> immediate (<code>movz/movk</code> expansion), <code>add/sub/cmp/neg/mul/and/orr/eor</code>, <code>ldr/str/ldrb/strb/ldrh/strh</code>, <code>b/bl/b.cond/cbz/cbnz</code>, <code>br/blr</code>, <code>ret/nop/eret/svc</code>; unresolved branch relocations</td>
+</tr>
+<tr>
+<td><code>std/asm/wasm32</code></td>
+<td>real wasm binary sections</td>
+<td>types, functions, memories, exports, code, local groups; i32/i64 constants, locals/globals, calls, control (<code>block/loop/if/else/end/br/br_if</code>), memory loads/stores, integer ops; <code>wasm-module-&gt;bytes</code>/<code>-&gt;hex</code>/<code>-&gt;bytevector</code></td>
+</tr>
+<tr>
+<td><code>std/asm/elf</code></td>
+<td>ELF64 executable</td>
+<td>x86-64 and AArch64, separate RX text and RW data <code>PT_LOAD</code> segments, page alignment, entry symbol, local relocations, code/data symbols</td>
+</tr>
+</tbody>
+</table>
+<p>Memory operands use explicit lists: <code>(mem base disp)</code>, <code>(mem base index scale disp)</code>, <code>(rip symbol)</code>, <code>(abs address)</code> on x86-64; <code>(mem base disp)</code> on AArch64. Size-qualified memory for ambiguous immediate stores is <code>(qword (mem ...))</code>, <code>(dword ...)</code>, <code>(word ...)</code>, <code>(byte ...)</code>.</p>
+<p>Example fixtures:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(asm-bytes-&gt;hex (asm-assemble-bytes add-x86))
+;; "4801f84801f0c3"
+
+(asm-bytes-&gt;hex (asm-assemble-bytes
+  (asm-module aarch64 (text (mov x0 42) (ret)))))
+;; "400580d2c0035fd6"
+
+(wasm-module-&gt;hex
+  (wasm-module
+    (wasm-func "add" (param i32 i32) (result i32)
+      (local.get 0) (local.get 1) (i32.add))))
+;; "0061736d0100000001070160027f7f017f030201000707010361646400000a09010700200020016a0b"</code></pre></div>
+</section><section><h2 id="running-real-functions">Running real functions</h2>
+<p>The <code>jit</code> capability gates a tiny audited unsafe wrapper (<code>src/jit.rs</code>): it maps one anonymous RW page, copies validated bytes, flips it to RX, calls the code as a System V AMD64 function <code>(i64, i64, i64, i64, i64, i64) -&gt; i64</code>, and unmaps it. Arguments use <code>rdi, rsi, rdx, rcx, r8, r9</code>; the result is <code>rax</code>. <code>os/jit-call</code> takes a byte list and an integer list of at most six arguments.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std asm))
+(define (run program . args)
+  (os/jit-call (asm-result-text-bytes (x86-64-assemble program)) args))
+(run (asm-module x86-64
+       (text (mov rax rdi) (add rax rsi) (ret)))
+     20 22)
+;; 42</code></pre></div>
+<p><code>--safe</code> and capability lists without <code>jit</code> deny <code>os/jit-call</code>. Executable code is trusted code: invalid instructions can crash the process; the capability is documented as an explicit trust boundary, not a sandbox for untrusted native code.</p>
+<p><code>elf-executable</code> emits static Linux ELF64 executables. Writing the returned bytes and marking them executable runs with no interpreter or external linker:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std asm))
+(define prog
+  (asm-module x86-64
+    (text
+      (label _start)
+      (mov rax 1) (mov rdi 1)
+      (lea rsi (rip msg)) (mov rdx 6) (syscall)
+      (mov rax 60) (mov rdi 7) (syscall))
+    (data (label msg) (ascii "hello\n"))))
+(elf-executable prog '_start)</code></pre></div>
+</section><section><h2 id="constraints-orbit-and-flow">Constraints, Orbit and flow</h2>
+<p>Cedron core operators integrate directly with assembly data:</p>
+<ul>
+<li><code>-&gt;</code> composes passes: <code>(-&gt; program (asm-eliminate-nops) (asm-rewrite-instruction ...) asm-assemble-bytes)</code>.</li>
+<li><code>&lt;-</code> is backflow: <code>(&lt;- 21 (* 3) (+ 2))</code> → <code>5</code>; <code>(&lt;- 9 square)</code> → <code>(-3 3)</code>.</li>
+<li><code>&lt;&gt;</code> is bidirectional exchange: <code>(&lt;&gt; '(add x 0) ((add ?a 0) ?a))</code> → <code>x</code>; no forward rule falls back to matching the replacement and producing the pattern.</li>
+<li><code>o[...]o</code> solves constraints. Extend Orbit with finite domains:</li>
+</ul>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(domain a (r0 r1 r2))
+  (domain b (r0 r1))
+  (domain c (r0 r1 r2))
+  (distinct a b)
+  (distinct b c)
+  (solve a b c)]o
+;; ((a r0) (b r1) (c r0))</code></pre></div>
+<p><code>std/asm/solve</code> wraps these engines:</p>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asm-offsets sizes [start]</code></td>
+<td>prefix offsets for layout</td>
+</tr>
+<tr>
+<td><code>asm-solve-offset pc size target</code></td>
+<td>Orbit affine solve for a branch/data offset</td>
+</tr>
+<tr>
+<td><code>asm-solve-imm value base step</code></td>
+<td>Orbit solve for an immediate field</td>
+</tr>
+<tr>
+<td><code>asm-constraint-solve constraints vars</code></td>
+<td>general Orbit constraint solve</td>
+</tr>
+<tr>
+<td><code>asm-regalloc-orbit domains interference</code></td>
+<td>Orbit finite-domain register allocation</td>
+</tr>
+<tr>
+<td><code>asm-regalloc domains interference</code></td>
+<td>pure backtracking allocator, same <code>((var color) ...)</code> shape</td>
+</tr>
+<tr>
+<td><code>asm-regalloc-valid? assignment interference</code></td>
+<td>verify non-interference</td>
+</tr>
+<tr>
+<td><code>asm-optimize-orbit expression rules</code></td>
+<td>instruction-selection rewrite via Orbit <code>=&gt;</code></td>
+</tr>
+<tr>
+<td><code>asm-select-instructions expressions rules</code></td>
+<td>map selection over a list</td>
+</tr>
+<tr>
+<td><code>asm-discover-operator examples</code></td>
+<td>Orbit example-based operator discovery</td>
+</tr>
+</tbody>
+</table>
+<p><code>std/asm/flow</code> provides pipeline/peephole helpers:</p>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asm-fill-order</code>, <code>asm-count-instructions</code></td>
+<td>inspect instruction sequence</td>
+</tr>
+<tr>
+<td><code>asm-exchange</code></td>
+<td>runtime <code>&lt;&gt;</code> on a form and rule list</td>
+</tr>
+<tr>
+<td><code>asm-rewrite-rules</code></td>
+<td>bounded repeated exchange</td>
+</tr>
+<tr>
+<td><code>asm-peephole-program</code></td>
+<td>rewrite instruction items; <code>()</code> replacement deletes</td>
+</tr>
+<tr>
+<td><code>asm-eliminate-nops</code></td>
+<td>remove <code>(nop)</code> and self-moves</td>
+</tr>
+<tr>
+<td><code>asm-pipeline</code></td>
+<td>runtime <code>-&gt;</code> over pass procedures</td>
+</tr>
+<tr>
+<td><code>asm-invert-pipeline</code></td>
+<td>runtime <code>&lt;-</code> backflow</td>
+</tr>
+<tr>
+<td><code>asm-rewrite-instruction</code></td>
+<td>replace/delete an exact instruction</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="honest-coverage-and-limits">Honest coverage and limits</h2>
+<ul>
+<li>Encoders cover the integer core needed for real functions, compilers and tiny executables. They are not full ISA assemblers: floating point, SIMD, complete addressing modes, AArch64 literal pools/ADRP relocations, x86 short branch relaxation and ELF relocatable object/section tables are not present.</li>
+<li>Binary emission covers ELF64 executable and WebAssembly MVP module. PE/COFF and Mach-O are not implemented; RISC-V is not included.</li>
+<li><code>std/asm/elf</code> emits static executables with local symbols only; external symbols are reported as errors. Data relocation into x86 RIP-relative operands and <code>abs64</code>/<code>abs32</code>/AArch64 branch relocations work locally.</li>
+<li>The <code>wasm32</code> backend is stack-machine shaped, as wasm requires; the module builder supports a practical integer subset and validates section structure.</li>
+<li><code>os/jit-call</code> is Linux x86-64 only and deliberately unsafe inside one small audited file gated by Capabilities.jit.</li>
+</ul>
+</section><section><h2 id="tests-and-examples">Tests and examples</h2>
+<ul>
+<li><code>examples/assembly.cedr</code> — pure IR, all targets, Orbit constraints, flow.</li>
+<li><code>examples/assembly_jit.cedr</code> — real x86-64 functions via <code>os/jit-call</code>.</li>
+<li><code>tests/asm.rs</code> — exact encoding fixtures, pure constraint/pipeline tests, JIT execution of return/add/loop/memory/call/recursion, ELF hello+exit, wasm fixture, JIT capability gating.</li>
+<li><code>scripts/assembly_demo.sh</code>.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-architecture.html"><small>Previous</small>Runtime architecture</a><a href="wiki-script-self-hosting.html"><small>Next</small>Self-hosting bootstrap</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/ASSEMBLY.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#ir">IR</a><a href="#targets">Targets</a><a href="#running-real-functions">Running real functions</a><a href="#constraints-orbit-and-flow">Constraints, Orbit and flow</a><a href="#honest-coverage-and-limits">Honest coverage and limits</a><a href="#tests-and-examples">Tests and examples</a></aside></div></body></html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a configuration audit sends to the model · FMZBL Lab wiki</title>
+<meta name="description" content="What a configuration audit sends to the model · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-agent-efficiency.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="what-a-configuration-audit-sends-to-the-model">What a configuration audit sends to the model</h1>
+<p class="lead">A release audit often begins with a few large reads followed by small checks. Previously the conductor waited for four eligible results before folding them. Two large configuration files could stay in every request until window eviction, even after the agent moved on to checking overrides, tests and repository status.</p>
+<p>Cedron Lab now closes that batch after one turn without another eligible result. The original byte threshold still applies. The batch must reach a quarter of the context budget, bounded between 16 and 32 KiB. A continuous run of large reads still closes at four results once it reaches the threshold. Both the native and text tool loops use this policy. Windows below 32 KiB and agents started with <code>CEDRON_AGENT_NO_FOLD=1</code> skip this folding pass.</p>
+<p>Before batch folding, every new result remains available in full for the first request, subject to the existing context limit and the local shell/test compressors. The smaller batch gets one additional request before it folds. Cedron selects excerpts around rare task terms and includes an evidence ID. An agent can recall omitted text by ID. In this example, <code>evidence:E3</code> recovers the first file. An excerpt can miss information and a recall costs another call, so keep the full journal.</p>
+<section><h2 id="wider-folding-and-exact-duplicate-results">Wider folding and exact duplicate results</h2>
+<p>The same local folding queue now also covers large results from other observation tools: fetch, search, crawl, site search, live browser reads, plugin hooks, app operations and Cedron calls. Write/edit tools, kept notes, explicit recall output and finish messages still never enter the queue. Single-line payloads that cannot be represented by the line selector stay whole.</p>
+<p>An eligible result of at least 512 bytes that is byte-for-byte identical to an earlier retained result is replaced by a one-line pointer to that earlier evidence handle. A hash only locates the candidate; the original history bytes are compared before replacing it, and the journal keeps every original. This reduces repeated reads, repeated plugin output and repeated command output without dropping the ability to recall exact bytes. Like folding, it is disabled by <code>CEDRON_AGENT_NO_FOLD=1</code> and below the 32 KiB activation window.</p>
+<p>Non-file observations (<code>fetch</code>, plugin, app, search and Cedron results) also use exact-line overlap against earlier retained output: unchanged byte spans become <code>bytes match E…; recall query=evidence:…</code> markers while changed lines remain visible. Explicit file reads stay whole so later shell windows can anchor on them. A single large non-file observation can close its own batch at half the fold threshold after the same one-turn watermark.</p>
+</section><section><h2 id="scriptable-context-policy">Scriptable context policy</h2>
+<p><code>cedron-agent/src/context_policy.rs</code> provides a deterministic <code>ContextPolicy</code>. The default is the bundled pure-Cedron policy in <code>cedron-agent/src/context_policy.cedr</code>; set <code>CEDRON_CONTEXT_POLICY=rust</code> to select the legacy host heuristics (also the fallback on script error). It is built on the same sandboxed Cedron engine described in <a href="wiki-cedron-guide.html">Cedron</a> and <a href="wiki-cedron-lab-architecture.html">Architecture</a>. The collection module <code>lab-kernel</code> carries the same library sources for embedding outside the Lab workspace.</p>
+<p>A policy sees only bounded metadata through deterministic host bindings: <code>ctx/budget</code>, <code>ctx/count</code>, and per-message <code>ctx/id</code>, <code>ctx/kind</code>, <code>ctx/bytes</code>, <code>ctx/age</code>, <code>ctx/duplicate</code>, <code>ctx/task-match</code>, <code>ctx/protected</code>, <code>ctx/priority</code> and <code>ctx/preview</code> (at most 256 bytes). It returns one row per message: <code>(id "keep"|"fold"|"drop" priority excerpt-bytes)</code>. There is no filesystem, network, clock, random or model binding. The host enforces at most 512 messages, validates every id/action/priority/budget, clamps fold budgets to 64–4096 bytes, and forces protected user messages to <code>keep</code> regardless of the script. Script compile errors, exceptions, invalid rows, forbidden bindings and the engine's cooperative timeout all fall back to the Rust policy. <code>drop</code> never deletes history: the caller replaces the observation with an evidence recall pointer and keeps the complete original in the journal.</p>
+<p>The policy hooks into <code>conductor/views.rs</code> folding decisions. All decisions are recomputed only at a batch boundary, so earlier stable request prefixes are not rewritten between compressions. Existing recall handles, test evidence copies and privacy markers remain unchanged. <code>docs/NARRATION.md</code>, UI and progress streams are not touched by this policy.</p>
+</section><section><h2 id="shared-turn-governor">Shared turn governor</h2>
+<p><code>cedron-agent/src/turn_governor.rs</code> is the one turn/context governor used by the agent runtime: parsed and native conductor loops, normal tiered chat requests, direct/Cedron completions, Scheduler, Portfolio workers, Telegram and scheduled turns all consult it. <code>TurnGovernor</code> runs the bundled pure-Cedron <code>cedron-agent/src/turn_governor.cedr</code> policy by default; set <code>CEDRON_TURN_GOVERNOR=rust</code> for the legacy Rust fallback. Inputs are safe bounded metadata: request tail (1 KiB), mode, context bytes, estimated history turns, budget bytes, evidence availability and tool availability. Outputs are deterministic:</p>
+<ul>
+<li>action: <code>quick</code>, <code>retrieve</code>, <code>inspect</code>, <code>clarify</code>, <code>work</code> or <code>delegate</code>;</li>
+<li><code>evidence_budget</code> in bytes;</li>
+<li>compression directive: <code>relaxed</code>, <code>standard</code> or <code>aggressive</code>;</li>
+<li>a bounded reason and a short model guidance line when useful.</li>
+</ul>
+<p>There are no filesystem, network, clock, random or model bindings. Safe tool names are exposed through <code>gov/has-tool</code>, including <code>computer</code> when that tool is available: UI interaction requests (<code>click</code>, <code>type</code>, <code>screenshot</code>, window, clipboard) become <code>work</code> with a short note to use the computer tool and verify state with a screenshot. The Rust host enforces safety after either policy: explicit work requests (<code>edit</code>, <code>fix</code>, <code>run</code>, <code>verify</code>, etc.) cannot be downgraded to quick/clarify/retrieve, budgets are clamped to the turn budget, and context pressure forces at least <code>standard</code>/<code>aggressive</code> compression. Script errors, invalid output and timeout fall back to Rust. Agent loops apply the compression directive to <code>PromptViews</code> (aggressive long-context turns lower the fold threshold to 8–16 KiB so evidence folds earlier) and append the tiny guidance line to the dialect system prompt. Tiered chat inserts it into the volatile live tier so the stable cached prefix stays byte-identical; direct completions only receive it for contexts at least 2 KiB, leaving short existing prompts unchanged. The governor does not call the model, delete history, bypass permissions or alter narration/progress streams.</p>
+</section><section><h2 id="offline-chat-preparation-benchmark">Offline chat preparation benchmark</h2>
+<p>Run <code>cargo run --offline --release -p cedron-core --example chat_latency</code> on both revisions with the same Rust toolchain and the same example source. The fixture measures median wall time across seven samples at 4, 512 and 10,000 turns. It fixes the clock and context budget, checks that the original port or its correction reaches the prompt, and prints a fingerprint of both tiers and the epoch. Compare fingerprints before interpreting a timing change. This measures local prompt construction. It excludes disk session loading, model execution, tool calls and UI rendering.</p>
+<p>The shared chat builder keeps only the current epoch's rendered lengths and constructs catalogue cards from the newest eligible messages. Each digest branch retains its eight highest ranked lines, breaking ties by recency. Clipping happens after ranking. Retrieval scores only matching terms in lexical order and searches for neighbors within four documents of each seed. The governor uses the length-delimited current request when available, so commands in recalled evidence do not classify a follow-up as new work.</p>
+</section><section><h2 id="paired-offline-replay">Paired offline replay</h2>
+<p>The deterministic Rust test renders the native system message, tool definitions, task and history with a 64 KiB context budget. It records the initial request and one request after each of eleven simulated tool results. The first two results are generated staging and production TOML files, each with 512 worker timeouts and a retry setting. Nine short shell results follow. No shell commands in the fixture run. The control clears only the new batch watermark, reproducing the previous policy with existing compression and window limits intact.</p>
+<p>Both arms assert that the request preserves the task, latest result and both retry settings whenever available. The test also compares the evidence store against the complete original files. This measures one synthetic workload. It does not measure completion quality, output tokens, latency or a provider invoice. The replay has no matched baseline run.</p>
+</section><section><h2 id="reproduce">Reproduce</h2>
+<p>All benchmark tooling is Rust (standalone <code>rustc</code>, no Python or extra crates).</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>rustc --edition=2021 bench/paired/efficiency_replay.rs \
+  -o target/efficiency-replay
+CEDRON_REPLAY_JSON=1 cargo test --offline --locked -p cedron-agent --features api --lib \
+  conductor::views::short_burst::native_config_audit_cost -- --nocapture &gt; audit.log
+target/efficiency-replay audit.log</code></pre></div>
+<p><code>efficiency_replay.rs</code> reports exact request bytes, counts and maximum request size for <code>AUDIT</code>, <code>EFF</code> and <code>GOVLONG</code> fixture lines. It does not estimate tokens. The token figures in the tables below were measured during development with <code>tiktoken 0.14.0</code> <code>o200k_base</code> over the exact serialized request JSON; token measurement is not part of the Rust-only benchmark stack.</p>
+</section><section><h2 id="representative-task-fixtures">Representative task fixtures</h2>
+<p><code>conductor::views::efficiency_tasks::representative_task_requests</code> replays two additional synthetic workloads with the same 64 KiB budget, native system message, tool schemas and renderer:</p>
+<ul>
+<li><code>code-edit-test</code>: two large source reads, an edit, a passing test run and short checks.</li>
+<li><code>plugin-workflow</code>: four multi-line plugin-hook reports (one repeated byte-for-byte), two short shell checks and a small summary.</li>
+<li><code>computer-look-draw</code>: a multi-line window list, repeated screenshot/OCR observations, an overlay/diagram result and short shell checks. This exercises computer tool-output compression, duplicate capture pointers and the computer-aware governor path without performing real screen capture.</li>
+</ul>
+<p>The old arm sets the test-only <code>legacy</code> switch, which restores the pre-change policy: four-result batch minimum, folding only <code>read_file</code> and <code>bash</code>, and no exact-duplicate pointers. The new arm enables the current policy. Both arms assert that the latest result stays visible (or locally compacted with an exact recall handle), the task and key fact survive, and every evidence handle still matches the complete original result. No model call or real shell command runs. This measures request size and request count; it does not measure model quality, output tokens, latency or a provider invoice.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>rustc --edition=2021 bench/paired/efficiency_replay.rs \
+  -o target/efficiency-replay
+CEDRON_REPLAY_JSON=1 cargo test --offline --locked -p cedron-agent --features api \
+  --lib conductor::views::efficiency_tasks::representative_task_requests \
+  -- --nocapture &gt; tasks.log
+target/efficiency-replay tasks.log</code></pre></div>
+<p><code>efficiency_replay.rs</code> reports exact request bytes and request counts for <code>EFF</code>/<code>AUDIT</code>/<code>GOVLONG</code> lines; it never estimates tokens.</p>
+<p>Measured locally on 20 December 2026 with <code>--offline --locked</code>; request tokens were counted with <code>tiktoken 0.14.0</code> <code>o200k_base</code> over the exact serialized request JSON. These numbers include the current complete tool schema in both arms:</p>
+<table>
+<thead>
+<tr>
+<th>Synthetic replay</th>
+<th style="text-align: right;">Requests old → new</th>
+<th style="text-align: right;">Request bytes old → new</th>
+<th style="text-align: right;">Bytes saved</th>
+<th style="text-align: right;">Request tokens old → new</th>
+<th style="text-align: right;">Tokens saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Config audit (<code>short_burst</code>)</td>
+<td style="text-align: right;">12 → 12</td>
+<td style="text-align: right;">508,826 → 190,642</td>
+<td style="text-align: right;">62.53%</td>
+<td style="text-align: right;">143,963 → 50,755</td>
+<td style="text-align: right;">64.74%</td>
+</tr>
+<tr>
+<td>Code edit/test</td>
+<td style="text-align: right;">8 → 8</td>
+<td style="text-align: right;">428,707 → 200,595</td>
+<td style="text-align: right;">53.21%</td>
+<td style="text-align: right;">132,565 → 59,277</td>
+<td style="text-align: right;">55.28%</td>
+</tr>
+<tr>
+<td>Plugin workflow</td>
+<td style="text-align: right;">8 → 8</td>
+<td style="text-align: right;">341,405 → 119,159</td>
+<td style="text-align: right;">65.10%</td>
+<td style="text-align: right;">69,321 → 25,279</td>
+<td style="text-align: right;">63.53%</td>
+</tr>
+<tr>
+<td>Computer look/draw</td>
+<td style="text-align: right;">8 → 8</td>
+<td style="text-align: right;">332,109 → 141,518</td>
+<td style="text-align: right;">57.39%</td>
+<td style="text-align: right;">not measured</td>
+<td style="text-align: right;">·</td>
+</tr>
+</tbody>
+</table>
+<p>Token counts above are offline input-token counts for replay requests, not provider bills or output tokens. The fixtures reuse the same request sequentially, so they do not model provider cache discounts, output tokens or model behaviour. New tests in <code>context_policy</code> also prove deterministic script decisions, bounded previews, protected user messages, rejected filesystem bindings and clean fallback on script errors and timeout.</p>
+</section><section><h2 id="computer-use-context-funnel-and-governor-integration">Computer-use context funnel and governor integration</h2>
+<p>The five perf-branch commits (<code>b98cb80</code>, <code>c7c33a2</code>, <code>aeba87c</code>, <code>472bd06</code>, <code>56680b6</code>) are already part of <code>main</code>'s release/update snapshot (<code>90f0a1a</code>); the only differences from <code>56680b6</code> are release/update wiring, crate version bumps and formatting, so no cherry-pick conflicts remained. Regression tests for those changes stay in place (tool-free chat detection, length-delimited current requests, transcript/lazy reuse and context-policy parity).</p>
+<p>The computer path now has a deterministic funnel in <code>cedron-computer</code>:</p>
+<ol type="1">
+<li><strong>Capture → structured metadata.</strong> The screenshot is still written to the requested path, while <code>screen.look</code> is OCR-first and returns a compact observation plus handle by default.</li>
+<li><strong>Fingerprint → dedupe cache.</strong> Target, dimensions, byte length, bounded OCR, active window and pointer form a deterministic fingerprint (<code>funnel::fingerprint</code>). The last observation per target is cached in <code>SenseState</code>.</li>
+<li><strong>Compact observation / change delta.</strong> First sight returns bounded OCR and <code>handle: screen:&lt;hex&gt;</code>; an identical screen returns only the handle (<code>deduped:true</code>, <code>ocr:null</code>, <code>ocr_bytes_returned:0</code>); a changed screen returns only added/removed normalized OCR lines in <code>delta</code>/<code>ocr</code>.</li>
+<li><strong>Explicit heavy escalation.</strong> <code>detail:"full"</code> returns complete OCR; <code>detail:"image"</code> returns escaped image metadata. The compact path never embeds image pixels.</li>
+<li><strong>Bounded watch cadence.</strong> <code>screen.watch</code> hashes frame bytes before OCR, skips OCR on unchanged frames (<code>ocr_deduped:true</code>, handle returned) and reports <code>ocr_calls_skipped</code>; <code>interval_ms</code>, frame count and total time stay bounded. <code>screen.watch.start</code> uses the same path in its worker.</li>
+<li><strong>Fast actions and cached schemas.</strong> <code>pointer.click</code> accepts optional <code>x</code>/<code>y</code> to move and click in one engine call; <code>key.type</code>/<code>launch</code> already dispatch directly. <code>operations()</code>/<code>operation_schema()</code> are process-cached <code>OnceLock</code> values and <code>hand::tool_schemas()</code> caches the static schema set, so simple actions do not rebuild static descriptions per request.</li>
+</ol>
+<p>The shared turn governor (<code>turn_governor.cedr</code>/<code>.rs</code>, pure-Cedron policy by default, <code>CEDRON_TURN_GOVERNOR=rust</code> fallback) routes computer requests across chat, agent, direct, Scheduler, Portfolio and Telegram modes:</p>
+<ul>
+<li>conceptual computer questions (<code>How do I take a screenshot?</code>, <code>What is a window manager?</code>) → <code>quick</code>, no desktop interaction;</li>
+<li>screen-context questions (<code>What's on my screen?</code>, <code>What did the screen show earlier?</code>) → <code>inspect</code> / <code>retrieve</code> with compact <code>screen.look</code> guidance;</li>
+<li>direct click/type/launch/draw/scroll actions → bounded <code>work</code> (tighter evidence budget) with a compact OCR-first funnel note; no extra action enum;</li>
+<li>destructive (<code>Delete all files on the screen</code>) or ambiguous (<code>click it</code>, bare <code>click</code>) requests → <code>clarify</code>, evidence budget 0;</li>
+<li>non-computer requests keep the existing <code>work</code>/<code>delegate</code>/<code>retrieve</code>/ <code>inspect</code>/<code>quick</code>/<code>clarify</code> rules.</li>
+</ul>
+<p><code>govern_tiers</code> and <code>govern_direct_system</code> check consent (<code>CEDRON_ALLOW_COMPUTER</code> or granular flags) to expose the safe <code>computer</code> tool name to the governor, so the same decision reaches tiered chats, direct completions, Scheduler and Portfolio/Telegram callers. The Rust host enforces the route after any script: direct actions cannot be downgraded to <code>quick</code>/<code>clarify</code>/<code>retrieve</code>, screen-context observations are not routed to mutating work, and destructive or ambiguous requests cannot bypass clarification. Computer observations in <code>context_policy.rs</code>/<code>.cedr</code> fold more aggressively (192/320-byte excerpts) and drop exact duplicates at ≥256 bytes to an exact recall pointer.</p>
+<h3 id="deterministic-funnel-benchmark">Deterministic funnel benchmark</h3>
+<p>Run the mock-only Rust example:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo run --offline --locked -p cedron-computer --example computer_funnel</code></pre></div>
+<p>Measured locally on 20 December 2026 (debug profile, mock backend, no model or display). The fixture sends 120 <code>Editor row</code> OCR lines then changes one line:</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First <code>screen.look</code> JSON</td>
+<td style="text-align: right;">7,444 bytes (6,480 OCR bytes)</td>
+</tr>
+<tr>
+<td>Identical second <code>screen.look</code></td>
+<td style="text-align: right;">858 bytes (<code>deduped:true</code>, 11.5% of first; 88.5% smaller)</td>
+</tr>
+<tr>
+<td>Changed third <code>screen.look</code> (one changed line)</td>
+<td style="text-align: right;">1,151 bytes (<code>changed:true</code>, <code>added=1</code>; 84.5% smaller)</td>
+</tr>
+<tr>
+<td>Explicit <code>detail:"full"</code></td>
+<td style="text-align: right;">7,521 bytes (6,484 OCR bytes)</td>
+</tr>
+<tr>
+<td><code>overlay.diagram</code> result</td>
+<td style="text-align: right;">460 bytes (<code>live:true</code> on mock overlay)</td>
+</tr>
+<tr>
+<td><code>pointer.click</code> with <code>x</code>/<code>y</code></td>
+<td style="text-align: right;">80 bytes (<code>ok:true</code>, one engine operation, two backend calls)</td>
+</tr>
+<tr>
+<td>Median local latency (21 samples, debug)</td>
+<td style="text-align: right;"><code>screen.look</code> 7.1–7.3 ms, <code>pointer.click</code> 1.1 ms, diagram 2.4–2.5 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Latency varies by build/load; only byte counts are deterministic. These numbers measure local JSON/engine work, not model quality or provider billing.</p>
+<h3 id="local-inference-server-probe">Local inference server probe</h3>
+<p><code>thinkcentre1</code> resolves to <code>192.168.10.197</code>; SSH with the key under <code>~/laptop_ssh</code> works and Ollama 0.32.13 is listening on port 11434. The only installed model is <code>hf.co/Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF:Q3_K_M</code> (family <code>qwen35</code>, 27.3B parameters, Q3_K_M, 14.1 GB). A cold <code>/api/generate</code> probe with <code>num_predict=8</code> took 33,156 ms. No paid API was used.</p>
+<p>A small alternating prefill probe compared the compact vs full OCR payloads with <code>num_predict=1</code>, <code>temperature=0</code>, three repeats per arm, using <code>/usr/bin/jq</code> to build the JSON and <code>curl</code> against the local endpoint. The compact prompt (335 prompt tokens) reported <code>prompt_eval_duration</code> 423, 882, 832 ms (median 832 ms) and wall times 1,143, 1,505, 1,620 ms (median 1,505 ms). The full prompt (2,435 prompt tokens, 150 extra mock OCR rows) reported <code>prompt_eval_duration</code> 4,430, 4,472, 4,416 ms (median 4,430 ms) and wall times 5,217, 5,286, 5,109 ms (median 5,217 ms). This is one tiny synthetic local probe on shared hardware; it shows the realized prefill reduction for the funnel payload shape, not answer quality, controlled throughput or an independent comparison. The raw-template model also echoed reasoning rather than answering the probe instruction, so no correctness claim is made.</p>
+</section><section><h2 id="long-conversation-fixture">Long-conversation fixture</h2>
+<p><code>turn_governor::tests::long_conversation_fixture_preserves_facts_and_bounds_context</code> builds a 240-turn conversation with evolving facts (<code>region</code> corrected from <code>west-19</code> to <code>east-37</code>, release codename <code>Juniper-71</code>, approval reference <code>AV-6042</code>), routine status noise, and large repeated tool traces on every seventeenth turn. It renders the shared tiered chat context at 16 KiB across checkpoints, compares Rust and bundled-script governor decisions, and asserts that every task-critical fact remains in the prompt or is exactly recallable. The test prints <code>LONG_GOV ...</code> with full transcript bytes, total/maximum request bytes, checkpoint count and fact coverage; it is deterministic and makes no model call. It also emits <code>GOVLONG</code> prompt lines when <code>CEDRON_REPLAY_JSON=1</code>, which <code>efficiency_replay.rs</code> summarizes. Measured locally:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>LONG_GOV turns=240 checkpoints=56 full_bytes=120648 total_prompt_bytes=417378 max_prompt_bytes=10528 facts_in_prompt=223 facts_via_recall=57</code></pre></div>
+<p>Every one of the 280 fact/checkpoint checks survived (223 literally in the prompt, 57 exactly recallable from the retained archive), and the largest rendered prompt was 10,528 bytes against a 120,648-byte full transcript (91.3% smaller). This measures one synthetic long conversation, not model answer quality or provider billing.</p>
+</section><section><h2 id="running-a-paired-benchmark">Running a paired benchmark</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/bench/paired/paired_run.rs"><code>bench/paired/paired_run.rs</code></a> (Rust, stdlib only) runs one frozen task directory through both Cedron Lab and the baseline agent. Each attempt gets a fresh isolated copy under bubblewrap and a fresh home, repeats alternate agent order, task content digests are checked before and after, and the independent grader runs without agent credentials. Raw stdout/stderr receipts are saved beside the CSV. The CSV columns match <code>bench/paired/paired.rs</code>; provider-reported calls/tokens/cost are recorded only when parsed from real receipts, otherwise left empty · never estimated.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>rustc --edition=2021 bench/paired/paired_run.rs -o target/paired-run
+target/paired-run --preflight --tasks q-js py-cache-bug data-py py-config-rename
+target/paired-run \
+  --cedron-bin target/debug/cedron-lab --tasks q-js --repeats 1 \
+  --model '~deepseek/deepseek-flash-latest' \
+  --output run.csv --receipts-dir receipts/</code></pre></div>
+<p>A live paid run was not executed in this environment: the baseline CLI v2.5.1, OpenRouter credentials, bubblewrap and the frozen set2 tasks are present (<code>--preflight</code> reports ready with an existing binary), but no freshly built <code>cedron-lab</code> binary containing the current uncommitted changes existed before this report and the model alias/network spend was not independently confirmed. <code>paired.rs</code> still refuses a cost claim until every row has actual calls, tokens and USD receipts.</p>
+</section><section><h2 id="historical-results">Historical results</h2>
+<p>The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/bench/paired/agent-runtime-15d00e5.csv">recorded run</a> used <code>~deepseek/deepseek-flash-latest</code> for four tasks, twice each. Both agents solved all eight trials. Cedron Lab took 134.12 seconds in total and the baseline took 294.58 seconds, a 54.47% reduction in elapsed time on this historical sample. The file lacks provider charges, token totals and baseline call counts. This comparison cannot establish a dollar saving. A perfect baseline also leaves no room for a relative solve-rate improvement. These trials predate the current Scheduler changes. The separate <code>set2-results.csv</code> mixes cohorts and omits the model identifier, so it is ineligible for this comparison.</p>
+<p>Reproduce the historical diagnostic locally with stable Rust.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>mkdir -p target
+rustc --edition=2021 --test bench/paired/paired.rs -o target/paired-tests
+target/paired-tests
+rustc --edition=2021 bench/paired/paired.rs -o target/paired
+target/paired --historical bench/paired/agent-runtime-15d00e5.csv</code></pre></div>
+<p>For a metered run, use <code>target/paired RUN.csv</code> without the historical flag. Use one frozen cohort per file. Supply an unquoted CSV with these columns.</p>
+<div class="sample"><div class="bar">csv<button type="button">Copy</button></div><pre class="csv" tabindex="0"><code>agent,repeat,task,model,status,solved,seconds,calls,tokens,cost_usd</code></pre></div>
+<p>Use the agent identifiers from the historical CSV, integer repeat numbers, a fixed model version, <code>graded</code> status and <code>True</code> or <code>False</code> from the same independent grader. Include every attempt and the cost of retries and failed solutions. Record integer request counts, total input plus output tokens and actual provider USD charges including cache discounts. Keep the full task list, build IDs, raw usage receipts, tool permissions, budgets and grader revision with the run. Freeze them before execution, alternate agent order and compare fresh isolated copies of identical inputs. Verify the expected task list separately because a pair missing from both arms is invisible.</p>
+<p>The report rejects duplicate or missing partners, mixed models and ungraded attempts. Its joint point target requires at least 1.5 times the baseline solve rate and at most half its total billed cost, across the same task and repeat pairs. This defines quality as task success. Use a harder suite with enough independent tasks to measure headroom. A point estimate alone does not establish statistical significance.</p>
+</section><section><h2 id="limits-and-the-50-goal">Limits and the 50% goal</h2>
+<p>The historical CSV shows 54.47% lower elapsed time with both agents solving 8/8 trials, and the deterministic replays show 53.65–63.19% fewer request bytes on synthetic workloads. Neither result is a measured 50% reduction in billed cost or a 50% improvement in task quality:</p>
+<ul>
+<li>The historical run has no provider cost, token total or baseline call count, and a perfect 8/8 baseline leaves no room for a relative solve-rate gain.</li>
+<li>The synthetic replays have no matched baseline run, no live model calls and no independent quality grading. A Cedron excerpt, exact-duplicate pointer or policy <code>drop</code> pointer can still require a recall call, whose output tokens and latency are not in these request totals. The token figures are offline <code>o200k_base</code> input counts, not provider usage receipts.</li>
+<li>Request bytes and input tokens omit provider prompt-cache discounts, output tokens, retries and billing rates. No provider-specific cache change or tool-schema rewrite is included in these measurements. The default Rust policy and <code>cedron-core</code> projection/recall/tier layers were audited; existing stable-prefix, evidence-pointer and exact-recall guarantees were retained.</li>
+</ul>
+<p>Closing the gap requires a frozen, metered paired run with the full task list, alternating order, independent grading, integer call counts and actual USD receipts as specified above, plus a live reliability check on a harder suite where Cedron Lab has room to improve solve rate. Until then the 50% joint cost and quality target remains unverified.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-agent-guide.html"><small>Previous</small>Authoring scripts for agents</a><a href="wiki-cedron-lab-intents.html"><small>Next</small>Intent sketches</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/AGENT_EFFICIENCY.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#wider-folding-and-exact-duplicate-results">Wider folding and exact duplicate results</a><a href="#scriptable-context-policy">Scriptable context policy</a><a href="#shared-turn-governor">Shared turn governor</a><a href="#offline-chat-preparation-benchmark">Offline chat preparation benchmark</a><a href="#paired-offline-replay">Paired offline replay</a><a href="#reproduce">Reproduce</a><a href="#representative-task-fixtures">Representative task fixtures</a><a href="#computer-use-context-funnel-and-governor-integration">Computer-use context funnel and governor integration</a><a href="#long-conversation-fixture">Long-conversation fixture</a><a href="#running-a-paired-benchmark">Running a paired benchmark</a><a href="#historical-results">Historical results</a><a href="#limits-and-the-50-goal">Limits and the 50% goal</a></aside></div></body></html>

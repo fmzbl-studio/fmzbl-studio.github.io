@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebAssembly Forge · FMZBL Lab wiki</title>
+<meta name="description" content="WebAssembly Forge · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-wasm-forge.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="webassembly-forge">WebAssembly Forge</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Pure-Cedron WebAssembly target showcase for Cedron Lab, built on the engine's <code>std/wasm</code> package.</p>
+<p>It emits real <code>.wasm</code> binaries with pure Cedron: LEB128 and exact IEEE-754 constant encoding, instruction constructors, section builder, memory/data/tables, named function and global resolution and an i32 subset compiler. <code>add</code> returns a module exporting <code>add(a,b)</code>, <code>fib</code> compiles a recursive Fibonacci function, and <code>memory</code> builds a module with linear memory, a data segment and <code>read8</code>/<code>write32</code> exports.</p>
+<section><h2 id="use">Use</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check wasm-forge
+cedron-lab plugin install wasm-forge
+cedron-lab plugin try wasm-forge add 20 22
+cedron-lab plugin try wasm-forge fib
+cedron-lab plugin try wasm-forge memory
+cedron-lab plugin try wasm-forge inspect</code></pre></div>
+<p>Each emitted module starts with the WebAssembly magic header <code>00 61 73 6d</code> and is valid input for any WebAssembly engine. The target is documented in the Cedron repository under <code>docs/ASSEMBLY.md</code> and <code>src/std/wasm/README.md</code>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/wasm-forge">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/wasm-forge/plugin.cedr">Open wasm-forge/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; WebAssembly Forge — pure-Cedron WebAssembly target showcase plugin.
+; Builds real .wasm binaries with std/wasm (LEB128, opcodes, builder, compiler).
+(import "std/wasm")
+
+(define (wf-number value what)
+  (let ((n (string-&gt;number (if (string? value) (trim value) (number-&gt;string value)))))
+    (if (integer? n) n (error (string-append "wasm-forge: expected integer " what) value))))
+
+(define (wf-hex bytes)
+  (define digits "0123456789abcdef")
+  (string-join
+    (map (lambda (byte)
+           (let ((b (modulo (if (integer? byte) byte 0) 256)))
+             (string-append (substring digits (quotient b 16) (+ 1 (quotient b 16)))
+                            (substring digits (modulo b 16) (+ 1 (modulo b 16))))))
+         bytes)
+    ""))
+
+(define (wf-bytes-summary label bytes)
+  (string-append label " · " (number-&gt;string (length bytes)) " bytes · " (wf-hex bytes)))
+
+(define (wf-add-module a b)
+  (wasm/assemble
+    (wasm/module
+      (wasm/func 'add '() '(i32) '()
+        (wasm/i32.const a)
+        (wasm/i32.const b)
+        (wasm/i32.add))
+      (wasm/export-func "add" 'add))))
+
+(define (wf-fib-module)
+  (wasm/compile-functions
+    '((define (fib (n i32)) i32
+        (if (&lt; n 2)
+            n
+            (+ (fib (- n 1)) (fib (- n 2))))))))
+
+(define (wf-memory-module)
+  (wasm/assemble
+    (wasm/module
+      (wasm/memory 1 2)
+      (wasm/data 0 "hello wasm")
+      (wasm/func 'read8 '(i32) '(i32) '()
+        (wasm/local.get 0)
+        (wasm/i32.load8_u))
+      (wasm/func 'write32 '(i32 i32) '(i32) '()
+        (wasm/local.get 0)
+        (wasm/local.get 1)
+        (wasm/i32.store)
+        (wasm/local.get 0)
+        (wasm/i32.load))
+      (wasm/export-func "read8" 'read8)
+      (wasm/export-func "write32" 'write32))))
+
+(plugin "wasm-forge"
+  (version "0.1.0")
+  (page "WebAssembly Forge" ui)
+  (tool add "Assemble a WebAssembly module exporting add(a,b) for two i32 integers and return its bytes as hex.")
+  (tool fib "Compile a recursive i32 Fibonacci function to WebAssembly with std/wasm/compiler and return hex bytes.")
+  (tool memory "Emit a WebAssembly module with linear memory, a data segment and read8/write32 exports.")
+  (tool inspect "Describe the pure-Cedron WebAssembly target and its available layers.")
+  (hook add (a b)
+    (let ((x (wf-number a "a")) (y (wf-number b "b")))
+      (if (or (&lt; x -2147483648) (&gt; x 2147483647) (&lt; y -2147483648) (&gt; y 2147483647))
+          (error "wasm-forge: i32 range exceeded")
+          (wf-bytes-summary "WebAssembly add(a,b)" (wf-add-module x y)))))
+  (hook fib ()
+    (wf-bytes-summary "WebAssembly fib(n)" (wf-fib-module)))
+  (hook memory ()
+    (wf-bytes-summary "WebAssembly memory" (wf-memory-module)))
+  (hook inspect ()
+    (string-append
+      "WebAssembly Forge · pure-Cedron target\n"
+      "Layers: std/wasm/leb128 · std/wasm/opcodes · std/wasm/builder · std/wasm/compiler\n"
+      "Encoders: LEB128 u32/u64/s32/s64, exact IEEE-754 f32/f64 constants, MVP plus sign-extension instructions\n"
+      "Sections: type import function table memory global export start element code data\n"
+      "Presets: add(a,b), fib(n), memory · every output is a real binary module (0061736d…)"))
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "WebAssembly Forge")
+      (list "label" "Pure-Cedron WebAssembly emitter: build real binary modules, LEB128/IEEE-754 constants, memory and data, tables and an i32 subset compiler.")
+      (list "row"
+        (list "button" "add" "Build add(20,22)")
+        (list "button" "fib" "Compile fib(n)")
+        (list "button" "memory" "Build memory module"))
+      (if (equal? event "add")
+          (list "code" (wf-bytes-summary "WebAssembly add(a,b)" (wf-add-module 20 22)) "wasm-hex")
+          (if (equal? event "fib")
+              (list "code" (wf-bytes-summary "WebAssembly fib(n)" (wf-fib-module)) "wasm-hex")
+              (if (equal? event "memory")
+                  (list "code" (wf-bytes-summary "WebAssembly memory" (wf-memory-module)) "wasm-hex")
+                  (list "markdown" "Choose a preset or call the `add`, `fib`, `memory` and `inspect` tools.")))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-writing-engine.html"><small>Previous</small>Writing Engine</a><a href="wiki-example-asm-studio.html"><small>Next</small>Assembly Studio</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/wasm-forge/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#use">Use</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

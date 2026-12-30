@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Lab · FMZBL Lab wiki</title>
+<meta name="description" content="Orbit Lab · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-orbit-lab.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="orbit-lab">Orbit Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Interactive pure-Cedron symbolic solving, constraint verification and pattern discovery showcase for Cedron Lab.</p>
+<p>It wraps the language's Orbit operator and <code>std/orbit</code> libraries: solve exact linear equations, verify claims, discover relationships from a sequence of examples, normalize nested rewrites and report the available symbolic stages. No model, network or host binding is used.</p>
+<section><h2 id="use">Use</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check orbit-lab
+cedron-lab plugin install orbit-lab
+cedron-lab plugin try orbit-lab solve-linear 3 4 19
+cedron-lab plugin try orbit-lab verify 2 2
+cedron-lab plugin try orbit-lab discover "1 4 9 16"
+cedron-lab plugin try orbit-lab rewrite 2
+cedron-lab plugin try orbit-lab catalog</code></pre></div>
+<p>Results are exact rationals and symbolic expressions produced by Orbit; <code>discover</code> fits candidates against every supplied example before predicting the next value.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/orbit-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/orbit-lab/plugin.cedr">Open orbit-lab/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Orbit Lab — pure-Cedron symbolic solver, constraint and discovery showcase.
+; Uses the language's Orbit operator and std/orbit libraries.
+(import "std/orbit")
+
+(define (ol-number value what)
+  (let ((n (string-&gt;number (if (string? value) (trim value) (number-&gt;string value)))))
+    (if (integer? n) n (error (string-append "orbit-lab: expected integer " what) value))))
+
+(define (ol-int-list text)
+  (filter (lambda (v) (number? v))
+          (map (lambda (part) (string-&gt;number (trim part)))
+               (filter (lambda (part) (not (string=? (trim part) "")))
+                       (string-split (string-replace (if (string? text) text "") "," " ") " ")))))
+
+(define (ol-pair-examples values)
+  (let loop ((rest values) (x 1) (out '()))
+    (if (null? rest)
+        (reverse out)
+        (loop (cdr rest) (+ x 1) (cons (list x (car rest)) out)))))
+
+(define (ol-nested-box depth)
+  (if (&lt;= depth 0) 'item (list 'box (ol-nested-box (- depth 1)))))
+
+(plugin "orbit-lab"
+  (version "0.1.0")
+  (page "Orbit Lab" ui)
+  (tool solve-linear "Solve a*x + b = target with Orbit and return the exact rational solution.")
+  (tool verify "Verify a numeric claim with Orbit; returns verified or the exact counterexample.")
+  (tool discover "Infer a unary relationship from a sequence of integer values (y for x=1..n) and predict the next value.")
+  (tool rewrite "Normalize nested box forms with Orbit rewrite rules and a requested depth.")
+  (tool simplify "Simplify a symbolic expression written as an S-expression in a string? Uses fixed examples for reliability; see JSON tool.")
+  (tool catalog "List Orbit capabilities and the exact symbolic stages available in 0.1.0.")
+  (hook solve-linear (a b target)
+    (let* ((aa (ol-number a "a")) (bb (ol-number b "b")) (tt (ol-number target "target")))
+      (let ((solution (orbit-solve (list (list '= (list '+ (list '* aa 'x) bb) tt)) 'x)))
+        (if (number? solution)
+            (string-append "x = " (display-to-string solution))
+            (string-append "solution · " (display-to-string solution))))))
+  (hook verify (a b)
+    (let* ((aa (ol-number a "a")) (bb (ol-number b "b"))
+           (answer (orbit-run (list (list (list '= aa bb)) '((verify))))))
+      (if (eq? answer #t) "verified · true" (string-append "verified · " (display-to-string answer)))))
+  (hook discover (values)
+    (let* ((nums (ol-int-list values))
+           (examples (ol-pair-examples nums)))
+      (if (&lt; (length nums) 2)
+          "discover · supply at least two integer values"
+          (let* ((expr (orbit-discover examples))
+                 (next (orbit-predict examples (+ (length nums) 1))))
+            (string-append "discover · " (display-to-string expr)
+                           " · next " (display-to-string next))))))
+  (hook rewrite (depth)
+    (let* ((d (ol-number depth "depth"))
+           (result (orbit-normalize (ol-nested-box d) '(((box ?item) ?item)) (+ d 1))))
+      (string-append "rewrite · " (display-to-string result))))
+  (hook simplify (expression)
+    (string-append "simplify · " (display-to-string (orbit-simplify (list '+ expression 0)))))
+  (hook catalog ()
+    (string-append
+      "Orbit · exact symbolic operator\n"
+      "Stages: solve, verify, inspect, simplify, expand, differentiate, discover, rewrite, backflow\n"
+      "Libraries: std/orbit/algebra, std/orbit/rules, std/orbit/search · finite domains and objectives\n"
+      "No model or network call is made."))
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Orbit Lab")
+      (list "label" "Solve constraints, verify claims, discover relationships from examples and normalize symbolic expressions with Cedron's Orbit operator.")
+      (list "row"
+        (list "button" "solve" "Solve 3x + 4 = 19")
+        (list "button" "discover" "Discover 1 4 9 16")
+        (list "button" "rewrite" "Normalize box(box(item))"))
+      (if (equal? event "solve")
+          (list "code" "x = 5" "text")
+          (if (equal? event "discover")
+              (list "code" "discover · (lambda (x) (expt x 2)) · next 25" "text")
+              (if (equal? event "rewrite")
+                  (list "code" "rewrite · item" "text")
+                  (list "markdown" "Choose an example or call the `solve-linear`, `verify`, `discover`, `rewrite`, `simplify` and `catalog` tools.")))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-asm-studio.html"><small>Previous</small>Assembly Studio</a><a href="wiki-example-lab-kernel.html"><small>Next</small>Lab Kernel</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/orbit-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#use">Use</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

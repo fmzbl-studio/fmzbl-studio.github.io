@@ -1,0 +1,24 @@
+:is(#cards,#folio,.cedron-lab-card){display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:5%;padding:clamp(22px,4vw,64px);border-radius:24px;margin:clamp(32px,6vw,96px) auto;background:#d3ead9;color:#172f29;max-width:1240px;box-sizing:border-box}
+:is(#cards,#folio,.cedron-lab-card)>*{min-width:0}
+:is(#cards,#folio,.cedron-lab-card) h2{font:clamp(42px,6vw,84px)/1 Georgia;letter-spacing:-.055em;margin:0 0 18px;color:inherit}
+:is(#cards,#folio,.cedron-lab-card) p{font:clamp(17px,1.4vw,22px)/1.48 Arial,sans-serif;letter-spacing:normal;margin:0 0 18px;color:inherit}
+:is(#cards,#folio,.cedron-lab-card) a{color:inherit;text-decoration:underline;text-underline-offset:5px}
+:is(#cards,#folio,.cedron-lab-card) img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 36px #12352515}
+@media(max-width:800px){:is(#cards,#folio,.cedron-lab-card){grid-template-columns:100%;gap:26px}}
+#cards,#folio,.cedron-lab-card{width:min(100%,1240px)}
+.support-page :is(#cards,#folio,.cedron-lab-card){width:min(89%,1240px)}
+section.cedron-lab-card.cedron-lab-card.cedron-lab-card{background:#e7eef6;color:#17232f}
+.install-box{margin-top:22px;padding:16px 18px;border-radius:14px;background:#ffffff70;border:1px solid #172f2926}
+.install-box strong{display:block;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px;opacity:.72}
+.install-box p{font-size:16px!important;line-height:1.5!important;margin:0 0 8px!important}
+.install-box p:last-child{margin-bottom:0!important}
+.install-box code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:#172f2914;padding:2px 5px;border-radius:4px}
+.cedron-lab-card .install-box{background:#ffffff80;border-color:#172f2926}
+.lab-shots{display:grid;gap:12px;min-width:0}
+.lab-shots a{display:block;text-decoration:none}
+.lab-shot-main{border-radius:14px;overflow:hidden;box-shadow:0 16px 44px #17232f26}
+.lab-shot-main img{box-shadow:none;border-radius:0}
+.lab-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lab-thumbs a{border-radius:10px;overflow:hidden;border:1px solid #172f2921;box-shadow:0 8px 22px #17232f18}
+.lab-thumbs img{box-shadow:none;border-radius:0}
+@media(max-width:560px){.lab-thumbs{grid-template-columns:1fr}}

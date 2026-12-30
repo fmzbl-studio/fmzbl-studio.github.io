@@ -1,0 +1,23 @@
+(import "std/agent")
+(import "std/model")
+
+(define registry
+  (list (model-spec "reader" 'local 4000 10 5 '(chat))
+        (model-spec "builder" 'local 8000 20 8 '(chat tools))))
+(define chosen
+  (model-route-required registry '((capability . tools))))
+
+(define plan
+  (agent-plan
+   (list (agent-task 'tests "Review the tests")
+         (agent-task 'api "Review the public API")
+         (agent-task 'report "Combine findings"
+                     '((deps . (tests api)))))))
+
+(define result
+  (agent-run-plan plan
+    (lambda (task) (symbol->string (agent-task-id task)))))
+
+(list (model-spec-id chosen)
+      (length (agent-plan-ready plan))
+      (cdr (assq 'status result)))

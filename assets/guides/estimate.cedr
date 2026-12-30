@@ -1,0 +1,3 @@
+(define guests (string->number (car args)))
+(define seats (string->number (cadr args)))
+(quotient guests seats)

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cards · Writing workspace</title>
+<meta http-equiv="refresh" content="0; url=/cards/">
+<link rel="canonical" href="https://fmzbl.com/cards/">
+<script>
+(function(){
+  try {
+    navigator.serviceWorker?.getRegistrations?.().then(list=>{
+      for(const registration of list) if(new URL(registration.scope).pathname==='/folio/') registration.unregister()
+    }).catch(()=>{})
+  } catch {}
+  location.replace('/cards/'+location.search+location.hash)
+})()
+</script>
+</head><body><p>Cards has moved to <a href="/cards/">/cards/</a>.</p></body></html>

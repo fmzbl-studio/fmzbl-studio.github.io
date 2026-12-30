@@ -1,0 +1,17 @@
+(define (batches-needed tests workers)
+  (quotient (+ tests (- workers 1)) workers))
+
+(define (plan tests workers)
+  (cond
+    ((not (and (exact-integer? tests) (>= tests 0)))
+     "Enter a whole test count of zero or more")
+    ((not (and (exact-integer? workers) (> workers 0)))
+     "Enter a positive whole worker count")
+    (else
+      (let ((batches (batches-needed tests workers)))
+        (list 'batches batches
+              'idle-slots (- (* batches workers) tests))))))
+
+(if (= (length args) 2)
+    (apply plan (map string->number args))
+    "Usage: batches.cedr TESTS WORKERS")

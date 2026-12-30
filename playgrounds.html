@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playgrounds · FMZBL Lab</title>
+<meta name="description" content="Run Cedron in your browser: solve equations with Orbit, validate typed AI workflows, preview live apps and work in a full project editor. No installation required.">
+<meta property="og:title" content="Playgrounds · FMZBL Lab"><meta property="og:description" content="Run Cedron in your browser: solve equations with Orbit, validate typed AI workflows, preview live apps and work in a full project editor. No installation required.">
+<link rel="canonical" href="https://fmzbl.com/playgrounds.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script>
+<style>
+/* Playgrounds page: bands, directory rows and range grid scoped to this page. */
+.playgrounds main p{color:#494944}
+.playgrounds .mast{padding-bottom:clamp(40px,5vw,72px)}
+.playgrounds .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink);border-radius:0;background:none;color:var(--ink)}
+.playgrounds .band h2{margin:0 0 26px;max-width:18ch}
+.playgrounds .band.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8%;align-items:start}
+.playgrounds .band.detail>*{min-width:0}
+.playgrounds .band.detail h2{margin-bottom:16px}
+.playgrounds .band.detail p{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:54ch}
+.playgrounds .band.detail .under{display:inline-block;margin-top:22px;font-size:16px}
+.playgrounds .specimen{margin-top:0;padding-top:22px}
+.playgrounds .specimen .source-bar{justify-content:flex-start}
+.playgrounds .specimen pre{margin:22px 0 0;padding:0;background:none;border-radius:0;font:clamp(13px,1.2vw,18px)/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper)}
+.playgrounds .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.playgrounds .directory>a{display:block;padding:26px 0 28px;border-bottom:1px solid var(--rule);text-decoration:none;min-width:0}
+.playgrounds .directory>a:nth-last-child(-n+2){border-bottom:0}
+.playgrounds .directory h3{margin:0}
+.playgrounds .directory h3 span{display:block;font:11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--action);margin-bottom:10px}
+.playgrounds .directory p{font-size:16px;line-height:1.5;color:#4a4a44;margin-top:8px}
+.playgrounds .range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.playgrounds .range>div{padding:24px 22px 28px 0;min-width:0}
+.playgrounds .range>div+div{border-left:1px solid var(--rule);padding-left:22px}
+.playgrounds .range h3{font-size:clamp(21px,1.7vw,28px);line-height:1.08;margin:0 0 10px}
+.playgrounds .range h3 span{display:block;font:11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--action);margin-bottom:10px}
+.playgrounds .range p{font-size:15px;line-height:1.55;color:#4a4a44}
+.playgrounds .range a{display:inline-block;margin-top:14px;font-size:14px;border-bottom:1px solid;line-height:1.6}
+@media(max-width:1000px){
+ .playgrounds .band.detail{grid-template-columns:1fr;gap:30px}
+ .playgrounds .range{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .playgrounds .range>div:nth-child(3){border-left:0;padding-left:0}
+ .playgrounds .range>div:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media(max-width:760px){
+ .playgrounds main{width:90%}
+ .playgrounds .mast{gap:38px;padding:51px 0 34px}
+ .playgrounds .mast h1{font-size:clamp(40px,10.2vw,68px)}
+ .playgrounds .mast .intro{font-size:19px}
+ .playgrounds .band{padding:38px 0}
+ .playgrounds .band h2{font-size:clamp(30px,8vw,44px)}
+ .playgrounds .directory{grid-template-columns:1fr;margin-top:30px;border-bottom:0}
+ .playgrounds .directory>a{padding:20px 0}
+ .playgrounds .directory>a:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+ .playgrounds .directory>a:last-child{border-bottom:0}
+ .playgrounds .directory h3{font-size:23px}
+ .playgrounds .directory p{font-size:15px}
+ .playgrounds .range{grid-template-columns:1fr}
+ .playgrounds .range>div{border-left:0!important;padding:22px 0}
+ .playgrounds .range>div+div{border-top:1px solid var(--rule)}
+ .playgrounds .print{max-width:490px}
+}
+</style>
+<link rel="stylesheet" href="showcase.css">
+</head><body class="lab-home playgrounds">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+<section class="mast showcase"><div><h1>Playgrounds</h1>
+<p class="intro">Explore Cedron through editable programs. Start with a balance equation, or open a project in the browser studio.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=orbit-balance#play">Playground →</a><a class="under" href="agent.html#workspace">Cedron Lab Lite</a><a class="under" href="/geometry/">Geometry Lab</a></div></div>
+<figure class="sample"><figcaption>Orbit · suspension point</figcaption><pre><code>o[(= (* 5 x) (* 3 (- 178 x)))]o[
+  (solve x)]o</code></pre></figure>
+</section>
+
+<section class="band"><h2>Choose a starting point</h2>
+<div class="directory">
+<a href="cedron.html#play"><h3><span>Write</span>Script editor</h3><p>Pick a preset, edit the source and run it in the WebAssembly runtime. Download the .cedr file when it works.</p></a>
+<a href="cedron.html?mode=workflow#play"><h3><span>Check</span>Typed AI workflows</h3><p>Inspect a prompt tree, validate its types and cost, and run its deterministic gate without calling a model.</p></a>
+<a href="cedron.html?mode=visual#play"><h3><span>Render</span>Visual apps</h3><p>Edit a program that returns a JSON interface and interact with the metrics, panels and actions it produces.</p></a>
+<a href="agent.html#workspace"><h3><span>Build</span>Project editor</h3><p>Work across multiple files, run programs, preview an app document and export the project.</p></a>
+</div></section>
+
+<section class="band"><h2>Things to run</h2>
+<div class="directory">
+<a href="orbit.html"><h3>Orbit</h3><p>The symbolic operator: follow, invert, solve, differentiate, discover and find a counterexample.</p></a>
+<a href="/geometry/"><h3>Geometry Lab</h3><p>Construct points, lines, circles and polygons, check theorems with Orbit receipts and learn with guided geometry lessons.</p></a>
+<a href="/cards/"><h3>Cards</h3><p>Write with a local AI editor and the Flock deck, and plan the remaining sessions with Orbit.</p></a>
+<a href="cedron-lab.html"><h3>Cedron Lab</h3><p>Direct AI agents across projects in the Field Guide desktop workspace, with runs, source and Portfolio in one window.</p></a>
+<a href="pantry.html"><h3>Pantry</h3><p>Split a delivery across food pantries and see how many boxes would cover every location.</p></a>
+<a href="proofs.html"><h3>Proofs &amp; receipts</h3><p>Compare real outputs against saved expectations, in the browser and on the command line.</p></a>
+<a href="inspect.html"><h3>Plugin inspector</h3><p>Read a plugin manifest, its hooks and capabilities before you install it.</p></a>
+</div></section>
+
+<section class="band"><h2>Start from the source.</h2>
+<div class="range">
+<div><h3><span>Language</span>Specification</h3><p>Grammar, evaluation rules, Orbit state and runtime limits.</p><a class="under" href="wiki-script-spec.html">Read the spec</a></div>
+<div><h3><span>Reference</span>Complete reference</h3><p>Syntax, modules, procedures and embedding APIs.</p><a class="under" href="wiki-script-reference-complete.html">Open the reference</a></div>
+<div><h3><span>Orbit</span>Orbit guide</h3><p>Stages, constraints, rewrites, normalization and discovery.</p><a class="under" href="wiki-orbit.html">Open Orbit</a></div>
+<div><h3><span>Look up</span>Documentation index</h3><p>The full wiki, reference and specification behind every example.</p><a class="under" href="wiki-library.html">Open the index</a></div>
+</div>
+</section>
+</main>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+</body></html>

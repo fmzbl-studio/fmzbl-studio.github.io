@@ -1,0 +1,13 @@
+(plugin "panel-check"
+  (version "0.1.0")
+  (page "Commit guard" ui)
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Commit guard")
+      (list "input" "check" "Commit title" "Check")
+      (list "card"
+        (list "strong"
+          (if (and (string=? event "check")
+                   (string-prefix? (trim value) "APP-"))
+              "OK"
+              "Start with APP-"))))))

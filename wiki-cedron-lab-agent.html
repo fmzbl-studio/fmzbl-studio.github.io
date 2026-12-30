@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentCore · FMZBL Lab wiki</title>
+<meta name="description" content="AgentCore · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-agent.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="agentcore">AgentCore</h1>
+<p class="lead">AgentCore is the shared agent runtime for Cedron Lab chat, Scheduler and Portfolio workers. Each host supplies its tools, instructions and limits. External CLI sessions delegate execution to the configured command-line agent.</p>
+<section><h2 id="running-a-turn">Running a turn</h2>
+<p>Use <code>cedron_agent::agent_core::Event</code> for progress callbacks. The <code>cedron_agent::turn</code> path remains available to existing Rust callers.</p>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>let mut conductor = Conductor::for_mind(root, &amp;spec);
+conductor.system_appendix = Some(instructions);
+let session = conductor.turn(task, &amp;spec, sampling, timeout_s, |event| {
+    handle_event(event);
+});
+let answer = session.answer();</code></pre></div>
+<p><code>Conductor::bind</code> sets working memory and token limits. <code>Conductor::turn</code> selects the provider protocol and applies attachments and prompt caching. <code>Event::line</code> formats progress. Each host defines its own review policy.</p>
+<p>With the API feature, working history is sized from the selected model's context window; <code>CEDRON_AGENT_CONTEXT_BYTES</code> overrides the derived byte limit. Metered providers get a default per-turn ceiling of 1,000,000 billed tokens (<code>CEDRON_AGENT_TURN_TOKENS</code>; <code>0</code> disables it). Billed usage is fresh input plus output: cached input is included in displayed input totals, but discounted for this guard. A reported ceiling asks the agent to finish, then stops it at twice the limit if it continues. Local providers do not get a token ceiling. Token counts depend on provider usage reports, so a provider that reports none cannot trip the guard.</p>
+<p>The conductor accepts host cancellation and interruption messages. It checks them between actions and after model replies; an in-flight command is allowed to finish under its own timeout. Hosts decide whether an interruption means stop, pause, guidance or a queued follow-up, and own any permissions or review steps around it.</p>
+<p>Conversation memory and workspace observations are separate. <code>recall</code> reads the saved conversation; by default, the memdex observation cache can reuse the result of an unchanged read-only command or file read across turns (<code>CEDRON_MEMORY_FIRST=0</code> disables it). A host may also provide kept notes and evidence handles. See <a href="wiki-cedron-lab-memdex.html">MEMDEX.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Doctrine</th>
+<th>Steps</th>
+<th>Host policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat</td>
+<td>none</td>
+<td>sized to the prompt</td>
+<td>second look on unevidenced answers</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>role, routing ladder</td>
+<td>8 delegating / 200 working</td>
+<td>review, refusal to edit when delegating</td>
+</tr>
+<tr>
+<td>Worker</td>
+<td>assignment, Directive</td>
+<td>60 + prompt</td>
+<td>host clock, hints, eviction</td>
+</tr>
+<tr>
+<td>Director worker</td>
+<td>workspace rules</td>
+<td>default</td>
+<td>hints</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="narration">Narration</h2>
+<p>Every action and every harness decision is one line, on every surface. A line is a <code>say</code> line in the stream grammar <code>progress::narration</code> reads, so a surface needs no code of its own. In order of preference an action is said as:</p>
+<ol type="1">
+<li>a new paragraph the mind wrote, in its own words;</li>
+<li>the action and the reason on the call: <code>Reading `m.py` · t.py imports it.</code>;</li>
+<li>the action alone, in the host's words.</li>
+</ol>
+<p>Commands are described, never shown. Every native tool schema carries a <code>why</code> argument, because most models write no prose around a tool call. Decisions (<code>Narration::decision</code>) used to go to stderr, which no surface shows.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Reads it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cedron-lab chat</code></td>
+<td>stdout; <code>CEDRON_CHAT_TRACE=1</code> adds raw prompts and replies</td>
+</tr>
+<tr>
+<td><code>cedron-lab scheduler</code></td>
+<td>stderr, so stdout stays the answer</td>
+</tr>
+<tr>
+<td>Window, TUI</td>
+<td>the same lines via the fold protocol / <code>act.say</code></td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td><code>progress::Status</code>, one status line</td>
+</tr>
+<tr>
+<td>Worker</td>
+<td><code>headless/&lt;id&gt;.narration</code>, kept with the turn in its session</td>
+</tr>
+</tbody>
+</table>
+<p><code>headless/&lt;id&gt;.trace</code> stays the record of actions run, which decides whether a turn may be replayed. Narration is kept apart so a line said with nothing run cannot read as work done.</p>
+</section><section><h2 id="how-scheduler-routes-a-request">How Scheduler routes a request</h2>
+<p><code>WORKING</code> in <code>cedron-project/src/scheduler/agent.rs</code>. First match wins:</p>
+<ol type="1">
+<li>The person said how: do exactly that. <code>choice::direct_instruction</code> selects the effects and lets the request past the growth guards.</li>
+<li>It already knows: answer, no tools.</li>
+<li>A few steps: do it.</li>
+<li>Bigger, or several parts, and nothing says the real files must change: one <code>(memo ...)</code> per part, answered at once; reports return on their own.</li>
+<li>Bigger and it must change the real files: a fitting worker, else do it.</li>
+<li>The words say it should last: the Portfolio.</li>
+</ol>
+<p>Unsure: take the reading easiest to undo and say so. <code>choice</code> is kept for a wrong guess that would destroy something or spend real money. After 8 steps a working turn is asked once whether the person should still be waiting (<code>Conductor::checkpoint</code>).</p>
+<p>The framework guide (40 KB) rides only on a delegating or repairing turn. A working turn reads it on demand, and a unknown the planner refuses comes back with all of it.</p>
+</section><section><h2 id="speed">Speed</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A triage does not fire on work that ran actions</td>
+<td>second looks were 48% of all chat time; 49 of 52 re-ran tool work</td>
+</tr>
+<tr>
+<td>A judgment is one small call with no agent around it</td>
+<td>3,000 prompt tokens to reply with one character</td>
+</tr>
+<tr>
+<td>Review only with evidence, a proposal unproved, or a claim of work</td>
+<td>a full call on every plain question</td>
+</tr>
+<tr>
+<td>A review has 3 steps</td>
+<td>an open allowance became a second investigation</td>
+</tr>
+<tr>
+<td>System prompt no longer spends the working budget</td>
+<td>Scheduler's 62 KB prompt left 2 KB of 64 KB</td>
+</tr>
+<tr>
+<td>Streaming with a shared connection (<code>stream.rs</code>)</td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+<p>Streaming separates "slow" from "dead". A healthy reply may take its whole budget while something keeps arriving; silence for <code>CEDRON_STREAM_IDLE_S</code> (180) fails the attempt. A cut stream is a transient error, so half a tool call never runs. <code>CEDRON_STREAM=0</code> restores whole replies. OpenRouter and OpenAI-compatible only.</p>
+</section><section><h2 id="failures">Failures</h2>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 401/402/403</td>
+<td>parked at once as "needs you", not retried three times</td>
+</tr>
+<tr>
+<td>402 naming an affordable ceiling</td>
+<td>retried once at that ceiling</td>
+</tr>
+<tr>
+<td>Review verdict misspelled (<code>DRAFT STAND</code>)</td>
+<td>read as the verdict, never delivered</td>
+</tr>
+<tr>
+<td>Bound reached with a report in hand</td>
+<td>delivered as the answer</td>
+</tr>
+</tbody>
+</table>
+</section><section><h2 id="acceptance">Acceptance</h2>
+<p>Run through a clean environment (<code>env -i</code>, scratch <code>CEDRON_SESSION_DIR</code>, <code>CEDRON_PROCESSES_DIR</code>, <code>CEDRON_BUNDLE</code>) on a real provider:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"/>a plain question takes one model call and delivers the answer, never a verdict;</label></li>
+<li><label><input type="checkbox"/>"create a portfolio called X" and "create a director named X" propose exactly that;</label></li>
+<li><label><input type="checkbox"/>"make me a scraper" starts a memo and answers without asking;</label></li>
+<li><label><input type="checkbox"/>two independent research parts start two dreams in one reply;</label></li>
+<li><label><input type="checkbox"/>a message during running dreams is answered in seconds;</label></li>
+<li><label><input type="checkbox"/>each memo's report reaches the conversation;</label></li>
+<li><label><input type="checkbox"/>a multi-file repair passes its tests through chat and through Scheduler;</label></li>
+<li><label><input type="checkbox"/>every action shows one line on each surface;</label></li>
+<li><label><input type="checkbox"/><code>cargo test -p cedron-agent -p cedron-project --features api --lib</code> is green.</label></li>
+</ul>
+</section><section><h2 id="known-limits">Known limits</h2>
+<ul>
+<li>Scheduler still has more doctrine than chat, so the same long repair costs more.</li>
+<li>Chat and Director workers can delegate turns to external command-line agents, while Scheduler and workers on those minds run the conducted loop. Changing this would lose session resumption on subscriptions.</li>
+<li>Only OpenRouter and OpenAI-compatible hosts stream. Ollama sends nothing during prompt evaluation, so a silence limit would kill healthy local calls.</li>
+<li>Routing rests on doctrine and is not enforced by the host, except for the growth guards. A model can still choose badly; the checkpoint bounds the cost.</li>
+<li>The second look is off for evidenced turns by reasoning from the logs, not by a controlled comparison of answer quality.</li>
+</ul>
+</section><section><h2 id="risks">Risks</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>why</code> inflates tokens on every call</td>
+<td>under 20 tools at about 25 tokens each, cached</td>
+</tr>
+<tr>
+<td>A provider streams malformed chunks</td>
+<td>unparsable chunks are skipped; <code>CEDRON_STREAM=0</code></td>
+</tr>
+<tr>
+<td><code>direct_instruction</code> misfires and makes a worker</td>
+<td>a verb must act on the part itself; casts still go through acceptance</td>
+</tr>
+<tr>
+<td>Dreams multiply</td>
+<td>one per independent part in doctrine; planes dissolve on report</td>
+</tr>
+</tbody>
+</table>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-engine.html"><small>Previous</small>Engine runtime</a><a href="wiki-cedron-turns.html"><small>Next</small>Run Cedron in a turn</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/AGENT.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#running-a-turn">Running a turn</a><a href="#narration">Narration</a><a href="#how-scheduler-routes-a-request">How Scheduler routes a request</a><a href="#speed">Speed</a><a href="#failures">Failures</a><a href="#acceptance">Acceptance</a><a href="#known-limits">Known limits</a><a href="#risks">Risks</a></aside></div></body></html>

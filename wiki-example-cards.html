@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cards · FMZBL Lab wiki</title>
+<meta name="description" content="Cards · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-cards.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="cards">Cards</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Cards is a quiet writing studio for projects, Cards, drafts, research, tasks and writing sessions. The browser app and Cedron Lab plugin share the same pure-Cedron Card format, templates, writing engine and offline agent-core assistant.</p>
+<p><a href="cards/">Open Cards</a> · <a href="cards/install.html">Install Cards</a> · <a href="cards/cards.zip">Download the plugin and CLI</a></p>
+<section><h2 id="browser-app">Browser app</h2>
+<ul>
+<li><strong>Library</strong> holds projects, Cards and drafts, search, archive and trash. Only drafts count toward the word goal. A Card is a flexible page for writing, notes and sources; Snapshot and History keep versions.</li>
+<li><strong>Settings</strong> in the header opens appearance, assistant, editing style, review timing and recommendation controls (recommendations never insert text; Accept edit is always required).</li>
+<li><strong>＋ Card</strong>, <strong>＋ Draft</strong> and <strong>＋ Template</strong> begin new work. Templates: Welcome to Cards, Article draft, Story scene, Poem, Letter, Journal entry, Research notes, Outline and Argument.</li>
+<li><strong>Plan</strong> sets word goals, sessions and tasks; Orbit solves the session pace.</li>
+<li><strong>File → Render &amp; export</strong> writes <code>.card.cedr</code>, <code>.cards.cedr</code>, Markdown, text or printable PDF. <strong>File → Back up workspace as Cards file</strong> writes a <code>.cards.cedr</code> backup with every project, trash, task and snapshot. Import restores copies; legacy JSON backups remain readable. Import also accepts Markdown, text and Card files.</li>
+<li><strong>Flock · 78</strong> offers illustrated editorial prompts; draw one card every five minutes. <strong>Editor</strong> offers Cedron checks or an optional local model; suggestions are reviewed before Accept, with optional in-editor recommendations while writing (off by default); every suggestion is only a recommendation and waits for Accept edit.</li>
+<li>The <strong>Agent chat</strong> side panel plans and chats with the pure-Cedron agent-core loop before edits. It keeps the last 12 messages in memory, supports <code>plan &lt;goal&gt;</code> and <code>how do I…</code> questions, and requires confirmation for edits and deletes. Each project has an <strong>Agent context</strong> side panel whose notes travel with the project and backup.</li>
+<li><strong>Predict next</strong> proposes a short continuation for the chosen mode and length; review it before Insert. <strong>Analyze</strong> and <strong>Ask for recommendation</strong> show grammar, readability, rhetoric, narrative and verse feedback.</li>
+</ul>
+</section><section><h2 id="cedron-lab-plugin">Cedron Lab plugin</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install cards
+cedron-lab visual</code></pre></div>
+<p>Cards requests only the state capability. For a former Folio workspace run <code>sh cards/upgrade-folio.sh</code> (or <code>--global</code>) from its project. Tabs cover draft, Card, studio, techniques, tasks, sessions, projects, export and agent chat; Help includes templates. Tools: <code>analyze</code>, <code>predict</code>, <code>techniques</code>, <code>render</code>, <code>export-card</code>, <code>import-card</code>, <code>card-templates</code>, <code>card-template</code>, <code>agent-chat</code>, <code>agent-confirm</code>, <code>agent-state</code>.</p>
+</section><section><h2 id="portable-formats">Portable formats</h2>
+<p>Parsing and rendering are pure Cedron in <code>lib/card.cedr</code>. A Card uses <code>(card (meta ...) (body "..."))</code>; workspace export uses <code>(cards (version 1) ...)</code>; backup uses <code>(cards-backup (version 1) ...)</code> and stores projects, agent context, tasks, trashed Cards and snapshots. The browser worker commands are <code>card-starter</code>, <code>card-templates</code>, <code>card-template</code>, <code>card-parse</code>, <code>card-export</code>, <code>card-import</code>, <code>cards-parse</code>, <code>cards-export</code>, <code>cards-backup</code>, <code>cards-backup-parse</code>, <code>render</code> and <code>agent-prepare</code>.</p>
+</section><section><h2 id="files-build-and-tests">Files, build and tests</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr write.cedr coast new "A field guide to the coast"
+cedr write.cedr coast write "The path along the estuary disappears at high tide."
+cedr write.cedr coast task "Confirm the local name for the inlet"
+cedr write.cedr coast plan 2400 6
+
+sh cards/build.sh
+cedr --safe cards/test-writing.cedr
+CEDRON=/path/to/cedron-lab CEDRON_SCRIPT=/path/to/cedr sh ci/test-cards.sh
+CEDRON_SCRIPT=/path/to/cedr node --test \
+  ci/cards-web-tests/storage.test.mjs ci/cards-web-tests/flock.test.mjs \
+  ci/cards-writing.test.mjs
+node ci/cards-web-tests/editor.test.mjs /path/to/cedr</code></pre></div>
+<p><code>cards/build.sh</code> regenerates <code>cards/cards.cedr</code>, <code>assets/cards-web/engine.bundle.txt</code>, <code>assets/cards-web/agent.bundle.txt</code> and <code>assets/cards-web/ca.bundle.txt</code>. Edit source <code>.cedr</code> modules, never generated bundles. Folders keep <code>title.md</code>, <code>draft.md</code>, <code>card.md</code> (legacy <code>notes.md</code> accepted) and <code>tasks.md</code>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/cards">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/cards/plugin.cedr">Open cards/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>(import "lib/project")
+(import "lib/writing/text")
+(import "lib/writing/syntax")
+(import "lib/writing/rhetoric")
+(import "lib/writing/prosody")
+(import "lib/writing/narrative")
+(import "lib/writing/predict")
+(import "lib/writing/engine")
+(import "lib/card")
+(import "lib/agent/cards")
+(import "lib/ca-view")
+
+; ── Shared plugin helpers for tools, cards and rendering ──────────────────
+
+(define (cards-tail text n)
+  (let ((len (string-length text)))
+    (if (&lt;= len n) text (substring text (- len n) len))))
+
+(define (cards-hash text)
+  (let loop ((chars (txt-take (string-&gt;list text) 1500)) (h 7))
+    (if (null? chars) (modulo h 100003)
+        (loop (cdr chars) (modulo (+ (* h 31) (char-&gt;integer (car chars))) 100003)))))
+
+(define (cards-stat-words text) (length (string-words text)))
+(define (cards-stat-sentences text) (length (txt-sentences text)))
+
+(define (cards-doc-card id title type body mode goal tags created updated)
+  (card-make id title type tags created updated mode goal
+             (list (cons "words" (cards-stat-words body))
+                   (cons "sentences" (cards-stat-sentences body))
+                   (cons "readability" 0))
+             "plugin" "" body))
+
+(define (cards-project-cards title draft notes mode goal)
+  (let ((draft-card (cards-doc-card "plugin-draft" (if (string-blank? title) "Untitled draft" title)
+                                    "draft" draft mode goal "" "plugin" "plugin"))
+        (card-card (if (string-blank? notes) '()
+                       (list (cards-doc-card "plugin-card" (string-append (if (string-blank? title) "Project" title)
+                                                                          " · Card")
+                                             "card" notes mode goal "" "plugin" "plugin")))))
+    (if (null? card-card) (list draft-card) (list draft-card (car card-card)))))
+
+(define (cards-text-arg v fallback)
+  (cond ((string? v) (if (string-blank? v) fallback v))
+        ((number? v) (number-&gt;string v))
+        (else fallback)))
+
+(define (cards-project-workspace title draft notes tasks mode goal sessions)
+  (list (cons "exported" "plugin")
+        (cons "selection" #f)
+        (cons "project"
+              (list (cons "name" (cards-text-arg title "Untitled project"))
+                    (cons "goal" (cards-text-arg goal "1500"))
+                    (cons "sessions" (cards-text-arg sessions "5"))
+                    (cons "tasks" (cards-text-arg tasks ""))))
+        (cons "cards" (cards-project-cards title draft notes mode goal))))
+
+(define (cards-render-project format title draft notes tasks mode goal sessions)
+  (card-render-payload
+    (list (cons "title" (if (string-blank? title) "Cards" title))
+          (cons "cards" (cards-project-cards title draft notes mode goal))
+          (cons "tasks" tasks))
+    format))
+
+(define (cards-export-project scope title draft notes tasks mode goal sessions)
+  (if (equal? scope "card")
+      (let ((cards (cards-project-cards title draft notes mode goal)))
+        (if (pair? cards)
+            (card-serialize (car cards))
+            (card-serialize (cards-doc-card "plugin-draft" title "draft" draft mode goal "" "plugin" "plugin"))))
+      (card-workspace-serialize
+        (cards-project-workspace title draft notes tasks mode goal sessions))))
+
+(define (cards-import-result text title)
+  (let* ((trimmed (trim text))
+         (looks-card (or (string-prefix? trimmed "(card")
+                         (string-prefix? trimmed ";")))
+         (parsed (if looks-card (card-parse text)
+                     (card-import-fallback text title))))
+    parsed))
+
+(define (plugin-active) (cedron-lab/get "current" "1"))
+(define (plugin-scope id field)
+  (if (equal? id "1") field (string-append "p" id "/" field)))
+(define (plugin-key field) (plugin-scope (plugin-active) field))
+(define (plugin-get field) (cedron-lab/get (plugin-key field) ""))
+(define (plugin-put field text) (cedron-lab/put (plugin-key field) text))
+(define (plugin-scope-get id field) (cedron-lab/get (plugin-scope id field) ""))
+(define (plugin-scope-put id field text) (cedron-lab/put (plugin-scope id field) text))
+(define (plugin-name id)
+  (let ((s (cedron-lab/get (plugin-scope id "title") "")))
+    (if (string-blank? s) "Untitled" s)))
+
+; ── Cards agent-core adapter over plugin state ────────────────────────────
+
+(define (plugin-agent-guid id suffix)
+  (string-append "p" id "-" suffix))
+
+(define (plugin-agent-tasks id)
+  (let* ((text (plugin-scope-get id "tasks"))
+         (lines (cards-lines text)))
+    (let loop ((rest lines) (i 0) (out '()))
+      (if (null? rest)
+          (reverse out)
+          (let ((line (car rest)))
+            (loop (cdr rest) (+ i 1)
+                  (cons (list (cons 'id (string-append (plugin-agent-guid id (string-append "task-" (number-&gt;string (+ i 1))))))
+                              (cons 'text (cards-task line))
+                              (cons 'done (if (cards-done? line) #t #f))
+                              (cons 'priority "normal")
+                              (cons 'due ""))
+                        out)))))))
+
+(define (plugin-agent-state)
+  (let* ((active (plugin-active))
+         (count (max 1 (or (string-&gt;number (cedron-lab/get "count" "1")) 1)))
+         (projects
+          (let loop ((n 0) (out '()))
+            (if (&gt;= n count) (reverse out)
+                (let* ((id (number-&gt;string (+ n 1)))
+                       (title (plugin-name id))
+                       (tags (plugin-scope-get id "tags"))
+                       (draft (plugin-scope-get id "draft"))
+                       (card (plugin-scope-get id "notes"))
+                       (goal (let ((g (plugin-scope-get id "goal"))) (if (string-blank? g) "1500" g)))
+                       (sessions (let ((s (plugin-scope-get id "sessions"))) (if (string-blank? s) "5" s)))
+                       (draft-title (plugin-scope-get id "draft-title"))
+                       (card-title (plugin-scope-get id "card-title"))
+                       (draft-doc
+                         (list (cons 'id (plugin-agent-guid id "draft")) (cons 'kind "draft")
+                               (cons 'title (if (string-blank? draft-title)
+                                                (if (string-blank? title) "Untitled draft" title)
+                                                draft-title))
+                               (cons 'tags tags) (cons 'body draft) (cons 'trash #f)
+                               (cons 'updated 0) (cons 'versions '())))
+                       (card-doc
+                         (list (cons 'id (plugin-agent-guid id "card")) (cons 'kind "card")
+                               (cons 'title (if (string-blank? card-title)
+                                                (string-append (if (string-blank? title) "Project" title) " · Card")
+                                                card-title))
+                               (cons 'tags tags) (cons 'body card) (cons 'trash #f)
+                               (cons 'updated 0) (cons 'versions '())))
+                       (project
+                         (list (cons 'id (string-append "project-" id))
+                               (cons 'name title) (cons 'goal goal) (cons 'sessions sessions)
+                               (cons 'context (plugin-scope-get id "context"))
+                               (cons 'archived #f) (cons 'updated 0)
+                               (cons 'docs (list draft-doc card-doc))
+                               (cons 'tasks (plugin-agent-tasks id)))))
+                  (loop (+ n 1) (cons project out))))))
+         (current-doc0 (cedron-lab/get "agent-doc" ""))
+         (current-project (string-append "project-" active))
+         (project (find (lambda (p) (equal? (ac-ref p 'id "") current-project)) projects))
+         (docs (if project (ac-ref project 'docs '()) '()))
+         (doc-id (if (and (not (string-blank? current-doc0))
+                          (find (lambda (d) (equal? (ac-ref d 'id "") current-doc0)) docs))
+                     current-doc0
+                     (plugin-agent-guid active "draft")))
+         (mode (let ((m (plugin-get "studio-mode"))) (if (string-blank? m) "auto" m)))
+         (theme (let ((t (cedron-lab/get "theme" "light")))
+                  (if (equal? t "dark") "dark" "light"))))
+    (cards-agent-normalize-state
+      (list (cons 'app-name "Cards") (cons 'version 1)
+            (cons 'view "write") (cons 'panel "")
+            (cons 'theme theme) (cons 'mode mode)
+            (cons 'current-project current-project)
+            (cons 'current-doc doc-id)
+            (cons 'proposal (plugin-get "proposal"))
+            (cons 'proposal-meta (plugin-get "proposal-meta"))
+            (cons 'proposal-alt (plugin-get "proposal-alt"))
+            (cons 'proposal-mode (plugin-get "proposal-mode"))
+            (cons 'projects projects)))))
+
+(define (plugin-agent-apply-state state)
+  (let* ((state (cards-agent-normalize-state state))
+         (projects (ac-ref state 'projects '()))
+         (count (length projects))
+         (current-id (ac-ref state 'current-project "project-1"))
+         (current-index
+          (let loop ((rest projects) (i 1))
+            (cond ((null? rest) 1)
+                  ((equal? (ac-ref (car rest) 'id "") current-id) i)
+                  (else (loop (cdr rest) (+ i 1))))))
+         (mode (ac-ref state 'mode "auto"))
+         (theme (ac-ref state 'theme "light"))
+         (proposal (ac-ref state 'proposal ""))
+         (proposal-meta (ac-ref state 'proposal-meta ""))
+         (proposal-alt (ac-ref state 'proposal-alt ""))
+         (proposal-mode (ac-ref state 'proposal-mode mode)))
+    (cedron-lab/put "count" (number-&gt;string count))
+    (cedron-lab/put "current" (number-&gt;string current-index))
+    (cedron-lab/put "theme" theme)
+    (cedron-lab/put "agent-doc" (ac-ref state 'current-doc ""))
+    (let loop ((rest projects) (i 1))
+      (if (null? rest)
+          #t
+          (let* ((project (car rest))
+                 (pid (number-&gt;string i))
+                 (name (ac-ref project 'name "Untitled"))
+                 (goal (let ((g (ac-ref project 'goal "1500"))) (if (string? g) g (number-&gt;string g))))
+                 (sessions (let ((s (ac-ref project 'sessions "5"))) (if (string? s) s (number-&gt;string s))))
+                 (context (let ((c (ac-ref project 'context ""))) (if (string? c) c "")))
+                 (docs (ac-ref project 'docs '()))
+                 (current-doc-id (ac-ref state 'current-doc ""))
+                 (selected-doc (find (lambda (d) (equal? (ac-ref d 'id "") current-doc-id)) docs))
+                 (draft-doc (if (and selected-doc (equal? (ac-ref selected-doc 'kind "card") "draft"))
+                                selected-doc
+                                (or (find (lambda (d) (equal? (ac-ref d 'kind "card") "draft")) docs) #f)))
+                 (card-doc (if (and selected-doc (equal? (ac-ref selected-doc 'kind "card") "card"))
+                               selected-doc
+                               (or (find (lambda (d) (equal? (ac-ref d 'kind "card") "card")) docs) #f)))
+                 (draft-body (if draft-doc (ac-ref draft-doc 'body "") ""))
+                 (card-body (if card-doc (ac-ref card-doc 'body "") ""))
+                 (tags (cond (selected-doc (ac-ref selected-doc 'tags ""))
+                             (card-doc (ac-ref card-doc 'tags ""))
+                             (draft-doc (ac-ref draft-doc 'tags ""))
+                             (else "")))
+                 (selected-slot (if (and selected-doc (equal? (ac-ref selected-doc 'kind "card") "card"))
+                                    (plugin-agent-guid pid "card")
+                                    (plugin-agent-guid pid "draft")))
+                 (task-lines
+                   (map (lambda (task)
+                          (string-append (if (eq? (ac-ref task 'done #f) #t) "- [x] " "- [ ] ")
+                                         (ac-ref task 'text "")))
+                        (ac-ref project 'tasks '()))))
+            (plugin-scope-put pid "title" name)
+            (plugin-scope-put pid "goal" goal)
+            (plugin-scope-put pid "sessions" sessions)
+            (plugin-scope-put pid "context" context)
+            (plugin-scope-put pid "draft" draft-body)
+            (plugin-scope-put pid "notes" card-body)
+            (plugin-scope-put pid "tasks" (string-join task-lines "\n"))
+            (plugin-scope-put pid "tags" tags)
+            (plugin-scope-put pid "card-title"
+                              (if card-doc (ac-ref card-doc 'title "") "Card"))
+            (plugin-scope-put pid "draft-title"
+                              (if draft-doc (ac-ref draft-doc 'title "") name))
+            (if (= i current-index)
+                (begin
+                  (plugin-scope-put pid "studio-mode" mode)
+                  (plugin-scope-put pid "proposal" proposal)
+                  (plugin-scope-put pid "proposal-meta" proposal-meta)
+                  (plugin-scope-put pid "proposal-alt" proposal-alt)
+                  (plugin-scope-put pid "proposal-mode" proposal-mode)
+                  (cedron-lab/put "agent-doc" selected-slot))
+                #f)
+            (loop (cdr rest) (+ i 1)))))))
+
+(define (plugin-agent-load-session)
+  (let ((text (cedron-lab/get "agent-session" "")))
+    (if (or (not (string? text)) (string-blank? text))
+        (cards-agent-default-session)
+        (try (ac-session-from-json text)
+             (catch err (cards-agent-default-session))))))
+
+(define (plugin-agent-load-workspace)
+  (let ((text (cedron-lab/get "agent-workspace" "")))
+    (if (or (not (string? text)) (string-blank? text))
+        (cards-agent-default-workspace)
+        (try (ac-workspace-from-json text)
+             (catch err (cards-agent-default-workspace))))))
+
+(define (plugin-agent-shrink-session session)
+  (let loop ((current session) (rounds 0))
+    (if (and (&lt; rounds 4) (&gt; (string-length (ac-session-&gt;json current)) 52000))
+        (let* ((current (ac-session-summarize current 1000))
+               (current (ac-session-drop-summarized current))
+               (trace (ac-session-trace current))
+               (audit (ac-session-audit current))
+               (current (if (&gt; (length trace) 60)
+                            (ac-set current 'trace (list-tail trace (- (length trace) 60)))
+                            current))
+               (current (if (&gt; (length audit) 60)
+                            (ac-set current 'audit (list-tail audit (- (length audit) 60)))
+                            current)))
+          (loop current (+ rounds 1)))
+        current)))
+
+(define (plugin-agent-short-status result)
+  (let ((status (ac-ref result 'status "done"))
+        (answer (ac-ref result 'answer "")))
+    (cond ((equal? status "confirm")
+           "Confirmation required — review the Agent tab and Approve or Deny.")
+          ((equal? status "error")
+           (string-append "Agent error · " (or (ac-ref result 'error #f) (ac-ref result 'code "error"))))
+          ((equal? status "limit") "Agent limit reached.")
+          ((equal? status "cancelled") "Agent cancelled.")
+          (else (ac-clip (if (string? answer) answer "") 180)))))
+
+(define (plugin-agent-save-result result)
+  (let* ((session (plugin-agent-shrink-session (ac-ref result 'session (cards-agent-default-session))))
+         (workspace (ac-ref result 'workspace (cards-agent-default-workspace)))
+         (preview (ac-ref result 'preview #f))
+         (preview-text (if preview
+                           (ac-json-encode (ac-json-value-from-data preview))
+                           "")))
+    (cedron-lab/put "agent-session" (ac-session-&gt;json session))
+    (cedron-lab/put "agent-workspace" (ac-workspace-&gt;json workspace))
+    (cedron-lab/put "agent-preview" preview-text)
+    (cedron-lab/put "agent-last-status" (ac-ref result 'status "done"))
+    result))
+
+(define (plugin-agent-turn action message)
+  (let* ((session (plugin-agent-load-session))
+         (workspace (plugin-agent-load-workspace))
+         (state (plugin-agent-state))
+         (result (cards-agent-execute action session workspace state
+                                      (if (string? message) message "") "editor")))
+    (plugin-agent-apply-state (ac-ref result 'app-state state))
+    (plugin-agent-save-result result)))
+
+(define (plugin-agent-reply result)
+  (let ((status (ac-ref result 'status "done"))
+        (answer (ac-ref result 'answer ""))
+        (preview (ac-ref result 'preview #f))
+        (pending (ac-ref result 'pending #f)))
+    (cond
+      ((equal? status "confirm")
+       (string-append
+         "Confirmation required for " (ac-action-tool-name pending) ".\n"
+         "Action: " (ac-action-&gt;json-text pending)
+         (if preview
+             (string-append "\nPreview: " (ac-json-encode (ac-json-value-from-data preview)))
+             "")
+         "\nRun: cedron-lab plugin run cards agent-confirm approve   (or deny)"))
+      ((or (equal? status "done") (equal? status "ask")) (if (string? answer) answer ""))
+      ((equal? status "cancelled") (if (string-blank? (if (string? answer) answer "")) "Cancelled." answer))
+      ((equal? status "limit") "Agent limit reached.")
+      (else (string-append "Agent error: " (or (ac-ref result 'error #f) (ac-ref result 'code "unknown")))))))
+
+(define (plugin-agent-plan-text session)
+  (let* ((plan (ac-ref session 'plan (ac-plan-new "")))
+         (tasks (ac-plan-tasks plan)))
+    (if (null? tasks)
+        "No structured plan tasks yet. Try: plan add verify tests"
+        (string-join
+          (map (lambda (task)
+                 (string-append "[" (ac-plan-task-status task) "] "
+                                (ac-plan-task-id task) " · " (ac-plan-task-title task)))
+               tasks)
+          "\n"))))
+
+(define (plugin-render-current format)
+  (let* ((title (plugin-name (plugin-active)))
+         (draft (plugin-get "draft"))
+         (notes (plugin-get "notes"))
+         (tasks (plugin-get "tasks"))
+         (mode (let ((m (plugin-get "studio-mode"))) (if (string-blank? m) "auto" m)))
+         (goal (or (cards-limit (plugin-get "goal") 1000000) 1500))
+         (sessions (or (cards-limit (plugin-get "sessions") 365) 5)))
+    (cards-render-project format title draft notes tasks mode goal sessions)))
+
+(define (plugin-apply-import text)
+  (let* ((parsed (cards-import-result text "Imported card")))
+    (if (card-field parsed "ok" #f)
+        (let* ((card (card-field parsed "card" '()))
+               (title (card-field card "title" "Imported card"))
+               (body (card-field card "body" ""))
+               (tags (card-field card "tags" ""))
+               (old (plugin-get "draft"))
+               (old-notes (plugin-get "notes")))
+          (plugin-put "before" old)
+          (plugin-put "changed" "draft")
+          (plugin-put "draft" (if (string-blank? old) body (string-append old "\n\n" body)))
+          (if (and (not (string-blank? tags)) (string-blank? old-notes))
+              (plugin-put "notes" tags)
+              #f)
+          (string-append "Imported card · " title "."))
+        (string-append "Card import failed: "
+                       (string-join (card-field parsed "issues" '()) "; ")))))
+
+(define (cards-ca-ui event value)
+  (let* ((active (cedron-lab/get "current" "1"))
+         (field (lambda (f) (if (equal? active "1") f (string-append "p" active "/" f))))
+         (saved (cedron-lab/get (field "ca-state") ""))
+         (state (if (string-blank? saved) (ca-view-default-state) (ca-view-state-decode saved)))
+         (text (cedron-lab/get (field "draft") ""))
+         (title (let ((s (cedron-lab/get (field "title") "")))
+                  (if (string-blank? s) "Untitled" s)))
+         (theme (let ((t (cedron-lab/get "theme" "light")))
+                  (if (equal? t "dark") "dark" "light")))
+         (out (ca-view-step state event value text title theme)))
+    (cedron-lab/put (field "ca-state") (ca-view-state-encode (car out)))
+    (cadr out)))
+
+(plugin "cards"
+  (version "0.4.0")
+  (capability state)
+  (page "Cards" ui)
+  (page "Matrix" cards-ca-ui)
+
+  (tool analyze "Analyze grammar, style, readability and structure of a passage with the pure-Cedron writing engine.")
+  (hook analyze (text mode)
+    (eng-report (eng-analyze-mode text (if (string-blank? mode) "auto" mode))))
+
+  (tool predict "Propose the next section of a draft with analysis, rationale and Orbit checks.")
+  (hook predict (text mode context length)
+    (eng-report-prediction (eng-predict text mode context length)))
+
+  (tool techniques "Show detected rhetoric and style techniques and the technique catalog.")
+  (hook techniques (text)
+    (eng-report-techniques text))
+
+  (tool render "Render the current project as markdown, text, print html/pdf, or card export.")
+  (hook render (format)
+    (let* ((r (plugin-render-current format))
+           (text (card-field r "text" "")))
+      (if (card-field r "ok" #f) text
+          (string-join (card-field r "issues" '("Render failed.")) "; "))))
+
+  (tool export-card "Export the current project in portable Cards card format.")
+  (hook export-card (scope)
+    (let* ((title (plugin-name (plugin-active)))
+           (draft (plugin-get "draft"))
+           (notes (plugin-get "notes"))
+           (tasks (plugin-get "tasks"))
+           (mode (let ((m (plugin-get "studio-mode"))) (if (string-blank? m) "auto" m)))
+           (goal (or (cards-limit (plugin-get "goal") 1000000) 1500))
+           (sessions (or (cards-limit (plugin-get "sessions") 365) 5)))
+      (cards-export-project (if (string-blank? scope) "workspace" scope)
+                            title draft notes tasks mode goal sessions)))
+
+  (tool import-card "Import a card in Cards card format or plain text into the current project.")
+  (hook import-card (text)
+    (plugin-apply-import text))
+
+  (tool card-templates "List the built-in Card templates with their ids and titles.")
+  (hook card-templates ()
+    (string-join
+      (map (lambda (t)
+             (string-append (card-field t "id" "") " · " (card-field t "title" "")))
+           (card-templates))
+      "\n"))
+
+  (tool card-template "Add a Card from a built-in template id to the current project.")
+  (hook card-template (id)
+    (let* ((t (card-template id))
+           (body (card-field t "body" ""))
+           (old (plugin-get "notes")))
+      (plugin-put "notes" (if (string-blank? old) body (string-append old "\n\n" body)))
+      (string-append "Added template · " (card-field t "title" ""))))
+
+  (tool agent-chat "Chat with the Cards editor agent through pure-Cedron agent-core and control Cards.")
+  (hook agent-chat (message)
+    (plugin-agent-reply (plugin-agent-turn "send" message)))
+
+  (tool agent-confirm "Approve or deny the pending Cards agent action.")
+  (hook agent-confirm (decision)
+    (let ((choice (string-downcase (trim (if (string? decision) decision "")))))
+      (if (member choice '("approve" "yes" "allow" "ok" "confirm"))
+          (plugin-agent-reply (plugin-agent-turn "approve" ""))
+          (if (member choice '("deny" "no" "reject" "cancel"))
+              (plugin-agent-reply (plugin-agent-turn "deny" ""))
+              "Use approve or deny."))))
+
+  (tool agent-state "Inspect the Cards agent session, pending confirmation and audit summary.")
+  (hook agent-state ()
+    (let* ((session (plugin-agent-load-session))
+           (pending (ac-session-pending session))
+           (state (plugin-agent-state)))
+      (string-append
+        "Cards agent · " (number-&gt;string (length (ac-session-messages session))) " messages"
+        " · pending " (if pending (ac-action-tool-name pending) "none")
+        " · audit " (number-&gt;string (ac-session-audit-count session))
+        " · theme " (ac-ref state 'theme "light")
+        " · mode " (ac-ref state 'mode "auto")
+        " · project " (ac-ref (cards-agent-current-project state) 'name "")
+        " · card " (ac-ref (cards-agent-current-doc state) 'title ""))))
+
+  (hook cards-ca-ui (event value)
+    (cards-ca-ui event value))
+  (hook ui (event value)
+    (define (active) (cedron-lab/get "current" "1"))
+    (define (count) (string-&gt;number (cedron-lab/get "count" "1")))
+    (define (scope id field)
+      (if (equal? id "1") field (string-append "p" id "/" field)))
+    (define (key field) (scope (active) field))
+    (define (get field) (cedron-lab/get (key field) ""))
+    (define (put field text) (cedron-lab/put (key field) text))
+    (define (clicked field) (equal? event (key field)))
+    (define (clip text n)
+      (if (&gt; (string-length text) n) (string-append (substring text 0 n) "…") text))
+    (define (name id)
+      (let ((s (cedron-lab/get (scope id "title") "")))
+        (if (string-blank? s) "Untitled" s)))
+    (define (option id) (string-append id " · " (clip (name id) 27)))
+    (define (ids) (map (lambda (n) (number-&gt;string (+ n 1))) (range (count))))
+    (define (save field text)
+      (if (equal? text (get field)) "No change."
+          (begin (put "before" (get field))
+                 (put "changed" field)
+                 (put field text)
+                 "Saved in Cedron Lab.")))
+    (define (undo)
+      (let ((field (get "changed")))
+        (if (string-empty? field) "Nothing to undo."
+            (begin (put field (get "before"))
+                   (put "changed" "")
+                   "Last edit undone."))))
+    (define (join old sep new)
+      (if (string-empty? old) new (string-append old sep new)))
+    (define (tail-preview text n)
+      (let ((end (string-length text)))
+        (if (&gt; end n) (string-append "… " (substring text (- end n) end)) text)))
+    (define (task-id i) (key (string-append "task-" (number-&gt;string i))))
+    (define (toggle line i)
+      (if (equal? event (task-id i))
+          (string-append (if (equal? value "true") "- [x] " "- [ ] ")
+                         (cards-task line)) line))
+    (define (rows lines row-fn)
+      (let loop ((left lines) (i 0) (out '()))
+        (if (null? left) (reverse out)
+            (loop (cdr left) (+ i 1) (cons (row-fn (car left) i) out)))))
+    (define (box line i)
+      (list "checkbox" (task-id i) (clip (cards-task line) 120) (cards-done? line)))
+    (define (mask-mode)
+      (let ((m (get "studio-mode")))
+        (if (string-blank? m) "auto" m)))
+    (define (mask-length)
+      (let ((m (get "studio-length")))
+        (if (string-blank? m) "auto" m)))
+    (define (render-format)
+      (let ((m (get "render-format")))
+        (if (string-blank? m) "markdown" m)))
+    (define (new-project)
+      (cond
+        ((&gt;= (count) 64) "This workspace holds up to 64 projects.")
+        ((string-blank? value) "Enter a project title.")
+        (else
+          (let ((id (number-&gt;string (+ 1 (count)))))
+            (cedron-lab/put "count" id)
+            (cedron-lab/put "current" id)
+            (put "title" (trim value))
+            ; New projects open with the onboarding Card, not an empty note.
+            (put "notes" (card-starter-body))
+            (put "studio-mode" "auto")
+            (put "render-format" "markdown")
+            "Project created with the starter Card."))))
+    (define (agent-event action message)
+      (let ((result (plugin-agent-turn action message)))
+        (plugin-agent-short-status result)))
+    (define (do-predict)
+      (let* ((title (name (active)))
+             (draft (tail-preview (get "draft") 2200))
+             (notes (tail-preview (get "notes") 800))
+             (context (trim (string-append title " " (clip notes 300))))
+             (mode (mask-mode))
+             (len (mask-length))
+             (result (eng-predict draft mode context len))
+             (alts (card-field result "alternatives" '()))
+             (alt-text (if (pair? alts) (card-field (car alts) "proposal" "") "")))
+        (put "proposal" (card-field result "proposal" ""))
+        (put "proposal-alt" alt-text)
+        (put "proposal-meta"
+             (string-append
+               "Mode · " (card-field result "mode" "auto")
+               " · strategy " (card-field result "strategy" "")
+               "\nTags · " (string-join (card-field result "tags" '()) " · ")
+               "\nVerified · " (if (card-field result "verified" #f) "yes" "no")
+               "\n" (string-join (card-field result "rationale" '()) "\n")))
+        (put "proposal-mode" (card-field result "mode" "auto"))
+        (if (string-empty? (card-field result "proposal" ""))
+            "No proposal produced; try adding a little text."
+            "Prediction ready — review the proposal below.")))
+    (define (clear-proposal)
+      (put "proposal" "")
+      (put "proposal-alt" "")
+      (put "proposal-meta" "")
+      (put "proposal-mode" ""))
+    (define (change)
+      (cond
+        ((equal? event "project")
+         (let ((matches (filter (lambda (id) (equal? value (option id))) (ids))))
+           (if (null? matches) "Select an existing project."
+               (begin (cedron-lab/put "current" (car matches)) ""))))
+        ((and (or (equal? event "new") (clicked "title")) (&gt; (string-length value) 120))
+         "Keep the title to 120 characters or fewer.")
+        ((equal? event "new") (new-project))
+        ((clicked "undo") (undo))
+        ((clicked "goal") (if (cards-limit value 1000000) (save "goal" value)
+                               "Enter a whole number from 1 to 1000000."))
+        ((clicked "sessions") (if (cards-limit value 365) (save "sessions" value)
+                                   "Enter a whole number from 1 to 365."))
+        ((string-prefix? event (key "task-"))
+         (save "tasks" (string-join (rows (cards-lines (get "tasks")) toggle) "\n")))
+        ((clicked "clear-done")
+         (save "tasks" (string-join (filter (lambda (line) (not (cards-done? line)))
+                                            (cards-lines (get "tasks"))) "\n")))
+        ((clicked "context") (save "context" value))
+        ((clicked "tasks") (save "tasks" value))
+        ((clicked "notes") (save "notes" value))
+        ((clicked "studio-mode")
+         (let ((allowed '("auto" "verse" "paragraph" "narrative" "essay" "outline"
+                          "descriptive" "persuasive" "argument" "informative")))
+           (if (member value allowed)
+               (begin (put "studio-mode" value) (string-append "Writing mode · " value "."))
+               "Choose a listed writing mode.")))
+        ((clicked "studio-length")
+         (if (member value '("auto" "short" "medium" "long"))
+             (begin (put "studio-length" value) (string-append "Length · " value "."))
+             "Choose auto, short, medium, or long."))
+        ((clicked "analyze")
+         (let* ((sample (cards-tail (get "draft") 1000))
+                (sample (if (string-blank? sample) (cards-tail (get "notes") 1000) sample))
+                (report (eng-report (eng-analyze-mode sample "auto"))))
+           (put "analysis-report" report)
+           "Writing analysis updated."))
+        ((clicked "techniques")
+         (let* ((sample (cards-tail (get "draft") 1000))
+                (sample (if (string-blank? sample) (cards-tail (get "notes") 1000) sample))
+                (report (eng-report-techniques sample)))
+           (put "techniques-report" report)
+           "Techniques refreshed."))
+        ((clicked "predict") (do-predict))
+        ((clicked "accept-proposal")
+         (let ((proposal (get "proposal")))
+           (if (string-blank? proposal)
+               "No proposal to insert."
+               (let* ((old (get "draft"))
+                      (sep (if (string-blank? old) "" (if (equal? (mask-mode) "verse") "\n" "\n\n")))
+                      (draft (string-append old sep proposal)))
+                 (clear-proposal)
+                 (save "draft" draft)
+                 "Proposal inserted into the draft."))))
+        ((clicked "alt-proposal")
+         (let ((alt (get "proposal-alt")))
+           (if (string-blank? alt) "No alternative proposal available."
+               (let ((current (get "proposal")))
+                 (put "proposal" alt)
+                 (put "proposal-alt" current)
+                 "Switched to the alternative proposal."))))
+        ((clicked "dismiss-proposal")
+         (clear-proposal)
+         "Proposal dismissed.")
+        ((clicked "starter")
+         (let* ((old (get "draft"))
+                (draft (join old "\n\n" (card-starter-body))))
+           (save "draft" draft)
+           "Starter Card opened in the draft."))
+        ((clicked "render-format")
+         (if (member value '("markdown" "text" "card-format" "html"))
+             (begin (put "render-format" value)
+                    (string-append "Render format · " value "."))
+             "Choose markdown, text, card-format, or html."))
+        ((clicked "import-card")
+         (plugin-apply-import value))
+        ((clicked "agent-chat")
+         (if (string-blank? value)
+             "Type a message for the Cards agent."
+             (agent-event "send" value)))
+        ((clicked "agent-approve") (agent-event "approve" ""))
+        ((clicked "agent-deny") (agent-event "deny" ""))
+        ((clicked "agent-summarize") (agent-event "summarize" ""))
+        ((clicked "agent-new") (agent-event "new" ""))
+        ((clicked "agent-cancel") (agent-event "cancel" ""))
+        ((string-prefix? event (key "template-"))
+         (let* ((prefix (key "template-"))
+                (id (substring event (string-length prefix) (string-length event)))
+                (t (card-template id))
+                (body (card-field t "body" ""))
+                (old (get "notes")))
+           (save "notes" (join old "\n\n" body))
+           (string-append "Started from template · " (card-field t "title" ""))))
+        ((string-blank? value) "")
+        ((clicked "add") (save "tasks" (join (get "tasks") "\n" (string-append "- [ ] " (trim value)))))
+        ((clicked "append") (save "draft" (join (get "draft") "\n\n" value)))
+        ((or (clicked "card") (clicked "note")) (save "notes" (join (get "notes") "\n\n" (trim value))))
+        ((clicked "title") (save "title" (trim value)))
+        ((clicked "draft") (save "draft" value))
+        (else "")))
+    (define message (change))
+    (define title (name (active)))
+    (define draft (get "draft"))
+    (define tasks (get "tasks"))
+    (define notes (get "notes"))
+    (define lines (cards-lines tasks))
+    (define pending (filter (lambda (line) (not (cards-done? line))) lines))
+    (define words (length (string-words draft)))
+    (define goal (or (cards-limit (get "goal") 1000000) 1500))
+    (define sessions (or (cards-limit (get "sessions") 365) 5))
+    (define plan (cards-plan words goal sessions))
+    (define analysis-report (get "analysis-report"))
+    (define techniques-report (get "techniques-report"))
+    (define proposal (get "proposal"))
+    (define proposal-meta (get "proposal-meta"))
+    (define proposal-alt (get "proposal-alt"))
+    (define render-fmt (render-format))
+    (define render-payload
+      (list (cons "title" (if (string-blank? title) "Cards" title))
+            (cons "cards" (cards-project-cards title draft notes (mask-mode) goal))
+            (cons "tasks" tasks)))
+    (define rendered-text
+      (if (equal? render-fmt "card-format")
+          (cards-export-project "workspace" title draft notes tasks (mask-mode) goal sessions)
+          (card-field (card-render-payload render-payload render-fmt) "text" "")))
+    (define export-markdown
+      (string-append "# " title "\n\n" draft
+        (if (string-blank? notes) "" (string-append "\n\n## Card\n\n" notes))
+        (if (string-blank? tasks) "" (string-append "\n\n## Tasks\n\n" tasks))
+        "\n"))
+    (define agent-session (plugin-agent-load-session))
+    (define agent-pending (ac-session-pending agent-session))
+    (define agent-preview-text (cedron-lab/get "agent-preview" ""))
+    (define agent-transcript-text (cards-agent-transcript agent-session))
+    (define agent-plan-text (plugin-agent-plan-text agent-session))
+    (define agent-audit-text (let ((a (ac-audit-render agent-session)))
+                               (if (string-blank? a) "No audited actions yet." a)))
+    (define (reading heading text)
+      (list "desktop" (list "heading" heading)
+            (list "row" (list "copy" "Copy" text) (list "button" "back" "Back to project"))
+            (list "markdown" text)))
+    (cond
+      ((clicked "read-draft") (reading "Draft" draft))
+      ((clicked "read-notes") (reading "Card" notes))
+      ((clicked "export")
+        (list "desktop"
+          (list "heading" "Project export")
+          (list "copy" "Copy Markdown" export-markdown)
+          (list "markdown" "### Render &amp; export\n\nUse the **Export** tab for Markdown, plain text, print HTML/PDF, Card format (.cards.cedr) and Card import. The Markdown copy below is the quick project export.")
+          (list "button" "back" "Back to project")))
+      (else (list "desktop"
+          (append (list "select" "project" "Project" (option (active))) (map option (ids)))
+          (list "heading" (clip title 120))
+          (list "progress" (min 100 (quotient (* words 100) goal))
+                (string-append (number-&gt;string words) " of " (number-&gt;string goal) " words"))
+          (list "row" (list "button" (key "export") "Export project")
+                (list "button" (key "undo") "Undo last change"))
+          (list "small" message)
+          (list "tabs"
+            (list "tab" "Draft"
+              (list "markdown" (tail-preview draft 4000))
+              (list "multiline" (key "append") "Continue the draft" "Add passage")
+              (list "collapsible" "Revise"
+                (list "button" (key "read-draft") "Read or copy full draft")
+                (list "multiline" (key "draft") "Revised draft" "Replace draft")))
+            (list "tab" "Card"
+              (list "multiline" (key "card") "Card text, idea or source" "Add card")
+              (list "markdown" (tail-preview notes 3000))
+              (list "collapsible" "Edit card"
+                (list "button" (key "read-notes") "Read or copy full card")
+                (list "multiline" (key "notes") "Card text" "Replace card")))
+            (list "tab" "Studio"
+              (list "markdown" (string-append "### Writing studio\n\nAnalyse the latest part of this project with the pure-Cedron engine, then predict the next section. No network is used."))
+              (list "select" (key "studio-mode") "Prediction mode" (mask-mode)
+                    "auto" "verse" "paragraph" "narrative" "essay" "outline"
+                    "descriptive" "persuasive" "argument" "informative")
+              (list "select" (key "studio-length") "Desired length" (mask-length)
+                    "auto" "short" "medium" "long")
+              (list "button" (key "predict") "Predict next section · Continue writing")
+              (if (string-blank? proposal) '()
+                  (list "card"
+                    (list "strong" "Proposed continuation")
+                    (list "markdown" proposal)
+                    (list "label" proposal-meta)
+                    (list "row"
+                      (list "button" (key "accept-proposal") "Insert proposal")
+                      (list "button" (key "alt-proposal") "Use alternative")
+                      (list "button" (key "dismiss-proposal") "Dismiss"))))
+              (list "collapsible" "Engine analysis"
+                (list "button" (key "analyze") "Analyze latest draft")
+                (if (string-blank? analysis-report)
+                    (list "small" "Choose Analyze latest draft for grammar, style, readability and structure feedback.")
+                    (list "markdown" analysis-report))
+                (list "small" "Analysis covers up to the latest 1,000 characters."))
+              (list "collapsible" "Starter guide"
+                (list "button" (key "starter") "Open starter Card in draft")
+                (list "small" "The starter Card explains Cards, controls, the writing engine, imports and exports.")))
+            (list "tab" "Techniques"
+              (list "button" (key "techniques") "Refresh technique scan")
+              (if (string-blank? techniques-report)
+                  (list "small" "Detect rhetoric techniques and browse the catalog.")
+                  (list "markdown" techniques-report)))
+            (list "tab" "Tasks"
+              (list "input" (key "add") "New task" "Add")
+              (list "small" (string-append (number-&gt;string (length pending)) " open of "
+                                           (number-&gt;string (length lines))))
+              (if (&gt; (length lines) 128)
+                  (list "label" "Over 128 tasks. Edit the checklist below or clear completed tasks.")
+                  (cons "group" (rows lines box)))
+              (list "button" (key "clear-done") "Clear completed")
+              (list "collapsible" "Edit checklist"
+                (list "copy" "Copy checklist" tasks)
+                (list "multiline" (key "tasks") "Markdown checklist" "Replace checklist")))
+            (list "tab" "Sessions"
+              (list "strong" (if (&gt;= words goal) "Word goal reached"
+                (string-append "Next session · " (number-&gt;string (car plan)) (if (= (car plan) 1) " word" " words"))))
+              (list "label" (string-append (number-&gt;string sessions) (if (= sessions 1) " session remaining" " sessions remaining")))
+              (list "input" (key "goal") "Words (1–1000000)" "Set goal")
+              (list "input" (key "sessions") "Sessions (1–365)" "Set remaining")
+              (list "label" (string-append "Words per session · "
+                (string-join (map number-&gt;string plan) " · "))))
+            (list "tab" "Projects"
+              (list "input" "new" "New project title" "Create project")
+              (list "input" (key "title") "Current project title" "Rename")
+              (list "multiline" (key "context") "Context for the agent about this project" "Save context")
+              (list "small" "Choose a project above. Each project keeps its own draft, card, tasks, plan and agent context. New projects open with the starter Card."))
+            (list "tab" "Export"
+              (list "markdown" "### Render &amp; export\n\nRender this project's cards and tasks as Markdown, plain text, print HTML (use browser Print → Save as PDF), or portable Cards format. Paste a card below to import its body.")
+              (list "select" (key "render-format") "Format" render-fmt
+                    "markdown" "text" "html" "card-format")
+              (list "small" (if (equal? render-fmt "html")
+                                "Print HTML ready: copy or open in a browser, then print to PDF. Native PDF generation is not embedded."
+                                (if (equal? render-fmt "card-format")
+                                    "Portable Cedron Cards workspace format (.cards.cedr)."
+                                    "Rendered output for the whole project.")))
+              (list "copy" "Copy rendered output" rendered-text)
+              (list "multiline" (key "import-card") "Paste .card.cedr / .cards.cedr or plain text" "Import card")
+              (list "collapsible" "Card format spec"
+                (list "copy" "Copy format spec" (card-format-spec))
+                (list "markdown" (card-format-spec))))
+            (list "tab" "Agent"
+              (list "markdown" "### Plan and chat with the editor agent\n\nDeterministic offline agent-core controls Cards and answers writing questions. Conversation memory keeps the last 12 messages so you can plan before asking for an edit. Edits and deletes require confirmation. No network or model runs by default; an external provider can be wired in code.")
+              (list "markdown" agent-transcript-text)
+              (if agent-pending
+                  (list "card"
+                    (list "strong" "Confirmation required")
+                    (list "code-block" "Action data" (ac-action-&gt;json-text agent-pending))
+                    (if (string-blank? agent-preview-text) '()
+                        (list "code-block" "Action data" agent-preview-text))
+                    (list "row"
+                      (list "button" (key "agent-approve") "Approve")
+                      (list "button" (key "agent-deny") "Deny")))
+                  (list "label" "No action is waiting for confirmation."))
+              (list "multiline" (key "agent-chat") "Ask Cards agent (predict next section, new card, theme dark, how do I write a haiku?)" "Send")
+              (list "row"
+                (list "button" (key "agent-summarize") "Summarize")
+                (list "button" (key "agent-new") "New chat")
+                (list "button" (key "agent-cancel") "Cancel"))
+              (list "collapsible" "Plan &amp; audit"
+                (list "markdown" agent-plan-text)
+                (list "markdown" agent-audit-text)
+                (list "small" (string-append "Provider · deterministic offline · theme preference · "
+                                             (let ((t (cedron-lab/get "theme" "light"))) (if (string-blank? t) "light" t)))))
+              (list "small" "Try: select card Welcome to Cards, new card Field Notes, append a line, mode verse, goal 1500, add tag draft, theme dark, predict next section, open export."))
+            (list "tab" "Help"
+              (list "markdown" (card-about-text))
+              (list "row"
+                (list "button" (key "starter") "Open starter Card")
+                (list "copy" "Copy starter Card" (card-starter-body)))
+              (list "markdown" (card-starter-body))
+              (list "collapsible" "Templates"
+                (list "row"
+                  (list "button" (key "template-welcome") "Welcome")
+                  (list "button" (key "template-article") "Article")
+                  (list "button" (key "template-story") "Story")
+                  (list "button" (key "template-poem") "Poem")
+                  (list "button" (key "template-letter") "Letter")
+                  (list "button" (key "template-journal") "Journal")
+                  (list "button" (key "template-research") "Research")
+                  (list "button" (key "template-outline") "Outline")
+                  (list "button" (key "template-argument") "Argument")))
+              (list "collapsible" "Card format"
+                (list "copy" "Copy format spec" (card-format-spec))
+                (list "markdown" (card-format-spec))))))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-agent-core.html"><small>Next</small>Agent Core</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/cards/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#browser-app">Browser app</a><a href="#cedron-lab-plugin">Cedron Lab plugin</a><a href="#portable-formats">Portable formats</a><a href="#files-build-and-tests">Files, build and tests</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

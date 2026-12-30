@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assembly Studio · FMZBL Lab wiki</title>
+<meta name="description" content="Assembly Studio · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-asm-studio.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="assembly-studio">Assembly Studio</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Pure-Cedron compilation target workbench for Cedron Lab, built on the engine's <code>std/asm</code> package.</p>
+<p>It exposes real instruction encoders and tooling: x86-64 and AArch64 machine-code encoders, a WebAssembly wasm32 binary emitter, an ELF64 executable writer, Orbit-backed offset and branch displacement solving, a pure-Cedron register allocator under interference constraints, and assembly flow rewrites.</p>
+<section><h2 id="use">Use</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check asm-studio
+cedron-lab plugin install asm-studio
+cedron-lab plugin try asm-studio x86
+cedron-lab plugin try asm-studio aarch64
+cedron-lab plugin try asm-studio wasm
+cedron-lab plugin try asm-studio elf
+cedron-lab plugin try asm-studio offsets 4 4 4
+cedron-lab plugin try asm-studio solve-offset 100 5 128</code></pre></div>
+<p><code>x86</code>, <code>aarch64</code> and <code>wasm</code> return little-endian machine-code hex; <code>elf</code> writes a static Linux ELF64 executable and reports its magic header and size; <code>solve-offset</code> uses Orbit constraints and <code>regalloc</code> allocates registers under interference edges.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/asm-studio">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/asm-studio/plugin.cedr">Open asm-studio/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Assembly Studio — pure-Cedron native and WebAssembly assembler showcase.
+; Uses std/asm encoders, ELF64 writer, Orbit-backed constraints and flow rewrites.
+(import "std/asm")
+
+(define (as-num value what)
+  (let ((n (string-&gt;number (if (string? value) (trim value) (number-&gt;string value)))))
+    (if (integer? n) n (error (string-append "asm-studio: expected integer " what) value))))
+
+(define (as-x86-demo)
+  (asm-module x86-64
+    (text (add rax rdi) (add rax rsi) (ret))))
+
+(define (as-aarch64-demo)
+  (asm-module aarch64
+    (text (add x0 x1 x2) (ret))))
+
+(define (as-wasm-demo)
+  (wasm-module
+    (wasm-func "add" (param i32 i32) (result i32)
+      (local.get 0) (local.get 1) (i32.add))))
+
+(define (as-elf-demo)
+  (asm-module x86-64
+    (text
+      (label _start)
+      (mov rax 60)
+      (mov rdi 7)
+      (syscall))))
+
+(plugin "asm-studio"
+  (version "0.1.0")
+  (page "Assembly Studio" ui)
+  (tool x86 "Encode an x86-64 function with pure-Cedron instruction encoders and return machine-code hex.")
+  (tool aarch64 "Encode an AArch64 function with pure-Cedron instruction encoders and return machine-code hex.")
+  (tool wasm "Assemble a WebAssembly module with the pure-Cedron wasm32 encoder and return hex.")
+  (tool elf "Write a static Linux ELF64 executable with the pure-Cedron ELF writer and report its header and size.")
+  (tool offsets "Solve sequential offsets from instruction sizes.")
+  (tool solve-offset "Solve a branch displacement from pc, instruction size and target with Orbit.")
+  (tool regalloc "Allocate registers under interference constraints with the pure-Cedron backtracking allocator.")
+  (tool flow "Eliminate nops and redundant moves through the assembly flow pipeline.")
+  (hook x86 ()
+    (string-append "x86-64 · " (asm-bytes-&gt;hex (asm-assemble-bytes (as-x86-demo)))))
+  (hook aarch64 ()
+    (string-append "aarch64 · " (asm-bytes-&gt;hex (asm-assemble-bytes (as-aarch64-demo)))))
+  (hook wasm ()
+    (string-append "wasm32 · " (wasm-module-&gt;hex (as-wasm-demo))))
+  (hook elf ()
+    (let* ((bytes (elf-executable (as-elf-demo) '_start))
+           (hex (asm-bytes-&gt;hex bytes)))
+      (string-append "ELF64 · " (number-&gt;string (length bytes)) " bytes · "
+                     (substring hex 0 (min 24 (string-length hex))))))
+  (hook offsets (a b c)
+    (let ((x (as-num a "a")) (y (as-num b "b")) (z (as-num c "c")))
+      (string-append "offsets · " (display-to-string (asm-offsets (list x y z))))))
+  (hook solve-offset (pc size target)
+    (let ((p (as-num pc "pc")) (s (as-num size "size")) (t (as-num target "target")))
+      (string-append "displacement · " (number-&gt;string (asm-solve-offset p s t)))))
+  (hook regalloc ()
+    (string-append "regalloc · "
+                   (display-to-string
+                     (asm-regalloc '((a r0 r1 r2) (b r0 r1)) '((a b))))))
+  (hook flow ()
+    (let* ((program (asm-module x86-64
+                      (text (nop) (mov rax rdi) (mov rcx rcx) (nop) (ret))))
+           (cleaned (asm-eliminate-nops program)))
+      (string-append "flow · " (asm-bytes-&gt;hex (asm-assemble-bytes cleaned)))))
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Assembly Studio")
+      (list "label" "Pure-Cedron machine-code encoders for x86-64 and AArch64, a WebAssembly wasm32 emitter, static ELF64 writer, Orbit offset/register constraints and flow rewrites.")
+      (list "row"
+        (list "button" "x86" "Encode x86-64")
+        (list "button" "aarch64" "Encode AArch64")
+        (list "button" "wasm" "Emit wasm32")
+        (list "button" "elf" "Write ELF64"))
+      (if (equal? event "x86")
+          (list "code" (string-append "x86-64 · " (asm-bytes-&gt;hex (asm-assemble-bytes (as-x86-demo)))) "asm")
+          (if (equal? event "aarch64")
+              (list "code" (string-append "aarch64 · " (asm-bytes-&gt;hex (asm-assemble-bytes (as-aarch64-demo)))) "asm")
+              (if (equal? event "wasm")
+                  (list "code" (string-append "wasm32 · " (wasm-module-&gt;hex (as-wasm-demo))) "asm")
+                  (if (equal? event "elf")
+                      (list "label" (string-append "ELF64 · " (number-&gt;string (length (elf-executable (as-elf-demo) '_start))) " bytes"))
+                      (list "markdown" "Choose an encoder or call the tools directly."))))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-wasm-forge.html"><small>Previous</small>WebAssembly Forge</a><a href="wiki-example-orbit-lab.html"><small>Next</small>Orbit Lab</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/asm-studio/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#use">Use</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

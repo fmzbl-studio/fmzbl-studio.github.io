@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron Lab Lite · FMZBL Lab</title>
+<meta name="description" content="Cedron Lab Lite is a browser agent workspace for Cedron: local model opt-in, project files, live WebAssembly execution, visual app previews, workflow inspection and project review.">
+<link rel="canonical" href="https://fmzbl.com/agent.html"><link rel="icon" href="assets/cedron-lite.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="commons.css">
+<link rel="stylesheet" href="assets/play/visual-preview.css">
+<script defer src="commons.js"></script><script defer src="launch.js"></script><script type="module" src="agent.js"></script>
+</head><body class="fl-body" data-app>
+<a class="skip" href="#main">Skip to content</a>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+
+<main id="main">
+<section class="design-agent page-hero">
+  <h1>Cedron Lab Lite</h1>
+  <p class="lede">Develop Cedron projects alongside their live previews. The editor runs locally in the browser. Full sandbox adds file imports, templates and project review.</p>
+  <div class="hero-actions">
+    <a class="action" href="#workspace">Open workspace ↓</a>
+    <a class="action action-quiet" href="#explore" id="hero-full">Full sandbox</a>
+    <a class="action action-quiet" href="wiki-cedron-lab-browser.html">Wiki guide</a>
+  </div>
+</section>
+
+<section class="fl-section" id="workspace" aria-labelledby="workspace-title">
+  <div class="fl-head">
+    <div><h2 id="workspace-title">Project files</h2></div>
+    <p class="fl-head-note">Project files persist in this browser. Connect a local folder to read and write files you choose; the agent writes only inside that folder and the visible editor.</p>
+  </div>
+  <div class="fl-app" id="lite-app">
+    <header class="fl-bar">
+      <div class="fl-project">
+        <strong id="project-name">Browser project</strong>
+        <span id="project-meta" role="status" aria-live="polite">Loading workspace…</span>
+      </div>
+      <div class="fl-bar-actions">
+        <button type="button" class="fl-btn fl-toggle" id="toggle-full" aria-pressed="false">Full sandbox</button>
+        <button type="button" class="fl-btn" id="open-folder" hidden>Open folder</button>
+        <button type="button" class="fl-btn" data-full hidden id="upload-files">Import files</button>
+        <input type="file" id="file-upload" multiple hidden>
+        <button type="button" class="fl-btn" data-full hidden id="export-project">Export project</button>
+        <button type="button" class="fl-btn" id="save-file">Save</button>
+        <button type="button" class="fl-btn" id="download-file">Download</button>
+        <button type="button" class="fl-btn fl-btn-quiet" id="reset-project">Reset</button>
+      </div>
+    </header>
+    <div class="fl-grid">
+      <aside class="fl-files" aria-label="Project files">
+        <div class="fl-pane-head"><span>FILES</span><span id="file-count">0</span></div>
+        <ul id="file-list" class="fl-file-list"></ul>
+        <form id="new-file-form" class="fl-new-file">
+          <label class="fl-sr" for="new-file-name">New file name</label>
+          <input id="new-file-name" placeholder="notes.md" maxlength="80" spellcheck="false" autocomplete="off">
+          <button type="submit" class="fl-btn fl-btn-quiet">Add</button>
+        </form>
+        <div class="fl-templates" data-full hidden>
+          <p class="fl-side-label">TEMPLATES</p>
+          <button type="button" class="fl-template-btn" data-template="orbit">Orbit equations</button>
+        <button type="button" class="fl-template-btn" data-template="app">Visual app</button>
+          <button type="button" class="fl-template-btn" data-template="workflow">AI workflow</button>
+          <button type="button" class="fl-template-btn" data-template="plugin">Plugin panel</button>
+        </div>
+        <p class="fl-files-note" id="folder-note">Files are stored in this browser. Open a local folder to work on disk.</p>
+      </aside>
+
+      <section class="fl-center" aria-label="Editor and preview">
+        <div class="fl-editor">
+          <div class="fl-pane-head">
+            <span id="active-file">app.cedr</span>
+            <span class="fl-pane-actions">
+              <span id="file-stats" class="fl-file-stats"></span>
+              <span class="fl-view-switch" data-full hidden>
+                <button type="button" class="is-active" data-view="split">Split</button>
+                <button type="button" data-view="code">Code</button>
+                <button type="button" data-view="preview">Preview</button>
+              </span>
+              <button type="button" class="fl-btn" id="run-file">Run</button>
+              <button class="fl-btn" id="open-app">Open as app ↗</button>
+              <button type="button" class="fl-btn" id="inspect-file">Inspect</button>
+              <button type="button" class="fl-btn fl-btn-quiet" data-full hidden id="delete-file">Delete</button>
+            </span>
+          </div>
+          <textarea id="editor" class="fl-editor-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Cedron file editor"></textarea>
+          <div class="fl-console">
+            <div class="fl-console-head"><span>RUNTIME</span><span id="run-status" role="status" aria-live="polite">Ready</span></div>
+            <pre id="run-output">Run the file to see its result.</pre>
+          </div>
+        </div>
+        <div class="fl-preview-pane">
+          <div class="fl-pane-head"><span>LIVE PREVIEW</span><span id="preview-name">app.cedr</span></div>
+          <div id="preview" class="fl-preview" aria-live="polite"><div class="fl-preview-empty">Run the app file or ask the agent to build one.</div></div>
+        </div>
+      </section>
+
+      <aside class="fl-agent" aria-label="Cedron Lab Lite agent">
+        <div class="fl-pane-head"><span>CEDRON LAB LITE</span><span id="agent-pill" class="fl-pill">Model off</span></div>
+
+        <div id="agent-consent" class="fl-consent">
+          <h3>Local model setup</h3>
+          <p id="model-intro">Choose a model below. Setup downloads it once with wllama 4.1.0 and caches it in this browser.</p>
+          <div class="fl-models" id="model-pick" role="radiogroup" aria-label="Local model"></div>
+          <dl class="fl-specs" id="model-specs"></dl>
+          <p class="fl-honest" id="model-honest"><strong>Model scope.</strong> Local models can be wrong and have no shell or network access. Files are read and written only in this workspace or the folder you connect.</p>
+          <div class="fl-consent-actions" id="agent-actions">
+            <button type="button" class="action" id="agent-setup">Set up local model</button>
+            <button type="button" class="action action-quiet" id="agent-skip">Not now</button>
+          </div>
+          <p class="fl-note" id="agent-note" role="status" aria-live="polite">Model not loaded.</p>
+          <div class="fl-progress" id="agent-progress" hidden>
+            <div class="fl-progress-head"><strong id="agent-progress-label">Preparing model…</strong><span id="agent-progress-value">0%</span></div>
+            <progress id="agent-progress-bar" max="100" value="0">0%</progress>
+            <p class="fl-note" id="agent-progress-detail">Starting download…</p>
+            <button type="button" class="action action-quiet" id="agent-cancel">Cancel setup</button>
+          </div>
+          <div class="fl-error" id="agent-error" role="alert" hidden></div>
+          <div class="fl-declined" id="agent-declined" hidden>
+            <p><strong>Local model is off.</strong> Nothing was downloaded. Setup remains available when you need it.</p>
+            <button type="button" class="action action-quiet" id="agent-reopen">Setup options</button>
+          </div>
+        </div>
+
+        <div id="agent-chat" class="fl-chat" hidden>
+          <div class="fl-modes" role="group" aria-label="Agent task mode">
+            <button type="button" class="fl-mode is-active" data-mode="chat">Chat</button>
+            <button type="button" class="fl-mode" data-mode="app">Visual app</button>
+            <button type="button" class="fl-mode" data-mode="workflow">AI workflow</button>
+            <button type="button" class="fl-mode" data-mode="script">Cedron</button>
+            <button type="button" class="fl-mode" data-mode="explain">Explain</button>
+            <button type="button" class="fl-mode" data-mode="explore">Explore project</button>
+            <button type="button" class="fl-mode" data-mode="fix" data-full hidden>Fix error</button>
+            <button type="button" class="fl-mode" data-mode="review" data-full hidden>Review</button>
+          </div>
+          <div class="fl-model-line">
+            <span><i aria-hidden="true"></i><span id="model-line-label">Local model · $0.00 local</span></span>
+            <span class="fl-model-btns">
+              <button type="button" class="fl-btn fl-btn-quiet" id="agent-change-model">Change model</button>
+              <button type="button" class="fl-btn fl-btn-quiet" id="agent-unload">Unload</button>
+            </span>
+          </div>
+          <div class="fl-usage" id="usage-meter" data-full hidden aria-live="polite">
+            <div><span>RUN TOKENS</span><strong id="usage-run">0 in · 0 out</strong></div>
+            <div><span>SESSION</span><strong id="usage-total">0 tokens</strong></div>
+            <div><span>COST</span><strong id="usage-cost">$0.00 local</strong></div>
+            <div><span>SPEED</span><strong id="usage-speed">-</strong></div>
+          </div>
+          <div class="fl-activity-wrap">
+            <div class="fl-pane-head"><span>ACTIVITY</span><span id="activity-count">0 tools</span></div>
+            <ol id="agent-activity" class="fl-activity" aria-live="polite"></ol>
+          </div>
+          <div id="agent-messages" class="fl-messages" aria-live="polite"></div>
+          <details class="fl-ledger" id="ledger-panel" data-full hidden open>
+            <summary><span>RUN LEDGER</span><span id="ledger-summary">0 runs · 0 tokens · $0.00 local</span></summary>
+            <ol id="ledger-list"></ol>
+            <div class="fl-ledger-actions"><button type="button" class="fl-btn fl-btn-quiet" id="export-ledger">Export ledger</button><button type="button" class="fl-btn fl-btn-quiet" id="clear-ledger">Clear</button></div>
+          </details>
+          <div class="fl-suggest" id="agent-suggest" aria-label="Example tasks">
+            <button type="button" class="fl-chip" data-mode="chat" data-prompt="Write a script that totals my monthly expenses and prints the total.">Write a script for me</button>
+            <button type="button" class="fl-chip" data-mode="explore" data-prompt="Explore our project. Tell us what is strong and propose creative professional products we could build with Cedron Lab and Cedron.">Explore the project</button>
+            <button type="button" class="fl-chip" data-mode="app" data-prompt="Build a release readiness app for payments-api 2.8.0 with three gates: tests passed, integration passed, release notes signed. Include Run checks and Approve release actions.">Build a visual app</button>
+            <button type="button" class="fl-chip" data-mode="workflow" data-prompt="Write a typed AI review workflow with test and compatibility branches, then run its deterministic local gate.">Write an AI workflow</button>
+          </div>
+          <form id="agent-form" class="fl-agent-form">
+            <label class="fl-sr" for="agent-request">Task for Cedron Lab Lite</label>
+            <textarea id="agent-request" rows="3" maxlength="700" placeholder="Ask the agent to write or change a file for you, e.g. “write a script that totals my expenses”…"></textarea>
+            <div class="fl-agent-foot">
+              <span class="fl-hint" id="agent-hint">0 / 700 · Ctrl or ⌘ + Enter sends</span>
+              <div class="fl-agent-buttons">
+                <button type="button" class="action action-quiet" id="agent-stop" hidden>Stop</button>
+                <button type="submit" class="action" id="agent-send" disabled>Send</button>
+              </div>
+            </div>
+          </form>
+          <p class="fl-note" id="agent-status" role="status" aria-live="polite">Ready.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="fl-section fl-about" id="explore" aria-labelledby="explore-title">
+  <div class="fl-head">
+    <div><h2 id="explore-title">What runs in your browser</h2></div>
+    <p class="fl-head-note">The agent uses real tools on the same workspace you edit: model generation, file writes, WebAssembly execution, workflow inspection, preview rendering and project review.</p>
+  </div>
+  <div class="fl-full-note">
+    <div>
+      <h3>When to use Full sandbox</h3>
+      <p>Full sandbox adds model selection up to Qwen2.5-1.5B (986 MB), file import/export, templates, editor view controls, workflow tree previews, Fix error and Review modes, live token accounting and a persistent run ledger. Local inference is shown at <strong>$0.00</strong> with token counts for every run.</p>
+    </div>
+    <button type="button" class="action" id="enable-full">Enable Full sandbox</button>
+  </div>
+  <div class="fl-about-grid">
+    <article><h3>Workspace files</h3><p>Create, edit and save Cedron, workflow and notes files. Open a local folder through the browser’s File System Access API; Full sandbox adds import, project export, templates and view controls.</p></article>
+    <article><h3>Cedron and Orbit</h3><p>Run code in an isolated WebAssembly worker. The <a href="wiki-orbit.html">Orbit template</a> uses symbolic constraints to find two numbers.</p></article>
+    <article><h3>Visual sandbox</h3><p>Cedron programs using <code>(std json)</code> render as interactive apps with metrics, tables, charts, checklists, forms, timelines and actions.</p></article>
+    <article><h3>Typed AI workflows</h3><p>Workflows use <code>p"…"</code>, <code>-&gt;</code>, <code>ai-typecheck-ok?</code> and <code>ai-run</code>. The agent checks the tree, runs the local gate and fixes errors before handing back the file; Full sandbox renders the tree in the preview.</p></article>
+  </div>
+  <div class="fl-limits">
+    <p><strong>Boundaries.</strong> A browser page cannot control the operating system, open arbitrary applications or run shell commands. Cedron Lab Lite controls this workspace, its runtime, its preview and a local folder you explicitly choose. The model is local, opt-in and small; review what it writes before shipping.</p>
+  </div>
+</section>
+</main>
+
+<footer class="lab-end" id="company"></footer>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Releases · FMZBL Lab</title>
+<meta name="description" content="Find a build for your machine, check the download and confirm which version you are running.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="lab.css">
+<script defer src="guide.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head>
+<body class="support-page"><header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html" aria-current="page">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+<main>
+<div class="hero"><div><h1>Releases</h1><p>Find a build for your machine, check the download and confirm which version you are running.</p></div></div>
+<div class="layout"><aside aria-label="Chapters"><a href="#choose">Choose a package</a>
+<a href="#platform">Match the filename</a>
+<a href="#verify">Check the download</a>
+<a href="#run">Confirm the version</a>
+</aside>
+<article><section id="choose"><h2>Choose a package</h2>
+<p>Cedron 0.1.0 includes Orbit. <a href="cedron.html?example=orbit-library#play">Explore Orbit in the browser</a> or download the standalone runner.</p>
+<p>If you are following a tutorial, the <a href="cedron-start.html#install">desktop installation guide</a> builds both tools from source. For a specific version, use the files attached to the releases below.</p>
+<ul><li><a href="https://github.com/fmzbl-studio/cedron-lab/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron Lab 0.1.0</a> runs the workspace and hosts plugins.</li>
+<li><a href="https://github.com/fmzbl-studio/cedron/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron 0.1.0</a> runs standalone programs. You can use it independently of Cedron Lab.</li>
+<li><a href="https://github.com/fmzbl-studio/cedron-collection/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron Collection 0.1.0</a> provides the example collection as a ZIP. Extract it and inspect the manifest for the example you want to try.</li></ul>
+<p>The language runner uses the <code>cedr</code> command and <code>.cedr</code> files. The Windows installer is listed under Cedron Lab.</p>
+</section>
+<section id="platform"><h2>Match the filename</h2>
+<table><thead><tr><th>System</th><th>Filename ending</th></tr></thead><tbody>
+<tr><td>Mac with Apple silicon</td><td><code>aarch64-apple-darwin</code></td></tr>
+<tr><td>Intel Mac</td><td><code>x86_64-apple-darwin</code></td></tr>
+<tr><td>Windows x64</td><td><code>x86_64-pc-windows-msvc.exe</code></td></tr>
+<tr><td>Linux x64 with glibc</td><td><code>x86_64-unknown-linux-gnu</code></td></tr>
+<tr><td>Linux ARM64 with glibc</td><td><code>aarch64-unknown-linux-gnu</code></td></tr></tbody></table><p>Download the program and its matching <code>.sha256</code> file. Keep the original filenames until you finish the check.</p>
+</section>
+<section id="verify"><h2>Check the download</h2>
+<p>Open a terminal in the download folder. These examples use the standalone language runner. Substitute the exact filename you downloaded.</p><div class="sample"><div class="bar">Linux</div><pre><code>sha256sum cedr-0.1.0-x86_64-unknown-linux-gnu</code></pre></div><div class="sample"><div class="bar">macOS · Apple silicon</div><pre><code>shasum -a 256 cedr-0.1.0-aarch64-apple-darwin</code></pre></div><div class="sample"><div class="bar">Windows · PowerShell</div><pre><code>Get-FileHash -Algorithm SHA256 .\cedr-0.1.0-x86_64-pc-windows-msvc.exe</code></pre></div><p>Compare all 64 hexadecimal characters with the digest in the matching file. Letter case does not matter. If they differ, stop and check the download and platform.</p>
+</section>
+<section id="run"><h2>Confirm the version</h2>
+<p>Run the verified file with <code>--version</code>. The commands below assume Linux x64 or Windows x64.</p>
+<div class="sample"><div class="bar">Linux</div><pre><code>chmod +x ./cedr-0.1.0-x86_64-unknown-linux-gnu
+./cedr-0.1.0-x86_64-unknown-linux-gnu --version</code></pre></div>
+<div class="sample"><div class="bar">Windows · PowerShell</div><pre><code>.\cedr-0.1.0-x86_64-pc-windows-msvc.exe --version</code></pre></div>
+<p>For an installation of the current <code>cedr</code> command, see <a href="cedron.html#install">Build the current runner</a>.</p>
+</section>
+</article></div></main>
+<footer class="lab-end" id="company"></footer>
+</body></html>

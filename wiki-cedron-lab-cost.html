@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost transparency · FMZBL Lab wiki</title>
+<meta name="description" content="Cost transparency · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-cost.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cost-transparency">Cost transparency</h1>
+<p class="lead">Cedron Lab accounts for model work as itemized records rather than a single token total. The shared model lives in the <code>cedron-cost</code> crate: a dependency-free Rust library that every front end can use to record, roll up, budget, display, and export cost.</p>
+<p>The aim is simple to state: at any point a person should be able to see what was spent, on what, at which scope, whether the figure is measured or estimated, and whether anything could not be priced.</p>
+<section><h2 id="principles">Principles</h2>
+<ul>
+<li><strong>Tokens and money are separate measures.</strong> Token counts are always recorded. A money figure is attached only when a pricing snapshot is available.</li>
+<li><strong>Unknown is not zero.</strong> A missing or dynamic price is marked <code>unpriced</code>. It is never rendered or summed as <code>$0.00</code>. Known-free work is a distinct case with a known zero price.</li>
+<li><strong>Actual, estimated, and projected stay distinct.</strong> Provider-reported usage, stream-derived estimates, and pre-run projections are stored as separate line kinds so an estimate is never presented as an invoice.</li>
+<li><strong>Integer arithmetic.</strong> Money is stored as integer micro-units (<code>1_000_000</code> micros per currency unit), and rates are integer micros per million tokens. Quotes are computed with integer arithmetic and rounded once, so no binary floating-point error enters a ledger or export.</li>
+<li><strong>Cached and uncached input are separated.</strong> Prompt tokens include cached tokens; cached input is billed at the cached rate and the remainder at the fresh-input rate.</li>
+<li><strong>Dimensions are explicit.</strong> Each line can carry session, run, task, workflow, model, provider, plugin, tool, agent, user, project, and day. A line with an unset dimension still counts in the grand total and appears as unassigned in that dimension's breakdown.</li>
+</ul>
+</section><section><h2 id="record-shape">Record shape</h2>
+<p>A <code>CostLine</code> contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td>Any of the accounting dimensions above. <code>day</code> is a caller-supplied <code>YYYY-MM-DD</code> date.</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td><code>input</code>, <code>output</code>, <code>cached_input</code>, and <code>reasoning</code>. <code>cached_input</code> is a subset of <code>input</code>; <code>reasoning</code> is a subset of <code>output</code>.</td>
+</tr>
+<tr>
+<td><code>pricing</code></td>
+<td>An immutable snapshot: either a known tariff (currency, input/output/cached rates) or unknown with a currency.</td>
+</tr>
+<tr>
+<td><code>cost_micros</code></td>
+<td>Integer cost quoted from the pricing snapshot, or <code>None</code> when unpriced.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>actual</code>, <code>estimated</code>, or <code>projected</code>.</td>
+</tr>
+<tr>
+<td><code>timestamp_ms</code></td>
+<td>Unix epoch milliseconds supplied by the caller.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Optional stable key used to deduplicate when ledgers are merged.</td>
+</tr>
+<tr>
+<td><code>calls</code></td>
+<td>Number of model calls the line covers.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ledger</code> appends lines, merges ledgers idempotently by <code>id</code>, and produces deterministic rollups. Every rollup includes both a grand total and one bucket per dimension value; rows sum to the grand total without double counting.</p>
+</section><section><h2 id="where-the-figures-are-seen">Where the figures are seen</h2>
+<p>The granularities below are all views over the same ledger. A surface does not keep a second accounting mechanism; it selects lines or a rollup and renders it.</p>
+<table>
+<thead>
+<tr>
+<th>Granularity</th>
+<th>Ledger view</th>
+<th>Where a person sees it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per call</td>
+<td>One <code>CostLine</code> with timestamp, model, provider, token split, pricing snapshot, cost, and kind</td>
+<td>Call/timeline detail, run trace, and accounting export</td>
+</tr>
+<tr>
+<td>Per task</td>
+<td>Rollup by task</td>
+<td>Task and work-item views, run receipts</td>
+</tr>
+<tr>
+<td>Per run</td>
+<td>Rollup by run</td>
+<td>Run list and run detail; a queued run shows its static model-call floor before launch</td>
+</tr>
+<tr>
+<td>Per workflow</td>
+<td>Rollup by workflow</td>
+<td>Workflow result and run detail; multiple runs of one workflow share a bucket</td>
+</tr>
+<tr>
+<td>Per model and provider</td>
+<td>Rollup by model or provider</td>
+<td>Model picker pricing and spend reports; usage and cost can be compared across providers</td>
+</tr>
+<tr>
+<td>Per plugin and tool</td>
+<td>Rollup by plugin or tool</td>
+<td>Plugin/tool action summaries and external accounting exports</td>
+</tr>
+<tr>
+<td>Per agent</td>
+<td>Rollup by agent</td>
+<td>Director and Portfolio agent rows, including delegated workers</td>
+</tr>
+<tr>
+<td>Per user and project</td>
+<td>Rollup by user or project</td>
+<td>Project summaries and multi-project reports</td>
+</tr>
+<tr>
+<td>Per day</td>
+<td>Rollup by day</td>
+<td>Daily summaries and daily budgets</td>
+</tr>
+<tr>
+<td>Session total</td>
+<td>Rollup by session or filtered ledger</td>
+<td>Chat session title bar and Portfolio session summary</td>
+</tr>
+</tbody>
+</table>
+<h3 id="current-surfaces">Current surfaces</h3>
+<p>Cedron Lab already counts tokens in several places, and the ledger model is designed to sit beneath them rather than replace them:</p>
+<ul>
+<li><code>cedron-core::tokens</code> holds the process-wide usage tally and the per-attempt ledger, with a tariff gate requiring model, effective date, units, and cache fields before a cost is quoted. It exposes per-turn, per-cell, and timeline views.</li>
+<li><code>cedron-core::run_model::TokenLedger</code> folds streamed step records into a running total and marks character-derived estimates with <code>~</code>.</li>
+<li><code>cedron-core::cost</code> reads Cedron model-call floors off the source before a run starts; this is a call-count price, not a dollar amount.</li>
+<li>The terminal title bar and run rows show session/run token splits and estimate markers. Portfolio and Director/agent rows show token usage and cache figures. Queued runs show their firing count.</li>
+<li><code>cedron-agent::catalogue</code> reports a model's prompt price per million tokens and leaves unknown prices empty. The workflow runtime reports firing counts and model calls in its result.</li>
+<li><code>cedron-project</code> admission tracks estimated micro-dollar spend per objective against a ceiling and records refusals as receipts; run-log receipts carry token and wall-time usage.</li>
+</ul>
+<p>These surfaces currently expose token counts, call counts, or partial price data. Rendering the full money view at each granularity is a matter of emitting <code>CostLine</code> records at the existing usage points and reading <code>cedron-cost</code> rollups in those views. Where a surface shows only tokens today, that figure is still a measurement, not a dollar claim.</p>
+</section><section><h2 id="estimated-versus-actual">Estimated versus actual</h2>
+<p>A line is <code>actual</code> when it comes from provider-reported usage or an invoice, <code>estimated</code> when it is derived from observed work such as streamed output before the provider reports final usage, and <code>projected</code> when it describes work not yet performed. Totals keep <code>actual_micros</code>, <code>estimated_micros</code>, and <code>projected_micros</code> separate, and rollups show them in separate columns. A display marks estimated figures so a running number is not mistaken for a final one.</p>
+<p>When an estimated line is later reconciled with an actual line, callers either update the ledger or use matching ids so deduplication prevents counting the same call twice.</p>
+</section><section><h2 id="cached-and-uncached-input">Cached and uncached input</h2>
+<p><code>input</code> is the full prompt, including tokens served from the provider cache. <code>cached_input</code> is the cached subset. The fresh portion is <code>input - cached_input</code>. Pricing carries separate rates for fresh input, cached input, and output, so a cache hit reduces the quote at the published cached rate instead of being treated as free or full price. Reasoning tokens are a subset of <code>output</code>; they are reported for analysis and are not billed a second time.</p>
+</section><section><h2 id="unknown-prices">Unknown prices</h2>
+<p>When no trustworthy rate is available, the line is recorded with unknown pricing and no cost. The ledger tracks:</p>
+<ul>
+<li><code>unpriced_lines</code>, <code>unpriced_calls</code>, and <code>unpriced_tokens</code></li>
+<li><code>pricing_state()</code>: <code>empty</code>, <code>priced</code>, <code>partial</code>, or <code>unpriced</code></li>
+</ul>
+<p>Totals label a mix as priced spend plus a count of unpriced lines. A total with no priced lines renders as <code>unpriced</code>, not <code>$0.00</code>. In JSON, an unpriced line has <code>"priced": false</code> and <code>"cost_micros": null</code>; in CSV, its rate and cost columns are empty. Budget evaluation reports matched unpriced lines and states that actual spend is incomplete.</p>
+</section><section><h2 id="budgets-and-alerts">Budgets and alerts</h2>
+<p>A budget is a spend ceiling, either overall or scoped to one dimension value (for example a day, session, project, or model). Evaluation reports:</p>
+<ul>
+<li><code>Ok</code> below the warning percentage;</li>
+<li><code>Warning</code> at or above the configured warning percentage and not over the limit;</li>
+<li><code>Over</code> above the limit.</li>
+</ul>
+<p>Each status carries spent and remaining micros, percentage in integer basis points, the number of matched unpriced lines, and currency consistency. The status line names the budget, amounts, level, and any condition that makes the figure incomplete. <code>BudgetStatus::is_alert</code> and <code>Ledger::alerts</code> separate warnings and overages from normal status.</p>
+<p><code>cedron-cost</code> budgets are advisory accounting alerts. The dispatch admission ceiling in <code>cedron-project</code> remains the pre-call gate that can refuse work before it is dispatched.</p>
+</section><section><h2 id="exports">Exports</h2>
+<p>The ledger and its rollups export without external dependencies:</p>
+<ul>
+<li><strong>JSON.</strong> Top-level exports carry schema <code>cedron-cost/1</code>. <code>Ledger::to_json</code> returns lines plus grand total; <code>Rollup::to_json</code> returns one dimension's grand total and rows; <code>Report::to_json</code> returns the grand total and every requested breakdown. Each line includes its scope, token split, pricing snapshot, kind, timestamp, priced flag, and cost micros or <code>null</code>.</li>
+<li><strong>CSV.</strong> <code>Ledger::to_csv</code> emits one line per row with dimensions, token split, currency, pricing snapshot, known flag, and integer cost micros. <code>Rollup::to_csv</code> emits buckets and a final <code>TOTAL</code> row. Fields containing commas, quotes, or newlines are quoted; unknown costs stay blank.</li>
+<li><strong>Tables.</strong> <code>Rollup::render_table</code> and <code>Report::render_tables</code> render aligned text tables with human-readable token counts (<code>1.2M</code>) and currency strings (<code>$0.002340</code> for sub-cent amounts, <code>$1.23</code> for whole cents), with a <code>TOTAL</code> row and an explicit unpriced column.</li>
+</ul>
+<p>Exports contain integer micros and currency codes rather than formatted strings, so external accounting tools do not need to parse display formatting.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-computer.html"><small>Previous</small>Computer integration</a><a href="wiki-cedron-lab-features.html"><small>Next</small>Features</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/COST_TRANSPARENCY.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#principles">Principles</a><a href="#record-shape">Record shape</a><a href="#where-the-figures-are-seen">Where the figures are seen</a><a href="#estimated-versus-actual">Estimated versus actual</a><a href="#cached-and-uncached-input">Cached and uncached input</a><a href="#unknown-prices">Unknown prices</a><a href="#budgets-and-alerts">Budgets and alerts</a><a href="#exports">Exports</a></aside></div></body></html>

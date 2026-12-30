@@ -1,0 +1,3 @@
+(import "std/ai")
+(define adjustment "(= x (&) |(+ x 2)|)")
+(string-append "total=" (ai-run adjustment (car args)))

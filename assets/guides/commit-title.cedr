@@ -1,0 +1,10 @@
+(define limit 20)
+
+(define title (string-join args " "))
+
+(cond
+  ((not (string-prefix? title "APP-")) "Start with APP-")
+  ((> (string-length title) limit)
+   (string-append "Over limit by "
+                  (number->string (- (string-length title) limit))))
+  (else "OK"))

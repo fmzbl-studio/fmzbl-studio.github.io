@@ -1,0 +1,19 @@
+(define (minutes? n)
+  (and (integer? n) (exact? n) (> n 0)))
+
+(define times (map string->number args))
+
+(define (fit available topics position)
+  (cond
+    ((null? topics) (list 'minutes-left available))
+    ((> (car topics) available)
+     (list 'first-overrun position
+           'minutes-short (- (fold-left + 0 topics) available)))
+    (else (fit (- available (car topics))
+               (cdr topics)
+               (+ position 1)))))
+
+(if (and (>= (length times) 2)
+         (= (length times) (length (filter minutes? times))))
+    (fit (car times) (cdr times) 1)
+    "Enter a duration and at least one topic in positive whole minutes")

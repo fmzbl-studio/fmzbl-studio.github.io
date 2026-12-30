@@ -1,0 +1,17 @@
+(import "std/list")
+
+(define sample
+  '(" Mia@example.org " "lee@example.org" "   "
+    "mia@example.org" "Sam@example.org" " LEE@example.org"))
+
+(define (normalize address)
+  (string-downcase (trim address)))
+
+(define rows (if (null? args) sample args))
+(define cleaned (map normalize rows))
+(define nonempty (filter (lambda (s) (not (string=? s ""))) cleaned))
+(define contacts (unique nonempty))
+
+(if (null? contacts)
+    "No addresses left"
+    (string-join contacts "\n"))

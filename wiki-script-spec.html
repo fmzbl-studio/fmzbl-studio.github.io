@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron language specification · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron language specification · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-spec.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html" aria-current="page">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
+<article><h1 id="cedron-language-specification">Cedron language specification</h1>
+<p class="lead">This specification covers Cedron 0.1.0, including the Orbit symbolic operator, the standalone <code>cedr</code> runner contract and the portable module boundary. It is the normative summary of the surface exercised by the pure-Cedron suite in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/tests/cedron"><code>tests/cedron/</code></a> and documented in the <a href="wiki-script-reference-complete.html">complete reference</a>. <a href="wiki-script-testing.html">docs/TESTING.md</a> maps each area to executable tests and records the remaining gaps.</p>
+<p>The keywords MUST, MUST NOT, SHOULD and MAY are used in their ordinary specification sense. Behavior not described here is not part of the 0.1.0 portable contract, even if it is present in the backing VM.</p>
+<section><h2 id="1-source-entries-and-reader">1. Source, entries and reader</h2>
+<h3 id="11-source-units">1.1 Source units</h3>
+<p>A program is UTF-8 text. The first significant top-level form selects Scheme evaluation or typed workflow evaluation. Whitespace, <code>;</code> line comments, <code>#| ... |#</code> nested block comments and shebang lines (<code>#!</code> on the first line in CLI input) do not select an entry. Shared heads such as <code>-&gt;</code> and <code>=</code> alone do not force workflow mode. Execution errors NEVER trigger a second attempt in another language.</p>
+<p>A Scheme program consists of import directives, definitions and expressions. Top-level macros are hoisted before the entry hook is compiled. The last remaining entry expression is the result. The entry procedure receives the command-line argument list as a proper list of strings named <code>args</code>. Evaluating a bare procedure at the top level is an error rather than a value crossing the host boundary.</p>
+<h3 id="12-scheme-reader">1.2 Scheme reader</h3>
+<p>The reader accepts:</p>
+<ul>
+<li>booleans <code>#t</code>, <code>#f</code>;</li>
+<li>exact integers, arbitrary-precision integers, rationals <code>a/b</code>, inexact reals (<code>1.5</code>, <code>+inf.0</code>, <code>-inf.0</code>, <code>+nan.0</code>) and complex numbers (<code>3+4i</code>);</li>
+<li>characters (<code>#\a</code>, <code>#\space</code>, <code>#\newline</code>, <code>#\x...</code>), including Unicode scalar values;</li>
+<li>strings with <code>\"</code>, <code>\\</code>, <code>\n</code>, <code>\r</code>, <code>\t</code>, <code>\xHEX;</code> escapes and prefixed text literals <code>s"..."</code> and raw <code>s"""..."""</code>; typed workflow prompts use <code>p"..."</code> and <code>p"""..."""</code>;</li>
+<li>symbols, proper and improper lists, vectors <code>#(...)</code>, bytevectors <code>#u8(...)</code>, quote <code>'</code>, quasiquote <code>`</code>, unquote <code>,</code>, unquote-splicing <code>,@</code>, and Orbit delimiters <code>o[</code> ... <code>]o</code>.</li>
+</ul>
+<p>The lowercase prefix of a text literal MUST be adjacent to the opening quote. Raw literals preserve all characters except the closing delimiter; the first run of three or more quotes closes the literal.</p>
+<p>An Orbit expression is recognized only when the token <code>o</code> is immediately followed by <code>[</code> and stages are terminated by <code>]o</code> (see section 6). A string, comment or character literal cannot open an Orbit. Malformed or unterminated Orbit syntax is a reader error.</p>
+<h3 id="13-printed-form-and-host-boundary">1.3 Printed form and host boundary</h3>
+<p>Top-level string results print literally followed by a newline; all other results print in readable <code>write</code> form. Diagnostics go to standard error prefixed with the invoked program name and exit with status 1.</p>
+<p>The portable host boundary carries:</p>
+<ul>
+<li><code>Nil</code>, <code>Bool</code>, fixed signed 64-bit <code>Int</code>, canonical <code>BigInt</code>, <code>Rational</code>/<code>BigRational</code>, <code>Float</code>, <code>Complex</code>;</li>
+<li><code>Char</code>, <code>Str</code>, <code>Sym</code>;</li>
+<li><code>Pair</code> values (proper and improper lists), <code>Vec</code> snapshots and <code>ByteVector</code> snapshots.</li>
+</ul>
+<p>Ports, procedures, closures, continuations, records, hash tables, sets, promises, streams and other VM objects stay inside Cedron. Attempting to return one across the host boundary reports a boundary diagnostic. Records cross as tagged vector snapshots when explicitly converted by a host API. Crates and hosts MUST validate data-only arguments and MUST NOT interpolate data into source text.</p>
+</section><section><h2 id="2-value-and-numeric-model">2. Value and numeric model</h2>
+<p>Cedron provides the R7RS-small numeric tower: exact integers and rationals, inexact reals, and complex numbers. Exact arithmetic widens without loss; bignums are canonical decimal integers. <code>exact</code>, <code>inexact</code>, <code>exact?</code>, <code>inexact?</code>, numerator/denominator accessors, <code>number-&gt;string</code> and <code>string-&gt;number</code> with an optional radix 2, 8, 10 or 16 are supported. Division by zero, invalid radix conversion and out-of-range integer/character operations raise evaluation errors. <code>string-&gt;number</code> returns <code>#f</code> for text that is not a number.</p>
+<p>Characters are Unicode scalar values. <code>char-alphabetic?</code>, <code>char-numeric?</code>, <code>digit-value</code>, case mapping, <code>char-&gt;integer</code> and <code>integer-&gt;char</code> follow Unicode predicates. <code>std/char</code> adds ASCII/control/printable/hex-digit predicates.</p>
+<p>Strings are immutable in the 0.1.0 Steel backend: <code>string-set!</code>, <code>string-fill!</code> and <code>string-copy!</code> report clear diagnostics. String indices count characters, not UTF-8 bytes. <code>bytevector</code> and mutable <code>vector</code> operations are supported; both cross the boundary as snapshots.</p>
+<p>Lists are immutable cons chains. Equal?/eqv?/eq? follow R7RS intent, with one recorded 0.1.0 backend limitation: <code>equal?</code> does not equate rationals or complex numbers nested inside composite pairs or vectors; compare numeric structures recursively or through written form (see TESTING.md).</p>
+<p>Hash tables and hash sets use the engine's persistent-safe operations. Builtin port procedures operate on in-memory ports. Promises (<code>delay</code>, <code>delay-force</code>, <code>make-promise</code>, <code>force</code>), streams (<code>stream-cons</code>, <code>list-&gt;stream</code>, <code>stream-map</code>, <code>stream-&gt;list</code>) and transducers (<code>mapping</code>, <code>into-list</code>, ...) are available in the safe prelude.</p>
+</section><section><h2 id="3-evaluation-and-special-forms">3. Evaluation and special forms</h2>
+<h3 id="31-bindings-and-procedures">3.1 Bindings and procedures</h3>
+<ul>
+<li><code>define</code> binds values or procedures; internal definitions are allowed in bodies and <code>begin</code> contexts.</li>
+<li><code>lambda</code> has fixed, rest and dotted parameter lists. Closures capture lexical bindings by reference; <code>set!</code> mutates the nearest binding.</li>
+<li>Proper tail calls MUST reuse constant stack for tail-recursive calls in direct, mutual, <code>let</code>-named and higher-order tail position.</li>
+<li><code>let</code>, named <code>let</code>, <code>let*</code>, <code>letrec</code>, <code>letrec*</code> follow their standard scoping and initializer evaluation rules. <code>letrec*</code> initializers are sequential.</li>
+<li><code>case-lambda</code> supports fixed, variadic and rest clauses.</li>
+<li><code>let-values</code>, <code>let*-values</code>, <code>receive</code>, <code>define-values</code> and <code>call-with-values</code> bind multiple values. <code>values</code> returns a single value directly for one value and a tagged multiple-value object for zero or more than one values. <code>define-values</code> diagnoses too few or too many values.</li>
+<li><code>make-parameter</code> returns a procedure; zero arguments reads, one argument sets and returns the previous value. <code>parameterize</code> restores parameters after normal or non-local exit.</li>
+</ul>
+<h3 id="32-control-quotation-and-iteration">3.2 Control, quotation and iteration</h3>
+<ul>
+<li>Conditionals: <code>if</code> (one-armed false result is void and cannot cross the boundary), <code>cond</code> (<code>else</code>, <code>=&gt;</code>), <code>case</code> (memv, <code>else</code>, <code>=&gt;</code>), <code>and</code>, <code>or</code>, <code>when</code>, <code>unless</code>, <code>not</code>.</li>
+<li>Sequencing and iteration: <code>begin</code>, <code>do</code> (omitted step keeps value, omitted result is <code>#f</code>), <code>while</code>, <code>for</code> (<code>(for (x in xs) ...)</code> and parallel <code>(for ((x xs) (y ys)) ...)</code>), <code>repeat</code>.</li>
+<li>Quotation: <code>quote</code>, <code>quasiquote</code> with <code>unquote</code> and <code>unquote-splicing</code> in lists, improper tails and vectors; <code>quasisyntax</code>/<code>unsyntax</code> in syntax templates.</li>
+<li>Threading helpers: <code>-&gt;</code> inserts the preceding value after the operator; <code>-&gt;&gt;</code> inserts it after the existing arguments. Threading is a macro over ordinary calls, not a runtime operator.</li>
+</ul>
+<h3 id="33-macros-and-pattern-matching">3.3 Macros and pattern matching</h3>
+<p><code>define-syntax</code> and local <code>let-syntax</code>/<code>letrec-syntax</code> support <code>syntax-rules</code> with ellipses, literals and nested templates. Transformer procedures using <code>syntax-case</code>, <code>with-syntax</code> and <code>quasisyntax</code> are supported by a kernel-backed VM upgrade. Top-level macros are hoisted. Local <code>define-syntax</code> inside arbitrary <code>let</code> bodies is not supported in 0.1.0.</p>
+<p><code>match</code> and <code>match-lambda</code> support variables, <code>_</code> wildcard, booleans, proper and dotted list patterns and literal datums written <code>(lit datum)</code>. Bare numbers, strings and symbols are not implicit literals. Unmatched <code>match</code> raises an error. <code>cond-expand</code> and <code>define-library</code> are accepted for R7RS compatibility as described in the reference.</p>
+<h3 id="34-dynamic-state-continuations-and-exceptions">3.4 Dynamic state, continuations and exceptions</h3>
+<p><code>call/cc</code>/<code>call-with-current-continuation</code> capture first-class escape continuations. <code>dynamic-wind</code> runs before/after thunks on normal return and raised errors; escapes through captured continuations do not re-run winders. <code>values</code> interacts with <code>call-with-values</code> and the multiple-value binding forms.</p>
+<p>Errors are values raised through <code>error</code>, <code>raise</code> and host binding failures. <code>error</code>, <code>error-object?</code>, <code>error-object-message</code>, <code>raise-error</code>, <code>with-handler</code>, <code>with-exception-handler</code>, <code>call-with-exception-handler</code>, <code>guard</code> (R7RS clauses with <code>else</code> and <code>=&gt;</code>), and <code>try</code> with <code>(catch err body ...)</code> and/or <code>(finally body ...)</code> are supported. <code>raise</code> wraps non-condition values in an error object whose message contains the printed value with a leading space (for example <code>(raise 'x)</code> has message <code>" x"</code>). An exception handler that raises replaces the original error. Unmatched <code>guard</code> clauses re-raise.</p>
+<h3 id="35-records">3.5 Records</h3>
+<p><code>define-record-type</code> follows R7RS syntax: <code>(define-record-type name (constructor fields...) predicate (field accessor [modifier]) ...)</code>. Records have distinct identity, fields are mutable when a modifier is provided, and predicates reject other tagged values. Records stay internal unless a host converts their tagged-vector representation.</p>
+</section><section><h2 id="4-typed-workflows-and-embedded-ai-regions">4. Typed workflows and embedded AI regions</h2>
+<p>Typed workflows are parsed by the included <code>cedron-ai</code> engine and share the <code>.cedr</code> extension with Scheme. Workflow syntax includes declarations <code>(_ name Type Type)</code>, definitions <code>(~ name (params) body)</code>, prompt and text literals, numeric planes <code>|...|</code>, the inlet <code>(&amp;)</code>, and gates <code>(% cond then else)</code>. The unified entry classifier selects workflow evaluation when the first significant form has workflow shape; Scheme code reaches workflows explicitly through <code>(import (std ai))</code> and <code>(ai-run source [input])</code>.</p>
+<p>A standalone CLI workflow run has no model host: local forms and arithmetic execute, while prompts and model calls are rejected with a diagnostic naming model-host failure. <code>--typecheck FILE.cedr</code> parses, resolves embedded <code>std/*</code> workflow modules, infers signatures and reports a provable model-call cost floor without executing code. <code>--ai-tree</code>, <code>--ai-canvas</code> and <code>--ai-format</code> inspect or canonicalize typed source.</p>
+<p>Embedded <code>(ai-types FORM ...)</code> and literal <code>ai/typecheck</code>/<code>ai/typecheck-ok?</code>/ <code>ai-run</code> calls inside Scheme are checked statically by <code>cedr --typecheck</code>. <code>ai/typecheck</code> and <code>ai/run</code> are provided by <code>OsHost</code> without OS capability requirements; they accept only embedded workflow modules, use a fresh record and permit no model calls, filesystem or named resources.</p>
+</section><section><h2 id="5-modules-and-imports">5. Modules and imports</h2>
+<h3 id="51-syntax-and-resolution">5.1 Syntax and resolution</h3>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "lib/util")          ; string module name
+(import (std list))          ; namespace + name resolves to std/list
+(import "lib/a" "lib/b")     ; multiple specs in one directive
+(import (prefix "lib/util" u/))
+(include "lib/util.cedr")    ; alias for import, ./ prefix and .cedr suffix normalized</code></pre></div>
+<p>Module names are non-empty <code>/</code>-separated segments of ASCII letters, digits, <code>-</code> and <code>_</code>; empty, absolute, <code>.</code>/<code>..</code>, whitespace and non-ASCII segments are invalid. Embedded <code>std/*</code> modules resolve first and <code>std/*</code> NEVER falls through to a host resolver; unknown <code>std/...</code> is not found. External modules resolve relative to the entry directory through <code>FsResolver</code> in the CLI, which canonicalizes paths and rejects symlink escapes outside the entry root. A custom Rust resolver can be supplied through <code>Program::compile_with_resolver</code>.</p>
+<p>Module files contain only top-level <code>define</code>, <code>define-syntax</code>, <code>import</code> and <code>include</code> forms. Each definition/macro exports its name; duplicate names in a module are an error. Modules load recursively into a deterministic topological order before the entry hook is compiled. Imports are evaluated into one shared runtime namespace; a prefix belongs to the importing file and is applied to values/procedures. Macros require ordinary (unprefixed) imports. Importing the same module both unprefixed and with a prefix is a recorded 0.1.0 limitation when the module defines macros (see TESTING.md).</p>
+<h3 id="52-aggregates-and-limits">5.2 Aggregates and limits</h3>
+<p><code>(import "std")</code> loads the portable pure aggregate (the core data/list/ string/math/flow modules, JSON/text/date/regex/CSV/statistics, abstractions, algorithms, AI-adjacent pure modules, logging/hash/id/schedule/JSONL and the Orbit libraries). <code>std/ui</code> is imported explicitly as <code>(import (std ui))</code> and is not in the <code>std</code> aggregate so the aggregate stays under the module budget. <code>std/cedron-lab</code> imports its eight system-library modules. Host-backed modules (<code>std/io</code>, <code>std/os</code>, <code>std/time</code>, <code>std/process</code>, <code>std/terminal</code>, <code>std/http</code>, <code>std/graphics</code>, <code>std/window</code>, <code>std/cedron-lab/core</code> and <code>std/cedron-lab/plugins</code>) are imported explicitly and require the matching host bindings when their host-backed procedures are called.</p>
+<p>Limits are <code>MAX_MODULES = 96</code> distinct modules, <code>MAX_MODULE_SOURCE_BYTES = 256 KiB</code> per module and up to 256 cached parsed module versions. Errors are reported for invalid names, missing modules, cycles, duplicate definitions, invalid module shape, resolver failures and exceeded limits.</p>
+<h3 id="53-extension-namespace-aliases">5.3 Extension namespace aliases</h3>
+<p>Integration families map to canonical project paths: <code>kaos/*</code> to the bundled agent/model/prompt/memory/eval/schedule/ai modules, <code>cedron/*</code> and <code>cedron-lab/*</code> to the Cedron system library, and <code>host/*</code> to the host service wrappers. Migrating code imports the canonical module and uses its qualified names; explicit legacy paths remain available.</p>
+</section><section><h2 id="6-orbit">6. Orbit</h2>
+<h3 id="61-grammar-and-evaluation">6.1 Grammar and evaluation</h3>
+<p>Orbit is a reader extension that lowers to a call. The grammar is:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>orbit    = "o[" stage { "]o[" stage } "]o"
+stage    = { datum }
+datum    = scheme-datum | orbit</code></pre></div>
+<p>The opening identifier is the complete token <code>o</code> immediately followed by <code>[</code>; the closing <code>]</code> must be immediately followed by the complete token <code>o</code>. The reader lowers <code>o[a]o[b]o</code> to <code>(orbit-run '((a) (b)))</code>. Reading or quoting a form never runs a stage. Constructed data passed to <code>orbit-run</code> must be a proper list of proper stage lists.</p>
+<p>Each invocation starts with empty bindings, no facts and <code>()</code> as preceding result. Forms in a stage run left to right and share state; an empty stage changes nothing; the final form's result is the chain result. A nested Orbit copies enclosing bindings and facts, starts its own preceding result and returns one term; local assignments do not escape and nested evaluation shares the work budget. No symbolic operation dispatches an ambient host procedure.</p>
+<p>Names resolve in the current symbolic scope; unbound names remain symbols. <code>(define name term)</code> binds a reduced term. A single-body symbolic <code>lambda</code> resolves free names at application time; <code>let</code> initializers evaluate in the outer scope. Quoted forms stay intact. Unsupported calls retain their head and reduced arguments as data, even when a Scheme procedure of the same name exists. <code>(&amp;)</code> inserts the preceding result; <code>-&gt;</code>/<code>-&gt;&gt;</code> insert it first/last.</p>
+<h3 id="62-operators-and-stages">6.2 Operators and stages</h3>
+<ul>
+<li>Arithmetic: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>abs</code>, <code>square</code>, <code>sqrt</code>, <code>expt</code> fold supported exact numbers and simplify identities. Symbolic division keeps its denominator, including <code>(/ x x)</code>. Integer powers fold for exponents 0 through 63.</li>
+<li>Comparisons and logic: <code>=</code> <code>&lt;-&gt;</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> reduce known numbers and booleans; <code>and</code>/<code>or</code>/<code>not</code> short-circuit known values and retain unknown conditions. Top-level comparison/logical forms record facts; <code>and</code> conjuncts may be recorded separately.</li>
+<li><code>if</code>/<code>cond</code> select known branches or preserve the conditional.</li>
+<li><code>quote</code>/<code>quasiquote</code> preserve the complete form as data.</li>
+<li><code>define</code>, <code>let</code>, <code>lambda</code> and <code>(~ name (params...) body)</code> bind symbolic values; <code>compose</code>, <code>partial</code> and <code>iterate</code> compose unary stages, fix leading arguments or repeat a stage.</li>
+<li><code>branch</code>, <code>gather</code>, <code>sum</code> and <code>consensus</code> apply stages to one input, combine results or compare results with a predicate and fallback.</li>
+<li><code>(solve key ...)</code>, <code>(solve (call ...))</code>, <code>(verify)</code>, <code>(!)</code>, <code>(inspect)</code>, <code>(simplify)</code>, <code>(expand)</code> and <code>(differentiate x)</code> inspect or transform the current result/facts. <code>(=&gt; pattern replacement)</code> rewrites the complete preceding result once; <code>(match expr clauses...)</code> tries patterns in order.</li>
+<li><code>(&lt;- target)</code> inverts the preceding supported expression; explicit <code>(&lt;- target step ...)</code> undoes steps in supplied order. Binary arithmetic with numeric constants and a final <code>square</code> step are supported.</li>
+<li><code>(discover ?key)</code> searches unary powers 1 through 6 or binary <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>expt</code> in that order against recorded equalities and binds the first verified candidate. Failure leaves the request symbolic.</li>
+</ul>
+<p>Pattern captures begin with <code>?</code>; repeated captures must match the same structure; <code>_</code> matches anything without capture. A failed rewrite or match retains its input (or returns the original <code>match</code> form).</p>
+<h3 id="63-solver-verification-and-limits">6.3 Solver, verification and limits</h3>
+<p>The solver performs exact rational affine elimination and direct square equations with verifiable roots. A single unknown returns a scalar for one verified solution or a list for several; a multi-name request returns name/value pairs in request order; a detected contradiction returns <code>()</code>; an inconclusive request remains symbolic. Inequalities filter candidate roots; they do not produce interval solutions. Numeric facts for opaque calls can be looked up modulo known symbol aliases only. <code>verify</code> requires at least one fact and returns <code>#t</code>, <code>#f</code> or a residual expression; <code>!</code> raises unless verification is exactly <code>#t</code>.</p>
+<p>Resource limits are checked 64-bit rational arithmetic (division by zero and overflow raise), Orbit nesting depth 64, shared work budget 50,000 units, result size 16,384 nodes, 256 bindings and 256 facts per scope, and at most 64 elimination rows and 64 variables. Exceeded limits raise evaluation errors.</p>
+<h3 id="64-requested-stage-vocabulary-not-present-in-010">6.4 Requested stage vocabulary not present in 0.1.0</h3>
+<p>The 0.1.0 Orbit stage set is the vocabulary above plus the <code>std/orbit</code> symbolic libraries. The stage names <code>integrate</code>, <code>substitute</code>, <code>normalize</code> and <code>witness</code> are NOT implemented as Orbit stages. They remain ordinary inert symbolic calls (for example <code>o[(integrate x)]o</code> yields <code>(integrate x)</code>). Substitution is available as <code>std/orbit/algebra</code> <code>orbit-at</code> or symbolic <code>let</code>; repeated rule normalization is available as <code>std/orbit/rules</code> <code>orbit-normalize</code>; no integration or witness stage exists. This gap is tested explicitly and recorded in TESTING.md.</p>
+</section><section><h2 id="7-standard-library-and-host-boundary">7. Standard library and host boundary</h2>
+<p>The embedded standard library comprises 102 catalog modules under <code>std/</code> plus the <code>std</code>, <code>std/ui</code> and <code>std/cedron-lab</code> aggregates. Pure modules are written in Cedron over safe primitives and work with an empty host. Host-backed modules wrap explicitly registered bindings and NEVER gain implicit authority; a missing binding or capability produces a structured diagnostic.</p>
+<p>The standalone CLI registers the standard OS host with <code>fs-read</code>, <code>fs-write</code>, <code>process</code>, <code>env</code>, <code>net</code>, <code>time</code>, <code>random</code> and <code>terminal</code> by default. <code>--safe</code> disables all OS capabilities; <code>--allow LIST</code> selects capabilities. The host bounds file reads/writes (4 MiB), stdio/network/HTTP reads (1 MiB), directory entries (10,000), process output (1 MiB), process timeout (10 s), sleep and socket timeout (60 s), network handles (64) and random bytes per call (1024). Confined hosts reject absolute paths, <code>..</code> and symlink escapes outside the root. See REFERENCE.md for the complete module and binding inventory.</p>
+</section><section><h2 id="8-errors-timeouts-and-conformance">8. Errors, timeouts and conformance</h2>
+<p>The default cooperative hook deadline is 2 seconds in embedded runtimes and 30 seconds in the standalone CLI (<code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>). Module loading via <code>Runtime::eval</code> is not bounded by the hook watchdog. There is no memory quota or instruction budget. The watchdog interrupts at interpreter safepoints and cannot interrupt a blocked host callback. Use process isolation for untrusted code. Deep non-tail recursion is bounded by the VM stack; tail recursion is not.</p>
+<p>R7RS-small compatibility is broad but not complete: libraries are flattened into one namespace, strings and pairs are immutable, ambient file ports and dynamic evaluation are absent, and environment/process/network/clock access requires explicit host bindings. Default features and semantic details are exercised by the pure suite in <code>tests/cedron/</code>; compatibility limits and known behavioral gaps are tracked in <a href="wiki-script-testing.html">docs/TESTING.md</a>.</p>
+</section><section><h2 id="9-conformance-and-tests">9. Conformance and tests</h2>
+<p>The normative testable surface is covered by the pure-Cedron suites under <code>tests/cedron/</code>, executed through the host runner <code>tests/cedron_suite.rs</code> on the <code>cedr</code> binary. The runner validates that every embedded <code>std/*</code> catalog module has at least one pure-Cedron test group and prints a module-to-tests coverage map. Core language suites cover every value type, special form, closure/tail-call rule, continuation/exception/dynamic-state feature, workflow execution/typechecking, module imports and Orbit stages. Standard library suites cover all 102 embedded modules; property-style suites use deterministic LCG tables and round-trip invariants. See <a href="wiki-script-testing.html">docs/TESTING.md</a> for commands, the full coverage inventory, semantics audit and honest remaining gaps.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-reference-complete.html"><small>Previous</small>Complete language reference</a><a href="wiki-script-versioning.html"><small>Next</small>Versioning and compatibility</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/SPEC.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#1-source-entries-and-reader">1. Source, entries and reader</a><a href="#2-value-and-numeric-model">2. Value and numeric model</a><a href="#3-evaluation-and-special-forms">3. Evaluation and special forms</a><a href="#4-typed-workflows-and-embedded-ai-regions">4. Typed workflows and embedded AI regions</a><a href="#5-modules-and-imports">5. Modules and imports</a><a href="#6-orbit">6. Orbit</a><a href="#7-standard-library-and-host-boundary">7. Standard library and host boundary</a><a href="#8-errors-timeouts-and-conformance">8. Errors, timeouts and conformance</a><a href="#9-conformance-and-tests">9. Conformance and tests</a></aside></div></body></html>

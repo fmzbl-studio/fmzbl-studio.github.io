@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry · FMZBL Lab</title>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="pantry.css">
+<script defer src="launch.js"></script><script defer src="commons.js"></script><script type="module" src="pantry-ui.mjs"></script>
+</head><body class="lab-home" data-app>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+
+<h1>Pantry</h1>
+<p class="lead">How many boxes would keep every pantry stocked?</p>
+<p id="start">Start with the sample delivery or enter your own counts. Use one kind of supply and the same box size for every location. Your entries stay in this tab.</p>
+<p class="study-link"><a href="reparto.html" lang="es">En español · Calcular el reparto de una donación con límites por centro</a></p>
+<p id="history-link"><a href="?case=texas">Test the planner against 28 Texas summer meal sites</a></p>
+<p class="study-link"><a href="pantry-trial.html">Compare Pantry with your usual delivery</a></p>
+<section id="history" hidden>
+<p>Could June’s lunch counts have predicted July’s? Try a simulated delivery to 28 sites in the San Antonio Food Bank program. <a href="pantry.html">Return to your own plan</a></p>
+<label>Increase June’s daily estimate by
+<select id="buffer"><option value="0">0%</option><option value="10">10%</option><option value="25">25%</option><option value="50">50%</option><option value="100">100%</option></select></label>
+<div id="comparison" aria-live="polite"></div>
+<div id="reversal" hidden>
+<h2>What could change the result?</h2>
+<p id="change-question"></p>
+<button id="change-run" type="button">Find the smallest change</button>
+<div id="change-result" role="status"></div>
+<button id="change-check" type="button" hidden>Save this calculation for Cedron Lab</button>
+<p>This is a hypothetical test. We keep shipments fixed and allow requests to rise independently at each site. Both plans can cover some extra requests before either gains an advantage. The records do not show whether any of these requests existed.</p>
+</div>
+<details><summary>See the records and assumptions</summary>
+<p>We matched site IDs and programs under sponsor 01530 in the <a target="_blank" rel="noopener" href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2">Texas Department of Agriculture’s 2024 summer meal claims</a>. We included sites with positive June lunch counts and service days that also reported 22 lunch days in July.</p>
+<p>We assumed the July schedule was known, each site started empty and each box supplied 12 lunches. We applied the selected increase to each June daily average, rounded up, then used Orbit to calculate whole boxes for 22 days. The initial supply covers the original estimates at 0%. Change the box count to test supply limits. The planner holds surplus beyond the adjusted estimate in reserve. The equal split uses only shipped boxes and assigns leftover boxes in ascending site ID order.</p>
+<p>Each gap counts July lunches above the simulated delivery at that site. Surplus stays at its destination. The records describe lunches served. They cannot tell us how many people went hungry, what supplies were delivered or how sites managed stock. This independent exercise evaluates one scenario.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Site comparison"><table><thead><tr><th>Site</th><th>June lunches</th><th>June days</th><th>July lunches</th><th>Plan boxes</th><th>Plan gap</th><th>Equal gap</th><th>Proportional gap</th></tr></thead><tbody id="observations"></tbody></table></div>
+<a href="pantry-history.json" download>Download the four source columns</a>
+</details>
+</section>
+<p class="study-link"><a href="pantry-study.html">How did Pantry compare with simpler rules across 229 groups?</a></p>
+<details id="review"><summary>Check a delivery someone sent you</summary>
+<p>Choose a Pantry .cedr file to check its numbers and priorities here. The file stays on your device. The checker reads the figures without running the code. Your own plan below stays unchanged.</p>
+<label>Delivery file<input type="file" id="review-file" accept=".cedr"></label>
+<div id="report" role="status"></div>
+</details>
+<form id="delivery">
+<div class="settings">
+<label>Boxes available<input id="boxes" type="number" min="0" max="100000" value="18" required></label>
+<label>Units per box<input id="size" type="number" min="1" max="100000" value="12" required></label>
+<label>Days to cover<input id="days" type="number" min="1" max="365" value="3" required></label>
+</div>
+<div id="sites"></div>
+<button type="button" id="add">+ Add pantry</button>
+</form>
+<section aria-live="polite"><h2 id="summary"></h2><p id="next"></p></section>
+<details id="alternatives" hidden>
+<summary>Could more sites reach the target?</summary>
+<p>Reserve a minimum for everyone. Then complete the sites needing the fewest extra boxes first, in row order for ties. Any boxes left go toward the next site. This favors smaller gaps and can leave larger sites with less.</p>
+<label>Minimum days for every site <output id="floor-label" for="floor"></output>
+<input type="range" min="0" step="1" id="floor"></label>
+<div id="tradeoff" aria-live="polite"></div>
+<button type="button" id="proof">Download comparison check (.cedr)</button>
+<p id="proof-help">Run <code>cedr --safe coverage.cedr</code> in Cedron Lab to check the minimum and the maximum number of sites covered. The recipient checker accepts the original loading list only.</p>
+<details><summary>How the comparison is verified</summary>
+<p>Each site needs a minimum shipment and a full shipment. The difference is the cost of bringing that site up to target. A site already at target costs zero.</p>
+<p>For any number of sites, the cheapest way to reach that count is to pay the smallest costs first. The file checks the proposed shipments and verifies that even the cheapest way to finish one more site exceeds the available boxes. It uses row numbers instead of names.</p></details>
+</details>
+<h2 id="original" hidden>Original loading list</h2>
+<div id="plan"></div>
+<button id="print" disabled>Print loading list</button>
+<button id="save" disabled>Download calculation (.cedr)</button>
+<p>Share this file with the recipient and tell them their row number. They can use the checker above. To verify your own export in Cedron, run <code>cedr --safe pantry.cedr</code> in the Cedron Lab terminal. A result of <code>#t</code> confirms the box counts and the order of priority for the inputs in the file. Check those inputs against your inventory. The file uses row numbers to keep names private.</p>
+<details><summary>How the boxes are shared</summary>
+<p>Orbit works backward from daily use × days. It subtracts stock and divides by box size. Round up to whole boxes, with zero as the minimum. Stock stays where it is.</p>
+<p>Each next box goes to the pantry with the fewest days left until all reach the target or the delivery runs out. Ties favor the larger gain in days, then the first row. Extra boxes stay in reserve. Coverage assumes steady use and immediate delivery. Check local priorities, storage and travel before dispatch.</p>
+<p>Run this calculation in the <a href="cedron.html#play">script editor</a>. Each answer is the box count before rounding, in pantry order. A negative answer means surplus.</p>
+<pre id="source"></pre><pre id="answer"></pre></details>
+</main></body></html>

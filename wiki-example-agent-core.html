@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Core · FMZBL Lab wiki</title>
+<meta name="description" content="Agent Core · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-agent-core.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="agent-core">Agent Core</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">A reusable, pure-Cedron agent engine for Cedron Collection: an MCP-style tool, resource and prompt registry plus a deterministic observe → plan → act → verify loop, session/workspace memory, checkpoints, confirmations, audit, and an application-control protocol. Any plugin, Cards, Cedron Lab or standalone Cedron script can embed the library modules and bind them to its own host via a small adapter contract.</p>
+<p>Agent Core does <strong>not</strong> call a model or the network by itself. The bundled plugin uses a deterministic offline planner and an in-memory mock application host so every command works with no account, model or network. An embedder can plug an external/local LLM in through the documented provider callback; the lexer validates every reply against the strict JSON action protocol and retries or reports structured errors.</p>
+<section><h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Module</th>
+<th>What it provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocol</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/protocol.cedr">lib/protocol.cedr</a></td>
+<td>Canonical JSON, observations, structured errors, JSON Schema-like parameter specs and the strict JSON action protocol</td>
+</tr>
+<tr>
+<td>Conversation</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/conversation.cedr">lib/conversation.cedr</a></td>
+<td>Messages, roles, turns, token-ish context assembly, summaries, trace/audit and deterministic session JSON persistence</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/memory.cedr">lib/memory.cedr</a></td>
+<td>Short-term session memory and durable workspace memory with lexical recall</td>
+</tr>
+<tr>
+<td>Workspace</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/workspace.cedr">lib/workspace.cedr</a></td>
+<td>Project/file snapshot read/search/write/delete, notes, scratchpad and automatic checkpoints with undo</td>
+</tr>
+<tr>
+<td>Plans</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/plan.cedr">lib/plan.cedr</a></td>
+<td>Structured plans/tasks, dependency validation, readiness, progress and JSON state</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/policy.cedr">lib/policy.cedr</a></td>
+<td>Declarative capability scopes, Orbit alias normalization, wildcard grants/denies and roles</td>
+</tr>
+<tr>
+<td>Symbolic</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/symbolic.cedr">lib/symbolic.cedr</a></td>
+<td>Orbit intent rewriting, plan budget/dependency constraints, action-plan rewriting/verification and discovered routing score calibration</td>
+</tr>
+<tr>
+<td>Host</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/host.cedr">lib/host.cedr</a></td>
+<td>App-control operation catalog, callback adapter contract, dry-run previews and deterministic mock app host</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/bridge.cedr">lib/bridge.cedr</a></td>
+<td>Reviewed/queued host adapter helper for a JSON operation dispatcher (for example Cedron Lab's <code>cedron-lab/app</code> inbox)</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/tools.cedr">lib/tools.cedr</a></td>
+<td>Declarative tool manifests, parameter validation, input schemas, registry, resources, prompts, introspection and guarded invocation</td>
+</tr>
+<tr>
+<td>Built-ins</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/builtins.cedr">lib/builtins.cedr</a></td>
+<td>Workspace/note/scratchpad/memory/plan tools and app-control tools projected from the host catalog</td>
+</tr>
+<tr>
+<td>Planner</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/planner.cedr">lib/planner.cedr</a></td>
+<td>Offline planner, provider adapter, retries, confirmations, cancellation, limits, audit and the full loop</td>
+</tr>
+<tr>
+<td>UI</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/ui.cedr">lib/ui.cedr</a></td>
+<td>Ready-to-use chat panel view tree with Chat, Plan, Tools and Workspace tabs and confirmation controls</td>
+</tr>
+<tr>
+<td>Plugin glue</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/plugin-glue.cedr">lib/plugin-glue.cedr</a></td>
+<td>Cedron Lab plugin adapter over plugin <code>state</code> bindings; not part of the pure library</td>
+</tr>
+</tbody>
+</table>
+<p>Full API reference, host contract and embedding recipes: <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/API.md">API.md</a>. Runnable demo: <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/example.cedr">example.cedr</a>. Tests: <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/test.cedr">test.cedr</a>.</p>
+</section><section><h2 id="try-the-plugin">Try the plugin</h2>
+<p>Run from the collection root with a disposable project and session store:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>lab=$(mktemp -d)
+export CEDRON_BUNDLE="$lab/project" CEDRON_PLUGIN_SESSION_DIR="$lab/sessions"
+mkdir -p "$CEDRON_BUNDLE" "$CEDRON_PLUGIN_SESSION_DIR"
+cd agent-core
+cedron-lab plugin check .
+cedron-lab plugin try . inspect
+cedron-lab plugin try . tools
+cedron-lab plugin try . ask "read notes.md"
+cedron-lab plugin try . plan "read notes.md then remember ship tests"
+cedron-lab plugin try . ui open ''</code></pre></div>
+<p>Install it to persist session, workspace and mock app state across CLI calls:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cd /path/to/agent-core
+cedron-lab plugin install .
+cedron-lab plugin run agent-core ask "read notes.md"
+cedron-lab plugin run agent-core ask "write notes.md Updated by Agent Core"
+# -&gt; Confirmation required for workspace.write ...
+cedron-lab plugin run agent-core confirm approve
+cedron-lab plugin run agent-core ask "read notes.md"     # -&gt; Updated by Agent Core
+cedron-lab plugin run agent-core plan "read notes.md then remember orbit"
+cedron-lab plugin run agent-core tools                   # -&gt; JSON tools/resources/prompts
+cedron-lab plugin run agent-core ui chat "remember ship tests"</code></pre></div>
+<p>Hooks and pages:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Form / tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inspect</code></td>
+<td>tool, zero-arg</td>
+<td>Session, workspace, memory, app, audit and pending-confirmation summary</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>tool, zero-arg</td>
+<td>MCP-like introspection JSON: <code>tools</code> (with input schemas), <code>resources</code>, <code>prompts</code></td>
+</tr>
+<tr>
+<td><code>ask (message)</code></td>
+<td>tool, page</td>
+<td>Adds a user message, runs the loop, persists state and prints the answer</td>
+</tr>
+<tr>
+<td><code>plan (goal)</code></td>
+<td>tool, page</td>
+<td>Routes clauses separated by <code>then</code> and Orbit-validates the plan without running it</td>
+</tr>
+<tr>
+<td><code>confirm (decision)</code></td>
+<td>page</td>
+<td>Approves or denies the pending write/destructive action</td>
+</tr>
+<tr>
+<td><code>ui (event value)</code></td>
+<td>panel</td>
+<td>Live chat panel (<code>chat</code>, <code>approve</code>, <code>deny</code>, <code>summarize</code>, <code>new</code>, <code>cancel</code>, <code>open</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Settings: <code>role</code> (<code>observer</code>, <code>editor</code>, <code>admin</code>; default <code>editor</code>), <code>max-steps</code> (12), <code>budget</code> (2000 token-ish context budget), <code>max-retries</code> (2), <code>max-tool-calls</code> (24), <code>max-total-tokens</code> (12000), <code>title</code> (<code>Cedron Agent Core</code>). The plugin declares only <code>(capability state)</code> and keeps all work offline in the plugin's own state store (under 64 KiB per value in normal use; large datasets belong in the host adapter).</p>
+<p>Offline commands accepted by the planner include <code>read notes.md</code>, <code>search agent</code>, <code>list files</code>, <code>write notes.md new text</code> (asks to confirm), <code>remember ...</code>, <code>recall ...</code>, <code>note ...</code>, <code>scratchpad ...</code>, <code>plan add ...</code>, <code>go to settings</code>, <code>set field Title to Hello</code>, <code>set theme dark</code>, <code>open panel Explorer</code>, <code>click save</code>, <code>app.state</code>, <code>project list</code>, <code>predict Once upon a</code>, <code>tools</code>, <code>help</code>, and <code>then</code>-joined sequences. Exact free-text values belong in structured tool arguments (<code>ac-action-tool</code>) rather than parsed chat tokens.</p>
+</section><section><h2 id="architecture">Architecture</h2>
+<div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>user/app/CLI
+   │
+   ▼
+provider or offline planner ──► strict JSON action ──► validation/retries
+   │                                                          │
+   ▼                                                          ▼
+session + workspace + memory   ◄── observe/plan/act/verify ──┘
+   │                                  │
+   │                                  ├─ policy scopes (Orbit rules + wildcard match)
+   │                                  ├─ confirmation gate + audit log
+   │                                  ├─ tool handler → host adapter / workspace / memory / plan
+   │                                  └─ verify observation → tool message / next step
+   ▼
+deterministic JSON state (session, workspace, mock app state)</code></pre></div>
+<p>The loop records each phase in <code>session.trace</code>, checks <code>session.cancelled</code>, and enforces step, tool-call and token-ish limits with structured <code>status</code> (<code>done</code>, <code>ask</code>, <code>confirm</code>, <code>cancelled</code>, <code>limit</code>, <code>error</code>). Destructive/write tools pause with <code>pending-confirmation</code>; a caller approves with <code>ac-session-approve</code>/the <code>confirm</code> hook and resumes the loop. No tool runs without a matching policy scope; denials are audited.</p>
+</section><section><h2 id="orbit-usage">Orbit usage</h2>
+<p>Orbit is load-bearing, not decorative:</p>
+<ul>
+<li><strong>Constraint plan validation and resource solving</strong>: <code>ac-symbolic-plan-metrics</code> solves <code>total</code> and <code>remaining</code> from plan cost equations with <code>orbit-solve</code>, and checks dependency order constraints with <code>orbit-check</code>. <code>plan</code> hook reports these constraints; the loop rejects plans that fail them.</li>
+<li><strong>Policy/capability normalization</strong>: <code>ac-policy-normalize-scope</code> rewrites aliases (<code>workspace:edit</code> → <code>workspace:write</code>, <code>app:goto</code> → <code>app:navigate</code>) with Orbit rules, then evaluates wildcard grants/denies with <code>orbit-matches?</code>.</li>
+<li><strong>Action-plan rewriting and verification</strong>: <code>ac-symbolic-rewrite-action-plan</code> canonicalizes tool aliases with Orbit rules and <code>ac-symbolic-verify-action-plan</code> checks allowed patterns with <code>orbit-matches?</code>.</li>
+<li><strong>Symbolic discovery for routing</strong>: the default tool/intent score model is discovered with a literal <code>o[]o</code> <code>(discover ?f)</code> expression (<code>ac-symbolic-default-model</code>, <code>x^2</code> over four calibration points) and applied by <code>ac-symbolic-match-score</code>/<code>ac-rank-tools</code>. Embedders can supply custom calibration examples; the data API (<code>orbit-predict</code>) is used for custom rows.</li>
+</ul>
+<p>The static model literal is used directly; dynamic inputs use Orbit's data API (<code>orbit-run</code>/<code>orbit-solve</code>/<code>orbit-check</code>/<code>orbit-style-all</code>), as required by the Orbit documentation.</p>
+</section><section><h2 id="embedding-in-cards-or-cedron-lab">Embedding in Cards or Cedron Lab</h2>
+<ul>
+<li><strong>Cards</strong> (or another state-backed plugin): copy <code>lib/*.cedr</code> into your plugin bundle (or import from your own script) and build a host adapter with <code>ac-host-new</code>. Map app-control operations to Cards' own pure state helpers: <code>app.read</code>/<code>app.apply-edit</code> to draft or note text, <code>app.set-field</code> to title, goal, sessions or settings, <code>app.click</code> to Cards actions (<code>export</code>, <code>undo</code>, <code>clear-done</code>), <code>app.project-*</code> to Cards projects. Pass the Cards state as the loop's <code>app-state</code>; optional preview and observe callbacks complete the contract. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/API.md">API.md</a> for the contract and a snippet.</li>
+<li><strong>Cedron Lab</strong>: use <code>ac-queued-host</code> from <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/lib/bridge.cedr">lib/bridge.cedr</a> with a dispatcher that calls <code>cedron-lab/app</code> (requires <code>(capability app)</code> on the embedder's manifest) and builders that convert agent arguments into documented Lab operations (<code>ac-json-op</code>). Every queued operation still goes through the host's reviewed inbox and confirmations. Read app snapshots via <code>cedron-lab/read</code> with <code>(capability observe)</code> in the embedder's host adapter. The bundled <code>agent-core</code> plugin deliberately stays on the mock host and only requests <code>state</code>; it does not claim live control of the Lab window.</li>
+<li><strong>External/local LLM</strong>: pass <code>(provider . procedure)</code> in loop options; the callback gets a request alist (or JSON via <code>ac-provider-request-json</code>) with system prompt, context messages, tool manifests, observation, attempt and previous errors, and returns a JSON action string (or action alist). Invalid replies are validated and retried up to <code>max-retries</code>. No provider or network code ships in this collection module.</li>
+</ul>
+</section><section><h2 id="honest-gaps">Honest gaps</h2>
+<ul>
+<li>The bundled plugin has no model/network provider; its planner understands deterministic command phrases and <code>then</code> sequences. Free-form natural language needs an embedder-supplied provider.</li>
+<li>The bundled plugin persists a mock app state, not the real Cards or Cedron Lab surfaces. Real control requires the host adapter mapping described in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/API.md">API.md</a> and host review/confirmation where applicable.</li>
+<li>Token budgets are deterministic character-based estimates (~4 chars/token), not provider tokenizer counts.</li>
+<li>Workspace files are a portable text snapshot; the host adapter owns real filesystem/process/network effects. <code>workspace.write</code>/<code>delete</code>, memory forget, app edits and destructive host operations require explicit confirmation.</li>
+<li>Orbit discovery supports the operators Orbit discovers (unary powers and the listed binary arithmetic); custom calibration examples that do not fit stay unresolved and fall back safely.</li>
+<li>This is an embeddable pure-Cedron agent core; it does not replace Cedron Lab's Rust <code>AgentCore</code> provider/runtime or manage credentials.</li>
+</ul>
+</section><section><h2 id="tests">Tests</h2>
+<p>Pure-Cedron unit and integration tests (protocol, conversation, memory, workspace, plans, policy, Orbit symbolic reasoning, host/bridge, tools, built-ins, loop/provider/confirmation/limits, UI validation):</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr agent-core/test.cedr</code></pre></div>
+<p>The catalog <code>test.sh</code> also runs plugin hook checks and the expected-output comparison for <code>test.cedr</code> when a standalone <code>cedr</code> binary is supplied through <code>CEDRON_SCRIPT</code>.</p>
+</section><section><h2 id="license">License</h2>
+<p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/agent-core">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/plugin.cedr">Open agent-core/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Agent Core — reusable pure-Cedron agent engine plugin.
+; Hooks/CLI: inspect, tools, ask, plan, confirm, ui.
+; Library sources live under lib/ and are pure Cedron except this plugin glue.
+(import "lib/plugin-glue")
+(plugin "agent-core"
+  (version "0.1.0")
+  (capability state)
+  (setting title "Cedron Agent Core")
+  (setting role "editor")
+  (setting max-steps "12")
+  (setting budget "2000")
+  (setting max-retries "2")
+  (setting max-tool-calls "24")
+  (setting max-total-tokens "12000")
+  (page "Agent chat" ui)
+  (page "Ask agent" ask)
+  (page "Plan goal" plan)
+  (page "Confirm action" confirm)
+  (tool inspect "Inspect the deterministic agent session, workspace and audit summary.")
+  (tool tools "List declared tools, resources and prompts as JSON.")
+  (tool ask "Ask the deterministic offline agent or run a command; persists session state.")
+  (tool plan "Build and Orbit-validate a deterministic multi-step plan without executing it.")
+  (hook inspect () (ac-plugin-inspect))
+  (hook tools () (ac-plugin-tools))
+  (hook ask (message) (ac-plugin-ask message))
+  (hook confirm (decision) (ac-plugin-confirm decision))
+  (hook plan (goal) (ac-plugin-plan goal))
+  (hook ui (event value) (ac-plugin-ui event value)))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-cards.html"><small>Previous</small>Cards</a><a href="wiki-example-writing-engine.html"><small>Next</small>Writing Engine</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/agent-core/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#at-a-glance">At a glance</a><a href="#try-the-plugin">Try the plugin</a><a href="#architecture">Architecture</a><a href="#orbit-usage">Orbit usage</a><a href="#embedding-in-cards-or-cedron-lab">Embedding in Cards or Cedron Lab</a><a href="#honest-gaps">Honest gaps</a><a href="#tests">Tests</a><a href="#license">License</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

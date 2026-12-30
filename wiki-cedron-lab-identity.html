@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron Lab · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron Lab · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-identity.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron-lab">Cedron Lab</h1>
+<p class="lead">Cedron Lab is the orchestration workspace. <strong>Field Guide</strong> is its shared design system and its interface is drawn from pure Cedron.</p>
+<section><h2 id="product-signature">Product signature</h2>
+<p>Use <strong>Cedron Lab</strong> at first contact, in the operating-system window, and in product communication.</p>
+<p><img alt="Cedron, Cedron Lab, Cedron Collection and Cedron Lab Lite" src="assets/guides/cedron-family.png"/></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/Cedron-Family.zip">Download the logo kit</a> for full-color icons, monochrome SVGs, outlined wordmarks and PNGs from 16 to 1,024 pixels.</p>
+<p>The family shares a lemon verbena leaf, a deep ink background and an ivory lower shape. Each silhouette remains distinct in a monochrome print.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Artwork</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cedron</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/assets/brand/cedron.svg">Language</a></td>
+<td>A leaf and an open C</td>
+</tr>
+<tr>
+<td>Cedron Lab</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/assets/brand/cedron-lab.svg">Lab</a></td>
+<td>A sprig growing from a flask</td>
+</tr>
+<tr>
+<td>Cedron Collection</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/assets/brand/cedron-collection.svg">Collection</a></td>
+<td>Four leaves that fit together</td>
+</tr>
+<tr>
+<td>Cedron Lab Lite</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/assets/brand/cedron-lite.svg">Lite</a></td>
+<td>A two-part wing</td>
+</tr>
+</tbody>
+</table>
+<p>The desktop uses the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/assets/brand/cedron-lab.svg">Cedron Lab variant</a> with the singular application name. Keep the same artwork for the README, app icon and handbook. Use the complete square at 16 pixels or larger, no theme tint. Export the app PNG at 512 × 512.</p>
+</section><section><h2 id="the-pure-cedron-interface">The pure-Cedron interface</h2>
+<p>The whole application shell and its pages are declared in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/src/field.cedr"><code>cedron-visual/src/field.cedr</code></a> and rendered by the native host in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-visual/src/field.rs"><code>field.rs</code></a>. The script builds the top bar, sidebar, tab strip, status bar, Home field guide, Settings page and the framed stage for every other place. Buttons, navigation and form actions travel back as <code>lab/act</code> events; the Rust host reads a workspace snapshot, dispatches reviewed actions to the existing engine and paints the returned tree. Complex editors stay native leaves inside the Cedron stage, dressed by the same Field Guide palette.</p>
+<p><code>cedron-visual/src/field.cedr</code> imports <code>(std ui)</code> conventions with its own richer node vocabulary (<code>grid</code>, <code>tile</code>, <code>nav</code>, <code>tab</code>, <code>composer</code>, <code>field</code>, <code>stage</code>, <code>native</code>, <code>motif</code>). Change visible copy, layout, navigation, page composition and action wiring there first. <code>field.rs</code> holds only the generic renderer, parser, snapshot bridge and action dispatcher.</p>
+</section><section><h2 id="identity">Identity</h2>
+<p>Light <strong>field paper</strong> is the default identity. A <strong>night bench</strong> dark mode is one click away from the header and Settings; the preference is stored as the shared <code>theme</code> setting. The palette lives in <code>cedron-visual/src/theme.rs</code> and mirrors the Cards app and the Field Guide palette:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Field paper (light)</th>
+<th>Night bench (dark)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main workspace ground</td>
+<td><code>#f9f8f3</code></td>
+<td><code>#101f2b</code></td>
+</tr>
+<tr>
+<td>Sidebar and chrome</td>
+<td><code>#f1f4ed</code></td>
+<td><code>#142936</code></td>
+</tr>
+<tr>
+<td>Sheet, raised card</td>
+<td><code>#fffefa</code></td>
+<td><code>#1b3948</code></td>
+</tr>
+<tr>
+<td>Ink</td>
+<td><code>#192320</code></td>
+<td><code>#f5efe0</code></td>
+</tr>
+<tr>
+<td>Secondary prose</td>
+<td><code>#3c4a44</code></td>
+<td><code>#c7d7db</code></td>
+</tr>
+<tr>
+<td>Muted labels</td>
+<td><code>#586c64</code></td>
+<td><code>#9fb3ba</code></td>
+</tr>
+<tr>
+<td>Hairline</td>
+<td><code>#dfe5dc</code></td>
+<td><code>#2a3d48</code></td>
+</tr>
+<tr>
+<td>Action ink / focus</td>
+<td><code>#b82d16</code></td>
+<td><code>#ff876f</code></td>
+</tr>
+<tr>
+<td>Information</td>
+<td><code>#1b6a8a</code></td>
+<td><code>#7cdff7</code></td>
+</tr>
+<tr>
+<td>Success / ready</td>
+<td><code>#1f7a4c</code></td>
+<td><code>#b6ed75</code></td>
+</tr>
+<tr>
+<td>Waiting on a person</td>
+<td><code>#8a4a12</code></td>
+<td><code>#ffc46b</code></td>
+</tr>
+<tr>
+<td>Danger</td>
+<td><code>#bc3333</code></td>
+<td><code>#f08a80</code></td>
+</tr>
+<tr>
+<td>Plate colours</td>
+<td>lime <code>#b6ed75</code>, sky <code>#7cdff7</code>, coral <code>#ff5437</code>, lilac <code>#c7b4fd</code>, peach <code>#ffa07d</code> (always under ink <code>#192320</code>)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Colour supports a label or symbol; it never replaces one. Coral acts, lime completes, sky informs, amber waits, and danger never joins a tint. Keyboard focus is an action-ink ring.</p>
+</section><section><h2 id="type-and-geometry">Type and geometry</h2>
+<ul>
+<li><strong>EB Garamond Italic</strong>: Home hero and editorial lines</li>
+<li><strong>Inter Tight Medium</strong>: page titles, sections, controls and navigation</li>
+<li><strong>IBM Plex Sans Regular/Medium</strong>: prose and interface body</li>
+<li><strong>IBM Plex Mono Regular</strong>: readouts, identifiers, shortcuts and aligned values</li>
+</ul>
+<p>The spacing rhythm is 4, 8, 12, 16, 24, 32 px. Controls and pills use full rounding, cards and plates 12–16 px, dialogs 16–18 px. Structure comes from hairlines and spacing before boxes are introduced. Flock motifs (bird, leaf, wave, star, bloom, mosaic) appear on intent tiles and paper cards.</p>
+</section><section><h2 id="interface-principles">Interface principles</h2>
+<ol type="1">
+<li><strong>Start with intent.</strong> Home asks what you are working on, then offers conversation, Cedron source, canvas and runs as four colour plates.</li>
+<li><strong>Group by outcome.</strong> Sidebar navigation is Home, Work, Agents, Activity, Studio, then Settings.</li>
+<li><strong>Reveal power progressively.</strong> Primary tasks stay visible; the command palette and stage frame reach the rest.</li>
+<li><strong>Expose state in words.</strong> Every badge pairs colour with a written state.</li>
+<li><strong>One field paper, one night bench.</strong> Both modes keep the same semantic roles and readable contrast.</li>
+<li><strong>Skills, runs</strong> and the other deep panes remain native engines inside the branded stage until each is moved to a pure-Cedron page.</li>
+</ol>
+</section><section><h2 id="verification">Verification</h2>
+<p><code>cargo test -p cedron-visual --lib field::tests</code> compiles <code>field.cedr</code>, checks Home, Settings and native pages, and verifies action events queue correctly. <code>cargo test -p cedron-visual --lib theme::tests kit::tests</code> pins the palette, contrast floors and components. Run <code>cargo run -p cedron-visual</code> and use the header theme button to switch between field paper and the night bench.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-intents.html"><small>Previous</small>Intent sketches</a><a href="wiki-cedron-lab-workshop.html"><small>Next</small>Cedron Lab plugin workshop</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CEDRON_VISUAL_IDENTITY.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#product-signature">Product signature</a><a href="#the-pure-cedron-interface">The pure-Cedron interface</a><a href="#identity">Identity</a><a href="#type-and-geometry">Type and geometry</a><a href="#interface-principles">Interface principles</a><a href="#verification">Verification</a></aside></div></body></html>

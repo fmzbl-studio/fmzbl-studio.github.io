@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing Cedron Lab in a disposable sandbox · FMZBL Lab wiki</title>
+<meta name="description" content="Testing Cedron Lab in a disposable sandbox · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-testing.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="testing-cedron-lab-in-a-disposable-sandbox">Testing Cedron Lab in a disposable sandbox</h1>
+<p class="lead">Cedron Lab has live state: a Scheduler portfolio, sessions, process records, saved credentials, <code>cedron.cedr</code>/<code>config.cedr</code> scripts, and a Telegram bot that polls <code>getUpdates</code>. Tests, agent sessions, screenshots and audits must never touch that live state, a live installed <code>cedron-lab</code> binary, or <code>api.telegram.org</code>.</p>
+<p>The testing stack is Rust-only (plus declarative scenarios in Cedron AI and Cedron Lab Script). There is no Python test or audit tooling in the repository.</p>
+<section><h2 id="single-entry-point">Single entry point</h2>
+<p><code>cedron-qa</code> is the Rust QA binary and the one entry point for test orchestration, scenario execution, documentation audits and coverage status:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-qa test [--fast|--full] [cargo test args...]   # cargo tests in a sandbox + scenarios
+cedron-qa scenario [FILE.cedr|DIR ...]     # declarative scenario suites
+cedron-qa doc [all|links|anchors|commands] [--remote]
+cedron-qa claims [PAGE ...]                           # documentation claim audit
+cedron-qa cargo [all|PAGE ...]                        # documented cargo recipe audit
+cedron-qa license                                     # license inventory + evidence.zip
+cedron-qa latex                                       # LaTeX surface tripwire
+cedron-qa eval [FILES|DIRS...] [--bin PATH] [--report PATH]
+cedron-qa coverage [--status|--run [llvm-cov args...]]
+cedron-qa check                                       # doc + claims + cargo audits</code></pre></div>
+<p>Bootstrap before the first Cargo invocation with <code>scripts/test</code>. It compiles <code>scripts/test_sandbox.rs</code> directly with <code>rustc</code> (including the std-only <code>cedron-testbed</code> library), so the launcher itself never depends on a built crate:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>scripts/test cargo build --offline --locked -p cedron-qa --bin cedron-qa
+scripts/test target/test-sandbox/debug/cedron-qa test \
+  --workspace --all-features --locked --no-fail-fast -- --test-threads=1</code></pre></div>
+<p><code>scripts/test</code> creates a fresh private sandbox root for the command, removes it on exit (including failure), and lets Cargo build into <code>target/test-sandbox</code>. <code>CEDRON_TEST_KEEP=1 scripts/test …</code> keeps the root and prints its path. A short focused run:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>scripts/test cargo test -p cedron-testbed --offline --locked
+scripts/test cargo test -p cedron-lab --all-features --locked --test terminal_native -- --test-threads=1
+scripts/test cargo test -p cedron-lab --all-features --locked \
+  --test chat_progress --test ai_eval --test scheduler_worker --test config_scripts -- --test-threads=1
+scripts/test cargo test -p cedron-lab --all-features --locked \
+  --test scheduler_app --test portfolio_native -- --test-threads=1</code></pre></div>
+<p><code>cedron-qa test</code> accepts the same Cargo arguments. With no arguments it runs the full workspace suite (<code>--workspace --all-features --locked --no-fail-fast -- --test-threads=1</code>) through a fresh sandbox and then runs <code>tests/scenarios</code>. <code>--fast</code> runs the root and testbed integration suites only; pass <code>--no-scenarios</code> to skip scenarios.</p>
+</section><section><h2 id="architecture">Architecture</h2>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>scripts/test (POSIX bootstrap -&gt; rustc compiles test_sandbox.rs)
+  └── scripts/test_sandbox.rs + cedron-testbed::launcher
+        ├── environment: allowlisted child env, isolated HOME/CEDRON_BIN/XDG/TMPDIR
+        ├── Sandbox: private 0700 root, owned cleanup, safe Command/ManagedChild
+        └── process cleanup: /proc marker match for detached fixture daemons
+
+cedron-qa (Rust binary)
+  ├── test_runner: cargo test inside a Sandbox, then scenarios
+  ├── scenario: .cedr auto-detected (typed AI ModelHost via cedron-ai, Cedron via cedr HostDispatch)
+  ├── model_harness: ScriptedProvider shapes, failures, streaming, transcripts, redaction
+  ├── eval: deterministic offline AI-behaviour suites + structured reports
+  ├── doc_check / claims: thin Rust hosts over pure-Cedron audit.cedr (pure tests: audit_tests.cedr)
+  ├── cargo_check: cargo recipe audit (purely structural checks stay Rust)
+  ├── license: cargo metadata + Cargo.lock inventory + std-only ZIP evidence
+  └── coverage: detects cargo-llvm-cov; reports honestly when unavailable
+
+cedron-testbed (std-only library; compiled by bootstrap rustc and by Cargo)
+  ├── environment / Sandbox / SandboxBuilder / ManagedChild
+  ├── http::HttpStub (loopback HTTP/1.1 fixture server)
+  ├── pty::Pty (Linux PTY, ANSI stripping, fresh-output matching, resize)
+  ├── display::Xvfb (headless X display, xdotool helpers, XSendEvent close)
+  └── eventually / process helpers (bounded polling, /proc state, cleanup)</code></pre></div>
+<p><code>cedron-testbed</code> never depends on Cedron Lab crates, avoiding cycles with the bootstrap and with the application crates. <code>cedron-qa</code> depends on <code>cedron-testbed</code> for process isolation and on <code>cedron-ai</code>/<code>cedr</code> to run declarative scenarios.</p>
+</section><section><h2 id="what-isolation-guarantees">What isolation guarantees</h2>
+<p>Every child started through <code>cedron-testbed</code> receives an allowlisted environment:</p>
+<ul>
+<li><code>HOME</code>, <code>CEDRON_HOME</code>, <code>XDG_CONFIG_HOME</code>, <code>XDG_DATA_HOME</code>, <code>XDG_CACHE_HOME</code>, <code>XDG_STATE_HOME</code>, <code>XDG_RUNTIME_DIR</code>, <code>TMPDIR</code>, <code>CEDRON_SESSION_DIR</code>, <code>CEDRON_PROCESSES_DIR</code>, <code>CEDRON_BUNDLE=home</code>, <code>CARGO_INSTALL_ROOT</code> and <code>CEDRON_TEST_SANDBOX</code> all point under a private mode-<code>0700</code> temporary root. Runtime/tmp directories are created mode <code>0700</code>.</li>
+<li>Provider keys, Telegram tokens, <code>CEDRON_BIN</code>, <code>CEDRON_APP_WINDOW</code>, and agent permission switches from the parent shell are never forwarded.</li>
+<li><code>CEDRON_TELEGRAM_API_URL</code> is forced to <code>http://127.0.0.1:9</code> (discard port). A fixture that accidentally writes a token still fails closed; Telegram tests that need a server point at an explicit <code>HttpStub</code> loopback URL and use synthetic tokens. No test starts a second live poller.</li>
+<li><code>CARGO_TARGET_DIR</code> from the parent is ignored. Test builds use <code>target/test-sandbox</code> or an explicit absolute <code>CEDRON_TEST_TARGET_DIR</code>; a bare <code>target</code> override is refused. Tests use Cargo's <code>CARGO_BIN_EXE_cedron-lab</code>, never an installed <code>cedron-lab</code> binary.</li>
+<li><code>CEDRON_TEST_SANDBOX</code> suppresses automatic <code>cedron.cedr</code>/<code>config.cedr</code> loading unless a test explicitly sets <code>CEDRON_CONFIG_SCRIPT_ALLOW_TEST=1</code>, and suppresses machine-wide process scans and self-installation.</li>
+<li><code>.cargo/config.toml</code> repeats the critical isolation variables with <code>force = true</code> for plain <code>cargo test</code>/<code>cargo run</code>, including the loopback Telegram sentinel, empty provider keys, private <code>CEDRON_*</code>/<code>XDG_*</code> paths and no <code>CEDRON_APP_WINDOW</code>/<code>CEDRON_BIN</code>. Root integration tests additionally create a fresh <code>Sandbox</code> per test, so they are isolated even when invoked as plain <code>cargo test</code>. Workspace unit tests should still be run through <code>scripts/test</code> or <code>cedron-qa test</code>.</li>
+<li><code>Sandbox</code> removes its root on drop; <code>ManagedChild</code> kills its own process group; <code>FixtureCleanup</code> kills detached fixture daemons on panic by matching exact sandbox environment markers. <code>cedron-qa test</code> cleans its test sandbox after Cargo exits.</li>
+</ul>
+<p>This is environment isolation, not a kernel security boundary: children retain normal filesystem and network access. Run trusted tests only.</p>
+</section><section><h2 id="test-pyramid-and-coverage-map">Test pyramid and coverage map</h2>
+<ul>
+<li><strong>Sandbox/unit contracts</strong>: <code>cedron-testbed/tests/sandbox.rs</code> covers credential stripping, private paths/modes, cleanup, <code>CARGO_TARGET_DIR</code> rules, managed child lifecycle, HTTP stub GET/POST/404, PTY echo/resize/exit, Xvfb when present, and the Telegram sentinel.</li>
+<li><strong>Pure logic and crate units</strong>: each workspace crate owns unit tests for its pure rules (config, sessions, processes, Cedron, plugin registry/manifest, Scheduler routing/worker/choice, Portfolio/Topology/history, visual model, settings, actions, UI frames, browser tools, Telegram API/config/commands).</li>
+<li><strong>Contract/schema/version surfaces</strong>: <code>cedron-plugin</code> contract tests and <code>tests/plugin_cli.rs</code> cover plugin manifests (<code>.cedr</code>), hooks, registry precedence, approval/delivery and install/update persistence; <code>tests/cli_parity.rs</code> covers CLI help/version/features, flags, aliases and non-interactive state; <code>docs</code> audits cover documented commands/flags/env/paths/cargo recipes; <code>tests/doc_examples.rs</code> executes every documented Cedron example.</li>
+<li><strong>CLI integration fixtures</strong>: <code>tests/chat_progress.rs</code>, <code>tests/ai_eval.rs</code>, <code>tests/scheduler_worker.rs</code> drive real binary turns against scripted loopback OpenRouter/Ollama stubs; <code>tests/config_scripts.rs</code> covers <code>cedron.cedr</code>/<code>config.cedr</code> discovery, opt-in, precedence, diagnostics and credential/settings separation; <code>tests/sandbox_isolation.rs</code> asserts real binary paths are private and Telegram fails closed.</li>
+<li><strong>TUI PTY E2E</strong>: <code>tests/terminal_native.rs</code> drives the real binary through a Linux PTY: paste/save/roundtrip, editor views, host palette commands, config and sessions without losing source, process pause/resume/input/forget against real children and live runs, resize/diagnostic survival, clean quit, and Telegram validation.</li>
+<li><strong>Native window E2E</strong>: <code>tests/scheduler_app.rs</code> drives a real Xvfb <code>cedron-lab visual</code> window with a scripted provider through the <code>cedron-lab app</code> API/inbox/state protocol (schema discovery, tool calls, light mode, confirmation boundary); <code>tests/portfolio_native.rs</code> covers roster pagination/usage accounting, keep-working hide/reopen on the same runtime, and control-history journal migration. Frame-level visual interactions live in <code>cedron-visual/src/ui_e2e.rs</code>.</li>
+<li><strong>Declarative scenarios</strong>: <code>tests/scenarios/cli.cedr</code> (typed Cedron AI ModelHost bound to sandbox actions/assertions), <code>tests/scenarios/isolation.cedr</code> and <code>tests/scenarios/files.cedr</code> (Cedron host bindings <code>qa-*</code>). Add scenario files under <code>tests/scenarios/</code>; they are discovered by <code>cedron-qa scenario</code>/<code>cedron-qa test</code>.</li>
+<li><strong>Deterministic model-behavior evals</strong>: <code>tests/evals/*.json</code> run through the <code>ScriptedProvider</code> harness and <code>cedron-qa eval</code>, covering provider shapes, streaming/non-streaming, native vs <code>&lt;act&gt;</code> tools, failure injection, privacy, refusal/repair, exact usage/calls and request capture/redaction. They are part of <code>cedron-qa test</code> (skip with <code>--no-evals</code>) and default CI.</li>
+<li><strong>Version/feature matrix</strong>: <code>tests/cli_parity.rs</code> checks <code>--version</code>/<code>-V</code> and feature reporting; CI runs <code>--all-features</code>; feature-gated tests (<code>#[cfg(feature = "telegram")]</code>, <code>visual</code>, <code>tui</code>, <code>browser</code>) compile out when a feature is absent, and <code>scripts/test cargo check --no-default-features</code> is the quick smoke for the plain line-REPL build (add it when touching feature boundaries). <code>cargo check --workspace --all-features --locked</code> and <code>cargo clippy --workspace --all-targets --all-features --locked -- -D warnings</code> are the static matrix gates.</li>
+</ul>
+</section><section><h2 id="deterministic-modelprovider-harness-and-ai-behaviour-evaluation">Deterministic model/provider harness and AI behaviour evaluation</h2>
+<p><code>cedron-qa</code> owns a reusable model test harness (<code>cedron-qa/src/model_harness.rs</code>) used by the eval runner and available as a library module for Rust tests:</p>
+<ul>
+<li><code>ScriptedProvider</code> speaks OpenRouter/OpenAI chat-completions, Anthropic messages and Ollama chat/show wire shapes, plus a Claude-CLI-shaped fixture (<code>ClaudeCliFake</code> creates a <code>claude</code> symlink to <code>cedron-qa</code> in a private directory with a scripted reply tape in <code>CEDRON_QA_CLAUDE_STATE</code>). It is loopback-only and never reads the parent shell credentials.</li>
+<li>Replies are queued deterministically: text, content blocks, reasoning-only responses, native <code>tool_calls</code>, the parsed <code>&lt;act tool="..."&gt;&lt;arg ...&gt;</code> dialect, empty/truncated replies, malformed JSON, HTTP errors with <code>Retry-After</code> (429/5xx), timeouts, and conditional replies (<code>{"when":{"has_tools":true}}</code>) for nested model calls such as Cedron inner stages. Requests with <code>stream: true</code> receive SSE (OpenAI/Anthropic) or NDJSON (Ollama) chunks with the same content.</li>
+<li>Every POST is captured (method, path, body, byte count, headers with authorization/API-key/token/cookie values replaced by <code>&lt;redacted&gt;</code>), and helpers expose model selector, offered tools, system prompt and serialized request text. <code>transcript_json()</code>/<code>save_transcript()</code>/<code>load_transcript()</code> record and replay golden request/response fixtures offline.</li>
+<li>Replies carry deterministic token usage defaults (10 prompt + 10 completion) with explicit <code>usage</code> overrides for exact accounting; <code>ScriptedProvider::usage()</code> aggregates consumed replies.</li>
+</ul>
+<p><code>cedron-qa eval</code> runs structured JSON suites under <code>tests/evals/</code>. A case names its task/args/stdin, provider <code>shape</code>, initial <code>files</code>, optional <code>setup</code> commands, <code>env</code> (with <code>{base}</code>, <code>{host}</code>, <code>{port}</code>, <code>{sandbox}</code>, <code>{bin}</code> placeholders), scripted <code>replies</code>, and deterministic <code>expect</code> graders: exit <code>status</code>, <code>stdout_contains</code> / <code>stdout_not_contains</code> / <code>stderr_contains</code>, <code>files</code> containment/<code>not_contains</code>/JSON pointer equality, <code>requests</code> (<code>count</code>/<code>min</code>/<code>max</code>, <code>all_have_tools</code>, <code>no_tools</code>, <code>with_tools</code> include/exclude count, <code>contains</code>/<code>not_contains</code>, <code>model</code>, <code>system_contains</code>, credential-leak check), and exact <code>usage</code> (<code>calls</code>, <code>prompt_tokens</code>, <code>completion_tokens</code>, <code>total_tokens</code>). Optional <code>pricing</code> computes <code>cost_usd</code>; reports include solve rate, calls, tokens, request bytes, elapsed time, cost (when supplied), stdout, stderr and failures, and are written with <code>--report PATH</code>.</p>
+<p>Suites run fully offline against the sandboxed binary by default: <code>tests/evals/contracts.json</code> (version/features, Cedron eval tool budgets and nested-call conditional replies), <code>tests/evals/behavior.json</code> (tool calls, act dialect, privacy/reasoning-only recovery, Scheduler worker refusal/repair, transient 429 recovery, Ollama native tool calls). Add regression fixtures for model-side changes under <code>tests/evals/</code>.</p>
+<p>Opt-in live grading (LLM-as-judge) is only for local/manual use: a case may carry <code>"judge": "rubric"</code>, but grading is skipped unless both <code>--allow-live</code> and <code>CEDRON_QA_LIVE_OPT_IN=1</code> are set, with a positive <code>--budget-calls</code> (or <code>CEDRON_QA_LIVE_BUDGET_CALLS</code>). Live judge calls run through a sandbox-less explicitly configured Cedron Lab chat invocation with forwarded provider variables and are never part of CI. CI and default test runs make zero public-network or paid-model calls; only loopback <code>HttpStub</code> fixtures are used.</p>
+</section><section><h2 id="determinism-and-fixtures">Determinism and fixtures</h2>
+<ul>
+<li>Fake providers are loopback <code>HttpStub</code> servers on ephemeral ports; tests inspect request bodies and return scripted queued answers. No paid API, real token or public network is used by the suite.</li>
+<li>Model prompts default to <code>CEDRON_MODEL=sim</code>; tests that need a provider set explicit <code>OPENROUTER_BASE_URL</code>/<code>OLLAMA</code> loopback fixtures.</li>
+<li>Timed waits are bounded and event-driven (<code>eventually</code>, <code>Pty::wait_for_since</code>, JSON/file polling, <code>/proc</code> state). Fixed sleeps are kept short and only after a state transition has been observed.</li>
+<li><code>TMPDIR</code> defaults to <code>target/test-scratch</code> via <code>scripts/test</code>; <code>/tmp</code> tmpfs exhaustion on shared builders is avoided.</li>
+<li>Test artifacts and fixture homes are ignored under <code>target/</code>; no test writes into <code>~/.cedron</code>, <code>~/.config/cedron-lab</code>, <code>~/.config/cedron-lab/telegram</code>, sessions, processes or Bundle state.</li>
+</ul>
+</section><section><h2 id="running-fast-vs-full">Running fast vs full</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code># Fast: bootstrap + testbed + root integration tests inside a sandbox
+scripts/test cargo test -p cedron-testbed -p cedron-lab --all-features --locked --tests -- --test-threads=1
+
+# Focused single area
+scripts/test cargo test -p cedron-visual --all-features --lib ui_e2e -- --test-threads=1
+
+# Offline AI-behaviour evals only (deterministic scripted providers)
+scripts/test target/test-sandbox/debug/cedron-qa eval tests/evals \
+  --bin target/test-sandbox/debug/cedron-lab --report target/eval-report.json
+
+# Full: all workspace tests + declarative scenarios + evals, single entrypoint
+scripts/test cargo build --offline --locked -p cedron-qa --bin cedron-qa
+scripts/test target/test-sandbox/debug/cedron-qa test \
+  --workspace --all-features --locked --no-fail-fast -- --test-threads=1
+
+# Static checks
+scripts/test cargo fmt --all -- --check
+scripts/test cargo clippy --workspace --all-targets --all-features --locked -- -D warnings</code></pre></div>
+<p>Xvfb-backed tests skip cleanly if <code>Xvfb</code> is not installed. CI installs <code>xvfb</code>, <code>xdotool</code>, <code>dbus-x11</code>, <code>xdg-desktop-portal-gtk</code> and Mesa software GL.</p>
+</section><section><h2 id="ci-workflow">CI workflow</h2>
+<p><code>.github/workflows/ci.yml</code> has two jobs:</p>
+<ul>
+<li><code>rust</code>: builds <code>cedron-qa</code>, bootstraps/test the sandbox launcher, runs fmt, clippy, <code>cedron-qa doc</code>, <code>cedron-qa claims</code>, <code>cedron-qa cargo</code>, documented example tests, <code>cedron-qa latex</code>, the single-entry <code>cedron-qa test</code> suite (Cargo tests + scenarios), builds UI applications, reports <code>cedron-qa coverage --status</code>, and builds rustdoc with <code>-D warnings</code>.</li>
+<li><code>ui</code>: builds all UI entry points and <code>cedron-qa</code>, runs the Rust PTY terminal suite through <code>cedron-qa test</code>, the frame-driven <code>ui_e2e</code> tests, the ignored real-binary visual run, and the declarative scenario suite. No Python or pip steps remain.</li>
+</ul>
+</section><section><h2 id="coverage-measurement">Coverage measurement</h2>
+<p><code>cedron-qa coverage --status</code> reports whether <code>cargo-llvm-cov</code> is installed. <code>cedron-qa coverage --run -- --html</code> runs:</p>
+<p>it invokes the <code>llvm-cov</code> Cargo subcommand with <code>--workspace --all-features --offline --locked --summary-only</code> plus any extra arguments. If <code>cargo-llvm-cov</code> is not installed, the helper prints setup instructions (<code>cargo install cargo-llvm-cov --locked</code> and <code>rustup component add llvm-tools-preview</code>) and produces no numbers. Do not invent coverage percentages. Suggested review targets once measured in CI: core/config/processes/plugin/telegram/routing ≥ 75% line coverage; UI rendering and platform glue ≥ 50%; the E2E suite is behavior-focused and coverage is reported honestly as a gap where native dialogs or OCR paths are not automated.</p>
+</section><section><h2 id="adding-tests">Adding tests</h2>
+<ol type="1">
+<li>Pure logic belongs in a <code>#[cfg(test)]</code> module beside the code.</li>
+<li>Binary/CLI integration tests belong in root <code>tests/*.rs</code>, using <code>support::Sandbox</code> and <code>support::run</code>; never call <code>Command::new("cedron-lab")</code> directly or inherit the shell environment.</li>
+<li>Use <code>cedron_testbed::http::HttpStub</code> for providers/Telegram/web fixtures and synthetic tokens/URLs only.</li>
+<li>PTY flows use <code>testbed::pty::Pty</code> with <code>wait_for_since</code> and bounded timeouts.</li>
+<li>Xvfb/window flows use <code>testbed::display::Xvfb</code>, <code>FixtureCleanup</code>, and app control/state polling; avoid fixed screen geometry.</li>
+<li>Cross-cutting policies can be added as <code>.cedr</code> files under <code>tests/scenarios/</code>. The runner auto-detects the scenario content language:
+<ul>
+<li>Typed Cedron AI scenario: each top-level prompt string is a directive (<code>run ARGS</code>, <code>expect TEXT</code>, <code>expect-stderr TEXT</code>, <code>expect-fail</code>, <code>expect-ok</code>, <code>write PATH TEXT</code>, <code>read-expect PATH TEXT</code>, <code>file-exists PATH</code>, <code>wait-file PATH MS</code>, <code>wait-text PATH TEXT MS</code>, <code>fail MESSAGE</code>).</li>
+<li>Cedron scenario: host bindings <code>(qa-run "ARGS")</code>, <code>(qa-expect "TEXT")</code>, <code>(qa-expect-stderr "TEXT")</code>, <code>(qa-expect-fail)</code>, <code>(qa-expect-ok)</code>, <code>(qa-expect-status N)</code>, <code>(qa-write "PATH" "TEXT")</code>, <code>(qa-read "PATH")</code>, <code>(qa-expect-file "PATH" "TEXT")</code>, <code>(qa-file-exists "PATH")</code>, <code>(qa-fail "MESSAGE")</code>.</li>
+</ul></li>
+<li>Document deliberate exemptions/gaps in this file; do not silently skip a check.</li>
+</ol>
+</section><section><h2 id="what-was-migrated">What was migrated</h2>
+<ul>
+<li><code>tests/*.py</code> (TUI, terminal, worker/chat/eval, Scheduler app, portfolio, visual freeze, performance audit, UI environment) were removed; their unique scenarios live in the Rust tests above or in existing <code>cedron-visual</code> tests.</li>
+<li>The legacy Python documentation audit scripts were removed and replaced by <code>cedron-qa</code> subcommands with equivalent checks and CI wiring.</li>
+<li><code>cedron-testbed</code> replaces <code>scripts/test_environment.rs</code> and <code>tests/ui_test_env.py</code>.</li>
+<li>The portfolio preview server and launcher were replaced by the Rust <code>cedron-portfolio</code> binary (<code>cedron-qa/src/bin/cedron-portfolio.rs</code>); the retired Playwright browser harness and one-off Python benchmark token analyzers are gone, leaving the Rust/Cedron toolchain.</li>
+<li>The former standalone language repository Python maintenance helpers and PDF/paper scripts are not part of this workspace.</li>
+</ul>
+</section><section><h2 id="storage-and-memory-tests">Storage and memory tests</h2>
+<p>The smart storage subsystem has isolated Rust tests in <code>cedron-core/src/storage/tests.rs</code> (discovery, path/symlink/sandbox safety, live process protection, quotas/TTL/min-keep, log trimming, LRU/TTL/byte-budget caches, dry-run/apply/idempotence, config validation). Run them with:</p>
+<div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>cargo test -p cedron-core --lib --offline storage::tests
+cargo test --bin cedron-lab --offline storage_cmd
+cargo test --test storage_cli --offline</code></pre></div>
+<p>All use private temporary roots via <code>Roots::under</code>/<code>TempRoot</code>; QA sandboxes set <code>CEDRON_TEST_SANDBOX</code>, which also makes storage discovery refuse paths outside the sandbox. See <a href="wiki-cedron-lab-storage.html">STORAGE</a>.</p>
+</section><section><h2 id="honest-remaining-gaps">Honest remaining gaps</h2>
+<ul>
+<li>Real native file-picker dialogs (<code>rfd</code>), drag-and-drop floating preview docking/resize, PDF export through the native save dialog and OCR-driven native Telegram form clicks are not automated in Rust after <code>ui_desktop.py</code> was retired; their underlying behavior is covered by frame-driven <code>cedron-visual</code> tests and the terminal Telegram validation test. These remain manual/desktop checks.</li>
+<li><code>cedron-qa license</code> writes <code>artifacts/licensing/inventory.csv</code> and <code>evidence.zip</code> (stored, no compression; valid ZIP) using <code>cargo metadata</code> and <code>Cargo.lock</code>; it is not wired to publish artifacts, matching the old script.</li>
+<li>The old <code>portfolio_cpu_native.py</code> / <code>performance_audit.py</code> were developer measurements, not pass/fail CI gates; existing ignored Rust benchmarks (<code>cedron-visual/tests/scale.rs</code>, <code>portfolio::tests::scale_bench</code>, <code>performance_audit_*</code>) remain available. Do not treat them as coverage gates.</li>
+<li>Xvfb tests require a Linux host with <code>Xvfb</code> and <code>xdotool</code>; elsewhere they skip with a clear reason rather than failing.</li>
+<li>Live provider, real Telegram and paid-model behavior is intentionally not tested offline; only loopback fakes and the fail-closed sentinel are. The Anthropic provider currently posts to its public endpoint in the product path, so its Claude-wire shape is tested through the harness itself rather than through a sandboxed <code>cedron-lab</code> chat process; Claude-CLI fixtures are available through <code>ClaudeCliFake</code> for opt-in CLI sessions.</li>
+<li><code>cedron-qa test</code> and default CI run only deterministic loopback providers. Live LLM-as-judge grading is opt-in behind <code>--allow-live</code>, <code>CEDRON_QA_LIVE_OPT_IN=1</code> and an explicit positive call budget; it is not exercised in CI.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-ui-reference.html"><small>Previous</small>UI reference</a><a href="wiki-cedron-lab-telegram.html"><small>Next</small>Telegram integration</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/TESTING.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#single-entry-point">Single entry point</a><a href="#architecture">Architecture</a><a href="#what-isolation-guarantees">What isolation guarantees</a><a href="#test-pyramid-and-coverage-map">Test pyramid and coverage map</a><a href="#deterministic-modelprovider-harness-and-ai-behaviour-evaluation">Deterministic model/provider harness and AI behaviour evaluation</a><a href="#determinism-and-fixtures">Determinism and fixtures</a><a href="#running-fast-vs-full">Running fast vs full</a><a href="#ci-workflow">CI workflow</a><a href="#coverage-measurement">Coverage measurement</a><a href="#adding-tests">Adding tests</a><a href="#what-was-migrated">What was migrated</a><a href="#storage-and-memory-tests">Storage and memory tests</a><a href="#honest-remaining-gaps">Honest remaining gaps</a></aside></div></body></html>

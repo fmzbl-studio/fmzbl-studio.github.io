@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing Engine · FMZBL Lab wiki</title>
+<meta name="description" content="Writing Engine · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-writing-engine.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="writing-engine">Writing Engine</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Reusable pure-Cedron writing engine and portable Card format library for Cards, Cedron Lab plugins and standalone scripts.</p>
+<p>The engine analyses grammar, punctuation, readability, rhetoric, prosody, narrative structure and voice; predicts the next verse, paragraph, scene, essay section or outline; ships a catalog of techniques and forms; and serialises, parses, validates and renders Cards (<code>.card.cedr</code> and <code>.cards.cedr</code>), supplies the Card template suite and supports full Cards backups in <code>(cards-backup ...)</code> form.</p>
+<section><h2 id="install-in-cedron-lab">Install in Cedron Lab</h2>
+<p>From the Cedron Collection checkout:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check writing-engine
+cedron-lab plugin install writing-engine
+cedron-lab plugin try writing-engine analyze "The river are cold." auto
+cedron-lab plugin try writing-engine predict "The tide came in under a grey sky." paragraph "A field guide to the coast" short</code></pre></div>
+<p>The plugin exposes tools <code>analyze</code>, <code>predict</code>, <code>techniques</code>, <code>forms</code>, <code>transform</code>, <code>check-form</code>, <code>scan</code> and <code>card-start</code>, plus a Writing engine page.</p>
+</section><section><h2 id="library">Library</h2>
+<p><code>lib/writing/</code> holds the pure-Cedron engine modules (<code>text</code>, <code>syntax</code>, <code>rhetoric</code>, <code>prosody</code>, <code>narrative</code>, <code>predict</code>, <code>engine</code>, <code>assistant</code>) and <code>lib/card.cedr</code> holds the Card format and renderers. Copy <code>lib/</code> next to a plugin or script and import the modules you need. <code>test.cedr</code> exercises the engine and Card format with the standalone <code>cedr</code> runner:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr writing-engine/test.cedr</code></pre></div>
+<p>The engine uses Orbit for readability, transforms, form checks and discovery. It needs no network, model or host bindings.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/writing-engine">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/writing-engine/plugin.cedr">Open writing-engine/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Writing Engine — reusable pure-Cedron writing analysis and prediction library.
+; Hooks/CLI: analyze, predict, techniques, forms, transform, check-form, scan, card-start, ui.
+(import "std/json")
+(import "lib/writing/text")
+(import "lib/writing/syntax")
+(import "lib/writing/rhetoric")
+(import "lib/writing/prosody")
+(import "lib/writing/narrative")
+(import "lib/writing/predict")
+(import "lib/writing/engine")
+(import "lib/card")
+
+(define (we-json-encode v)
+  (define (eng-json v)
+    (cond
+      ((or (eq? v #t) (eq? v #f)) v)
+      ((integer? v) v)
+      ((number? v) (inexact-&gt;exact (round v)))
+      ((string? v) v)
+      ((symbol? v) (symbol-&gt;string v))
+      ((and (pair? v) (pair? (car v)) (string? (car (car v))))
+       (apply json-object
+              (map (lambda (entry)
+                     (cons (car entry) (eng-json (cdr entry))))
+                   v)))
+      ((list? v) (map eng-json v))
+      (else "")))
+  (json-encode (eng-json v)))
+
+(define (we-mode mode) (if (string-blank? mode) "auto" mode))
+(define (we-card-starter)
+  (string-append (card-serialize (card-starter-card))
+                 "\n\n; format\n" (card-format-spec)))
+
+(plugin "writing-engine"
+  (version "0.1.0")
+  (page "Writing engine" ui)
+  (tool analyze "Analyze grammar, style, readability, rhetoric, prosody and narrative structure of a passage.")
+  (tool predict "Predict the next verse, paragraph, narrative beat or outline section with rationales and verification.")
+  (tool techniques "Show detected rhetoric techniques and the technique catalog.")
+  (tool forms "Return the supported prose forms, verse forms, narrative structures, meters and techniques.")
+  (tool transform "Apply a writing-engine rhetoric or style transformation to a passage.")
+  (tool check-form "Check a passage against a verse or prose form (for example haiku or limerick).")
+  (tool scan "Scan a passage for rhetoric, prosody, structure and voice signals.")
+  (tool card-start "Return the starter Card and the Card format specification.")
+  (hook analyze (text mode)
+    (eng-report (eng-analyze-mode text (we-mode mode))))
+  (hook predict (text mode context length)
+    (eng-report-prediction (eng-predict text (we-mode mode) context length)))
+  (hook techniques (text)
+    (eng-report-techniques text))
+  (hook forms ()
+    (we-json-encode (eng-forms)))
+  (hook transform (technique text)
+    (we-json-encode (eng-transform technique text)))
+  (hook check-form (form text)
+    (we-json-encode (eng-check-form form text)))
+  (hook scan (text)
+    (we-json-encode (eng-scan text)))
+  (hook card-start ()
+    (we-card-starter))
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Writing engine")
+      (list "label" "Pure-Cedron analysis, prediction and Card format library. Call the analyze, predict, techniques, forms, transform, check-form and scan tools from the terminal or Scheduler.")
+      (list "row"
+        (list "button" "analyze" "Analyze sample")
+        (list "button" "predict" "Predict next section")
+        (list "button" "techniques" "Detect techniques"))
+      (if (equal? event "analyze")
+          (list "markdown" (eng-report (eng-analyze-mode "The river are cold. In order to finish, we must make a decision." "auto")))
+          (if (equal? event "predict")
+              (list "markdown" (eng-report-prediction (eng-predict "The tide came in under a grey sky." "paragraph" "A field guide to the coast" "short")))
+              (if (equal? event "techniques")
+                  (list "markdown" (eng-report-techniques "We came. We saw. We conquered."))
+                  (list "small" "Choose an action above.")))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-agent-core.html"><small>Previous</small>Agent Core</a><a href="wiki-example-wasm-forge.html"><small>Next</small>WebAssembly Forge</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/writing-engine/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#install-in-cedron-lab">Install in Cedron Lab</a><a href="#library">Library</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

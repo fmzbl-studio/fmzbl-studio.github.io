@@ -1,0 +1,78 @@
+; Minimum extra requests that let a challenger strictly overtake a leader.
+; Each row is (numeric-site-id recorded-requests challenger-supply leader-supply).
+; All quantities are whole units. Supplies remain fixed. Only requests can grow.
+; Returns (initial-deficit minimum-added ((site-id added) ...)), or #f if impossible.
+(define (deficit rows)
+  (apply + (map (lambda (r)
+                  (let ((n (list-ref r 1)))
+                    (- (min n (list-ref r 3)) (min n (list-ref r 2))))) rows)))
+
+; At a site where the challenger has spare capacity beyond the other plan,
+; first exhaust any shared surplus. Each further request gains one unit.
+; Invert the gain pipeline to get the cost of a one-unit advantage.
+(define (opportunity row)
+  (let* ((n (list-ref row 1)) (ours (list-ref row 2)) (theirs (list-ref row 3))
+         (gain (- ours (max theirs n))) (shared (max 0 (- theirs n))))
+    (if (> gain 0)
+        (let ((first (orbit-run (list (list (list '-> 'extra (list '- shared)))
+                                     '((<- 1))))))
+          (list (car row) gain (- first 1)))
+        #f)))
+
+; At each gain, retain the cheapest path through sites already visited.
+; Descending updates ensure a site is used once. For a desired gain g,
+; take as much as possible from this site once its shared surplus is paid.
+(define (minimum-change rows)
+  (let* ((gap (deficit rows)) (goal (+ gap 1))
+         (choices (filter (lambda (x) x) (map opportunity rows)))
+         (possible (apply + (cons 0 (map (lambda (r) (list-ref r 1)) choices)))))
+    (cond ((< gap 0) (error "Put the trailing plan first"))
+          ((< possible goal) #f)
+          (else
+            (let ((paths (make-vector (+ goal 1) #f)))
+              (vector-set! paths 0 (cons 0 '()))
+              (for-each
+                (lambda (site)
+                  (let loop ((g goal))
+                    (when (> g 0)
+                      (let* ((take-count (min g (list-ref site 1)))
+                             (previous (vector-ref paths (- g take-count)))
+                             (cost (+ take-count (list-ref site 2)))
+                             (current (vector-ref paths g)))
+                        (when (and previous
+                                   (or (not current) (< (+ cost (car previous)) (car current))))
+                          (vector-set! paths g
+                            (cons (+ cost (car previous))
+                                  (cons (list (car site) cost) (cdr previous)))))
+                        (loop (- g 1))))))
+                choices)
+              (let ((best (vector-ref paths goal)))
+                (list gap (car best) (reverse (cdr best)))))))))
+
+; Which bounds would rule out every reversal, not just the cheapest one?
+; Each question is (site maximum-requests-to-remove-gain possible-gain).
+; A confirmed upper bound removes that site's contribution independently.
+; With equal cost per check, eliminating the largest contributions first
+; minimizes the number of affirmative answers needed for each guarantee.
+(define (check-order rows)
+  (define (larger a b)
+    (let ((x (list-ref a 2)) (y (list-ref b 2)))
+      (or (> x y) (and (= x y) (< (car a) (car b))))))
+  (define (question row)
+    (let ((change (opportunity row)))
+      (if change
+          (list (car row) (+ (list-ref row 1) (list-ref change 2)) (list-ref change 1))
+          #f)))
+  (sort (filter (lambda (x) x) (map question rows)) larger))
+
+; Output: cheapest reversal or #f, ordered checks, minimum count to rule out
+; a reversal, minimum count to preserve a strict lead (#f for a starting tie).
+(define (audit-comparison rows)
+  (let* ((gap (deficit rows)) (checks (check-order rows))
+         (total (apply + (cons 0 (map (lambda (x) (list-ref x 2)) checks)))))
+    (define (fewest maximum)
+      (let loop ((pending checks) (remaining total) (count 0))
+        (cond ((<= remaining maximum) count)
+              ((null? pending) #f)
+              (else (loop (cdr pending) (- remaining (list-ref (car pending) 2)) (+ 1 count))))))
+    (list (minimum-change rows) checks (fewest gap) (fewest (- gap 1)))))

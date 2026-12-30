@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning AI pipelines with Pareto costs · FMZBL Lab wiki</title>
+<meta name="description" content="Planning AI pipelines with Pareto costs · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-category-routes.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron · Categories</div>
+<article><h1 id="planning-ai-pipelines-with-pareto-costs">Planning AI pipelines with Pareto costs</h1>
+<p class="lead">From a checkout, run these commands with a freshly built CLI.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --safe examples/category_routes.cedr
+cedr --safe examples/category_routes.cedr 100 510 100
+cedr --safe tests/category/routes.cedr</code></pre></div>
+<p>The example uses illustrative cost estimates. With the default limits, no pipeline fits. A hosted extraction route needs another 11 microdollars and 5 parts per million of error allowance. A local alternative keeps the money budget but needs another 205 ms and 25 ppm. Vision needs 91 more microdollars alone. The second command admits both OCR alternatives. The script plans offline and never submits a document.</p>
+<section><h2 id="model">Model</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/category/routes")
+(define models
+  '((local prompt answer (2 700))
+    (remote prompt answer (20 150))
+    (check answer verified (1 10))))
+(routes/frontier models 'prompt 'verified '(10 800))
+; =&gt; ((prompt verified (3 710) (local check)))
+(routes/relax models 'prompt 'verified '(10 500))
+; =&gt; (((0 210) (prompt verified (3 710) (local check)))
+;     ((11 0) (prompt verified (21 160) (remote check))))</code></pre></div>
+<ul>
+<li>Edges are <code>(unique-id source target costs)</code>. Use equal? comparable IDs and nodes. Encode every fact needed to decide if a step is allowed in the node, e.g. <code>(text redacted)</code>. Omit forbidden edges entirely. Budget repair considers every dimension negotiable.</li>
+<li>Costs and limits are nonempty equal-length lists of nonnegative exact integers. All coordinates add along a sequential path and smaller is better. For a hop limit append a cost of one to every edge. Use upper bounds on per-stage failure probabilities in ppm to bound the probability of any failure by the union bound. Percentiles generally do not add.</li>
+<li>A path is <code>(source target costs (id ...))</code>. Accessors are <code>routes/source</code>, <code>routes/target</code>, <code>routes/cost</code> and <code>routes/steps</code>. Construct paths with <code>(routes/identity node dimensions)</code> and <code>(routes/arrow edge)</code>. Compose constructed paths in execution order with <code>(routes/then first second)</code>. Mismatched endpoints or dimensions raise errors.</li>
+<li><code>(routes/frontier edges source target limits)</code> returns one path per nondominated feasible vector. <code>(routes/relax edges source target limits)</code> returns pairs of minimal extra allowances and an original path that fits with that increase. A feasible route gives one zero increase. An empty repair list means the target is unreachable. Equal vectors keep the first witness encountered. Output order has no preference semantics.</li>
+</ul>
+</section><section><h2 id="why-it-works">Why it works</h2>
+<p>Paths form a free category. Summing costs respects composition and maps identity paths to zero. For the enriched view, each hom is an upward-closed set of budgets under which the target is reachable. Order these sets by inclusion, combine alternatives by union and compose by pointwise vector addition across pairs of elements (Minkowski sum). The unit is the upward closure of zero. A finite antichain of minimal vectors represents each set.</p>
+<p>The search extends new labels one edge per round. At a common node a cheaper prefix can take every suffix available to a more expensive one. This allows pruning even zero-cost cycles. Repair searches without limits, subtracts the limits with a floor at zero and prunes again because distinct tradeoffs can collapse. The implementation scans lists and retains full witnesses. Pareto fronts can grow exponentially. Use small catalogs and tight limits for interactive use.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-category-markov.html"><small>Previous</small>Markov category</a><a href="wiki-script-browser.html"><small>Next</small>Browser runtime</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/category/routes.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#model">Model</a><a href="#why-it-works">Why it works</a></aside></div></body></html>

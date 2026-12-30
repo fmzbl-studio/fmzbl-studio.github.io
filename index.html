@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedron · Software as a creative medium · FMZBL Lab</title>
+<meta name="description" content="Cards, a quiet local writing studio; Geometry Lab, a geometry playground for learning by doing; Cedron Lab, a Field Guide desktop workspace declared in pure Cedron; and Cedron, a language with a Lean-checked core model and native and WebAssembly runtimes.">
+<link rel="canonical" href="https://fmzbl.com/">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="front.css?v=lab3">
+
+<link rel="stylesheet" href="cards/feature.css"></head><body>
+<header><a class="brand" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="#products">Products</a><a href="collection.html">Collection</a><a href="proofs.html">Proofs</a><a href="about.html">Company</a><a href="wiki.html">Docs</a></nav>
+<a class="button" href="agent.html#workspace">Open Lab Lite ↗</a></header>
+<main id="main">
+<section class="hero">
+<div><div class="stamp"><img src="assets/cedron.svg" width="32" height="32" alt="">Cedron<img class="flight" src="assets/flight.svg" alt=""></div>
+<h1>Software as a <em>creative medium.</em></h1>
+<p>The people who understand a field should shape the software it runs on. That principle guides our work on the Cedron programming language and on the software and tools we build with it.</p>
+<p class="invite"><a href="/cards/">Write with Cards ↗</a><br>A pure-Cedron writing studio: grammar, rhetoric, prosody, next-section prediction, Card format exports and an offline editor agent.</p>
+<a class="button" href="#film">Watch Homeward ↓</a> <a class="link" href="#products">Explore products</a>
+</div>
+<div id="studio"><a href="/cards/"><img src="assets/cards.png" width="1370" height="850" alt="Cards writing workspace with its local AI editor and the Flock deck"></a></div>
+</section>
+<div class="coast" aria-hidden="true"></div>
+<section class="row" id="film">
+<div><h2>Homeward</h2>
+</div>
+<div><video width="1280" height="720" style="height:auto" controls playsinline preload="none" poster="assets/examples/homeward.jpg" src="assets/examples/homeward.mp4" aria-label="Homeward, a short film by FMZBL Lab"></video></div>
+</section>
+<section id="cards" aria-labelledby="cards-heading"><div><h2 id="cards-heading">Cards</h2><p>Write in a quiet field-paper studio with a pure-Cedron writing engine. Start from nine templates, keep own-format Cards backups, analyse grammar, style, readability, rhetoric, prosody and narrative structure, and predict the next verse, paragraph or section. Plan with the agent chat and context side panels before asking for an edit, render to PDF, Markdown or text, and draw a fresh prompt from the Flock every five minutes.</p>
+<div class="install-box" id="cards-install"><strong>Install Cards</strong><p><a href="/cards/">Open Cards →</a> · <a href="/cards/install.html">Installation guide →</a> · <a href="/cards/cards.zip" download>Get the plugin ↓</a></p><p>Add Cards to your home screen from <strong>File → Install Cards</strong>, or run <code>cedron-lab plugin install cards</code> in Cedron Lab.</p></div></div>
+<a href="/cards/"><img src="assets/cards.png" width="1370" height="850" loading="lazy" alt="Cards writing workspace with its local editor and editorial deck"></a></section>
+<section id="geometry-lab" class="row" aria-labelledby="geometry-lab-heading"><div>
+<h2 id="geometry-lab-heading">Geometry Lab</h2>
+<p>A geometry playground for studying by doing. Construct points, lines, circles and polygons, drag free points, watch exact measurements and Orbit proof receipts update, follow guided lessons, and plan with a geometry agent that asks before editing.</p>
+<p>Everything runs in pure Cedron and works as a standalone browser app or a Cedron Lab plugin.</p>
+<div class="install-box"><strong>Open Geometry Lab</strong><p><a href="geometry-lab.html">Explore Geometry Lab →</a> · <a href="/geometry/">Open the playground →</a> · <a href="wiki-example-geometry-lab.html">Wiki guide →</a></p></div>
+</div>
+<a href="/geometry/"><img src="assets/geometry-lab.png" width="1440" height="950" loading="lazy" alt="Geometry Lab workspace with draggable triangle, measurements, Orbit receipts and agent chat"></a></section>
+<section id="cedron-lab" class="cedron-lab-card" aria-labelledby="cedron-lab-heading"><div><h2 id="cedron-lab-heading">Cedron Lab</h2><p>A desktop workspace for directing AI agents across projects. The Field Guide shell is declared in pure Cedron and rendered natively: open a conversation, edit Cedron source, draw a canvas and follow runs in one window.</p>
+<p>Light field paper is the default. Switch to the night bench from the header or Settings, and every pane keeps the same roles.</p>
+<div class="install-box"><strong>Open Cedron Lab</strong><p><a href="cedron-lab.html">Explore Cedron Lab →</a> · <a href="versions.html">Downloads →</a> · <a href="wiki-cedron-lab-identity.html">Visual identity →</a></p><p>The interface lives in <code>cedron-visual/src/field.cedr</code>. Cedron Lab runs the same collection plugins and agent tools as the terminal.</p></div></div>
+<div class="lab-shots">
+<a class="lab-shot-main" href="assets/cedron-lab-field.png"><img src="assets/cedron-lab-field.png" width="1280" height="820" loading="lazy" alt="Cedron Lab Field Guide home in light field paper"></a>
+<div class="lab-thumbs"><a href="assets/cedron-lab-runs.png"><img src="assets/cedron-lab-runs.png" width="1280" height="820" loading="lazy" alt="Cedron Lab Runs pane inside the Field Guide shell"></a><a href="assets/cedron-lab-night.png"><img src="assets/cedron-lab-night.png" width="1280" height="820" loading="lazy" alt="Cedron Lab Field Guide home in the night bench theme"></a></div>
+</div></section>
+<section id="verify" class="row"><h2>Proofs &amp; tests</h2>
+<div>
+<p>We publish machine-checked Lean 4 theorems about Cedron’s core model, and reproducible receipts you can run in the browser or from the command line to compare exact output.</p>
+<a href="proofs.html"><img src="assets/cedron.svg" alt=""><h3>Proofs &amp; receipts →</h3><p>Read the theorems, build the Lean development, check the receipts and see exactly what the proofs do not claim.</p></a>
+<a class="link" href="https://github.com/fmzbl-studio/cedron-proof" target="_blank" rel="noopener">Inspect cedron-proof on GitHub ↗</a>
+</div></section>
+
+<section id="products" class="row"><h2>The Cedron suite</h2>
+<div>
+<a href="script.html"><img src="assets/cedron.svg" alt=""><h3>Cedron →</h3><p>A language for expressing relationships, automating work and building interactive applications.</p></a>
+<a href="lite.html"><img src="assets/cedron-lite.svg" alt=""><h3>Cedron Lab Lite →</h3><p>A browser studio where a program and its visual output appear side by side.</p></a>
+<a href="cedron-lab.html"><img src="assets/cedron-lab.svg" alt=""><h3>Cedron Lab →</h3><p>A desktop workspace for directing AI agents across projects and reviewing their contributions.</p></a>
+<a href="geometry-lab.html"><img src="assets/geometry-lab.svg" alt=""><h3>Geometry Lab →</h3><p>A conceptual geometry playground for studying by constructing, measuring, proving and asking an agent.</p></a>
+<a href="collection.html"><img src="assets/cedron-collection.svg" alt=""><h3>Cedron Collection →</h3><p>Browse the storefront of apps and plugins: install Cards, explore the writing engine, or extend Cedron Lab.</p></a>
+</div></section>
+<section id="businesses" class="row"><h2>For businesses</h2><div>
+<p>FMZBL Lab develops Cedron and builds custom software and AI systems for businesses. From local tools to production integrations, we turn a process or product idea into software your team can inspect and own.</p>
+<p>We also offer commercial licensing for Cedron and Cedron Lab. The company is based in Montevideo, Uruguay.</p>
+<p><a class="link" href="mailto:hello@fmzbl.com?subject=Business%20project">Talk to FMZBL Lab →</a> · <a class="link" href="about.html">About the company →</a></p>
+</div></section>
+<small class="sources">Cedron Lab · Field Guide · <a href="cedron-lab.html">Explore Cedron Lab</a> · <a href="wiki-cedron-lab-identity.html">Visual identity</a></small>
+</main>
+<div class="tiles" aria-hidden="true"></div>
+<footer id="company"><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a><a href="wiki.html">Docs</a></footer>
+</body></html>

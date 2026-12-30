@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer control ( cedron-computer ) · FMZBL Lab wiki</title>
+<meta name="description" content="Computer control ( cedron-computer ) · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-computer.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="computer-control-cedron-computer">Computer control (<code>cedron-computer</code>)</h1>
+<p class="lead">Cedron Lab can observe and control the desktop: enumerate displays and windows, capture screenshots (optionally OCR them), focus/move/resize/minimize/maximize/ close windows, launch applications, URLs, files and <code>.desktop</code> entries, list and terminate processes, move/click/drag/scroll the pointer, type text and press keys or chords, and read/write the clipboard.</p>
+<p>The capability is <strong>off by default</strong>. Nothing reads or controls the real desktop until an operator explicitly grants consent. Every action, allowed, denied or failed · passes through one engine and is audited.</p>
+<section><h2 id="architecture">Architecture</h2>
+<p><code>cedron-computer</code> is the core crate; the CLI, Cedron, plugins and the agent tool are thin adapters over the same engine:</p>
+<div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>cedron-lab computer ...        cedron-lab/computer / desktop/*        agent tool `computer`
+      │                          │                                │
+      └──────────────────────────┴────────────────────────────────┘
+                                 ▼
+                    cedron_computer::Computer (engine)
+      validation · capability policy · audit/redaction · dry-run · waits
+                                 ▼
+                     ComputerBackend trait (typed requests)
+      ┌───────────────┬───────────────┬───────────────┬───────────────┐
+      │ Linux X11     │ Linux Wayland │ Mock/Record/  │ Unsupported   │
+      │ xdotool,      │ grim, wtype,  │ Replay        │ (macOS/Windows│
+      │ wmctrl, ...   │ swaymsg, ...  │ (tests/dry)   │ clear errors) │
+      └───────────────┴───────────────┴───────────────┴───────────────┘</code></pre></div>
+<p>Layers in <code>cedron-computer/src</code>:</p>
+<ul>
+<li><code>model.rs</code> · typed operations and results (<code>DisplayInfo</code>, <code>WindowInfo</code>, <code>Point</code>, <code>Size</code>, <code>Rect</code>, <code>MouseButton</code>, <code>Key</code>, <code>KeyChord</code>, <code>Screenshot</code>, <code>LaunchSpec</code>, <code>ProcessInfo</code>, <code>WindowQuery</code>, <code>RecordedCall</code>) and the typed <code>ComputerError</code> (<code>permission_denied</code>, <code>invalid</code>, <code>unsupported</code>, <code>not_found</code>, <code>timeout</code>, <code>backend</code>, <code>io</code>).</li>
+<li><code>policy.rs</code> · capability categories and consent resolution.</li>
+<li><code>audit.rs</code> · in-memory audit trail plus optional append-only JSON lines.</li>
+<li><code>backend.rs</code> · the <code>ComputerBackend</code> trait. Every method has an <code>Unsupported</code> default, so custom backends implement only what they support.</li>
+<li><code>engine.rs</code> · <code>Computer</code>: JSON and typed APIs, validation, policy checks, dry-run, window wait polling, operation discovery/schema (<code>operation.list</code>).</li>
+<li><code>json.rs</code> · a small dependency-free JSON parser/serializer used at every external boundary.</li>
+<li><code>mock.rs</code> · <code>MockBackend</code> (deterministic in-memory desktop), <code>RecordingBackend</code> and <code>ReplayBackend</code>.</li>
+<li><code>linux.rs</code> · system-tool Linux X11 and best-effort Wayland backends.</li>
+<li><code>sense.rs</code> · <code>screen.look</code>, bounded synchronous <code>screen.watch</code>, explicitly started/stopped background watches, the compact observation funnel cache and privacy/status state.</li>
+<li><code>funnel.rs</code> · pure deterministic OCR normalization, content fingerprints, observation handles and changed-line deltas used by <code>screen.look</code>/<code>watch</code>.</li>
+<li><code>scene.rs</code> · validated drawing model (<code>Scene</code>, <code>Element</code>, <code>Shape</code>, <code>Style</code>, <code>Color</code>, layers/z-order/opacity/groups/transforms/TTLs).</li>
+<li><code>render.rs</code> · pure-std SVG/HTML renderers and PNG snapshots via a local converter; <code>write_snapshot</code> writes the files.</li>
+<li><code>overlay.rs</code> · <code>OverlayBackend</code> trait, <code>MockOverlay</code>/<code>ReplayOverlay</code>, <code>SnapshotOnlyOverlay</code>, and best-effort click-through X11 live overlay.</li>
+<li><code>diagram.rs</code> · Rust diagram/chart builders (flowchart, mind map, sequence, state machine, architecture/dependency graph, bar/line/pie charts, step markers, pointer highlight, HUD panel).</li>
+<li><code>unsupported.rs</code> · clear platform errors where no native adapter is built.</li>
+</ul>
+<p>All backend commands use argument vectors (<code>Command::new(program).args(...)</code>), never a shell. Untrusted strings are validated before they reach a tool, and execution is bounded by a timeout and an output cap.</p>
+</section><section><h2 id="capabilities-consent-and-safety">Capabilities, consent and safety</h2>
+<p>Five capability categories gate operations:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Grants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td>displays, windows, window tree, pointer position, screenshots/OCR</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>pointer, keyboard, window focus/move/resize/minimize/maximize/restore/close</td>
+</tr>
+<tr>
+<td><code>launch</code></td>
+<td>launching an app, binary, path, URL or <code>.desktop</code> entry</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td>listing processes and sending TERM/KILL</td>
+</tr>
+<tr>
+<td><code>clipboard</code></td>
+<td>reading and writing the clipboard</td>
+</tr>
+<tr>
+<td><code>draw</code></td>
+<td>drawing scenes/annotations/diagrams (live overlay or snapshot export)</td>
+</tr>
+</tbody>
+</table>
+<p><code>wait</code>, <code>status</code>, <code>overlay.status</code>, <code>screen.watch.stop</code> and <code>operation.list</code> need no capability.</p>
+<p>Consent is resolved from (highest precedence first):</p>
+<ol type="1">
+<li>Environment <code>CEDRON_ALLOW_COMPUTER</code> (overrides the config setting):
+<ul>
+<li>empty, <code>0</code>, <code>false</code>, <code>off</code>, <code>no</code>, <code>none</code> → deny all;</li>
+<li><code>1</code>, <code>true</code>, <code>on</code>, <code>yes</code>, <code>all</code>, <code>full</code> → grant all six (including <code>draw</code>);</li>
+<li>a comma/space separated list such as <code>read,input,clipboard,draw</code> → grant exactly those. Unknown tokens are rejected by the policy parser and fail closed (grant nothing).</li>
+</ul></li>
+<li>Cedron Lab config setting <code>CEDRON_ALLOW_COMPUTER</code> (same value forms; <code>cedron-lab config set CEDRON_ALLOW_COMPUTER read,input</code>).</li>
+<li>Granular environment flags <code>CEDRON_ALLOW_COMPUTER_READ</code>, <code>CEDRON_ALLOW_COMPUTER_INPUT</code>, <code>CEDRON_ALLOW_COMPUTER_LAUNCH</code>, <code>CEDRON_ALLOW_COMPUTER_PROCESS</code>, <code>CEDRON_ALLOW_COMPUTER_CLIPBOARD</code>, <code>CEDRON_ALLOW_COMPUTER_DRAW</code> (truthy <code>1</code>/<code>true</code>/<code>yes</code>/<code>on</code>) OR into the grant set.</li>
+</ol>
+<p>Additional environment controls:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CEDRON_COMPUTER_BACKEND</code></td>
+<td><code>auto</code> (default), <code>mock</code>, <code>mock-empty</code>, <code>replay</code>, <code>linux-x11</code>, <code>linux-wayland</code></td>
+</tr>
+<tr>
+<td><code>CEDRON_COMPUTER_OVERLAY</code></td>
+<td><code>auto</code> (default), <code>mock</code>, <code>snapshot</code>/<code>none</code>, <code>x11</code>/<code>desktop</code></td>
+</tr>
+<tr>
+<td><code>CEDRON_COMPUTER_TRACE</code></td>
+<td>Trace JSON file for <code>CEDRON_COMPUTER_BACKEND=replay</code></td>
+</tr>
+<tr>
+<td><code>CEDRON_COMPUTER_DRY_RUN</code> (<code>--dry-run</code>)</td>
+<td>Validate and audit on an isolated mock; no real desktop effect</td>
+</tr>
+<tr>
+<td><code>CEDRON_COMPUTER_AUDIT_LOG</code></td>
+<td>Append-only JSON-lines audit file</td>
+</tr>
+<tr>
+<td><code>CEDRON_COMPUTER_TOOL_PATH</code></td>
+<td>Extra directory searched before <code>PATH</code> for backend tools</td>
+</tr>
+<tr>
+<td><code>DISPLAY</code> / <code>WAYLAND_DISPLAY</code></td>
+<td>X11 / Wayland session selection</td>
+</tr>
+</tbody>
+</table>
+<p>Safety properties enforced by the engine:</p>
+<ul>
+<li><strong>Default deny.</strong> With no consent every effectful action fails with <code>permission_denied</code> and writes a deny audit entry.</li>
+<li><strong>Audit and redaction.</strong> Audit entries contain time, operation, capability, decision (<code>allow</code>/<code>deny</code>/<code>error</code>), backend name and a detail line. Clipboard payloads and typed text are recorded as <code>[redacted, N chars]</code>; screenshots are recorded as <code>screenshot [redacted pixels]: &lt;path&gt;</code>; launch env values and argument contents are never copied into the log. Screenshot pixels and clipboard contents are returned to the caller, not logged.</li>
+<li><strong>Validation before effects.</strong> JSON arguments are type-checked, bounded (text ≤ 256 KiB, paths ≤ 4096 bytes, coordinates ±1,000,000, dimensions 1..=32,768, click count 1..=100, wait ≤ 30 s), and window ids are checked before reaching tools. Invalid input produces no backend call.</li>
+<li><strong>Process guard.</strong> <code>process.kill</code> refuses pid 0, pid 1 and the Cedron Lab process itself, requires the <code>process</code> capability and accepts only TERM or KILL.</li>
+<li><strong>No shell.</strong> System tools receive argument vectors; <code>.desktop</code> <code>Exec=</code> lines are split with a small quote-aware parser that drops field codes, not by a shell.</li>
+<li><strong>Dry-run.</strong> <code>--dry-run</code> / <code>CEDRON_COMPUTER_DRY_RUN=1</code> runs validation and returns a deterministic mock result marked <code>"dry_run": true</code>, recording the audit line against the real backend name. The real backend is never called.</li>
+</ul>
+<p>Cedron adds a second, independent gate: a script must be granted the script capability (<code>--cap computer</code>, or a plugin's <code>(capability computer)</code>) <strong>and</strong> Cedron Lab machine consent (<code>CEDRON_ALLOW_COMPUTER</code>) must allow the requested operation category. Denying either fails.</p>
+</section><section><h2 id="platform-backends-and-limits">Platform backends and limits</h2>
+<h3 id="linux-x11-linux-x11">Linux X11 (<code>linux-x11</code>)</h3>
+<p>Uses tools installed on the system; missing tools produce clear <code>unsupported</code> errors naming what to install:</p>
+<ul>
+<li><code>xdotool</code> · pointer position/move/click/drag/scroll, typing, key/chord press/down/up, active window, minimize fallback, display geometry fallback.</li>
+<li><code>wmctrl</code> · window list (<code>-lpGx</code>), focus, move, resize, maximize, close.</li>
+<li><code>xwininfo</code>, <code>xprop</code> · structural window tree and active-window metadata fallbacks.</li>
+<li><code>xrandr</code> · monitor geometry/primary detection (falls back to <code>xdotool getdisplaygeometry</code>).</li>
+<li>ImageMagick <code>import</code> · full, region and window screenshots (PNG).</li>
+<li><code>tesseract</code> · optional OCR when <code>screenshot</code> has <code>"ocr": true</code>; requesting OCR without tesseract is a clear error.</li>
+<li>Clipboard: <code>xclip</code> or <code>xsel</code> when present, with a built-in X11 clipboard fallback (the <code>x11rb</code> connection already present in the workspace lockfile) so clipboard works on minimal/Xvfb sessions without either binary.</li>
+<li><code>xdg-open</code> · URLs and non-executable paths.</li>
+<li>Processes read <code>/proc</code> directly (fallback <code>ps</code>); signalling uses <code>kill</code>.</li>
+</ul>
+<p>Limits: X11 window managers differ in what <code>wmctrl</code>/EWMH supports; without an EWMH window manager some focus/maximize operations fail rather than pretend. Regions outside the root window are rejected by the capture tool. Unicode typing is best-effort (<code>xdotool type</code>).</p>
+<h3 id="linux-wayland-linux-wayland-best-effort">Linux Wayland (<code>linux-wayland</code>, best effort)</h3>
+<ul>
+<li><code>grim</code> · full and region screenshots.</li>
+<li><code>swaymsg</code> · display/output discovery, window tree (Sway), focus/move/resize/ kill for Sway nodes; ids are <code>sway:&lt;node-id&gt;</code>.</li>
+<li><code>wtype</code> · typing and key/chord input.</li>
+<li><code>ydotool</code> · pointer move/click/scroll (its daemon must be running).</li>
+<li><code>wl-paste</code>/<code>wl-copy</code> (wl-clipboard) · clipboard.</li>
+<li><code>wlr-randr</code> · display discovery fallback.</li>
+</ul>
+<p>Wayland intentionally lacks operations that compositors do not expose uniformly (single-window screenshot via <code>grim</code>, minimize/maximize, drag); those return <code>unsupported</code> with an explanation rather than failing silently. For full control on XWayland/X11 sessions use <code>CEDRON_COMPUTER_BACKEND=linux-x11</code>.</p>
+<h3 id="macos-and-windows">macOS and Windows</h3>
+<p>No native adapter is compiled in this build yet. <code>platform_backend</code> returns an <code>UnsupportedBackend</code> whose operations fail with a clear message naming the platform and the expected adapter (macOS <code>osascript</code>/JXA, Windows PowerShell/UIAutomation) behind the same <code>ComputerBackend</code> trait. <code>mock</code> and <code>--dry-run</code> still work on every platform.</p>
+<h3 id="mock--recording--replay">Mock / recording / replay</h3>
+<p><code>MockBackend</code> is an in-memory desktop with deterministic displays, windows, processes, pointer, clipboard, typed text, launched specs and an operation call log. <code>MockBackend::demo()</code> seeds one display, one process and a "Mock Notes" window with OCR text. <code>RecordingBackend&lt;B&gt;</code> wraps any backend and captures its typed operation trace. <code>ReplayBackend</code> consumes a recorded trace (JSON array of <code>{operation, args}</code>) against the mock and fails if a call diverges or the trace is exhausted.</p>
+</section><section><h2 id="operations-reference">Operations reference</h2>
+<p><code>cedron-lab computer schema</code> or the <code>operation.list</code> action prints the machine-readable JSON schema (names, summaries, capability, argument types and required fields). Summary:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Capability</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>display.list</code></td>
+<td>read</td>
+<td>·</td>
+</tr>
+<tr>
+<td><code>window.list</code></td>
+<td>read</td>
+<td>·</td>
+</tr>
+<tr>
+<td><code>window.active</code></td>
+<td>read</td>
+<td>·</td>
+</tr>
+<tr>
+<td><code>window.find</code></td>
+<td>read</td>
+<td>optional <code>id</code>, <code>title</code>, <code>class</code>, <code>pid</code> (case-insensitive substrings)</td>
+</tr>
+<tr>
+<td><code>window.wait</code></td>
+<td>read</td>
+<td>query fields + <code>present</code> (default true), <code>timeout_ms</code> (≤30 s), <code>poll_ms</code></td>
+</tr>
+<tr>
+<td><code>window.focus</code> / <code>window.minimize</code> / <code>window.maximize</code> / <code>window.restore</code> / <code>window.close</code></td>
+<td>input</td>
+<td><code>id</code></td>
+</tr>
+<tr>
+<td><code>window.move</code></td>
+<td>input</td>
+<td><code>id</code>, <code>x</code>, <code>y</code></td>
+</tr>
+<tr>
+<td><code>window.resize</code></td>
+<td>input</td>
+<td><code>id</code>, <code>width</code>, <code>height</code></td>
+</tr>
+<tr>
+<td><code>window.tree</code></td>
+<td>read</td>
+<td>· (X11 structural tree)</td>
+</tr>
+<tr>
+<td><code>screenshot</code></td>
+<td>read</td>
+<td><code>path</code>, optional <code>region:{x,y,width,height}</code> or <code>window</code>, <code>ocr</code></td>
+</tr>
+<tr>
+<td><code>launch</code></td>
+<td>launch</td>
+<td><code>target</code>, optional <code>args:[...]</code>, <code>env:{K:V}</code>, <code>cwd</code></td>
+</tr>
+<tr>
+<td><code>process.list</code></td>
+<td>process</td>
+<td>optional <code>filter</code></td>
+</tr>
+<tr>
+<td><code>process.kill</code></td>
+<td>process</td>
+<td><code>pid</code>, optional <code>signal</code> (<code>term</code>/<code>kill</code>)</td>
+</tr>
+<tr>
+<td><code>pointer.position</code></td>
+<td>read</td>
+<td>·</td>
+</tr>
+<tr>
+<td><code>pointer.move</code></td>
+<td>input</td>
+<td><code>x</code>, <code>y</code></td>
+</tr>
+<tr>
+<td><code>pointer.click</code></td>
+<td>input</td>
+<td>optional <code>button</code> (left/middle/right/back/forward), <code>count</code>, <code>x</code>/<code>y</code> (move first in one fast call)</td>
+</tr>
+<tr>
+<td><code>pointer.drag</code></td>
+<td>input</td>
+<td><code>from_x</code>, <code>from_y</code>, <code>to_x</code>, <code>to_y</code>, optional <code>button</code>, <code>duration_ms</code></td>
+</tr>
+<tr>
+<td><code>pointer.scroll</code></td>
+<td>input</td>
+<td><code>direction</code> (up/down/left/right), optional <code>amount</code></td>
+</tr>
+<tr>
+<td><code>key.type</code></td>
+<td>input</td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>key.press</code> / <code>key.down</code> / <code>key.up</code></td>
+<td>input</td>
+<td><code>key</code></td>
+</tr>
+<tr>
+<td><code>key.chord</code></td>
+<td>input</td>
+<td><code>chord</code> (e.g. <code>ctrl+shift+t</code>)</td>
+</tr>
+<tr>
+<td><code>clipboard.get</code></td>
+<td>clipboard</td>
+<td>·</td>
+</tr>
+<tr>
+<td><code>clipboard.set</code></td>
+<td>clipboard</td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>screen.look</code></td>
+<td>read</td>
+<td>optional <code>path</code>, <code>region</code>, <code>window</code>, <code>ocr</code> (default true), <code>detail</code> (<code>compact</code> default, <code>full</code> for complete OCR, <code>image</code> to escalate to the image path) → compact OCR-first observation with handle/delta + metadata</td>
+</tr>
+<tr>
+<td><code>screen.watch</code></td>
+<td>read</td>
+<td><code>count</code> (1..=20), <code>interval_ms</code> (50..=5000), <code>path_prefix</code>, <code>region</code>/<code>window</code>, <code>ocr</code>; total budget ≤30 s; detects changed frames by content hash and skips OCR on unchanged frames</td>
+</tr>
+<tr>
+<td><code>screen.watch.start</code></td>
+<td>read</td>
+<td>same as watch but <code>count</code> 1..=50, total budget ≤60 s; returns <code>watch_id</code> and runs in background</td>
+</tr>
+<tr>
+<td><code>screen.watch.stop</code></td>
+<td>none</td>
+<td>optional <code>watch_id</code>; stops one or all active watches</td>
+</tr>
+<tr>
+<td><code>overlay.draw</code></td>
+<td>draw</td>
+<td><code>scene</code> object; optional <code>id</code>, <code>ttl_ms</code>, <code>snapshot</code> path, <code>format</code> (svg/html/png/auto), <code>live</code> (default true)</td>
+</tr>
+<tr>
+<td><code>overlay.diagram</code></td>
+<td>draw</td>
+<td><code>kind</code> (<code>flowchart</code>, <code>mind_map</code>, <code>sequence</code>, <code>state_machine</code>, <code>architecture</code>, <code>bar</code>, <code>line</code>, <code>pie</code>, <code>steps</code>, <code>hud</code>, <code>pointer</code>), <code>spec</code> object; optional canvas/snapshot/live options</td>
+</tr>
+<tr>
+<td><code>overlay.clear</code></td>
+<td>draw</td>
+<td>optional <code>id</code> (omit to clear all)</td>
+</tr>
+<tr>
+<td><code>overlay.status</code></td>
+<td>none</td>
+<td>·</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>none</td>
+<td>· (privacy/consent indicator: capabilities, backend, active watches/overlays, last look metadata)</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>none</td>
+<td><code>ms</code> (≤30 s)</td>
+</tr>
+<tr>
+<td><code>operation.list</code></td>
+<td>none</td>
+<td>·</td>
+</tr>
+</tbody>
+</table>
+<p><code>window.restore</code>, <code>window.workspace</code>, <code>window.tree</code>, <code>screen.pixel</code>, <code>pointer.down</code> and <code>pointer.up</code> are also available; see <code>operation.list</code> for their exact schemas.</p>
+<p>Success envelope from JSON calls: <code>{"ok":true,"result":...,"backend":"..."}</code>. Errors are structured objects <code>{"ok":false,"error":"...","kind":"..."}</code>.</p>
+</section><section><h2 id="seeing-the-screen-observation">Seeing the screen (observation)</h2>
+<p><code>screen.look</code> is the agent-friendly observation op: it captures the full screen, a <code>region</code>, or a <code>window</code> to a PNG (default path under the temp directory, or an explicit <code>path</code>), runs OCR best-effort when <code>ocr</code> is true, and returns a compact <strong>OCR-first</strong> observation. The funnel is:</p>
+<p>capture → fingerprint (target/dimensions/bytes/OCR/active window/pointer) → dedupe cache → compact observation handle / changed-line delta → optional escalation to <code>detail:"full"</code> OCR or <code>detail:"image"</code> pixels.</p>
+<p>The first observation returns bounded OCR plus a handle; an unchanged screen returns only the handle (no OCR bytes); a changed screen returns only added or removed OCR lines in <code>delta</code> and <code>ocr</code>. Heavy/image escalation is explicit:</p>
+<div class="sample"><div class="bar">json<button type="button">Copy</button></div><pre class="json" tabindex="0"><code>{
+  "screenshot": {"path": "/tmp/cedron-computer/look-...png", "width": 1920, "height": 1080, "bytes": 12345, "ocr": null},
+  "path": "...", "width": 1920, "height": 1080, "bytes": 12345,
+  "detail": "compact",
+  "handle": "screen:0123456789abcdef",
+  "changed": false, "first": false, "deduped": true, "unchanged": true,
+  "ocr": null,
+  "delta": null,
+  "image": null,
+  "ocr_first": true,
+  "ocr_bytes_raw": 4096, "ocr_bytes_returned": 0, "ocr_chars": 4096,
+  "note": "screen unchanged; reuse handle screen:0123456789abcdef or request detail=full",
+  "ocr_error": null,
+  "active_window": {"id": "0x...", "title": "...", "class": "...", "pid": 123, "x": 0, "y": 0, "width": 800, "height": 600},
+  "pointer": {"x": 320, "y": 240},
+  "timestamp_ms": 1760000000000
+}</code></pre></div>
+<p>On a changed screen <code>ocr</code> contains a bounded delta (<code>+ added</code>, <code>- removed</code> lines) and <code>delta</code> carries the structured counts/lines. <code>detail:"full"</code> returns complete OCR; <code>detail:"image"</code> sets <code>image</code> with the escaped image path/metadata. The <code>screenshot</code> object and <code>path</code> are retained for hosts that want the file; the default path avoids sending image content to the model. If tesseract is unavailable, <code>screen.look</code> still succeeds: <code>ocr</code> is null and <code>ocr_error</code> explains why. <code>status</code> exposes deterministic funnel counters (<code>look_calls</code>, <code>deduped</code>, <code>changed</code>, <code>ocr_bytes_seen</code>, <code>ocr_bytes_returned</code>).</p>
+<p>Watching is explicit and bounded:</p>
+<ul>
+<li><code>screen.watch</code> captures <code>count</code> frames <code>interval_ms</code> apart (within the total budget), writes <code>&lt;path_prefix&gt;-0000.png</code>, <code>-0001.png</code>, ... and returns per-frame path/dimensions/bytes/hash/handle/<code>changed</code>/<code>deduped</code>/<code>first</code> plus <code>changed_frames</code> and <code>ocr_calls_skipped</code>. Change detection hashes the frame bytes before OCR; unchanged frames skip OCR entirely and return a deduped handle, while changed frames return compact delta OCR. Cadence stays bounded by <code>interval_ms</code> (50..=5000), frame count and total budget.</li>
+<li><code>screen.watch.start</code> starts the same capture loop in the background and returns a <code>watch_id</code>; <code>screen.watch.stop</code> stops that id (or all watches). The worker wakes in small slices so stop is prompt, and records <code>status</code> (<code>watching</code>/<code>stopped</code>/<code>completed</code>/<code>error</code>), <code>completed</code>, <code>last_path</code> and <code>error</code>.</li>
+<li><code>status</code> (and CLI <code>cedron-lab computer status</code>) shows consent categories, backend, overlay state, active watch count and the last look metadata (never OCR text) · the user-visible privacy indicator.</li>
+<li>Static operation schemas (<code>operations()</code> / <code>operation.list</code>) are computed once per process and cached; pointer clicks with <code>x</code>/<code>y</code> move and click in one call.</li>
+</ul>
+</section><section><h2 id="drawing-annotation-and-overlays">Drawing, annotation and overlays</h2>
+<p>Drawing is a validated <code>Scene</code> model rendered three ways: a live best-effort desktop overlay, saved snapshots, and deterministic mock/replay for tests.</p>
+<p>Scene elements support: <code>line</code>, <code>polyline</code>, <code>path</code> (smooth or straight), <code>freehand</code>, <code>arrow</code> (straight/elbow/curved with head), <code>rect</code>/<code>rounded-rect</code>, <code>circle</code>, <code>ellipse</code>, <code>polygon</code>, <code>star</code>, <code>diamond</code>, <code>triangle</code>, <code>text</code>/<code>label</code>, <code>callout</code>, <code>sticky</code>, <code>box</code> (title + body), <code>highlight</code>, <code>underline</code>, <code>spotlight</code>, <code>badge</code>, <code>icon</code>, <code>image</code> (embedded bounded local image file), <code>grid</code>, <code>axes</code>, <code>hud</code> (title/lines/progress bar) and <code>pointer</code> (ring, ripple, label). Common properties: <code>color</code>, <code>fill</code>, <code>stroke_width</code>, <code>font_size</code>, <code>bold</code>, <code>align</code>, <code>dashed</code>, <code>opacity</code> (0–100), <code>layer</code>, <code>z</code>, <code>group</code>, <code>id</code>, <code>ttl_ms</code>, and <code>transform</code> (<code>tx</code>, <code>ty</code>, <code>scale</code>/<code>scale_percent</code>, <code>rotate_deg</code>). Bounds: ≤400 elements, ≤4096 points per path, scene JSON ≤512 KiB, text ≤4 KiB per field, coordinates ±1,000,000, sizes ≤32,768, colors validated (<code>#rgb</code>/<code>#rgba</code>/<code>#rrggbb</code>/<code>#rrggbbaa</code> or a small named palette).</p>
+<p><code>overlay.draw</code> takes a <code>scene</code> object plus optional <code>id</code>, <code>ttl_ms</code>, <code>snapshot</code> path and <code>format</code>:</p>
+<div class="sample"><div class="bar">json<button type="button">Copy</button></div><pre class="json" tabindex="0"><code>{
+  "action": "overlay.draw",
+  "args": "{\"scene\":{\"width\":900,\"height\":520,\"elements\":[{\"shape\":\"rounded-rect\",\"x\":40,\"y\":40,\"width\":360,\"height\":120,\"radius\":16,\"color\":\"#38bdf8\",\"fill\":\"#0b1220\"},{\"shape\":\"text\",\"x\":64,\"y\":72,\"text\":\"Hello from Cedron Lab\",\"color\":\"#f8fafc\",\"font_size\":24},{\"shape\":\"arrow\",\"from\":[420,100],\"to\":[620,240],\"arrow_style\":\"curved\"},{\"shape\":\"pointer\",\"x\":620,\"y\":240,\"label\":\"here\",\"ripple\":true}]},\"snapshot\":\"/tmp/explain\"}"
+}</code></pre></div>
+<p><code>overlay.diagram</code> builds richer scenes from compact specs:</p>
+<ul>
+<li><code>flowchart</code>: <code>nodes:[{id,label,kind,color,x?,y?,width?,height?}]</code>, <code>edges:[{from,to,label?,style?}]</code>.</li>
+<li><code>mind_map</code>: <code>center</code>, <code>branches:[{label,leaves:[...]}]</code>.</li>
+<li><code>sequence</code>: <code>participants:[...]</code>, <code>messages:[{from,to,label}]</code>.</li>
+<li><code>state_machine</code>: <code>states:[...]</code>, <code>transitions:[{from,to,label}]</code>.</li>
+<li><code>architecture</code>/<code>dependency</code>: <code>nodes:[...]</code>, <code>edges:[{from,to,label?}]</code>.</li>
+<li><code>bar</code>/<code>line</code>: <code>title</code>, <code>labels</code>, <code>values</code>, <code>x,y,width,height</code>.</li>
+<li><code>pie</code>: <code>title</code>, <code>cx</code>, <code>cy</code>, <code>radius</code>, <code>slices:[{label,value}]</code>.</li>
+<li><code>steps</code>: <code>points:[{x,y,label}]</code>; <code>hud</code>: rect + <code>title</code>, <code>lines</code>, <code>progress</code>; <code>pointer</code>: <code>x</code>, <code>y</code>, <code>label</code>, <code>ripple</code>.</li>
+</ul>
+<p>Rendering:</p>
+<ul>
+<li><strong>Snapshots.</strong> <code>write_snapshot</code> writes SVG (pure std, escaped); <code>auto</code> writes SVG + HTML (pure std, fast, no subprocess); explicit <code>format:"html"</code> writes HTML embedding the SVG; explicit <code>format:"png"</code> converts through a local converter (<code>rsvg-convert</code>, <code>inkscape</code>, or ImageMagick <code>magick</code>/<code>convert</code>) and also keeps the SVG sibling. If no converter is installed, <code>format:"png"</code> reports <code>unsupported</code> instead of pretending.</li>
+<li><strong>Live overlay.</strong> The desktop overlay backend creates an X11 override-redirect window (never focused), sets <code>_NET_WM_WINDOW_TYPE_OVERLAY</code>
+<ul>
+<li><code>_NET_WM_STATE_ABOVE</code>/skip-taskbar/skip-pager, requests translucency via <code>_NET_WM_WINDOW_OPACITY</code> and an empty XShape input region so clicks pass through. Its core-X11 renderer is best-effort (text uses the <code>fixed</code> font; shapes approximate curves/images); <code>ttl_ms</code> clears it automatically.</li>
+</ul></li>
+<li><strong>Graceful degradation.</strong> Wayland/macOS/Windows sessions or any live failure fall back to saving a snapshot (a temp SVG/HTML, or PNG when <code>format:"png"</code> succeeds, when no path was supplied) and the result reports <code>"live": false</code>, <code>"fallback": "snapshot"</code>, the snapshot paths and warnings.</li>
+<li><strong>Mock/replay.</strong> <code>MockOverlay</code> records scenes/history, honours TTLs and supports clear/status; <code>ReplayOverlay</code> replays a recorded show/clear trace.</li>
+</ul>
+</section><section><h2 id="cli-cedron-lab-computer">CLI (<code>cedron-lab computer</code>)</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code># Consent: read-only for inspection, or `all`/`1` for everything
+export CEDRON_ALLOW_COMPUTER=read,input,clipboard,launch
+
+cedron-lab computer displays
+cedron-lab computer windows --json
+cedron-lab computer active
+cedron-lab computer find --title firefox
+cedron-lab computer wait-window --title "Save" --timeout 5000
+cedron-lab computer screenshot /tmp/shot.png --ocr
+cedron-lab computer screenshot /tmp/region.png --region 0,0,640,480
+cedron-lab computer focus 0x00400001
+cedron-lab computer move 0x00400001 100 80
+cedron-lab computer resize 0x00400001 900 600
+cedron-lab computer launch xterm --arg -e --arg htop
+cedron-lab computer launch https://example.com
+cedron-lab computer processes firefox
+cedron-lab computer kill 12345 --signal term
+cedron-lab computer mouse move 400 300
+cedron-lab computer mouse click --button left --count 2
+cedron-lab computer mouse drag 100 100 500 400 --duration 300
+cedron-lab computer mouse scroll down 3
+cedron-lab computer key type "hello from Cedron Lab"
+cedron-lab computer key chord ctrl+shift+t
+cedron-lab computer key press Return
+cedron-lab computer clipboard set "copied"
+cedron-lab computer clipboard get
+cedron-lab computer wait 250
+cedron-lab computer call launch '{"target":"xdg-open","args":["."]}'
+
+# Safe demos/tests with no real desktop:
+cedron-lab computer --backend mock windows
+cedron-lab computer --backend mock --json screenshot /tmp/mock.png --ocr
+cedron-lab computer --dry-run --backend auto pointer.move 10 20</code></pre></div>
+<p><code>--json</code> prints the structured envelope (or structured error and exit 1). <code>--backend mock</code> selects the in-memory demo desktop. <code>--dry-run</code> routes the call through a mock while still checking consent and validation. The CLI resolves consent from <code>CEDRON_ALLOW_COMPUTER</code> (environment then config) plus granular flags; it never self-grants.</p>
+</section><section><h2 id="cedron-and-plugins">Cedron and plugins</h2>
+<p>Plugin manifests declare <code>(capability computer)</code> and call the binding:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "desktop-demo"
+  (version "0.1.0")
+  (capability computer)
+  (hook windows () (cedron-lab/computer "window.list" "{}"))
+  (hook shot (path)
+    (cedron-lab/computer "screenshot" (string-append "{\"path\":\"" path "\"}")))
+  (hook click ()
+    (cedron-lab/computer "pointer.click" "{\"button\":\"left\"}"))
+  (hook type-demo ()
+    (cedron-lab/computer "key.type" "{\"text\":\"hello from Cedron\"}"))
+  (hook copy ()
+    (cedron-lab/computer "clipboard.set" "{\"text\":\"hello from Cedron\"}")))</code></pre></div>
+<p><code>(cedron-lab/computer action args-json)</code> takes the operation name and a JSON object string; it returns the JSON envelope string on success or an error naming the denial/validation failure. The plugin audit records capability denials; the engine audit records every call. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/examples/plugins/desktop-demo.cedr"><code>examples/plugins/desktop-demo.cedr</code></a> for a complete scripted automation (launch, screenshot+OCR, click, type, clipboard, list windows). Run it safely against the mock:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>CEDRON_ALLOW_COMPUTER=1 CEDRON_COMPUTER_BACKEND=mock \
+  cedron-lab plugin run desktop-demo demo /tmp/desktop-demo.png</code></pre></div>
+<p>The general script host (<code>cedron-project/src/script_host.rs</code>) also exposes the binding for <code>cedron run --cap computer FILE.cedr</code> (default <code>cedron.cedr</code>/<code>config.cedr</code> capabilities do <strong>not</strong> include <code>computer</code>).</p>
+<p>The rich drawing/observation DSL lives in Cedron itself (<code>cedron-computer-script/src/std/computer.cedr</code>, preloaded as <code>computer_dsl::PRELUDE</code> next to <code>std/desktop.cedr</code> and available as module <code>std/computer</code>). It is pure Cedron on top of <code>cedron-lab/computer</code>: JSON-safe scene helpers (<code>computer/scene</code>, <code>computer/obj</code>), shape constructors (<code>computer/rect</code>, <code>computer/rounded-rect</code>, <code>computer/line</code>, <code>computer/arrow</code>, <code>computer/polyline</code>, <code>computer/path</code>, <code>computer/freehand</code>, <code>computer/circle</code>, <code>computer/ellipse</code>, <code>computer/polygon</code>, <code>computer/star</code>, <code>computer/diamond</code>, <code>computer/triangle</code>, <code>computer/text</code>, <code>computer/callout</code>, <code>computer/sticky</code>, <code>computer/box</code>, <code>computer/highlight</code>, <code>computer/underline</code>, <code>computer/spotlight</code>, <code>computer/badge</code>, <code>computer/icon</code>, <code>computer/image</code>, <code>computer/grid</code>, <code>computer/axes</code>, <code>computer/hud</code>, <code>computer/pointer-highlight</code>), modifiers (<code>computer/with-layer</code>, <code>with-id</code>, <code>with-group</code>, <code>with-opacity</code>, <code>with-ttl</code>, <code>with-color</code>, <code>with-fill</code>, <code>with-font</code>, <code>with-transform</code>), scene actions (<code>computer/draw-scene</code>, <code>computer/draw-elements</code>, <code>computer/timed-show</code>, <code>computer/clear</code>, <code>computer/look</code>, <code>computer/watch</code>, <code>computer/start-watch</code>, <code>computer/stop-watch</code>, <code>computer/status</code>) and diagram builders (<code>computer/flowchart</code>, <code>computer/mind-map</code>, <code>computer/sequence-diagram</code>, <code>computer/state-machine</code>, <code>computer/architecture</code>, <code>computer/bar-chart</code>, <code>computer/line-chart</code>, <code>computer/pie-chart</code>, <code>computer/steps</code>, <code>computer/hud-panel</code>, <code>computer/pointer-diagram</code>, generic <code>computer/diagram</code>). The Rust engine owns validation/security/rendering; the Cedron module is an extensible composition layer, scripts may redefine or add helpers and macros freely.</p>
+<p><code>examples/plugins/computer-canvas.cedr</code> demonstrates drawing an annotated scene, flowchart, bar chart, HUD panel and screen look, all against the mock desktop:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>CEDRON_ALLOW_COMPUTER=all CEDRON_COMPUTER_BACKEND=mock   cedron-lab plugin run computer-canvas storyboard /tmp/canvas
+CEDRON_ALLOW_COMPUTER=read,draw CEDRON_COMPUTER_BACKEND=mock   cedron-lab plugin run computer-canvas diagram /tmp/flow</code></pre></div>
+<p>Alongside it, <code>cedron-computer-script/src/desktop.rs</code> provides the friendlier <code>desktop/*</code> bindings and the <code>std/desktop.cedr</code> prelude (also granted per script/plugin via <code>desktop-observe</code> / <code>desktop-control</code> / <code>(capability desktop-observe|desktop-control)</code>), implemented over the same engine and consent.</p>
+<h3 id="extending-automations">Extending automations</h3>
+<p>Write hooks in Cedron on top of these bindings. Keep JSON arguments as strings, use <code>string-append</code> to compose paths/text (or write a small helper that JSON-escapes input), and return the result or selected fields. Plugins can export tools (<code>(tool name "description")</code>) so the agent/UI can invoke an automation by name. Because every call is validated by the engine, a hook cannot bypass consent or argument bounds; to widen what a script can do, the operator widens <code>CEDRON_ALLOW_COMPUTER</code>, not the script.</p>
+</section><section><h2 id="agent--scheduler-tool">Agent / Scheduler tool</h2>
+<p><code>Tool::Computer { action, args }</code> is a first-class agent tool (native schema <code>computer</code>, with <code>action</code> and JSON <code>args</code>). It is offered <strong>only</strong> when the host installs the computer seam on the <code>Conductor</code> (<code>conductor.computer</code>) and the turn has tool authority:</p>
+<ul>
+<li><code>cedron-project/src/computer.rs</code> exposes <code>setting()</code>, <code>enabled()</code> and <code>tool(action, args)</code> over <code>cedron-computer</code>.</li>
+<li>The main agent session installs the seam when <code>CEDRON_ALLOW_TOOLS=1</code> and <code>enabled()</code> (consent granted and backend constructible).</li>
+<li>Scheduler's working turn installs it when <code>enabled()</code>; without consent the schema is absent so the model is never offered a tool that can only refuse.</li>
+<li>Panel <code>solve</code> leaves and other isolated hosts keep <code>computer: None</code>.</li>
+</ul>
+<p>Execution returns the JSON envelope string or <code>error: ...</code>; the tool contract is appended to the system prompt only when the seam is present. Progress uses the bounded label <code>"using the computer"</code> (<code>progress.rs</code> <code>doing</code>) and the evidence summary <code>Computer · &lt;action&gt; · N bytes returned</code>.</p>
+<p>Typical agent calls:</p>
+<div class="sample"><div class="bar">json<button type="button">Copy</button></div><pre class="json" tabindex="0"><code>{"action":"operation.list","args":"{}"}
+{"action":"window.find","args":"{\"title\":\"Notes\"}"}
+{"action":"screen.look","args":"{\"ocr\":true}"}
+{"action":"screen.watch","args":"{\"count\":3,\"interval_ms\":200,\"path_prefix\":\"/tmp/frames\"}"}
+{"action":"overlay.diagram","args":"{\"kind\":\"flowchart\",\"spec\":{\"nodes\":[{\"id\":\"a\",\"label\":\"Read\"},{\"id\":\"b\",\"label\":\"Write\"}],\"edges\":[{\"from\":\"a\",\"to\":\"b\"}]},\"snapshot\":\"/tmp/flow\"}"}
+{"action":"overlay.draw","args":"{\"scene\":{\"elements\":[{\"shape\":\"pointer\",\"x\":100,\"y\":120,\"label\":\"click here\"}]},\"ttl_ms\":3000}"}
+{"action":"pointer.click","args":"{\"x\":100,\"y\":120}"}</code></pre></div>
+<p>To see the screen while talking, the model calls <code>screen.look</code> and reads the compact OCR text/delta + handle + structured metadata; it reuses handles for unchanged screens and requests <code>detail:"full"</code>/<code>detail:"image"</code> only when needed. To show/explain something or create diagrams/art, it calls <code>overlay.diagram</code>/<code>overlay.draw</code> with a snapshot path (and gets the snapshot path back even when no live overlay is available). Every screen read and drawing action is audited and respects the <code>read</code>/<code>draw</code> consent categories; <code>status</code> reports when viewing or drawing is active.</p>
+<p>The shared turn governor routes computer requests on every surface (normal chats, Scheduler, Portfolio/Telegram, and native/parsed conductor loops): conceptual computer questions answer <code>quick</code> without desktop interaction; screen-context questions <code>inspect</code>/<code>retrieve</code> with compact <code>screen.look</code>; direct click/type/launch/draw actions take the bounded <code>work</code> fast path with a short funnel guidance note (tight evidence budget, reuse handles/schemas); destructive or ambiguous computer actions <code>clarify</code>; and the Rust host enforces these routes even if a Cedron policy returns otherwise. The policy lives in <code>cedron-agent/src/turn_governor.cedr</code>/<code>.rs</code> and <code>context_policy.cedr</code>/<code>.rs</code> (computer observations fold aggressively and exact duplicates drop to a recall pointer). Static tool schemas are cached on the Rust side and the computer tool contract points at the compact funnel so simple actions add minimal prompt overhead.</p>
+</section><section><h2 id="testing-and-sandboxing">Testing and sandboxing</h2>
+<ul>
+<li>Unit tests in <code>cedron-computer</code> cover JSON parsing, policy parsing, argument validation, default-deny and audit redaction, mock operations, find/wait helpers, dry-run, recording/replay and Linux output parsers. They touch no display or external process.</li>
+<li>Additional unit tests cover scenes/validation, SVG/HTML snapshots, diagram builders, mock/replay overlays, <code>screen.look</code>/watch budgets/change detection, the compact funnel (fingerprint dedupe, changed-line deltas, <code>detail=full|image</code> escalation, skipped OCR on unchanged watch frames), pointer.click x/y fast path, async watch start/stop and the privacy status object.</li>
+<li><code>cargo run --offline --locked -p cedron-computer --example computer_funnel</code> runs the deterministic mock-only look/dedupe/delta/draw/click benchmark.</li>
+<li>Plugin contract tests (<code>cedron-plugin/src/computer_tests.rs</code>) verify capability denial + audit and exercise both example plugins (<code>desktop-demo.cedr</code>, <code>computer-canvas.cedr</code>) against <code>MockBackend</code> and <code>MockOverlay</code>, serialized behind an environment mutex.</li>
+<li>Desktop integration tests (<code>cedron-computer/tests/desktop_e2e.rs</code>) start a private <code>Xvfb</code> display, launch a small X client on it, and exercise window listing/focus/move/resize/minimize/maximize/close, pointer/keyboard input, screenshots and clipboard. They never use the developer's <code>DISPLAY</code> or real desktop; tools are invoked against the private display. Tests requiring a missing tool skip or report the limitation; <code>Xvfb</code> and the relevant X tools are required for the suite to run.</li>
+</ul>
+<p>Run focused checks with the workspace offline/locked toolchain:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo test -p cedron-computer --offline
+cargo test -p cedron-plugin --lib --offline computer
+cargo test -p cedron-project --lib --offline script_host</code></pre></div>
+</section><section><h2 id="writing-a-custom-backend">Writing a custom backend</h2>
+<p>Implement <code>cedron_computer::ComputerBackend</code> for your platform/session:</p>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>use cedron_computer::{ComputerBackend, Result, WindowInfo};
+
+struct MyBackend;
+
+impl ComputerBackend for MyBackend {
+    fn name(&amp;self) -&gt; &amp;str { "my-backend" }
+    fn list_windows(&amp;self) -&gt; Result&lt;Vec&lt;WindowInfo&gt;&gt; {
+        // run your native API/tool with argument vectors, bounded time/output
+        Ok(Vec::new())
+    }
+}</code></pre></div>
+<p>Leave unsupported methods at their default (they return a clear <code>unsupported</code> error). Keep the backend free of policy checks, the engine owns consent and audit · and never shell-interpolate paths, window titles, keys or typed text. For a new platform, wire it in <code>cedron-computer/src/lib.rs</code> <code>platform_backend</code>/<code>select_backend</code>; for tests, inject any <code>Arc&lt;dyn ComputerBackend&gt;</code> into <code>Computer::new(backend, policy)</code> or use <code>MockBackend</code>/<code>RecordingBackend</code>/<code>ReplayBackend</code>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-capabilities.html"><small>Previous</small>Capabilities</a><a href="wiki-cedron-lab-cost.html"><small>Next</small>Cost transparency</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/COMPUTER.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#capabilities-consent-and-safety">Capabilities, consent and safety</a><a href="#platform-backends-and-limits">Platform backends and limits</a><a href="#operations-reference">Operations reference</a><a href="#seeing-the-screen-observation">Seeing the screen (observation)</a><a href="#drawing-annotation-and-overlays">Drawing, annotation and overlays</a><a href="#cli-cedron-lab-computer">CLI ( cedron-lab computer )</a><a href="#cedron-and-plugins">Cedron and plugins</a><a href="#agent--scheduler-tool">Agent / Scheduler tool</a><a href="#testing-and-sandboxing">Testing and sandboxing</a><a href="#writing-a-custom-backend">Writing a custom backend</a></aside></div></body></html>

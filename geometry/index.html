@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geometry Lab · Interactive geometry workspace</title>
+<meta name="theme-color" content="#183f36">
+<meta name="description" content="Geometry Lab is a local, offline-first geometry workspace with a draggable construction canvas, live measurements, symbolic receipts, guided lessons, theorems and an approval-first geometry agent. Built with Cedron.">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mark.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skipLink" href="#workspace">Skip to canvas</a>
+
+<header class="topbar">
+  <div class="brandGroup">
+    <a class="brand" href="/collection.html" title="Back to the Cedron Collection">
+      <img src="mark.svg" width="36" height="36" alt="">
+      <span class="brandText">Geometry Lab</span>
+    </a>
+    <a class="homeLink" href="/" title="Cedron home" aria-label="Cedron home">⌂</a>
+  </div>
+
+  <div class="projectBar" role="group" aria-label="Project">
+    <label class="srOnly" for="projects">Active project</label>
+    <select id="projects" aria-label="Active project"></select>
+    <button id="newProject" type="button" title="Create a new blank construction">＋ New</button>
+    <button id="projectsManage" type="button" title="Open, rename or delete projects">Projects</button>
+    <span id="saveState" class="saveState" role="status" aria-live="polite">Saved locally</span>
+  </div>
+
+  <div class="headerActions" role="group" aria-label="File and view controls">
+    <button id="exportBtn" type="button" title="Download this construction as a .geom.cedr datum">Export</button>
+    <button id="importBtn" type="button" title="Import a .geom.cedr file">Import</button>
+    <input id="importFile" type="file" accept=".cedr,.geom.cedr,text/plain" hidden>
+    <button id="themeBtn" type="button" title="Switch between field paper and night" aria-pressed="false">Night</button>
+    <button id="toggleLeft" class="headerToggle" type="button" title="Show or hide lessons and theorems" aria-controls="left" aria-expanded="true">Lessons</button>
+    <button id="toggleRight" class="headerToggle" type="button" title="Show or hide symbolic orbit and agent" aria-controls="right" aria-expanded="true">Studio</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="drawerBackdrop" class="drawerBackdrop" hidden></div>
+
+  <aside id="left" class="panel left" aria-label="Lessons and theorem references">
+    <div class="panelHead">
+      <div class="tabs" role="tablist" aria-label="Study panels">
+        <button id="tabLessons" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="lessonsPane">Lessons</button>
+        <button id="tabTheorems" class="tab" type="button" role="tab" aria-selected="false" aria-controls="theoremsPane">Theorems</button>
+      </div>
+      <button id="closeLeft" class="iconBtn panelClose" type="button" aria-label="Hide lessons and theorems panel" title="Hide panel">×</button>
+    </div>
+
+    <section id="lessonsPane" class="panelPane" role="tabpanel" aria-labelledby="tabLessons">
+      <div id="lessonListView">
+        <p class="panelIntro">Guided constructions. Pick a lesson to set up its goal, steps and hints, then build on the canvas. The goal check runs against your construction.</p>
+        <div id="lessonList" class="lessonList"></div>
+      </div>
+      <div id="lessonDetail" class="lessonDetail" hidden></div>
+    </section>
+
+    <section id="theoremsPane" class="panelPane" role="tabpanel" aria-labelledby="tabTheorems" hidden>
+      <p class="panelIntro">Reference notes for the ideas you are constructing.</p>
+      <label class="searchLabel" for="theoremSearch">Search theorems
+        <input id="theoremSearch" type="search" placeholder="e.g. Thales, midpoint, angle…" autocomplete="off">
+      </label>
+      <div id="theoremList" class="theoremList"></div>
+    </section>
+
+    <div id="catalogStatus" class="catalogStatus finePrint" role="status"></div>
+  </aside>
+
+  <section id="workspace" class="workspace" aria-label="Geometry workspace">
+    <div class="toolbar">
+      <div id="toolButtons" class="toolButtons" role="toolbar" aria-label="Construction tools"></div>
+      <div class="toolbarEnd" role="group" aria-label="Editing and view controls">
+        <button id="undoBtn" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
+        <button id="redoBtn" type="button" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+        <button id="clearBtn" type="button" title="Clear the canvas (undoable)">Clear</button>
+        <label class="snapToggle" title="Snap new points to existing points and the grid (hold Alt to bypass)">
+          <input id="snapToggle" type="checkbox" checked> Snap
+        </label>
+        <button id="fitBtn" type="button" title="Fit the construction in view (0)">Fit</button>
+        <button id="shortcutsBtn" type="button" title="Keyboard shortcuts">Keys</button>
+      </div>
+    </div>
+
+    <div id="transformBar" class="transformBar" hidden aria-label="Transform options"></div>
+    <div id="toolHint" class="toolHint" role="status" aria-live="polite"></div>
+
+    <div id="canvasWrap" class="canvasWrap">
+      <svg id="board" class="board" role="img" aria-label="Interactive geometry canvas" tabindex="0"></svg>
+      <div class="zoomControls" role="group" aria-label="Zoom controls">
+        <button id="zoomIn" type="button" title="Zoom in" aria-label="Zoom in">＋</button>
+        <button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="zoomFit" type="button" title="Fit construction (0)" aria-label="Fit view">⤢</button>
+      </div>
+    </div>
+
+    <div id="measureStrip" class="measureStrip" aria-live="polite">
+      <div id="selectionInfo" class="selectionInfo">Select a point or shape to inspect it. Drag free points to watch measurements change live.</div>
+      <div class="engineStrip">
+        <span id="engineBadge" class="badge">Connecting engine…</span>
+        <span id="statusMsg" class="statusMsg" role="status" aria-live="polite">Ready.</span>
+      </div>
+    </div>
+  </section>
+
+  <aside id="right" class="panel right" aria-label="Symbolic orbit and agent">
+    <div class="panelHead rightHead">
+      <h2 class="panelTitle">Orbit &amp; Agent</h2>
+      <button id="closeRight" class="iconBtn panelClose" type="button" aria-label="Hide orbit and agent panel" title="Hide panel">×</button>
+    </div>
+
+    <section class="orbitPanel" aria-label="Symbolic orbit">
+      <details id="orbitDetails" class="orbitDetails" open>
+        <summary class="sectionSummary"><span>Symbolic orbit</span><span id="factCount" class="pill">0 facts</span></summary>
+        <div class="orbitBody">
+          <div id="selectionCard" class="selectionCard" hidden></div>
+
+          <form id="symbolicForm" class="symbolicForm" autocomplete="off">
+            <label for="symbolicInput">Symbolic query</label>
+            <div class="inlineForm">
+              <input id="symbolicInput" type="text" placeholder="Ask about area, equation, o[]o receipts…">
+              <button type="submit" title="Send this query to the engine when supported">Ask</button>
+            </div>
+          </form>
+          <div id="symbolicResult" class="symbolicResult" hidden></div>
+
+          <div class="orbitSection">
+            <div class="orbitSectionHead"><h3>Facts &amp; proof receipts</h3><span id="factsSource" class="finePrint">engine</span></div>
+            <ul id="factsList" class="factsList"></ul>
+          </div>
+          <div id="orbitIdentities" class="orbitSection" hidden>
+            <h3>Orbit identities</h3>
+            <ul id="orbitIdentitiesList" class="factsList"></ul>
+          </div>
+          <div class="orbitSection">
+            <h3>Engine measures</h3>
+            <div id="engineMeasures" class="engineMeasures"></div>
+          </div>
+          <div id="issuesBox" class="issuesBox" hidden>
+            <h3>Issues</h3>
+            <ul id="issuesList"></ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="agentPanel" aria-label="Geometry agent chat">
+      <details id="agentDetails" class="agentDetails" open>
+        <summary class="sectionSummary"><span>Agent chat</span><span id="agentStatus" class="pill" role="status" aria-live="polite">Idle</span></summary>
+        <div class="agentBody">
+          <p class="agentNote">Chat and plan before asking for a construction. Scene edits wait for your approval. Memory keeps the last 12 messages. Deterministic and offline by default.</p>
+          <label class="fieldLabel" for="agentContext">Agent context</label>
+          <textarea id="agentContext" rows="2" placeholder="Notes for the agent: lesson goal, naming, constraints…" aria-label="Agent context notes"></textarea>
+          <div id="agentTranscript" class="agentTranscript" aria-live="polite"></div>
+          <div id="agentAnswer" class="agentAnswer" hidden></div>
+          <section id="agentPending" class="agentPending" hidden aria-label="Confirmation required">
+            <strong>Confirmation required</strong>
+            <p>This scene change has not run. Approve to apply it or deny to discard it.</p>
+            <pre id="agentPendingView"></pre>
+            <pre id="agentPreview" hidden></pre>
+            <div class="row">
+              <button id="agentApprove" class="primary" type="button">Approve</button>
+              <button id="agentDeny" type="button">Deny</button>
+            </div>
+          </section>
+          <form id="agentForm" class="agentForm" autocomplete="off">
+            <label class="srOnly" for="agentInput">Message to the geometry agent</label>
+            <input id="agentInput" type="text" placeholder="Plan a construction, ask a question, or describe an edit first…">
+            <div class="agentButtons">
+              <button id="agentSend" class="primary" type="submit">Send</button>
+              <button id="agentPlan" type="button" title="Ask for a plan without changing the scene">Plan</button>
+              <button id="agentSummarize" type="button" title="Summarize the conversation">Summarize</button>
+              <button id="agentReset" type="button" title="Start a new agent chat">Reset</button>
+            </div>
+          </form>
+          <details id="agentAuditDetails" class="agentAudit">
+            <summary>Plan &amp; audit</summary>
+            <div id="agentPlanView" class="agentPlanView" hidden></div>
+            <pre id="agentAudit">No agent activity yet.</pre>
+          </details>
+        </div>
+      </details>
+    </section>
+  </aside>
+</main>
+
+<dialog id="shortcutsDialog" class="dialog" aria-labelledby="shortcutsTitle">
+  <div class="dialogHead">
+    <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+    <form method="dialog"><button class="iconBtn" type="submit" aria-label="Close shortcuts">×</button></form>
+  </div>
+  <div class="shortcutGrid">
+    <div><kbd>V</kbd><span>Select / drag</span></div>
+    <div><kbd>P</kbd><span>Point</span></div>
+    <div><kbd>S</kbd><span>Segment</span></div>
+    <div><kbd>L</kbd><span>Line</span></div>
+    <div><kbd>C</kbd><span>Circle</span></div>
+    <div><kbd>G</kbd><span>Polygon</span></div>
+    <div><kbd>M</kbd><span>Midpoint</span></div>
+    <div><kbd>I</kbd><span>Intersection</span></div>
+    <div><kbd>N</kbd><span>Perpendicular</span></div>
+    <div><kbd>R</kbd><span>Parallel</span></div>
+    <div><kbd>A</kbd><span>Angle</span></div>
+    <div><kbd>F</kbd><span>Reflect</span></div>
+    <div><kbd>T</kbd><span>Rotate</span></div>
+    <div><kbd>Y</kbd><span>Translate</span></div>
+    <div><kbd>X</kbd><span>Delete tool</span></div>
+    <div><kbd>Del</kbd><span>Delete selection</span></div>
+    <div><kbd>Ctrl Z</kbd><span>Undo</span></div>
+    <div><kbd>Ctrl Shift Z</kbd><span>Redo</span></div>
+    <div><kbd>Ctrl S</kbd><span>Save workspace</span></div>
+    <div><kbd>F2</kbd><span>Rename selection</span></div>
+    <div><kbd>0</kbd><span>Fit view</span></div>
+    <div><kbd>+ / −</kbd><span>Zoom in / out</span></div>
+    <div><kbd>Enter</kbd><span>Close polygon</span></div>
+    <div><kbd>Esc</kbd><span>Cancel / select tool</span></div>
+    <div><kbd>Space + drag</kbd><span>Pan canvas</span></div>
+    <div><kbd>Wheel</kbd><span>Zoom at pointer</span></div>
+    <div><kbd>Alt</kbd><span>Bypass snapping while placing</span></div>
+  </div>
+  <p class="finePrint">Drag empty canvas to pan in any tool. Right-click is disabled on the canvas.</p>
+</dialog>
+
+<dialog id="projectsDialog" class="dialog" aria-labelledby="projectsTitle">
+  <div class="dialogHead">
+    <h2 id="projectsTitle">Projects</h2>
+    <form method="dialog"><button class="iconBtn" type="submit" aria-label="Close projects">×</button></form>
+  </div>
+  <p class="finePrint">Projects are saved in this browser only. Export a <code>.geom.cedr</code> file to move a construction to another device.</p>
+  <div id="projectList" class="projectList"></div>
+  <form id="projectRenameForm" class="projectRenameForm" autocomplete="off">
+    <label for="projectRenameInput">Rename active project</label>
+    <div class="inlineForm">
+      <input id="projectRenameInput" type="text" maxlength="80">
+      <button type="submit">Rename</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

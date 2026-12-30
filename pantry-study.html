@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing Pantry · FMZBL Lab</title>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css"><link rel="stylesheet" href="pantry.css">
+<script defer src="commons.js"></script><script type="module" src="pantry-study.mjs"></script>
+</head><body class="lab-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+
+<div id="history">
+<h1>Testing Pantry</h1>
+<p class="lead">When supplies run short, which distribution rule works best?</p>
+<p>We used June lunch counts to simulate July deliveries across 1,468 Texas summer meal sites. We first compared each delivery with the lunches actually served. Compared with an equal split, Pantry left fewer lunches uncovered overall but more sites short. Dividing boxes in proportion to June usage came close to Pantry on both measures.</p>
+<label>Available boxes
+<select id="supply"><option value="75">75% of estimate</option><option value="100">100% of estimate</option></select></label>
+<div id="results" aria-live="polite">Loading comparisons…</div>
+<details id="replay"><summary>Recalculate the study with Cedron</summary>
+<p>The program starts with the public lunch counts. It uses Orbit to work backward from estimated demand, assigns whole boxes under three rules and calculates the range of possible outcomes.</p>
+<button type="button" id="run-replay" disabled>Run both supply levels</button>
+<p id="replay-status" role="status"></p>
+<p><a href="pantry-texas.cedr" download>Download all 229 groups</a> or <a href="pantry-replay.cedr" download>try the editable 28-site example</a>. Both files include their inputs. In the Cedron Lab terminal, run <code>cedr --safe pantry-texas.cedr</code> to calculate the totals offline.</p>
+<p>The first output row is for 75% supply and the second is for 100%. Read each row in the order of the <a href="pantry-results.csv" download>results spreadsheet</a> starting with the boxes column. The first four numbers are boxes, lunches served, Pantry’s gap and sites short.</p>
+</details>
+<p>In our <a href="pantry.html?case=texas">28-site example</a>, proportional distribution did slightly better with the original supply. It left 6,050 lunches uncovered against Pantry’s 6,062. Equal distribution left 8,541 uncovered but fell short at just 16 sites versus 21 for each of the other rules.</p>
+<details><summary>How the limits are calculated</summary>
+<p>At a site with two possible shipments, compare how many requests each shipment covers. The smallest and largest differences occur at the recorded lunch count or once requests reach the larger shipment. We add the lowest differences across sites, then the highest. These limits allow each site to have a different number of unrecorded requests.</p>
+<p>In the group results file, <code>equal_low</code> and <code>equal_high</code> give the range of extra units Pantry covers compared with equal distribution. Negative values favor the other rule. The <code>siteLow</code> and <code>siteHigh</code> columns count how many fewer sites fall short under Pantry. The proportional columns follow the same convention.</p>
+<p><a href="pantry-trial.html#later">Check a delivery with incomplete records</a></p></details>
+<h2>What the comparison measures</h2>
+<p>We matched June and July 2024 claims by sponsor, program and site ID in the <a href="https://data.texas.gov/dataset/2024-Monthly-SFSP-SSO-Summer-Meals-and-Snacks/ydiz-jsn2" target="_blank" rel="noopener">Texas Department of Agriculture’s summer meal records</a>. Sites needed positive June lunch counts and service days in both months. We grouped sites by sponsor, program and July lunch days, then kept groups of 3 to 50. This assumes the July schedule was known.</p>
+<p>Each group starts empty. A hypothetical box supplies 12 lunches. Orbit finds the whole boxes each site needs for July’s service days at June’s daily average rounded up. We sum those boxes and take either the full amount or 75% rounded down. All three rules distribute the same number within each group.</p>
+<ul>
+<li>Pantry gives the next box to the site with the fewest estimated days left. A tie favors the larger gain in days, then the lower site ID.</li>
+<li>Equal gives each site the same number, with leftovers in site ID order.</li>
+<li>Proportional uses each site’s share of the unrounded June daily rates. It rounds down and gives remaining boxes to the largest fractional remainders, breaking ties by site ID.</li>
+</ul>
+<p>A gap counts July lunches served above a site’s simulated supply. Surplus at another site cannot offset it. The 937,336 recorded lunches describe service. These simulations cannot establish unmet demand, actual shortages or the effect of changing deliveries. The original 28-site example is included in the totals.</p>
+<p><a href="pantry-cohorts.json" download>Download site records</a> · <a href="pantry-results.csv" download>Download group results</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/fmzbl-studio.github.io/blob/main/tools/benchmark-pantry.mjs">Reproduce the comparison</a></p>
+<p><a href="pantry.html">Plan a delivery</a></p>
+</div></main></body></html>

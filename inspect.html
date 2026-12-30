@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plugin triage · FMZBL Lab</title>
+<meta name="description" content="Inspect a .cedr plugin file or project folder locally in your browser: manifest fields, declared capabilities, hooks, settings, tools, pages, imports, syntax balance and bundle limits. Static triage, not a security audit.">
+<link rel="canonical" href="https://fmzbl.com/inspect.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="inspect.css">
+<script defer src="launch.js"></script><script defer src="inspect.js"></script><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css"></head><body class="support-page" data-app>
+<a class="skip" href="#main">Skip to content</a>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+
+<main id="main">
+<section class="design-inspect page-hero inspect-hero">
+  <h1>Inspect a plugin before installing it</h1>
+  <p class="lede">Review a plugin’s declared permissions, actions and dependencies before installation. The browser reads the files locally without running the plugin.</p>
+  <p class="disclaimer" role="note"><span class="disclaimer-mark" aria-hidden="true">!</span><span>Static triage, not a security audit. Confirm every plugin with <code>cedron-lab plugin check</code> and review the source in Cedron Lab before installing.</span></p>
+  <div class="hero-actions">
+    <a class="action" href="#bench">Open the triage bench ↓</a>
+    <a class="action action-quiet" href="collection.html">Plugin workshop</a>
+    <a class="text-link" href="wiki-plugin-api.html">Plugin API reference</a>
+  </div>
+</section>
+
+<section class="triage-section" id="bench" aria-labelledby="bench-title">
+  <div class="section-head triage-head">
+    <h2 id="bench-title">Load a package. Read its declarations.</h2>
+    <p class="lede">Drop a single <code>.cedr</code> manifest or a whole project folder. The bench parses the text, maps what the manifest asks for, and checks the bundle rules the host enforces.</p>
+  </div>
+
+  <noscript><p class="noscript">This bench needs JavaScript to read and parse files inside your browser. Nothing is uploaded. You can still run <code>cedron-lab plugin check &lt;path&gt;</code> in Cedron Lab or the terminal.</p></noscript>
+
+  <div class="triage-layout">
+    <div class="triage-input">
+      <div class="dropzone" id="dropzone" role="group" aria-labelledby="drop-title" aria-describedby="drop-hint">
+        <div class="drop-mark" aria-hidden="true"><span></span><span></span></div>
+        <div class="drop-copy">
+          <h3 id="drop-title">Drop a .cedr file or plugin folder</h3>
+          <p id="drop-hint">Drag a single manifest or a project folder here, or choose one below. A project folder should keep <code>plugin.cedr</code> at its root.</p>
+        </div>
+        <div class="input-actions" role="group" aria-label="Choose a plugin package">
+          <label class="action file-action"><span>Choose .cedr file</span><input class="sr-only" id="file-input" type="file" accept=".cedr"></label>
+          <label class="action action-quiet file-action"><span>Choose project folder</span><input class="sr-only" id="folder-input" type="file" webkitdirectory multiple></label>
+          <button class="action action-quiet" type="button" id="load-sample">Load sample</button>
+        </div>
+      </div>
+
+      <p class="status-line" id="triage-status" role="status" aria-live="polite">No package loaded yet. Load the sample or choose a .cedr file or project folder.</p>
+
+      <div class="sample-card" id="sample-card" hidden>
+        <div class="sample-head"><strong>Sample project</strong><span class="mini-tag">note-desk/ · 2 files</span></div>
+        <p class="sample-note">A small stateful plugin project with one capability, two hooks, settings and one include. The bench reads these files exactly as if you had dropped the folder; it does not run them.</p>
+        <p class="sample-file">plugin.cedr</p>
+        <pre class="sample-code" id="sample-code" tabindex="0" aria-label="Sample plugin.cedr manifest"></pre>
+        <p class="sample-file">lib/helper.cedr</p>
+        <pre class="sample-code sample-code-short" id="sample-helper" tabindex="0" aria-label="Sample lib/helper.cedr"></pre>
+      </div>
+
+      <ul class="bench-facts" aria-label="Bench facts">
+        <li><strong>Runs here</strong><span>Reading and parsing happen in this tab. Nothing is uploaded.</span></li>
+        <li><strong>No execution</strong><span>Host hooks are never called and plugin code is never evaluated.</span></li>
+        <li><strong>Host handoff</strong><span>The report ends with the exact <code>cedron-lab plugin check</code> command to run next.</span></li>
+      </ul>
+    </div>
+
+    <div class="triage-results" id="results-panel" aria-label="Triage results">
+      <div class="results-empty" id="results-empty">
+        <h2>Reports appear here.</h2>
+        <p>Load a <code>.cedr</code> file, a plugin folder or the sample. The report lists what the package declares, what it points to and which host limits it could trip.</p>
+        <ul class="empty-facts">
+          <li>Parsed as text, never executed</li>
+          <li>Files stay in this browser tab</li>
+          <li>Static triage, not a security audit</li>
+        </ul>
+      </div>
+      <div class="report" id="report" role="region" aria-labelledby="report-title" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="triage-section triage-reading" aria-labelledby="reading-title">
+  <div class="section-head">
+    <h2 id="reading-title">What the bench can and cannot tell you.</h2>
+    <p class="lede">The report is a reading aid for source review. It shortens the first pass over an unfamiliar plugin; it does not replace the host validator or your own review in Cedron Lab.</p>
+  </div>
+  <div class="read-grid">
+    <article class="read-card">
+<small>Static parse</small>
+      <h3>What it reads</h3>
+      <p>Manifest clauses, capability requests, hook, setting, page and tool names, import and include paths, parenthesis and string balance, plus file sizes, paths and directory depth.</p>
+      <p class="read-note">Comments (<code>;</code>) and string contents are skipped when balancing parentheses, with backslash escapes honored.</p>
+    </article>
+    <article class="read-card">
+<small>Limits</small>
+      <h3>What it cannot prove</h3>
+      <p>Capabilities are requests enforced by the host, not proof of safety. Balance checks are not a compiler. Symlinks and special files are invisible to the browser File API, so this bench cannot detect them.</p>
+      <p class="read-note">A short report means few static findings, never an approval.</p>
+    </article>
+    <article class="read-card">
+<small>Host check</small>
+      <h3>How to confirm</h3>
+      <p>Run <code>cedron-lab plugin check</code> on the file or folder, review the source in Cedron Lab, then try hooks with <code>cedron-lab plugin try</code>. Install only after that review.</p>
+      <p class="read-links"><a href="collection.html">Plugin workshop</a><a href="wiki-plugin-api.html">Plugin API reference</a></p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="lab-end" id="company"></footer>
+</body></html>

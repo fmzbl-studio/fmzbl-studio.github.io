@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cedron Lab plugin framework · FMZBL Lab wiki</title>
+<meta name="description" content="The Cedron Lab plugin framework · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-plugin-framework.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="the-cedron-lab-plugin-framework">The Cedron Lab plugin framework</h1>
+<p class="lead">The framework connects plugin code to Cedron Lab. Installation scope determines where a tool is available. Hooks define how it responds to events, and permissions determine which parts of the project it can access.</p>
+<p><a href="wiki-cedron-plugins-reference.html">Plugin reference</a> · <a href="wiki-cedron-lab-workshop.html">Workshop</a></p>
+<p>A hook connects a plugin to an event. A terminal command, form submission, schedule or Scheduler action can call the same hook.</p>
+<table>
+<thead>
+<tr>
+<th>If you want to...</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write your first plugin and see the commands</td>
+<td><a href="wiki-cedron-plugins-reference.html">Plugins</a></td>
+</tr>
+<tr>
+<td>Build a plugin with your own rules</td>
+<td><a href="wiki-cedron-lab-workshop.html">Git title checker workshop</a></td>
+</tr>
+<tr>
+<td>Install a plugin for a client</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#installation-and-data">Installation and data</a></td>
+</tr>
+<tr>
+<td>Publish and receive events</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#extension-points">Extension points</a></td>
+</tr>
+<tr>
+<td>Change how Scheduler handles messages</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#conversation-routing">Conversation routing</a></td>
+</tr>
+<tr>
+<td>Build a live visual interface</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#a-live-desktop-monitor">Working example</a> and <a href="wiki-cedron-lab-ui-reference.html">UI reference</a></td>
+</tr>
+<tr>
+<td>Use Cedron and typed AI workflows together</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#two-languages-in-one-hook">Two languages in one hook</a></td>
+</tr>
+<tr>
+<td>Find API forms, limits and host procedures</td>
+<td><a href="wiki-cedron-plugins-reference.html#api-1">API reference</a></td>
+</tr>
+<tr>
+<td>See software development examples</td>
+<td><a href="wiki-cedron-lab-programming-plugins.html">Programming guide</a></td>
+</tr>
+<tr>
+<td>Package, test and maintain a plugin</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#release-checklist">Release checklist</a></td>
+</tr>
+<tr>
+<td>Share Cedron with configuration scripts</td>
+<td><a href="wiki-cedron-lab-plugin-framework.html#shared-capability-model">Shared capability model</a></td>
+</tr>
+</tbody>
+</table>
+<section><h2 id="shared-capability-model">Shared capability model</h2>
+<p>The same Cedron engine serves every scriptable surface of Cedron Lab, not only plugin files. <code>cedron.cedr</code> is the user configuration script for a person's Cedron Lab setup, and <code>config.cedr</code> is a project or portfolio configuration file. Plugins, Scheduler tools, live UI hooks and those configuration scripts share the same Cedron runtime, manifest and declaration model, host procedures and explicit capability grants. A configuration script is not exempt from review or capabilities: the host grants only what a declaration asks for and what the host allows. This page documents the plugin manifest surface; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CONFIGURATION.md">Configuration scripts</a> for the <code>cedron.cedr</code>/<code>config.cedr</code> loaders built on the same engine.</p>
+<h3 id="rust-host-and-cedron-policy">Rust host and Cedron policy</h3>
+<p>Cedron Lab keeps the trust boundary in Rust and puts readable behavior in <code>.cedr</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Where it lives</th>
+<th>What it owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authority and security</td>
+<td>Rust host</td>
+<td>Manifest parsing and capability grants, registry scopes and locking, state transactions, approval/rejection/delivery, HTTPS endpoints, application operation validation and confirmations, process/tool authority, and the closed set of routing actions the host may take.</td>
+</tr>
+<tr>
+<td>Scheduler routing policy</td>
+<td><code>cedron-project/src/scheduler/route.cedr</code></td>
+<td>Phase-specific consensus over routing votes: allowed answers, <code>pass</code> abstention, conflict and unknown-vote fallback. Rust still filters eligible requests, publishes <code>scheduler.route</code>, enforces <code>chat</code>, validates the final closed decision and decides whether a queued message may move to side chat.</td>
+</tr>
+<tr>
+<td>Scheduler turn-mode policy</td>
+<td><code>cedron-project/src/scheduler/mode.cedr</code></td>
+<td>Personal-work phrases, delegation phrases and word-boundary heuristics selecting <code>SelfOnly</code>, <code>Delegate</code> or <code>Work</code>. Rust supplies the structural <code>choice::direct_instruction</code> predicate as host context and maps only the three closed results.</td>
+</tr>
+<tr>
+<td>Bundled and example plugins</td>
+<td><code>examples/plugins/**</code> (bundled and Explore examples embedded in Cedron Lab)</td>
+<td>Bundled <code>log-alerts</code>, <code>task-list</code>, <code>number-lines</code>, plus bundled directory projects <code>patch-review</code> (diff review), <code>json-inspect</code> (JSON/NDJSON inspection), <code>log-summary</code>, <code>template-lab</code>, <code>changelog-draft</code>, <code>csv-report</code>, <code>workflow-lint</code> (workflow type/cost checks and bounded dry-runs) and <code>notes-audit</code>. Optional Explore examples cover automation, findings, budgets, routing previews, live UI and multi-file projects such as <code>evolution-lab/</code> and <code>demo-project/</code>; the source tree also ships <code>guide.cedr</code> (knowledge) and <code>desktop-demo.cedr</code> (mock-safe computer). Their authority is exactly the capabilities they declare.</td>
+</tr>
+<tr>
+<td>UI and automation hooks</td>
+<td>Plugin <code>.cedr</code> files</td>
+<td>Pages, <code>ui</code> trees with rich widgets/Markdown/tables/tabs/controls/badges/icons/inline images, canvas drawing (shapes, arcs, curves, rotated text, hit regions, pixels, layers), event subscribers, schedules, <code>gate-dispatch</code>/<code>gate-charge</code> policies, Cedron bridge calls and proposed operations. The host validates every tree/event and owns rendering, timing and execution.</td>
+</tr>
+<tr>
+<td>Configuration and init scripts</td>
+<td><code>cedron-project/src/config_script.rs</code> + <code>cedron-lab config</code></td>
+<td>The same Cedron runtime, declarations, host procedures and capability checks for personal user configuration and project or portfolio configuration.</td>
+</tr>
+<tr>
+<td>Plugin projects and modules</td>
+<td><code>cedron-plugin/src/source.rs</code>, <code>templates.rs</code>, <code>modules.rs</code>, <code>registry.rs</code> + visual authoring workspace</td>
+<td>Directory projects use <code>plugin.cedr</code> plus sorted supporting files; <code>(import "lib/name")</code>, <code>(import (lib name))</code> and <code>(include "lib/name.cedr")</code> resolve through the Cedron <code>ModuleGraph</code>/<code>ModuleResolver</code> API over the bundle and evaluate shared definitions/macros once with <code>Runtime::eval</code>. Bundled defaults may be single-file sources or complete directory projects with embedded modules and private state under the project registry. Shared templates (<code>blank</code>, <code>panel</code>, <code>canvas</code>, <code>automation</code>, <code>multi-module</code>) serve CLI and visual authoring. The visual workspace creates, opens, edits, saves, reloads and checks complete project directories with a file tree and safe path handling. Modules share the plugin's capabilities. Single-file plugins remain unchanged.</td>
+</tr>
+<tr>
+<td>Read-only host inspection</td>
+<td><code>cedron-lab/knowledge</code>, <code>cedron-lab/storage</code> bindings</td>
+<td>Knowledge reads compiled docs; storage exposes status/plan/config/areas only. Neither needs a capability because neither reaches mutation or external authority; cleanup stays with the Rust CLI/API.</td>
+</tr>
+<tr>
+<td>Versions and provenance</td>
+<td><code>cedron-plugin/src/versioning.rs</code> adapter + manifest/state</td>
+<td>Semantic versions, deterministic <code>ks-&lt;16 hex&gt;</code> source/bundle fingerprints, persisted version/fingerprint metadata, strict revision version progression and update/apply/rollback history. Algorithms delegate to <code>cedron::version</code>.</td>
+</tr>
+<tr>
+<td>Reviewed self-evolution</td>
+<td><code>cedron-plugin/src/revision.rs</code> + <code>automation.rs</code></td>
+<td>Entry-only <code>cedron-lab/rewrite</code> and complete-bundle <code>cedron-lab/rewrite-bundle</code> proposals, <code>cedron-lab/files</code> inspection, capability non-escalation, identity/version checks, bundle/project limits, stale fingerprint rejection, full previous-bundle backup and reviewed rollback.</td>
+</tr>
+</tbody>
+</table>
+<p>The principle is simple: if a mistake could grant authority, spend money, execute a process, change files or bypass review, Rust enforces it. For behavior, choose the highest-level fitting tool in this order: <strong>Cedron <code>.cedr</code></strong> for policy, helpers, automations, plugins and user-facing behavior; <strong>Cedron</strong> for workflow/orchestration and language semantics with real Cedron modules/fingerprints; and <strong>Rust</strong> underneath for authoritative engine, security, transactions, persistence, performance and low-level host bindings. Prefer the highest-level fitting tool and do not duplicate language or workflow algorithms in Rust; keep Rust as the closed boundary. Hosts pass data, not interpolated source, and validate the policy result before acting. Catalog helpers (change-impact Cargo metadata reader and case-reducer process driver) follow this split as standalone <code>.cedr</code> tools over the Cedron OS host.</p>
+</section><section><h2 id="a-first-plugin-in-five-minutes">A first plugin in five minutes</h2>
+<p>Suppose each change needs a short handoff that your teammates can paste into an issue. Put the following program in a new file named <code>handoff-note.cedr</code>.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "handoff-note"
+  (version "0.1.0")
+  (setting team "Platform")
+  (page "Write a handoff" format-note)
+  (tool format-note "Format a one-line team handoff. No external effects.")
+  (hook format-note (owner next)
+    (string-append "[" (cedron-lab/setting "team") "] " owner " → " next)))</code></pre></div>
+<p>The first line gives this installation its identity. The setting supplies a default that a user can change. The page turns the hook's two parameters into fields. The tool lets Scheduler call exactly that hook when plugin tools are available. You can remove either declaration without changing the calculation.</p>
+<p>In a fresh shell, make an isolated project and session directory. Keep using that shell for the rest of the exercise.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>lab=$(mktemp -d)
+export CEDRON_BUNDLE="$lab/project" CEDRON_SESSION_DIR="$lab/sessions"
+mkdir -p "$CEDRON_BUNDLE" "$CEDRON_SESSION_DIR"
+cedron-lab plugin check handoff-note.cedr
+cedron-lab plugin try handoff-note.cedr format-note Ada 'Verify the migration'
+cedron-lab plugin install handoff-note.cedr
+cedron-lab plugin set handoff-note team Commerce
+cedron-lab plugin run handoff-note format-note Ada 'Verify the migration'</code></pre></div>
+<p>The trial prints <code>[Platform] Ada → Verify the migration</code>. The installed copy prints <code>[Commerce] Ada → Verify the migration</code>. A trial has no saved settings. Launch <code>cedron-lab visual</code> from the same shell, open <strong>Activity → Plugins</strong>, select <strong>handoff-note</strong>, and use <strong>Write a handoff</strong>. Check the path on the page if your terminal and window show different installations. Closing the shell restores your usual environment. The temporary folder remains for inspection.</p>
+</section><section><h2 id="installation-and-data">Installation and data</h2>
+<p><strong>Project</strong> is the default. Use it for a single client, queue, release or pipeline. <strong>Session</strong> is an ephemeral this-run scope (<code>cedron-lab plugin --session</code>, the Session option in Plugins, or <code>/plugin --session</code> in the TUI). Session copies are not persisted into project or global registries, shadow lower copies for the current run, and disappear on unload, clear-session or host exit. A running GUI, TUI, Scheduler worker or script host shares one session directory through <code>CEDRON_PLUGIN_SESSION_DIR</code>, so a plugin installed by one surface is visible live in the others without restarting. <strong>Global</strong> shares one installation across projects using the same session store. It is useful for a personal checker or a reusable tool that does not retain client information. A global installation shares configuration, state, pending requests, and the last run of each schedule. A request reviewed in a window uses that window's context. Inspect the target before delivery.</p>
+<p>The home project and the global store are separate. The project lookup uses the active Bundle, then the home fallback. Check these paths when debugging.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Usual directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session</td>
+<td><code>CEDRON_PLUGIN_SESSION_DIR</code> or the host's temporary session directory</td>
+</tr>
+<tr>
+<td>Initialized project</td>
+<td><code>&lt;project&gt;/.bundle/state/director/.project/plugins/</code></td>
+</tr>
+<tr>
+<td>Home project</td>
+<td><code>~/.cedron/sessions/director/.project/plugins/</code></td>
+</tr>
+<tr>
+<td>Global</td>
+<td><code>~/.cedron/sessions/plugins/</code></td>
+</tr>
+</tbody>
+</table>
+<p>A custom <code>CEDRON_SESSION_DIR</code> replaces the session directory. Session scope is not affected by <code>CEDRON_SESSION_DIR</code>; set <code>CEDRON_PLUGIN_SESSION_DIR</code> only when a test or embedder needs an explicit ephemeral directory. The CLI manages it with <code>cedron-lab plugin --session ...</code>, the TUI with <code>/plugin ... --session</code> or <code>/plugin unload NAME</code>, the Plugins page with its Session scope selector, and Cedron with <code>(import (std cedron-lab plugins))</code> over <code>plugins/session-*</code> and the <code>plugins-write</code> capability. A single-file manifest is copied to <code>&lt;id&gt;/manifest.cedr</code> for compatibility with Cedron Lab storage. Its contents are Cedron. Directory projects are stored under <code>&lt;id&gt;/source/plugin.cedr</code> plus supporting files, with the same state, settings, actions, lock and markers. Every manifest has an explicit semantic version (legacy manifests default to <code>0.1.0</code>) and a deterministic source or bundle fingerprint persisted in <code>state.json</code>; updates and reviewed revisions record previous/current version and fingerprint provenance and back up the full bundle (<code>previous.cedr</code> or <code>previous/</code>). <code>cedron-lab plugin previous-bundle</code> and the visual previous-version preview expose every backed-up file, and rollback restores added, changed and removed files as one reviewed unit. Keep the editable source or project directory in version control. Local saved data and settings are plain text. Do not use them to store credentials.</p>
+<h3 id="see-a-collision-without-losing-data">See a collision without losing data</h3>
+<p>Continue in the isolated shell with the project copy from above.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin --global install handoff-note.cedr
+cedron-lab plugin --global set handoff-note team Lab
+cedron-lab plugin list
+cedron-lab plugin run handoff-note format-note Ada Test
+cedron-lab plugin --global run handoff-note format-note Ada Test
+cedron-lab plugin disable handoff-note
+cedron-lab plugin run handoff-note format-note Ada Test
+cedron-lab plugin enable handoff-note</code></pre></div>
+<p>Look for a conflict warning. The ordinary call uses Commerce. Explicit Global uses Lab. The call after disable should fail. An installed project manifest wins even if it is disabled, unreadable or invalid. This protects a project from unexpectedly switching policies. A session copy takes precedence over both Project and Global for the current run; <code>cedron-lab plugin --session unload NAME</code> or <code>/plugin unload NAME</code> restores the lower copy. The CLI sends warnings to standard error. The app marks a conflict in each view. Use the Global view or put <code>--global</code> before the command to change shared settings.</p>
+<p>If you want the global version back in this project, preserve any project data you need, then remove the local installation. To run both independently, change one plugin's name and install it as a separate plugin. Changing a page title alone has no effect on identity.</p>
+<h3 id="upgrade-and-rollback">Upgrade and rollback</h3>
+<p>Use <code>cedron-lab plugin update handoff-note.cedr</code> (or a project directory path) for a revision under the same name. The update retains stored data and saves the previous complete bundle; <code>cedron-lab plugin previous-bundle NAME</code> inspects it, and <code>cedron-lab plugin rollback NAME</code> restores it. A newly declared setting starts with its default unless an override is present. Treat saved keys as a public format. Use versioned keys and an explicit migration hook for incompatible changes. Test the old and new sources against a copy of representative data. A code rollback cannot restore overwritten data. Disable the plugin before taking a backup, and keep backup files out of the live registry.</p>
+<h3 id="work-in-a-multi-file-project">Work in a multi-file project</h3>
+<p>Create a project from a template in the terminal or in <strong>Activity → Plugins → Advanced → Author a plugin</strong>:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin new --project --template multi-module handoff-project
+cedron-lab plugin check handoff-project
+cedron-lab plugin try handoff-project summary
+cedron-lab plugin install handoff-project
+cedron-lab plugin update handoff-project</code></pre></div>
+<p>The workspace opens both single <code>.cedr</code> files and project folders, lists <code>plugin.cedr</code> and supporting files, adds or removes relative paths, edits and saves each file, reloads from disk, checks and tries the whole bundle, and previews the resulting layout and files (which can be installed or updated in one step). Saving rejects absolute paths, <code>.</code>/<code>..</code>, backslashes, symlink escapes and oversized files. Examples of template output and module imports are in <code>cedron_plugin::templates</code>, <code>examples/plugins/demo-project/</code> and <code>examples/plugins/evolution-lab/</code>.</p>
+<h3 id="evolve-a-complete-project-bundle">Evolve a complete project bundle</h3>
+<p>With <code>(capability rewrite)</code>, a plugin can inspect the loaded bundle with <code>(cedron-lab/files)</code> and propose a complete replacement with <code>(cedron-lab/rewrite-bundle files)</code>, where <code>files</code> is a list of <code>(path text)</code> pairs including the <code>"plugin.cedr"</code> entry. Proposals can add, change or remove supporting files. The host validates identity, capability subset, strictly greater version, path safety and project limits before queueing; apply rechecks the exact bundle fingerprint and requires approval; stale proposals fail. <code>previous</code>/<code>previous-bundle</code> and rollback preserve the full bundle, and <code>learn-limit</code> plus <code>evolution-lab</code> demonstrate entry-only and multi-file evolution. The separate <code>cedron-revision</code> connector cannot be delivered.</p>
+</section><section><h2 id="extension-points">Extension points</h2>
+<p>A host publishes a contract. The plugin picks a hook to handle it. The contract determines which inputs are provided and which results have meaning. No installation name is privileged. Choose an entry point according to who initiates the work.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Declaration or operation</th>
+<th>Who starts it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run on demand</td>
+<td><code>(page "Title" hook)</code>, <code>run</code>, <code>pipe</code></td>
+<td>A person or script</td>
+</tr>
+<tr>
+<td>Offer an agent tool</td>
+<td><code>(tool hook "Description")</code></td>
+<td>Scheduler when tools are available</td>
+</tr>
+<tr>
+<td>Subscribe to a topic</td>
+<td><code>(on "topic" hook)</code></td>
+<td>An application producer or <code>emit</code></td>
+</tr>
+<tr>
+<td>Work periodically</td>
+<td><code>(every 3600 hook)</code></td>
+<td>Host pass or <code>tick</code></td>
+</tr>
+<tr>
+<td>Render a surface</td>
+<td><code>(page "Title" ui)</code> with <code>(hook ui (event value) ...)</code></td>
+<td>A user opens it in the strip</td>
+</tr>
+<tr>
+<td>Inspect the window</td>
+<td><code>(capability observe)</code> and <code>cedron-lab/read</code></td>
+<td>A UI hook reads its snapshot</td>
+</tr>
+<tr>
+<td>Request an app operation</td>
+<td><code>(capability app)</code> and <code>cedron-lab/app</code></td>
+<td>A reviewer decides whether to run it</td>
+</tr>
+<tr>
+<td>Queue a delivery</td>
+<td><code>(capability propose)</code> and <code>cedron-lab/propose</code></td>
+<td>A reviewer decides whether to deliver</td>
+</tr>
+<tr>
+<td>Propose a reviewed rewrite</td>
+<td><code>(capability rewrite)</code> with <code>cedron-lab/rewrite</code> or <code>cedron-lab/files</code> + <code>cedron-lab/rewrite-bundle</code></td>
+<td>A reviewer approves and applies it</td>
+</tr>
+<tr>
+<td>Read bundled docs or storage status</td>
+<td><code>cedron-lab/knowledge</code>, <code>cedron-lab/storage</code> (read-only, no capability)</td>
+<td>A hook or user action</td>
+</tr>
+<tr>
+<td>Constrain spending and dispatch</td>
+<td><code>gate-charge</code>, <code>gate-dispatch</code></td>
+<td>A host claim</td>
+</tr>
+</tbody>
+</table>
+<h3 id="give-an-event-its-own-name">Give an event its own name</h3>
+<p>Save this file as <code>build-feed.cedr</code>. The producer uses the stable topic <code>ci.finished</code>. The plugin author chose the internal function name <code>record</code>.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "build-feed"
+  (version "0.1.0")
+  (capability state)
+  (on "ci.finished" record)
+  (hook record (build outcome)
+    (cedron-lab/put "latest" (string-append build " · " outcome)))
+  (hook latest () (cedron-lab/get "latest" "Waiting for a build")))</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install build-feed.cedr
+cedron-lab plugin emit ci.finished 712 passed
+cedron-lab plugin run build-feed latest</code></pre></div>
+<p>Both calls print <code>712 · passed</code>. Producers can be local scripts or CI wrappers with access to the same installation. Emit checks enabled plugins in name order. An explicit subscription wins over a hook named exactly like the topic, and a hook whose name equals the topic is the fallback when no explicit binding exists. The same plugin receives a given emission once. CLI <code>emit</code> is a local test and script producer and does not enforce a host topic's capability; host publishers do. Different subscribers do not share a transaction. If one fails, earlier effects can remain. Include a stable event ID in workflows that retry. A custom topic is inert until a producer emits it. Emitting a built-in topic from the CLI exercises the subscribers with supplied test data. It does not start a real host operation.</p>
+<h3 id="subscribe-to-the-visual-host">Subscribe to the visual host</h3>
+<p>The visual host publishes these read-only events to enabled subscribers. Declare <code>(capability observe)</code>. Opening a plugin surface is optional. The arguments are strings. A subscriber can store a summary, update counters, or draft an action if it also declares the corresponding permission.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>First argument</th>
+<th>Second argument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app.tab</code></td>
+<td>Active tab ID, or 0</td>
+<td>Pane kind, or none</td>
+</tr>
+<tr>
+<td><code>app.activity</code></td>
+<td>Active run count</td>
+<td>Active action count</td>
+</tr>
+<tr>
+<td><code>app.operation</code></td>
+<td>Canonical documented operation name</td>
+<td>ok or error</td>
+</tr>
+</tbody>
+</table>
+<p>Tab and activity changes are sampled on frames. Operation events cover calls through the window's structured operation dispatcher, including reviewed plugin operations. They convey the dispatch result without raw arguments, message bodies or response data. An ok result can mean a confirmation was opened. It does not guarantee a background task completed.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "activity-log"
+  (version "0.1.0")
+  (capability observe)
+  (capability state)
+  (on "app.activity" count)
+  (on "app.tab" tab)
+  (on "app.operation" receipt)
+  (hook count (runs actions)
+    (cedron-lab/put "work" (string-append runs " runs, " actions " actions")))
+  (hook tab (id kind)
+    (cedron-lab/put "place" (string-append kind " #" id)))
+  (hook receipt (operation outcome)
+    (cedron-lab/put "last" (string-append operation " " outcome)))
+  (page "Latest activity" summary)
+  (hook summary ()
+    (string-append (cedron-lab/get "place" "No tab event") " · "
+                   (cedron-lab/get "work" "No activity event") " · "
+                   (cedron-lab/get "last" "No operation event"))))</code></pre></div>
+<p>Save as <code>activity-log.cedr</code>. Install it, allow discovery to refresh, switch tabs and run the summary hook. For a deterministic trial without the desktop use <code>cedron-lab plugin emit app.activity 2 1</code> then <code>cedron-lab plugin run activity-log summary</code>. The middle field reads <code>2 runs, 1 actions</code>.</p>
+<p>Events are best-effort notifications. The window processes them on a worker in arrival order. It can buffer 128 waiting notifications. Overflow is shown in the strip and excess updates can be skipped. The queue does not survive window closure. Keep authoritative audit data with the source system. Use a UI hook for fresh snapshot reads. Background subscribers receive only the event arguments.</p>
+<h3 id="how-to-add-a-host-integration">How to add a host integration</h3>
+<p>Cedron Lab owns the point where an operation starts. Define a <code>Topic</code> with its name, required permission and input count in the owning subsystem. Publish through <code>cedron_plugin::extensions::Topic</code> using the active project's registry. Pass the minimum data needed. The dispatcher resolves enabled copies, loads the selected source, checks the permission and invokes the declared hook. A result of <code>#f</code> abstains. Other values become text paired with the installation ID. The host must interpret those values using a closed set of allowed decisions and choose a fallback for disagreements, invalid input and errors. See <code>cedron-project/src/scheduler/routing.rs</code> for a complete implementation.</p>
+<p>This boundary keeps policy in Cedron and authority with the host. A new plugin can use existing topics and operations without a Rust rebuild. Adding a new internal event producer, native drawing operation, or private field requires a host change. The public app snapshot and operation catalog define the current coverage. There is no unrestricted read of arbitrary Rust memory, arbitrary native-code loading, or blanket access to every private subsystem.</p>
+</section><section><h2 id="conversation-routing">Conversation routing</h2>
+<p>The conversation router runs inside Scheduler, and its ladder is described in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/AGENT.md#how-scheduler-routes-a-request">How Scheduler routes a request</a>. The policy script itself lives at <code>cedron-project/src/scheduler/route.cedr</code>, which is not in this tree (untracked, never committed), so it is cited here as a path rather than linked. Rust checks explicit intent and permissions, publishes the topic and passes only the phase and votes to the script. A conflict, invalid vote or script failure leaves the default route in place. The decisions it returns are deterministic and reproducible without a model by any host that mounts that script.</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>The two example invocations are not reproducible from this checkout: route.cedr
+is untracked and never committed, so no workspace crate exposes it as a run
+target and there is no runnable recipe to quote. A host that mounts the script
+invokes the policy directly and reads its answer, which is deterministic:
+
+    &lt;runner&gt; route.cedr &lt;topic&gt; &lt;intent&gt; &lt;answers...&gt;
+    &lt;runner&gt; route.cedr idle pass quick      -&gt; quick
+    &lt;runner&gt; route.cedr busy side delegate   -&gt; default</code></pre></div>
+<p><strong>Fast Smart Reply</strong> is optional. Install from <strong>Explore examples</strong> after reading the source. It receives eligible local message text. Use a project installation if different clients have different delegation rules. Classification is deterministic Cedron. It does not call a model or store the message. Answer generation and any accepted work can still use models and incur costs.</p>
+<p>The public contract is <code>(capability chat)</code>, <code>(on "scheduler.route" classify)</code> and a two-argument hook taking phase and message. A simple subscriber follows.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "status-side"
+  (version "0.1.0")
+  (capability chat)
+  (on "scheduler.route" choose)
+  (hook choose (phase message)
+    (if (and (string=? phase "busy")
+             (string=? (string-downcase message) "any update?"))
+        "side" "pass")))</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Result</th>
+<th>Host behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Either</td>
+<td><code>pass</code> or <code>#f</code></td>
+<td>Abstain</td>
+</tr>
+<tr>
+<td>Idle</td>
+<td><code>quick</code></td>
+<td>Select the short answer path with no shell budget</td>
+</tr>
+<tr>
+<td>Idle</td>
+<td><code>delegate</code></td>
+<td>Use the existing limited orchestration turn to propose a background charge</td>
+</tr>
+<tr>
+<td>Busy</td>
+<td><code>side</code></td>
+<td>Answer beside the running turn using the existing side chat</td>
+</tr>
+</tbody>
+</table>
+<p>Use lowercase <code>idle</code> and <code>busy</code> when previewing. In the Home composer, Enter while busy queues the message first. A worker checks for a side route. The host moves the queued item only if its identity and model still match, the main turn is still active, and the side chat is free. An explicit Queue click keeps work queued. Steer and /btw retain their existing meanings. The side answer uses recent context and live status. It does not run tools, edit files, or become another main conversation turn.</p>
+<p>Explicit personal-work instructions and existing delegation decisions take precedence over plugin advice. Local idle routing also excludes plan-only matches, ordinary chatter, Telegram, scheduled turns identified by the scheduler and turns already in a plane. Invalid decisions, incompatible votes or failed routing calls leave normal routing in place. A delegation decision selects an orchestration path. The agent still has to produce a valid proposal. Normal acceptance and Auto-accept settings apply. Verify receipts before assuming any child started. No fixed response time is promised.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin run fast-smart-reply classify busy 'Any update?'
+cedron-lab plugin run fast-smart-reply classify idle 'What is a closure?'
+cedron-lab plugin run fast-smart-reply classify idle 'Implement the parser and run the tests'
+cedron-lab plugin set fast-smart-reply delegate no
+cedron-lab plugin run fast-smart-reply classify idle 'Implement the parser and run the tests'</code></pre></div>
+<p>Expect <code>side</code>, <code>quick</code>, <code>delegate</code>, then <code>pass</code>. You can also change <code>side</code>, <code>quick</code>, <code>max-question</code> and <code>project-trigger</code>. A nonempty trigger selects requests beginning with your phrase for delegation. Preview tests the classifier alone. The host can still apply its precedence rules.</p>
+</section><section><h2 id="two-languages-in-one-hook">Two languages in one hook</h2>
+<p>Use the surrounding Cedron hook to manage state, decisions, forms and graphics. Use the embedded typed Cedron AI workflow engine for a deterministic calculation or data transformation inside a hook. Source and input cross separate arguments. Supply the input through the inlet <code>(&amp;)</code> so pasted text stays data.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "estimate"
+  (version "0.1.0")
+  (capability ai)
+  (hook add-buffer (minutes)
+    (cedron-lab/ai "(= x (&amp;) |(+ x 15)|)" minutes)))</code></pre></div>
+<p>Save as <code>estimate.cedr</code>. Running <code>cedron-lab plugin try estimate.cedr add-buffer 40</code> prints <code>55</code>. The return value is text. Check <code>string-&gt;number</code> before using a number in Cedron. Each call creates a fresh Cedron run with a fresh record. Source, input and output each have a 64 KiB limit. This bridge disables model calls, imports and external resources. For work that needs the full host, propose a reviewed app operation. A Cedron diagnostic fails the hook.</p>
+<p>The embedded workflow engine is private to the adapter in <code>cedron</code>. Write against the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/procedures.txt">procedure list</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/base.cedr">base library</a>. The supported hook language is a bounded Cedron subset with integers, recursion, closures, pairs, vectors and higher-order procedures. A complete R7RS system or the host filesystem is not part of the contract. Keep recursive traversals bounded, supply both branches of <code>if</code>, and test non-ASCII inputs.</p>
+</section><section><h2 id="a-live-desktop-monitor">A live desktop monitor</h2>
+<p>Install <strong>Agent Map</strong> from Explore examples. Open it from the strip. The header reads the actual window's Scheduler activity and counts of runs and actions. The three stages below it show the latest explicit reports from your own producer. Until it sends data, those stages are idle.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin set agent-map title 'Checkout migration'
+cedron-lab plugin set agent-map verify 'QA'
+cedron-lab plugin emit pipeline.status plan passed 'Change list approved'
+cedron-lab plugin emit pipeline.status build running 'Running checkout tests'
+cedron-lab plugin emit pipeline.status build failed 'Fixture 41 differs'
+cedron-lab plugin run agent-map report</code></pre></div>
+<p>Click Builder to inspect its latest detail. Use Dock right to work beside Cedron Lab, Separate window to move it to a second display, or Workspace to use the main area. Agent Map saves the selected view. The mount setting is the initial selection before a view has been saved. Closing the view stops UI refresh. Explicit events can still update its stored data.</p>
+<h3 id="read-the-application-without-changing-it">Read the application without changing it</h3>
+<p>A UI instance declaring <code>observe</code> receives a snapshot when Cedron Lab starts each UI event. <code>(cedron-lab/read "/state/runs_active")</code> selects a field by JSON Pointer. Missing paths and calls outside a UI snapshot return <code>#f</code>. String fields return their text. Numbers, booleans, arrays, objects and null return JSON text. In particular, the string <code>"false"</code> is truthy in Cedron. Compare boolean values to <code>"true"</code> explicitly. Each selected value must fit in 64 KiB. Use a narrower path for large results. Escape a literal slash as <code>~1</code> and a tilde as <code>~0</code> inside a path component.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/state/tabs/0/kind</code></td>
+<td>Kind of the first open tab</td>
+</tr>
+<tr>
+<td><code>/state/tabs/0/state</code></td>
+<td>Pane-specific details where available</td>
+</tr>
+<tr>
+<td><code>/state/runs</code>, <code>/state/actions</code></td>
+<td>Most recent 12 entries in each list</td>
+</tr>
+<tr>
+<td><code>/state/processes</code></td>
+<td>Registered process metadata, including command arguments</td>
+</tr>
+<tr>
+<td><code>/state/scheduler/active</code>, <code>/state/scheduler/queued</code></td>
+<td>Activity and queued messages</td>
+</tr>
+<tr>
+<td><code>/state/portfolio</code></td>
+<td>Current roster summary, proposals, reports, settings and controls</td>
+</tr>
+<tr>
+<td><code>/state/confirmation_pending</code></td>
+<td>Whether the app is waiting for a decision</td>
+</tr>
+<tr>
+<td><code>/api/arguments/agent.spawn</code></td>
+<td>The running build's schema for creating an agent</td>
+</tr>
+<tr>
+<td><code>/api/arguments/portfolio.agents</code></td>
+<td>Query parameters supported by that operation</td>
+</tr>
+</tbody>
+</table>
+<p>These are point-in-time views. Reading a schema does not execute an operation. Inspect <code>cedron-lab app state</code> and <code>cedron-lab app api</code> with an attached window to find the fields your build supplies. Even read access can expose client data. Review combinations of observe, state, chat and proposal permissions before enabling an installation.</p>
+<h3 id="request-a-change">Request a change</h3>
+<p>The app capability queues a structured operation. Construct JSON strings with <code>cedron-lab/json</code> so quotes and newlines remain inside the argument.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "reviewer"
+  (version "0.1.0")
+  (capability app)
+  (page "Request a review" draft)
+  (hook draft (task)
+    (cedron-lab/app
+      (string-append "{\"op\":\"agent.spawn\",\"task\":"
+                     (cedron-lab/json task) "}"))))</code></pre></div>
+<p>Running the hook returns a request ID. Inspect its payload on the Plugins page. Approval and execution are separate. The host validates that the operation is documented and outside plugin administration. Some operations also open their own confirmation. An agent cannot approve its own pending plugin action through the plugin management API.</p>
+</section><section><h2 id="release-checklist">Release checklist</h2>
+<ol type="1">
+<li>Give the package one stable name and a SemVer <code>(version "...")</code> declaration. Ship a folder containing <code>manifest.cedr</code> (or a directory project with <code>plugin.cedr</code> and <code>lib/</code>) plus a README, sample input and assertions for expected results. Keep the source editable and review every included file.</li>
+<li>List required host features, permissions, the data retained, and whether the plugin is safe to share across projects. Start with Project scope, or Session scope for a disposable first trial.</li>
+<li>Run check, try and install in an isolated store. Test empty input, malformed events, repeated events, Unicode, a disabled installation and upgrades.</li>
+<li>Test Session, Project and Global scopes. Check that a project conflict produces one effective subscriber and an explicit warning, and that a session copy shadows lower copies only for the run. Verify an inherited copy cannot be silently reconfigured through the project view.</li>
+<li>Test a narrow screen, the default theme and its alternate, and a closed or disabled plugin while work is pending. Validate results after reopening.</li>
+<li>For actions, inspect the exact payload, refusal, retry and approval paths. For schedules, verify the first due pass and the next interval.</li>
+<li>Keep a copy of the prior source and state. Deliver reviewed code, setup instructions, tests and a rollback procedure. Record which Cedron Lab build you used. The catalog suite runs with <code>CEDRON_BIN=/absolute/path/to/cedron-lab bash test.sh</code>.</li>
+</ol>
+<p>For a larger stateful example, read <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/release-desk">Release Desk</a>. It separates evidence from blockers, records one undo step and drafts a handoff for review. A complete progress bar alone cannot approve a release.</p>
+</section><section><h2 id="license">License</h2>
+<p>The public catalog and bundled plugin sources are licensed under <strong>AGPL-3.0-only</strong> with an optional generic commercial dual license from BUSYCAPY SAS. See the catalog's <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/LICENSING.md">LICENSING</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/CONTRIBUTOR_AGREEMENT.md">contributor agreement</a>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-workshop.html"><small>Previous</small>Cedron Lab plugin workshop</a><a href="wiki-plugin-history.html"><small>Next</small>Plugin changelog</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/PLUGIN_FRAMEWORK.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#shared-capability-model">Shared capability model</a><a href="#a-first-plugin-in-five-minutes">A first plugin in five minutes</a><a href="#installation-and-data">Installation and data</a><a href="#extension-points">Extension points</a><a href="#conversation-routing">Conversation routing</a><a href="#two-languages-in-one-hook">Two languages in one hook</a><a href="#a-live-desktop-monitor">A live desktop monitor</a><a href="#release-checklist">Release checklist</a><a href="#license">License</a></aside></div></body></html>

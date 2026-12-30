@@ -1,0 +1,5 @@
+([p"Compare the two reviews and list unresolved risks."]
+ (-> p"Inspect the change for missing tests."
+     p"Propose the smallest regression test.")
+ (-> p"Inspect the change for compatibility risks."
+     p"Identify which callers could break."))

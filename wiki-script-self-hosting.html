@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-hosting Cedron · FMZBL Lab wiki</title>
+<meta name="description" content="Self-hosting Cedron · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-self-hosting.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron · Runtime</div>
+<article><h1 id="self-hosting-cedron">Self-hosting Cedron</h1>
+<p class="lead"><code>bootstrap/compiler.cedr</code> is a Cedron compiler written in pure Cedron, and <code>bootstrap/vm.cedr</code> is a pure-Cedron handler-threaded stack bytecode virtual machine. They implement a real two-stage bootstrap:</p>
+<ol type="1">
+<li><strong>stage0</strong> — the existing Rust <code>cedr</code> runner (Steel runtime) executes <code>bootstrap/compiler.cedr</code> directly on <code>bootstrap/compiler.cedr</code> and writes <code>stage1.bc</code>.</li>
+<li><strong>stage1</strong> — <code>bootstrap/vm.cedr</code> (pure Cedron) executes <code>stage1.bc</code> on the same <code>bootstrap/compiler.cedr</code> source and writes <code>stage2.bc</code>.</li>
+<li><strong>fixed point</strong> — <code>stage1.bc</code> and <code>stage2.bc</code> are byte-identical.</li>
+</ol>
+<p>Run it:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo build
+./scripts/bootstrap.sh            # full stage0 -&gt; stage1 -&gt; stage2 fixed point
+./scripts/bootstrap.sh --stage1   # stage 1 only, for the first logical commit
+cargo test --test self_hosting</code></pre></div>
+<section><h2 id="compiler-subset">Compiler subset</h2>
+<p>The compiler is written in the same subset it compiles, so it can compile its own source:</p>
+<ul>
+<li>Core forms: <code>define</code> (variable and function shorthand), <code>lambda</code>, <code>if</code>, <code>begin</code>, <code>let</code>/named <code>let</code>/<code>let*</code>/<code>letrec</code>, <code>cond</code>, <code>and</code>, <code>or</code>, <code>when</code>, <code>unless</code>, <code>set!</code>, <code>quote</code>.</li>
+<li>Values: 64-bit integers, booleans, strings, symbols, characters, proper and improper pairs/lists, vectors, closures, fixed and rest parameters.</li>
+<li>Primitives: integer arithmetic/comparison, pair/list operations, higher-order <code>map</code>/<code>filter</code>/<code>for-each</code>/<code>apply</code>, string/character operations, vectors, <code>error</code>, <code>display</code>/<code>write</code>/<code>newline</code> (through host primitives in the VM).</li>
+<li>Macros: top-level <code>define-syntax</code> with <code>syntax-rules</code>, literals, <code>_</code> wildcard and single-level ellipsis patterns/templates (unhygienic; shared variables are written by the macro author as in classic syntax-rules).</li>
+<li>Modules: top-level <code>(import "path")</code> / <code>(include "path")</code> loads <code>.cedr</code> source relative to the importing file, recursively, with cycle detection and duplicate-load suppression. <code>(export ...)</code> declarations are accepted as metadata. Embedded <code>std/*</code> modules are not imported by the self-hosted compiler; path imports are real source files.</li>
+<li>Compilation target: portable S-expression stack bytecode (closures capture environment chains, lexical addressing <code>(local depth slot)</code>, mutable frames, globals, constants, labels resolved for jumps, tail calls, bytecode peepholes/fused primitive ops).</li>
+</ul>
+<p>Errors are explicit: unsupported forms such as <code>quasiquote</code>, <code>define</code> outside the top level, <code>syntax-case</code>/hygienic macros, multiple values, continuations, dynamic-wind, records, full R7RS numeric tower (bigints/floats/rationals/ complex), I/O ports and threads are not part of the self-hosted subset and diagnose clearly where checked. The Rust runtime still provides the full Cedron language; the self-hosted compiler is a real, tested subset, not a claim of full R7RS parity.</p>
+</section><section><h2 id="bytecode-and-vm">Bytecode and VM</h2>
+<p>Bytecode is ordinary data:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(bytecode (globals ...) (constants ...)
+          (functions (function (params...) rest-or-#f (code...)) ...)
+          (main (code...)))</code></pre></div>
+<p>Instructions are tagged lists. Core operations are <code>const</code>, <code>local</code>, <code>set-local</code>, <code>global</code>, <code>set-global</code>, <code>define-global</code>, <code>pop</code>, <code>closure</code>, <code>call</code>, <code>tail-call</code>, <code>jump</code>, <code>jump-if-false</code>, <code>frame-open</code>, <code>frame-end</code>, <code>return</code>, <code>prim</code>, fused operand forms <code>prim1-local</code>, <code>prim1-const</code>, <code>prim2-local-local</code>, <code>prim2-local-const</code>, <code>prim2-const-local</code>, <code>prim2-const-const</code>, and <code>label-loc</code> markers that the compiler resolves into absolute indices before emission.</p>
+<p><code>bootstrap/vm.cedr</code> pre-decodes each function into a vector of small host closures (handler threading) instead of dispatching a symbolic opcode chain per instruction. Compilation steps fuse local/constant operands into primitive handlers and mark tail positions with <code>tail-call</code>; the VM trampolines tail calls so named-let loops and recursive compiler passes run in constant host stack. Compiled closures are tagged vectors; when passed to host higher-order primitives (<code>map</code>, <code>filter</code>, <code>for-each</code>, <code>apply</code>) the VM wraps them into host procedures that re-enter the VM.</p>
+<p>Host effects used by the bootstrap are only file reads/writes for compiler input/output and module imports (<code>os/read-file</code>, <code>os/write-file</code>), supplied by the standalone CLI's registered bindings. The VM itself has no OS authority beyond those lazy wrappers.</p>
+</section><section><h2 id="layout-for-a-two-commit-history">Layout for a two-commit history</h2>
+<p>The files are arranged so the work separates cleanly:</p>
+<p><strong>Commit 1 — stage 1 bootstrap</strong></p>
+<ul>
+<li><code>bootstrap/compiler.cedr</code></li>
+<li><code>bootstrap/vm.cedr</code></li>
+<li><code>scripts/bootstrap.sh</code> (<code>--stage1</code> builds and reports stage1 bytecode)</li>
+<li><code>docs/SELF_HOSTING.md</code>, <code>bootstrap/README.md</code></li>
+</ul>
+<p><strong>Commit 2 — 100% Cedron self-hosted fixed point</strong></p>
+<ul>
+<li>full <code>scripts/bootstrap.sh</code> stage1 -&gt; stage2 fixed-point check</li>
+<li><code>tests/self_hosting.rs</code></li>
+<li>final docs/CHANGELOG/README notes</li>
+</ul>
+<p>No generated <code>.bc</code> artifacts are checked in; tests generate them in temporary directories.</p>
+</section><section><h2 id="performance-note">Performance note</h2>
+<p>The Rust crate's dev profile compiles <code>steel-core</code> with <code>opt-level = 3</code> in <code>Cargo.toml</code>. This keeps debug/test builds of the pure-Cedron VM fast enough to run the complete stage1 self-compile fixed point in tests (roughly 15–20 seconds on a typical development machine instead of minutes in an unoptimized Steel interpreter).</p>
+</section><section><h2 id="testing">Testing</h2>
+<p><code>tests/self_hosting.rs</code> covers:</p>
+<ul>
+<li>stage0 -&gt; stage1, stage1 -&gt; stage2, byte-for-byte fixed point;</li>
+<li>stage0 and stage1 compiling a program with modules, macros, closures, named let, letrec, vectors and higher-order functions to identical bytecode;</li>
+<li>executing stage1 bytecode on the pure-Cedron VM and checking the result.</li>
+</ul>
+<p>See also <code>bootstrap/README.md</code> for the file map and design notes.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-assembly.html"><small>Previous</small>Assembly and operators</a><a href="wiki-script-optimization.html"><small>Next</small>Runtime optimization</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/SELF_HOSTING.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#compiler-subset">Compiler subset</a><a href="#bytecode-and-vm">Bytecode and VM</a><a href="#layout-for-a-two-commit-history">Layout for a two-commit history</a><a href="#performance-note">Performance note</a><a href="#testing">Testing</a></aside></div></body></html>

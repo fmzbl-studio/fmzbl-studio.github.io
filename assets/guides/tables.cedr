@@ -1,0 +1,9 @@
+(define (tables guests seats)
+  (if (and (exact-integer? guests) (>= guests 0)
+           (exact-integer? seats) (> seats 0))
+      (quotient (+ guests (- seats 1)) seats)
+      "Enter a whole guest count of zero or more and a positive whole seat count."))
+
+(if (= (length args) 2)
+    (apply tables (map string->number args))
+    "Enter the number of guests and the seats per table.")

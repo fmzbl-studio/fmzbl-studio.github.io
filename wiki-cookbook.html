@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron cookbook · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron cookbook · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cookbook.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html" aria-current="page">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
+<article><h1 id="cedron-cookbook">Cedron cookbook</h1>
+<p class="lead">New to programming? Start with the <a href="wiki-learn.html">Getting Started tutorial</a> first, then use this document as a reference.</p>
+<p>Practical recipes for the standalone runtime and embedded library. Every snippet can be saved as a <code>.cedr</code> file and run with <code>cedr FILE.cedr [ARGS...]</code>, or tested inline with <code>cedr --eval '...'</code>.</p>
+<section><h2 id="run-a-workflow-inside-a-script">Run a workflow inside a script</h2>
+<p>Save this as <code>total.cedr</code>. Run <code>cedr --safe total.cedr 40</code> to print <code>{"total":42}</code>. Run <code>cedr --typecheck total.cedr</code> to inspect the workflow without running the entry point.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std ai))
+(string-append s"""{"total":"""
+               (ai-run "(= x (&amp;) |(+ x 2)|)" (car args))
+               "}")</code></pre></div>
+<p>The raw string holds JSON punctuation. The inner workflow reads the argument as data through <code>(&amp;)</code>. Keep the workflow source fixed when accepting user input. For a workflow on its own the equivalent command is <code>cedr --eval '(= x (&amp;) |(+ x 2)|)' 40</code>.</p>
+</section><section><h2 id="repl-and-quick-evaluation">REPL and quick evaluation</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --repl                 # multi-line forms, definitions persist
+cedr --eval '(list (car args) (+ 1 2))' hello
+cedr --eval '(import "std/json") (json-pretty (json-parse "{\"ok\":true}"))'</code></pre></div>
+<p>REPL commands: <code>:help</code>, <code>:load FILE</code>, <code>:eval EXPR</code>, <code>:quit</code>. Errors print and keep the session alive. <code>--safe</code> / <code>--allow</code> / <code>--timeout</code> apply to <code>--repl</code> and <code>--eval</code> just like to files.</p>
+</section><section><h2 id="command-line-tools-with-stdcli">Command-line tools with <code>std/cli</code></h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/cli")
+
+(define specs
+  '((--verbose flag verbose)
+    (-v flag verbose)
+    (--name value name)
+    (--tag multi tag)))
+
+(define parsed (cli-parse args specs))
+(list (cli-flag? parsed "verbose")
+      (cli-option parsed "name" "anonymous")
+      (cli-option-list parsed "tag")
+      (cli-positionals parsed))</code></pre></div>
+<p><code>cli-usage</code> / <code>cli-help</code> build help text and <code>cli-select-subcommand</code> dispatches subcommands. Malformed options raise a catchable error.</p>
+</section><section><h2 id="json-data-processing">JSON data processing</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/os")
+(import "std/json")
+
+(let* ((doc (json-parse (read-file (car args))))
+       (value (json-get doc '("items" 0 "name") "&lt;missing&gt;")))
+  (json-encode value))</code></pre></div>
+<p>Use <code>json-pretty</code> for indented output, <code>json-object-set</code> / <code>json-object-remove</code> for immutable updates, and <code>json-get-required</code> when a missing path should be an error. Integers are the only JSON number representation; fractional numbers are rejected rather than silently rounded.</p>
+</section><section><h2 id="http-server-and-router">HTTP server and router</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/http")
+(import "std/json")
+
+(define routes
+  (http-router
+   (list
+    (http-route "GET" "/health"
+                (lambda (req) (http-response-json 200 (json-object (cons "ok" #t)))))
+    (http-route "GET" "/hello/:name"
+                (lambda (req)
+                  (http-response-text
+                   200 (string-append "hello "
+                                      (cdr (assq 'name (cdr (assq 'params req)))))))))))
+
+(define server (http-listen "127.0.0.1" (string-&gt;number (car args))))
+(println (string-append "listening on " (number-&gt;string (car (cdr server)))))
+(http-serve "127.0.0.1" (car (cdr server)) routes)</code></pre></div>
+<p>Requests are association lists with <code>method</code>, <code>path</code>, <code>query</code>, <code>headers</code>, <code>body</code> and route <code>params</code>. Use <code>http-accept-one</code> for deterministic loopback tests inside a single process (see <code>examples/http_server.cedr --self-test</code>). The client helper <code>http-request</code> / <code>http-get-response</code> supports plain <code>http://</code> URLs and returns <code>((status . N) (headers . ...) (body . "..."))</code>.</p>
+</section><section><h2 id="testing-scripts-with-stdtest">Testing scripts with <code>std/test</code></h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/test")
+
+(define-test "addition"
+  (assert-equal 4 (+ 2 2))
+  (assert-error (error "expected")))
+
+(define-test (math multiply)
+  (assert-equal 12 (* 3 4)))
+
+(define-test-skipped "browser check"
+  (assert #t))
+
+(run-report)</code></pre></div>
+<p>Assertions: <code>assert</code>, <code>assert-true</code>, <code>assert-false</code>, <code>assert-equal</code>, <code>assert-not-equal</code>, <code>assert-error</code>. <code>define-test</code> accepts an optional <code>(group name)</code> form, and <code>define-test-skipped</code> records a skipped test without running its body. <code>run-tests</code> returns a summary alist (including <code>passed</code>, <code>failed</code>, <code>skipped</code>, <code>assertions</code>, <code>failures</code> and per-test results); <code>test-count</code> and <code>test-group-results</code> query it, and <code>run-report</code> renders a report string. The registry is pure Cedron data, so test suites run in sandboxed embedded runtimes too.</p>
+</section><section><h2 id="regular-expressions-with-stdregex">Regular expressions with <code>std/regex</code></h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/regex")
+
+(define log-line "GET /items/42 status=200 latency=17ms")
+
+(regex-match "status=(\\d+)" log-line)
+;; =&gt; ("status=200" "200")
+
+(regex-find "/(\\w+)/(\\d+)" log-line)
+;; =&gt; ((start . 4) (end . 12) (match . "/items/42") (groups . ("items" "42")))
+
+(regex-find-all "(\\w+)=(\\w+)" "a=1 b=22")
+;; =&gt; two match alists with groups ("a" "1") and ("b" "22")
+
+(regex-replace-all "\\s+" " " "a   b\tc")
+;; =&gt; "a b c"
+
+(regex-replace-all "(\\w+)=(\\d+)" "\\2:\\1" "a=1 b=22")
+;; =&gt; "1:a 22:b"
+
+(regex-split "," "a,b,,c")
+;; =&gt; ("a" "b" "" "c")</code></pre></div>
+<p>Use <code>regex-compile</code> once for a pattern that is reused, and pass the compiled value to the match/find/replace helpers. Captures are returned as strings in group order with <code>#f</code> for unmatched optional groups. Matching uses an NFA simulation without exponential backtracking. Supported syntax covers literals, <code>.</code>, <code>^</code>, <code>$</code>, classes and ranges, <code>\d</code>, <code>\w</code>, <code>\s</code> and negations, groups, alternation, greedy/lazy quantifiers, <code>\b</code>/<code>\B</code> and a leading <code>(?i)</code> flag. Backreferences, lookaround, named groups, multiline anchors and Unicode property classes are not supported. <code>regex-split</code> ignores zero-length matches.</p>
+</section><section><h2 id="csv-with-stdcsv">CSV with <code>std/csv</code></h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/csv")
+
+(define document "name,note\nAna,\"hello, world\"\nBo,\"line 1\nline 2\"\n")
+
+(define rows (csv-parse document))
+;; =&gt; (("name" "note") ("Ana" "hello, world") ("Bo" "line 1\nline 2"))
+
+(define records (csv-parse-records document))
+;; =&gt; ((("name" . "Ana") ("note" . "hello, world"))
+;;     (("name" . "Bo") ("note" . "line 1\nline 2")))
+
+(csv-format '(("a,b" "quoted \"text\"") ("1" "2")))
+;; =&gt; "\"a,b\",\"quoted \"\"text\"\"\"\r\n1,2"</code></pre></div>
+<p><code>csv-parse</code> accepts CRLF, LF or lone CR line endings and handles doubled quotes (<code>""</code>) plus embedded delimiters and newlines. <code>csv-format</code> uses CRLF without a trailing newline; <code>csv-format-with</code> takes a delimiter char and line ending string. <code>csv-quote-field</code> and <code>csv-format-row</code> build individual pieces, and malformed unterminated quotes raise a catchable error.</p>
+</section><section><h2 id="statistics-with-stdstatistics">Statistics with <code>std/statistics</code></h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/statistics")
+
+(stats-summary '(2 4 4 4 5 5 7 9))
+;; =&gt; ((count . 8) (sum . 40) (min . 2) (max . 9) (mean . 5)
+;;     (median . 4) (mode . 4) (variance . 4) (stddev . 2))
+
+(stats-percentile '(1 2 3 4) 50)       ; =&gt; 2
+(stats-moving-average '(1 2 3 4 5) 2)  ; =&gt; (1 2 3 4)
+(stats-weighted-mean '(10 20) '(1 3))  ; =&gt; 17</code></pre></div>
+<p>All helpers operate on lists of integers and return integers so results stay portable at the host boundary: means and variances use truncated integer division, and standard deviations use an integer square root. Empty inputs, zero weights, mismatched lengths and out-of-range percentiles raise errors.</p>
+</section><section><h2 id="persistent-maps-and-sets">Persistent maps and sets</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/map")
+(import "std/set")
+
+(define m (map-put-many (map-empty) '(("a" . 1) ("b" . 2))))
+(map-get (map-put m "c" 3) "c")                  ; =&gt; 3
+(set-size (set-union (list-&gt;set '(1 2)) (list-&gt;set '(2 3)))) ; =&gt; 3</code></pre></div>
+<p>Both use <code>equal?</code> keys and immutable updates. <code>std/alist</code> has focused helpers for raw association lists (<code>alist-put</code>, <code>alist-ref</code>, <code>alist-merge</code>, ...).</p>
+</section><section><h2 id="unicode-bytes-and-binary-files">Unicode, bytes and binary files</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/os")
+(import "std/bytes")
+
+(write-bytes "data.bin" (string-&gt;bytes "héllo"))
+(bytes-&gt;string (read-bytes "data.bin"))   ; =&gt; "héllo"
+(bytes-&gt;base64 (string-&gt;bytes "hello"))   ; =&gt; "aGVsbG8="
+(hex-&gt;bytes "6869")                       ; =&gt; (104 105)</code></pre></div>
+<p><code>read-bytes</code>/<code>write-bytes</code> are capability-checked and bounded like text file access. Byte lists contain integers 0..255.</p>
+</section><section><h2 id="patterns-records-and-multiple-values">Patterns, records and multiple values</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/list")
+
+(define-record-type point
+  (make-point x y)
+  point?
+  (x point-x set-point-x!)
+  (y point-y))
+
+(let ((p (make-point 1 2)))
+  (set-point-x! p 9)
+  (match (list (point-x p) (point-y p))
+    ((a (lit 4)) (list 'exact a))
+    ((a b) (list a b))))</code></pre></div>
+<p><code>match</code> supports variables, <code>_</code> wildcard, proper and dotted (<code>(a b . rest)</code>) list patterns, <code>#t</code>/<code>#f</code>, and literal datums written <code>(lit datum)</code>. Use <code>let-values</code>, <code>receive</code> or <code>define-values</code> for multiple values from <code>values</code>; <code>parameterize</code> and <code>dynamic-wind</code> delimit dynamic state and cleanup; <code>guard</code> and <code>try ... catch ... finally</code> handle errors.</p>
+</section><section><h2 id="dates-time-and-formatting">Dates, time and formatting</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/date")
+(import "std/time")
+
+(iso-date-string (date-&gt;epoch 2024 2 29))     ; =&gt; "2024-02-29T00:00:00Z"
+(format-date (os/now) "%Y-%m-%d %H:%M:%S %A")
+(time-iso-now)</code></pre></div>
+<p><code>std/date</code> is pure integer UTC arithmetic. <code>std/time</code> adds capability-gated <code>time-now</code>, <code>time-now-ms</code>, <code>time-monotonic-ms</code>, <code>time-sleep-ms</code>.</p>
+</section><section><h2 id="plugin-ui-with-stdui">Plugin UI with <code>std/ui</code></h2>
+<p>The pure <code>std/ui</code> suite builds validated native plugin UI trees and neutral graphics scenes. Import everything explicitly with <code>(import (std ui))</code>, or import a single module such as <code>std/ui/form</code> or <code>std/ui/chart</code>. Trees are plain Cedron lists and work with zero host authority.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std ui))
+
+; Native surface with refresh, layout and widgets
+(define dashboard
+  (layout/shell
+   (list (cons 'title "Operations")
+         (cons 'refresh 5000)
+         (cons 'sidebar (list (nav/sidebar (list (nav/item "Home" 'target "runs")))))
+         (cons 'main
+               (list (layout/vstack
+                      (widget/metric-grid
+                       (list '((label . "Jobs") (value . "3") (delta . "+1"))))
+                      (widget/data-table
+                       (list (cons 'columns (list (widget/table-column "name" "Name")))
+                             (cons 'rows '(((name . "api")) (name . "worker")))
+                             (cons 'page-size 10)))))))))
+(ui/valid? dashboard)             ; =&gt; #t
+(ui/summarize dashboard)          ; mount/nodes/bytes/depth/refresh/valid alist
+(ui/validate dashboard)           ; =&gt; (ok SURFACE) or (err PROBLEMS)</code></pre></div>
+<p>The plugin UI grammar and limits are mirrored by <code>ui/validate</code> and clamped by <code>ui/sanitize</code>: 11 mounts, 512 nodes, 12 nesting levels, 256 KiB of strings, 4 columns, 8 tabs, tables up to 8 columns by 256 rows (256 byte cells), lists up to 128 items, selects up to 64 options, refresh 100 to 3600000 ms, chart 2 to 512 integers, image sides up to 2048 and sliders within +/-1000000.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import (std ui))
+
+; Schema-driven form state
+(define form
+  (form/form 'profile
+    (list (form/text-field 'name "Name" 'required #t)
+          (form/number-field 'age "Age" 'min 0 'max 120)
+          (form/toggle-field 'active "Active"))
+    'title "Profile"))
+(define state (form/init form))
+(define edited (form/change state 'age "42"))
+(define submitted (form/submit edited))
+(form/outcome-ok? submitted)      ; =&gt; #t
+(form/outcome-values submitted)   ; =&gt; ((name . "") (age . 42) ...)
+(ui/valid? (ui/desktop (form/render form submitted))) ; =&gt; #t
+
+; Custom chart scene through the graphics widget bridge
+(define scene
+  (chart/line-chart 320 180 '(2 4 3 6) '((title . "Requests"))))
+(define widget (chart/widget scene "chart:pick"))
+(ui/valid? (ui/desktop widget))   ; =&gt; #t
+
+; Components, routing, accessibility and pure ASCII helpers
+(define counter
+  (component/define 'counter
+    (list (cons 'initial 0)
+          (cons 'reduce (lambda (state action props)
+                          (if (equal? (component/action-type action) "inc")
+                              (component/result (+ state 1)
+                                                (component/log-effect "inc"))
+                              state)))
+          (cons 'render (lambda (props state) (ui/label (number-&gt;string state)))))))
+(component/state (component/update (component/mount counter '())
+                                   (component/action "inc"))) ; =&gt; 1
+(route/match-name
+ (route/match (route/route "user" "/users/:id" 'user) "/users/7")) ; =&gt; "user"
+(a11y/resolve-key a11y/standard-intents "Enter" '()) ; =&gt; activate
+(ascii/progress 3 4 4)            ; =&gt; "[###.] 75%"</code></pre></div>
+<p>Use <code>theme/*</code> for dark/light/high-contrast tokens and variants, <code>overlay/*</code> for modal, confirm, alert, popover, toast and notification descriptors and queues, <code>nav/*</code> for route-aware navigation menus, and <code>widget/*</code> for the higher-level data display widgets. <code>std/ui/chart</code> scenes are neutral graphics alists with node ids for hit regions and can also be passed to <code>std/graphics</code> render functions in a host that registers <code>graphics/*</code> bindings.</p>
+</section><section><h2 id="terminal-ui-and-colors">Terminal UI and colors</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/terminal")
+
+(print (ui-box "CEDRON" '("status: ready") 24))
+(print (ui-table '("name" "value") '(("items" "42"))))
+(print (ui-progress-bar 7 10 12))</code></pre></div>
+<p><code>std/ansi</code> builds/strips escape sequences, <code>std/color</code> resolves names, hex and RGB lists, and <code>std/terminal</code> adds box/table/progress widgets plus an immutable ASCII canvas (<code>canvas-new</code>, <code>canvas-line</code>, <code>canvas-rect</code>, <code>canvas-text</code>, <code>canvas-&gt;string</code>). <code>with-terminal-raw</code> enables raw mode and restores it even on error; <code>terminal-read-key</code> reads single keys.</p>
+</section><section><h2 id="processes-and-fixtures-for-tests">Processes and fixtures for tests</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/process")
+
+(process-checked "echo" '("hello"))          ; =&gt; "hello\n"
+(process-run-input "cat" '() "stdin data")   ; =&gt; (0 "stdin data" "")
+(process-pipeline '(("printf" "a\\nb\\n") ("wc" "-l")))</code></pre></div>
+<p>Commands run directly without shell interpolation. <code>process-shell</code> only runs <code>sh -c</code> when explicitly requested. <code>os/run</code> / <code>os/run-input</code> enforce process timeouts and bounded captured output.</p>
+</section><section><h2 id="options-results-and-lazy-streams">Options, results and lazy streams</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/option")
+(import "std/result")
+(import "std/lazy")
+
+(option-unwrap (option-map (option-some 21) (lambda (x) (* x 2)))) ; =&gt; 42
+(option-unwrap-or 'none 0)                                       ; =&gt; 0
+(result-and-then (result-ok 2) (lambda (x) (result-ok (+ x 1)))) ; =&gt; (ok . 3)
+(result-partition (list (result-ok 1) (result-err "bad")))       ; =&gt; ((1) ("bad"))
+
+(lazy-to-list (lazy-take 5 (lazy-map (lambda (x) (* x x))
+                                    (lazy-range 1 1000))))       ; =&gt; (1 4 9 16 25)
+(lazy-fold + 0 (lazy-take 10 (lazy-iterate (lambda (x) (* x 2)) 1)))
+(lazy-unfold (lambda (n) (if (&gt; n 4) #f (cons n (+ n 1)))) 1)    ; =&gt; (1 2 3 4)</code></pre></div>
+<p>Options are <code>(some . value)</code> / <code>none</code>; results are <code>(ok . value)</code> / <code>(err . error)</code>. <code>result-try</code> normalises caught exceptions with <code>display-to-string</code>, keeping results portable across hosts. Lazy streams are head values with tail thunks: infinite sources (<code>lazy-range</code>, <code>lazy-iterate</code>, <code>lazy-repeat</code>, <code>lazy-cycle</code>) must be consumed with <code>lazy-take</code>, <code>lazy-take-while</code>, <code>lazy-find</code> or <code>lazy-nth</code>. <code>lazy-concat</code> takes a list of streams while <code>lazy-flat-map</code> flattens a lazy stream of streams.</p>
+</section><section><h2 id="validation-and-coercion-with-stdschema">Validation and coercion with <code>std/schema</code></h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/schema")
+
+(define user-schema
+  (schema-record
+   (list (schema-field 'name (schema-string '((min-length . 2))))
+         (schema-field 'age (schema-integer '((min . 0) (max . 120))))
+         (schema-field-default 'role (schema-enum '(admin user)) 'user))))
+
+(schema-validate user-schema '((name . "Ana") (age . 30)))
+;; =&gt; (ok (name . "Ana") (age . 30) (role . user))
+
+(schema-coerce user-schema '((name . "Ana") (age . "30")))
+;; =&gt; (ok (name . "Ana") (age . 30) (role . user))
+
+(cdr (schema-validate user-schema '((name . "A") (age . -2))))
+;; =&gt; (((path . name) ... ) ((path . age) ...))</code></pre></div>
+<p>Errors are structured alists with <code>path</code>, <code>code</code> and <code>message</code>; <code>schema-errors-&gt;string</code> renders them. Records are strict unless <code>'((allow-extra . #t))</code> is passed, in which case extra entries are preserved. String <code>pattern</code> options use full regex matching via <code>std/regex</code>. Use <code>schema-assert</code> / <code>schema-assert-coerced</code> when a failure should raise.</p>
+</section><section><h2 id="events-state-machines-and-retries">Events, state machines and retries</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/event")
+(import "std/state-machine")
+(import "std/retry")
+
+(define bus (bus-new))
+(bus-subscribe bus "jobs/*" (lambda (topic payload) (list topic payload)))
+(bus-once bus "jobs/done" (lambda (topic payload) 'ack))
+(bus-dispatch bus "jobs/run" 7)                      ; =&gt; (((jobs/run 7)))
+(bus-dispatch bus "jobs/done" 1)                     ; invokes both, once handler removed
+
+(define machine
+  (machine-create 'idle '(idle active done)
+                  (list (machine-transition 'idle 'start 'active)
+                        (machine-transition 'active 'finish 'done
+                          (lambda (ctx state event) (cdr (assq 'ok ctx)))))
+                  '(done)))
+(machine-outcome-state (machine-step machine 'idle 'start '((ok . #t)))) ; =&gt; active
+(machine-run machine '(start finish) '((ok . #t)))   ; accepted? =&gt; #t
+
+(define policy (retry-policy 4 100 2 1000))
+(retry-schedule policy)                              ; =&gt; (100 200 400)
+(retry-run-result policy (lambda (attempt) (if (&lt; attempt 3) (error "busy") 'ok)))
+;; attempts =&gt; 3</code></pre></div>
+<p>The event bus is synchronous and stateful inside its closure; <code>once</code> subscriptions are removed before invocation. State machine guards/actions receive <code>(context state event)</code>; actions return the new context. Retries use injected sleep callbacks (<code>retry-run-result policy op sleep predicate</code>) so there is no clock authority. Circuit breakers are immutable values: <code>breaker-admit</code> returns <code>(allowed? . updated-breaker)</code>, and <code>breaker-record-success</code>/<code>failure</code> update the pure breaker state.</p>
+</section><section><h2 id="priority-queue-deque-trees-and-tries">Priority queue, deque, trees and tries</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/heap")
+(import "std/deque")
+(import "std/tree")
+
+(heap-&gt;list (heap-from-list &lt; '(5 1 3 2)))           ; =&gt; (1 2 3 5)
+(let ((p (heap-pop (heap-from-list &lt; '(4 2 7)))))
+  (list (car p) (heap-&gt;list (cdr p))))                ; =&gt; (2 (4 7))
+
+(let ((d (deque-push-back (deque-push-front (deque-of '(2)) 1))))
+  (deque-&gt;list (deque-push-back d 3)))               ; =&gt; (1 2 3)
+
+(define t (tree-from-list &lt; '((3 . c) (1 . a) (2 . b))))
+(list (tree-keys t) (tree-get t 2) (tree-height t))  ; =&gt; ((1 2 3) b 2)
+(tree-keys (tree-delete t 2))                        ; =&gt; (1 3)
+
+(define trie (trie-from-alist '(("car" . 1) ("cart" . 2) ("cat" . 3))))
+(list (trie-keys-with-prefix trie "ca") (trie-longest-prefix trie "cartoon"))
+;; =&gt; (("car" "cart" "cat") "cart")</code></pre></div>
+<p>All three structures are persistent. <code>heap-pop</code>, <code>deque-pop-front</code> and <code>deque-pop-back</code> return <code>(value . new-structure)</code>. The AVL tree keeps O(log n) height; the trie maps string keys and supports prefix queries.</p>
+</section><section><h2 id="graph-algorithms">Graph algorithms</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/graph")
+
+(define g
+  (graph-add-edge
+   (graph-add-edge
+    (graph-add-edge (graph-new) 'a 'b 4) 'b 'c 1)
+   'a 'c 2))
+
+(graph-path g 'a 'c)                    ; =&gt; (a c)
+(graph-dijkstra g 'a)                   ; =&gt; ((a . 0) (b . 4) (c . 2))
+(graph-shortest-path g 'a 'b)           ; =&gt; ((a c b) 3)
+(graph-mst g)                           ; =&gt; ((edges ...) (weight . 3))
+(graph-has-cycle? (graph-add-edge g 'c 'a))
+(graph-bfs (graph-directed) 'isolated)  ; error: unknown start node</code></pre></div>
+<p>Graphs are immutable. Undirected <code>graph-add-edge</code> adds both arcs; weights are nonnegative integers (default 1). <code>graph-topological-sort</code> requires a directed graph and returns <code>#f</code> on a cycle. <code>graph-connected-components</code> uses weak components for directed graphs. Neighbor order follows insertion order.</p>
+</section><section><h2 id="parsing-s-expressions-and-diffs">Parsing, S-expressions and diffs</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/parser")
+(import "std/sexp")
+(import "std/diff")
+
+(define integer (parse-token (parse-integer)))
+(parse-unwrap (parse-run-all
+               (parse-sep-by1 integer (parse-token (parse-char #\,)))
+               "1, 2, 3") "1, 2, 3")               ; =&gt; (1 2 3)
+
+(parse-unwrap
+ (parse-run-all
+  (parse-chainl1 integer
+    (parse-token (parse-map (parse-choice (list (parse-char #\+) (parse-char #\-)))
+                            (lambda (op) (if (char=? op #\+) + -)))))
+  "10 - 3 + 2") "10 - 3 + 2")                      ; =&gt; 9
+
+(sexp-write (sexp-read "(a 1 #\\space #(2 3) (b . c))"))
+(sexp-read-all "; comment\n1 2 (three)")
+
+(define patch (diff-unified "a\nb\n" "a\nc\n"))
+(diff-patch-roundtrip? "a\nb\n" "a\nc\n")          ; =&gt; #t
+(diff-apply "a\nb\n" patch)                        ; =&gt; "a\nc\n"</code></pre></div>
+<p>Parser results are <code>(ok value pos)</code> or <code>(err pos expected message)</code>; <code>parse-error-&gt;string</code> includes line and column. <code>parse-many</code> diagnoses zero-width repetitions. <code>std/sexp</code> reads Cedron data with line/nested block/ datum comments, vectors, chars and escaped strings, and never evaluates code. <code>std/diff</code> is line LCS based (O(n*m)), renders standard unified hunks with context, parses patches and verifies context on apply.</p>
+</section><section><h2 id="prompts-models-agents-and-memory">Prompts, models, agents and memory</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/prompt")
+(import "std/model")
+(import "std/agent")
+(import "std/memory")
+
+(define messages
+  (list (prompt-system "You are helpful.")
+        (prompt-user-template "Hello {{name}}" '((name . "Ana")))))
+(prompt-render messages)
+(prompt-conversation-tokens messages)
+(prompt-truncate messages 100)
+
+(define specs
+  (list (model-spec "fast" 'local 4000 10 5 '(chat))
+        (model-spec "planner" 'cloud 16000 30 20 '(chat tools))))
+(model-spec-id (model-route-required specs '((capability . tools)))) ; =&gt; "planner"
+(model-cost (car specs) (model-usage 1000 500))
+(model-normalize-response raw 'openai)             ; normalized content/tool-calls/usage
+
+(define plan
+  (agent-plan
+   (list (agent-task 'fetch "fetch data")
+         (agent-task 'build "build answer" '((deps . (fetch)))))))
+(agent-plan-topological plan)                      ; =&gt; (fetch build)
+(agent-run-plan plan (lambda (task) 'ok))          ; status =&gt; complete
+
+(define store
+  (memory-put (memory-empty)
+              (memory-record 'doc1 "Parser combinators in Cedron"
+                             '((tags . (parser scheme)) (timestamp . 1)))))
+(memory-search store "parser scheme")
+(memory-window store "parser" 120)</code></pre></div>
+<p>Model calls never perform I/O: pass an <code>invoke</code> callback to <code>model-call-with-fallback</code>. Costs are integer micro-units per 1000 tokens. Prompt token counts are deterministic estimates (ceil chars/4 plus per-message overhead); <code>prompt-truncate</code> keeps system messages and the newest non-system messages. ReAct parsing recognises Thought, Action, Action Input, Observation and Final Answer sections. Memory search weights tags 3, content 2, id and metadata 1, ranks deterministically and supports <code>limit</code>, <code>tag</code> and <code>min-score</code> options.</p>
+</section><section><h2 id="pass-results-between-dependent-tasks">Pass results between dependent tasks</h2>
+<p>Save this as <code>handoff.cedr</code>. The producer returns a number. The consumer receives that result by name, so it can run without a global variable, a file or a model.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/agent")
+(define plan
+  (agent-plan
+    (list (agent-task 'count "Count jobs")
+          (agent-task 'decide "Check capacity" '((deps . (count)))))))
+(define run
+  (agent-run-plan/inputs plan
+    (lambda (task inputs)
+      (if (eq? (agent-task-id task) 'count)
+          3
+          (if (&lt; (cdr (assq 'count inputs)) 5) "start" "wait")))))
+(cdr (assq 'results run))</code></pre></div>
+<p>Run <code>cedr --safe handoff.cedr</code>. Look for the value <code>3</code> in the first result and <code>"start"</code> in the second. Change <code>3</code> to <code>5</code> and the second answer becomes <code>"wait"</code>. A task receives only its direct dependencies. To distinguish an absent result from a recorded false value, test the pair returned by <code>assq</code> before reading its <code>cdr</code>. Inspect <code>(cdr (assq 'trace run))</code> to see the execution order and any error that stopped the plan.</p>
+</section><section><h2 id="rubrics-structured-logs-ids-and-schedules">Rubrics, structured logs, ids and schedules</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(import "std/eval")
+(import "std/log")
+(import "std/hash")
+(import "std/id")
+(import "std/schedule")
+(import "std/jsonl")
+
+(define rubric
+  (eval-rubric (list (eval-criterion 'accuracy 2 5)
+                     (eval-criterion 'clarity 1 5))))
+(eval-score rubric '((accuracy . 4) (clarity . 5))) ; percent =&gt; 86
+(eval-aggregate 'median '(1 2 3 4))                 ; =&gt; 5/2
+(eval-report (eval-score rubric '((accuracy . 4) (clarity . 5))))
+
+(define logger
+  (log-new '((level . info) (fields . ((service . "api"))))))
+(log-format (log-info logger "started" '((port . 8080))))
+(log-format-json (log-info logger "started" '((port . 8080))))
+
+(id-deterministic-uuid "cedron" "agent")              ; deterministic UUID shape
+(id-ulid-from 1700000000000 "seed")                 ; 26-char ULID shape
+(id-short "job" 10)
+(hash-fnv1a-32-hex "hello")                         ; "4f9f2cab"
+(hash-verify-checksum "3610a686" "hello" 'crc32)    ; =&gt; #t
+
+(define schedule (schedule-parse "0 9 * * MON-FRI"))
+(schedule-next schedule 0)                          ; =&gt; 32400 (09:00 UTC)
+(schedule-match-parts? schedule 0 9 3 1 1)          ; =&gt; #t (Wednesday)
+(jsonl-parse-lines "{\"a\":1}\n{\"b\":2}\n")
+(jsonl-parse-with-errors "1\nbad\n")</code></pre></div>
+<p>Logging uses no clock: add a <code>time</code> field explicitly if needed. Levels are debug/info/warn/error/silent and <code>log-*</code> returns <code>#f</code> for filtered entries. Hashes are deterministic non-cryptographic checksums (never use for passwords or signatures). Schedules are UTC cron-style at minute precision with standard DOM/DOW OR semantics and a bounded next-time search. JSONL inherits <code>std/json</code>'s integer-number limitation.</p>
+</section><section><h2 id="capability-hygiene-in-embedded-hosts">Capability hygiene in embedded hosts</h2>
+<p>The standalone CLI grants all OS capabilities by default. For embedded runtimes or untrusted scripts:</p>
+<ul>
+<li>Use <code>--safe</code> or <code>--allow fs-read,time</code> in the CLI.</li>
+<li>In Rust, pass <code>Capabilities::safe()</code> / selective flags to <code>OsHost::new</code>, or use <code>OsHost::confined(root, caps)</code> to confine filesystem operations.</li>
+<li>Pure modules (<code>std</code> aggregate, <code>std/test</code>, <code>std/json</code>, <code>std/map</code>, <code>std/regex</code>, <code>std/csv</code>, <code>std/statistics</code>, ...) run with an empty <code>HostDispatch</code>; host modules (<code>std/os</code>, <code>std/io</code>, <code>std/http</code>, <code>std/terminal</code>, <code>std/time</code>, <code>std/process</code>) require the matching <code>os/*</code> bindings and capability checks at call time.</li>
+</ul>
+</section><section><h2 id="check-ai-types-and-cost-from-cedron-or-the-cli">Check AI types and cost from Cedron or the CLI</h2>
+<p>Cedron includes the AI type and cost checker. All source files use <code>.cedr</code>; <code>--typecheck</code> auto-detects typed AI workflow content and Cedron. Check an AI workflow <code>.cedr</code> file without running it:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --typecheck workflow.cedr</code></pre></div>
+<p>Call it from Cedron through the pure <code>ai/typecheck</code> binding or the host-backed <code>std/ai</code> wrappers (works in the standalone CLI even with <code>--safe</code>; direct <code>(ai/typecheck source)</code> needs no import):</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(import (std ai))
+(ai-typecheck-ok? "(~ below (value limit) |([less] value limit)|)")
+(ai-typecheck "(_ f A B) (~ f () (.))")</code></pre></div>
+<p>The report is an association list with <code>ok</code>, <code>diagnostics</code>, <code>types</code>, <code>declared</code>, <code>fires</code> and <code>weight</code>. A Cedron <code>.cedr</code> file can also declare typed AI workflow regions directly and be checked together with its compilation:</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(import (std ai))
+
+(ai-types
+  (_ classify Incident Severity)
+  (~ classify (x) "review"))</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --typecheck script.cedr</code></pre></div>
+<p>From Rust use <code>cedron::ai_regions::{extract, check}</code> and <code>cedron::ai::{solve_source, typecheck_source, typecheck, solve, signatures}</code>.</p>
+</section><section><h2 id="ai-workflow-modelhost-bridge-and-provenance-from-rust">AI workflow ModelHost bridge and provenance from Rust</h2>
+<p>Cedron includes its native <code>cedron-ai</code> engine for Rust hosts. The host supplies the <code>ModelHost</code>; Cedron code reaches AI workflow only through a host binding the host chooses to register.</p>
+<div class="sample"><div class="bar">rust<button type="button">Copy</button></div><pre class="rust" tabindex="0"><code>use cedron::ai::{orchestrate_source, ModelHost, Record};
+
+struct HostModel;
+impl ModelHost for HostModel {
+    fn fire(&amp;self, prompt: &amp;str) -&gt; Option&lt;String&gt; {
+        Some(format!("host reply: {prompt}"))
+    }
+}
+
+fn main() -&gt; Result&lt;(), String&gt; {
+    let mut record = Record::from_texts::&lt;&amp;str&gt;(&amp;[]);
+    let run = orchestrate_source("(-&gt; \"hello\" \"world\")", &amp;mut record, &amp;HostModel)?;
+    assert!(run.diagnostics.is_empty());
+    println!("{:?}", run.output);
+    Ok(())
+}</code></pre></div>
+<p>For deterministic provenance of a Cedron program, run:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --fingerprint examples/invoice.cedr</code></pre></div>
+<p>In Rust, <code>Program::provenance()</code>, <code>cedron::version::Provenance</code>, and <code>RevisionHistory</code> expose the same deterministic schema, engine identity, source/dependency fingerprints and transactional revision statuses described in <a href="wiki-script-reference-complete.html">docs/REFERENCE.md</a>.</p>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-stdlib.html"><small>Previous</small>Standard library</a><a href="wiki-workflows.html"><small>Next</small>Typed workflows</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/COOKBOOK.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#run-a-workflow-inside-a-script">Run a workflow inside a script</a><a href="#repl-and-quick-evaluation">REPL and quick evaluation</a><a href="#command-line-tools-with-stdcli">Command-line tools with std/cli</a><a href="#json-data-processing">JSON data processing</a><a href="#http-server-and-router">HTTP server and router</a><a href="#testing-scripts-with-stdtest">Testing scripts with std/test</a><a href="#regular-expressions-with-stdregex">Regular expressions with std/regex</a><a href="#csv-with-stdcsv">CSV with std/csv</a><a href="#statistics-with-stdstatistics">Statistics with std/statistics</a><a href="#persistent-maps-and-sets">Persistent maps and sets</a><a href="#unicode-bytes-and-binary-files">Unicode, bytes and binary files</a><a href="#patterns-records-and-multiple-values">Patterns, records and multiple values</a><a href="#dates-time-and-formatting">Dates, time and formatting</a><a href="#plugin-ui-with-stdui">Plugin UI with std/ui</a><a href="#terminal-ui-and-colors">Terminal UI and colors</a><a href="#processes-and-fixtures-for-tests">Processes and fixtures for tests</a><a href="#options-results-and-lazy-streams">Options, results and lazy streams</a><a href="#validation-and-coercion-with-stdschema">Validation and coercion with std/schema</a><a href="#events-state-machines-and-retries">Events, state machines and retries</a><a href="#priority-queue-deque-trees-and-tries">Priority queue, deque, trees and tries</a><a href="#graph-algorithms">Graph algorithms</a><a href="#parsing-s-expressions-and-diffs">Parsing, S-expressions and diffs</a><a href="#prompts-models-agents-and-memory">Prompts, models, agents and memory</a><a href="#pass-results-between-dependent-tasks">Pass results between dependent tasks</a><a href="#rubrics-structured-logs-ids-and-schedules">Rubrics, structured logs, ids and schedules</a><a href="#capability-hygiene-in-embedded-hosts">Capability hygiene in embedded hosts</a><a href="#check-ai-types-and-cost-from-cedron-or-the-cli">Check AI types and cost from Cedron or the CLI</a><a href="#ai-workflow-modelhost-bridge-and-provenance-from-rust">AI workflow ModelHost bridge and provenance from Rust</a></aside></div></body></html>

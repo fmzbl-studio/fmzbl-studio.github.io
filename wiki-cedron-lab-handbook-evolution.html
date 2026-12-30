@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviewed self-rewrites · FMZBL Lab wiki</title>
+<meta name="description" content="Reviewed self-rewrites · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-handbook-evolution.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab handbook</div>
+<article><h1 id="reviewed-self-rewrites">Reviewed self-rewrites</h1>
+<p class="lead">A plugin can propose a new version of its own program without bypassing human review. Use this when generated logic should replace the current implementation, not merely adjust a value. Use a setting when the user only needs to adjust configuration.</p>
+<section><h2 id="how-a-revision-is-proposed">How a revision is proposed</h2>
+<p>The plugin declares <code>(capability rewrite)</code>. Inside a hook:</p>
+<ul>
+<li><code>(cedron-lab/source)</code> returns the currently loaded entry source string.</li>
+<li><code>(cedron-lab/rewrite candidate)</code> queues a complete replacement entry manifest (≤ 64 KiB; supporting project files stay unchanged) and returns an action ID.</li>
+<li><code>(cedron-lab/files)</code> returns the complete loaded bundle as sorted <code>(path text)</code> pairs, including <code>"plugin.cedr"</code>.</li>
+<li><code>(cedron-lab/rewrite-bundle files)</code> queues a complete replacement project bundle: files can be added, changed, or removed by omission. It enforces project file/size/path limits and requires a strictly greater version, same identity and no new capabilities.</li>
+</ul>
+<p>The <code>learn-limit</code> example specializes a classifier from one training sample:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install examples/plugins/learn-limit.cedr
+cedron-lab plugin run learn-limit run 50
+cedron-lab plugin run learn-limit train 25
+cedron-lab plugin actions learn-limit</code></pre></div>
+<p>The proposed program drops the training hook and the rewrite authority, so the result is smaller and has fewer capabilities than the original. Only a validated integer enters generated code; never splice untrusted input into a Cedron expression. <code>evolution-lab/</code> demonstrates the multi-file form: it bumps the entry version, edits a helper, adds <code>lib/generation.cedr</code>, removes <code>notes/scratch.txt</code> and queues one <code>cedron-revision</code> action whose <code>revision_files</code> covers the whole proposed project.</p>
+</section><section><h2 id="review-apply-and-roll-back">Review, apply and roll back</h2>
+<p>Install the plugin before training if actions should persist. Inspect the full candidate under <code>cedron-lab plugin actions NAME</code> or <strong>Plugins → Review actions</strong>. Approve it, then apply it as a separate step:</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin approve learn-limit ID
+cedron-lab plugin apply-revision learn-limit ID
+cedron-lab plugin run learn-limit run 50
+cedron-lab plugin previous learn-limit
+cedron-lab plugin rollback learn-limit</code></pre></div>
+<p>In the app, choose <strong>Learn Limit</strong> under <strong>Explore examples</strong>, run <code>train</code> with <code>25</code>, inspect the proposal under <strong>Review actions</strong>, approve it and choose <strong>Apply approved revision</strong>. To undo it, select <strong>Review previous version</strong>, inspect the permissions and choose <strong>Restore reviewed version</strong>. A changed backup requires a new review. Reject an unwanted change with <code>cedron-lab plugin reject NAME ID</code>.</p>
+</section><section><h2 id="rules-and-guarantees">Rules and guarantees</h2>
+<ul>
+<li>The candidate must change the source or bundle, preserve the plugin name, declare only a subset of the original permissions and carry a strictly greater semantic version. Entry-only candidates fit within 64 KiB; complete bundles stay within 128 files, 256 KiB per file, 1 MiB total, 8 directory levels, validated relative paths and unique paths.</li>
+<li>Review triggers, schedules and generated operations even when permissions stay the same.</li>
+<li>Apply checks approval, enabled state, exact base entry and bundle fingerprint freshness (supporting-file changes make a proposal stale) and compilation under the installation lock, then reloads the new code.</li>
+<li>Rollback reviews and rechecks the full backup bundle, consumes one backup, restores all added/changed/removed files and can restore dropped permissions. It preserves stored data and cannot reverse external effects.</li>
+<li>Revision history records apply/rollback with action ID, version and fingerprint provenance.</li>
+<li>The reserved connector <code>cedron-revision</code> cannot be delivered over HTTP.</li>
+<li>If the receipt write fails after publication, inspect the installed source before retrying.</li>
+<li>Removing an installation archives its backup alongside the state archive; a fresh installation starts without either file.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-handbook-architecture.html"><small>Previous</small>Handbook architecture</a><a href="wiki-cedron-lab-handbook-script-core.html"><small>Next</small>Script core</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/handbook/evolution.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#how-a-revision-is-proposed">How a revision is proposed</a><a href="#review-apply-and-roll-back">Review, apply and roll back</a><a href="#rules-and-guarantees">Rules and guarantees</a></aside></div></body></html>

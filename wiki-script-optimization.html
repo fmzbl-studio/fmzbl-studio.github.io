@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimization notes · FMZBL Lab wiki</title>
+<meta name="description" content="Optimization notes · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-script-optimization.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron · Runtime</div>
+<article><h1 id="optimization-notes">Optimization notes</h1>
+<p class="lead">This document records the performance architecture used by Cedron's Steel runtime and the repeatable benchmark harness in <code>examples/bench.rs</code>.</p>
+<section><h2 id="measuring">Measuring</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo build --release --offline
+bench/run.sh</code></pre></div>
+<p>The harness reports CPU time per operation by default on Linux and compares each workload with an equivalent Rust loop in the same binary. See <code>bench/README.md</code>.</p>
+</section><section><h2 id="startup-demand-driven-portable-prelude">Startup: demand-driven portable prelude</h2>
+<p>Previously every <code>Runtime::new</code> compiled and evaluated all of <code>base.cedr</code>, <code>std/list</code>, <code>std/vector</code>, <code>std/string</code> and <code>std/flow</code> (about 1,757 lines).</p>
+<p>Now <code>src/steel_backend.rs</code> splits the trusted prelude source into top-level forms at process start:</p>
+<ul>
+<li><code>define-syntax</code> forms are compiled eagerly into one macro prelude.</li>
+<li>Portable definitions are indexed by name and kept as source units with a lightweight dependency graph.</li>
+<li>Safe Steel module registration skips names that have a portable prelude definition, so programs see the portable definitions and native primitives coexist without eagerly overriding every shadowed name.</li>
+<li>Native aliases needed by the portable library (<code>primitive-eq?</code>, <code>primitive-eqv?</code>, <code>primitive-atan</code>, <code>primitive-string-&gt;list</code>, <code>primitive-call/cc</code>) are captured directly from the Steel modules.</li>
+<li>Before compiling user code or module source, the backend scans identifiers and loads the transitive prelude dependency closure in one batch. Missing identifiers during compilation trigger the same batch loader as a fallback.</li>
+<li>Loaded prelude definitions are recorded in the definition history, so a kernel upgrade (<code>syntax-case</code>, <code>with-syntax</code>, <code>quasisyntax</code>) replays them before user definitions.</li>
+<li>Definitions that still shadow a non-module native binding (currently <code>error</code> from Steel bootstrap) are loaded in one batch during initialization.</li>
+</ul>
+<p>This cuts cold <code>Runtime::new</code> by roughly an order of magnitude and simple <code>cedr --eval</code> startup by roughly 5-7x on the development machine, while preserving the complete portable surface and sandbox.</p>
+</section><section><h2 id="interpreter-hot-paths">Interpreter hot paths</h2>
+<p>Changes live in <code>vendor/steel-core</code> (documented in <code>vendor/README.md</code>):</p>
+<ul>
+<li><code>compiler/code_gen.rs</code> directly lowers binary <code>+ - * / = &lt; &lt;= &gt; &gt;=</code> and <code>equal?</code>, plus unary <code>car</code>, <code>cdr</code>, <code>null?</code> and <code>not</code>, to Steel's specialized opcodes when the global is not shadowed. Previously these generic calls stayed <code>CALLGLOBALTAIL</code> unless the full Steel prelude marked them as builtins.</li>
+<li><code>steel_vm/vm.rs</code> adds integer fast paths for <code>ADDIMMEDIATE</code>, <code>SUBIMMEDIATE</code>, <code>BINOPADD</code>, <code>NUMEQUAL</code>, <code>EQUAL2</code> and binary comparisons, avoiding generic numeric-tower dispatch in tight loops.</li>
+<li><code>UNBOXTAIL</code> self-calls reuse the current frame when an unboxed closure is identical to the active function, avoiding box upgrade, closure clone, instruction swap and function replacement for named-let/tail loops.</li>
+<li><code>new_handle_tail_call_closure</code> skips redundant instruction/function updates for same-closure tail calls.</li>
+<li><code>handle_pop_pure</code> replaces a <code>drain</code> of intermediate stack slots with pop/truncate/push for the common single-result frame exit.</li>
+</ul>
+</section><section><h2 id="higher-order-list-primitives">Higher-order list primitives</h2>
+<p><code>std/list.cedr</code> keeps its portable multi-list implementations and full continuation semantics. Single-list calls to <code>map</code>, <code>filter</code>, <code>fold-left</code>, <code>fold</code>, <code>any</code>, <code>every</code> and <code>for-each</code> first check a native safety predicate (<code>%cedron-callable-safe?</code>). Primitive functions and pure closures (checked against a whitelist of non-calling opcodes) use native Steel context builtins that build result lists in Rust; closures that can invoke continuations or unknown calls fall back to the Scheme definitions. Multi-list <code>map</code> and <code>for-each</code> keep the portable fallback.</p>
+</section><section><h2 id="native-json">Native JSON</h2>
+<p><code>src/native_json.rs</code> implements the <code>std/json</code> representation directly over <code>SteelVal</code>:</p>
+<ul>
+<li><code>null</code> is the symbol <code>null</code>;</li>
+<li>objects are <code>(object (key . value) ...)</code>;</li>
+<li>arrays and lists are proper lists;</li>
+<li>only integer JSON numbers are accepted.</li>
+</ul>
+<p>The encoder writes into one <code>String</code>, and the decoder parses bytes directly without building intermediate <code>Value</code> trees or quadratic string appends. <code>std/json</code> keeps its public wrapper names and compatibility helpers.</p>
+</section><section><h2 id="orbit">Orbit</h2>
+<p>The <code>orbit-run</code> binding converts <code>SteelVal</code> data directly into Orbit's expression tree and back, avoiding the old <code>SteelVal -&gt; Value -&gt; Expr -&gt; Value -&gt; SteelVal</code> round trip and its per-node <code>Rc&lt;String&gt;</code> allocations. Symbols in <code>Expr</code> use <code>Rc&lt;str&gt;</code> with interning for static operator names, bindings and sparse linear-system rows use <code>Rc&lt;str&gt;</code> keys, and linear extraction accumulates directly into one row instead of allocating intermediate rows and combining them.</p>
+</section><section><h2 id="host-dispatch">Host dispatch</h2>
+<ul>
+<li><code>OsHost::apply</code> uses a cached binding-name hash set instead of a linear scan over every binding on each call.</li>
+<li>Host procedures are registered with per-arity closures for arities 0-3 that convert arguments on the stack instead of allocating a <code>Vec&lt;Value&gt;</code> on every call.</li>
+</ul>
+</section><section><h2 id="build-profile">Build profile</h2>
+<p>The default release profile keeps fast incremental rebuilds. Packaging builds can optionally enable <code>lto = "thin"</code> and <code>codegen-units = 1</code> for additional cross-module inlining; the benchmark numbers in this worktree were measured with the default profile unless noted.</p>
+</section><section><h2 id="known-remaining-costs">Known remaining costs</h2>
+<ul>
+<li>Non-tail recursive calls to locally defined functions (for example <code>fib</code> in a script body) are boxed by the compiler and dispatch through <code>UNBOXCALL</code>; generic closure frame setup still dominates recursive call benchmarks.</li>
+<li>Steel compilation costs roughly 0.2-0.5 ms per top-level function definition; module imports in a fresh process still compile definitions eagerly (<code>std/json</code> import is ~12 ms of compile work).</li>
+<li>The prelude macro prelude still compiles at each process start; a build-time serialized macro/code image would remove the remaining ~5-10 ms.</li>
+<li>Orbit's solver still uses <code>Rational64</code> and <code>BTreeMap</code> rows and costs a few microseconds per solve; JSON's native path is several times slower than a minimal Rust parser.</li>
+<li>The VM is an interpreter with no JIT; tail-loop and integer arithmetic are much closer to native than closure-heavy code.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-script-self-hosting.html"><small>Previous</small>Self-hosting bootstrap</a><a href="wiki-script-testing.html"><small>Next</small>Testing with pure Cedron</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/OPTIMIZATION.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#measuring">Measuring</a><a href="#startup-demand-driven-portable-prelude">Startup: demand-driven portable prelude</a><a href="#interpreter-hot-paths">Interpreter hot paths</a><a href="#higher-order-list-primitives">Higher-order list primitives</a><a href="#native-json">Native JSON</a><a href="#orbit">Orbit</a><a href="#host-dispatch">Host dispatch</a><a href="#build-profile">Build profile</a><a href="#known-remaining-costs">Known remaining costs</a></aside></div></body></html>

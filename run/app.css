@@ -1,0 +1,18 @@
+@font-face{font-family:Tight;src:url(/assets/fonts/inter-tight-medium.woff2)}
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,1440px);font:16px/1.5 Tight,Arial,sans-serif;background:#faf8f0;color:#172f29}
+header,nav,footer,.brand,.meta,.pair,.orbit,form,.item{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0}
+header{border-bottom:1px solid #d8d9cd}
+nav{margin-left:auto}
+.brand{font:32px Georgia;letter-spacing:-1px;text-decoration:none;margin-right:20px}
+a,button,input,textarea,select{color:inherit;font:inherit}
+button,select,input{border:1px solid #172f2929;border-radius:8px;background:transparent;padding:10px 14px;font-size:15px}
+button,select{cursor:pointer}
+select{max-width:min(230px,100%)}
+button:hover,.primary{background:#17594c;color:white}
+.primary:hover{background:#11372f}
+footer{font-size:14px;color:#486259;gap:20px;border-top:1px solid #d8d9cd}
+.is-focused footer,.is-focused .brand{display:none}
+#output{padding:20px 0;min-height:75vh}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}

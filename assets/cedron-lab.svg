@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Cedron Lab">
+  <rect width="64" height="64" rx="15" fill="#131C20"/>
+  <g fill="#FF876F">
+    <path d="M10 40L23 21V10H30V24L23 34Q17 34 10 40Z"/>
+    <path d="M34 28V23C34 14 40 9 50 9H55C55 20 47 28 34 28Z"/>
+  </g>
+  <g fill="#F8F6E9">
+    <path d="M9 46Q18 35 31 40Q42 44 46 31L54 43C58 49 55 54 48 54H16Q8 54 9 46Z"/>
+  </g>
+</svg>

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Kernel · FMZBL Lab wiki</title>
+<meta name="description" content="Lab Kernel · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-lab-kernel.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="lab-kernel">Lab Kernel</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Pure-Cedron policy libraries shared by Cedron Lab. This module is the collection-side home of deterministic engine policies that power the workflow runtime, Roster router and agent context/turn governors.</p>
+<section><h2 id="modules">Modules</h2>
+<ul>
+<li><code>lib/workflow.cedr</code> — <code>wf-compact-text</code>, <code>wf-estimate-tokens</code>, <code>wf-iso-day</code>, <code>wf-parse-currency</code>, <code>wf-parse-price-spec</code> and <code>wf-normalize-key</code>.</li>
+<li><code>lib/roster.cedr</code> — domain tables, lexicons, affinity scoring, task classification and home-domain competence.</li>
+<li><code>lib/project.cedr</code> — project admission sizing (<code>files_named</code>, <code>court_for</code>), Scheduler reflection (<code>needed</code>) and bounds clamping.</li>
+<li><code>lib/cost.cedr</code> — exact token/currency formatting and integer micro-unit pricing (<code>quote</code>, <code>quote-uncached</code>, <code>cache-savings</code>).</li>
+<li><code>lib/plugin.cedr</code> — sandboxed relative path and plugin-name validation plus canonical semantic-version progression.</li>
+<li><code>lib/ui.cedr</code> — plugin UI color parsing (#rrggbb/RGBA) and known mount, tone and icon validation.</li>
+<li><code>lib/core.cedr</code> — context budget allocation, scheduled span grants and agent authority word/legacy mapping.</li>
+<li><code>lib/agent-hint.cedr</code> — hint allowance parsing, contract wording, step moments and pool balance.</li>
+<li><code>lib/visual.cedr</code> — Markdown heading/list/task/table-cell classification for the visual prose renderer.</li>
+<li><code>lib/tokens.cedr</code> — token count formatting, text token estimation, usage summary rendering and record parsing.</li>
+<li><code>lib/tabs.cedr</code> — unique tab-title numbering, close-neighbor selection and tab cycling rules.</li>
+<li><code>lib/project.cedr</code> additionally carries coordination queue keys, envelope subject extraction, acknowledgement-only detection and generated purpose/identifier names.</li>
+<li><code>lib/fold.cedr</code> — fold wire-marker emission/classification, preview trimming/cutting and stream-section recognition.</li>
+<li><code>lib/time.cedr</code> — time rates, clock scopes, change parsing, human spans and chain-depth windows.</li>
+<li><code>lib/bundle.cedr</code> — plugin supporting-file/project/revision bundle limits and revision progression checks.</li>
+<li><code>lib/forgetting.cedr</code> — memory removal selection, protected IDs and removed-byte reporting.</li>
+<li><code>lib/outcome.cedr</code> — shipped/failed/abstained labels, exit codes, verification summaries and refusal text.</li>
+<li><code>lib/think.cedr</code> — thinking-effort parsing, labels, slash commands and notice text.</li>
+<li><code>lib/scheduler.cedr</code> — Scheduler request classification (builds, chatter, social, framework) and schedule deduplication keys.</li>
+<li><code>lib/agent-progress.cedr</code> — agent progress badges, step states, narration/activity projection, command/action wording and paragraph filtering.</li>
+<li><code>lib/visual-progress.cedr</code> — visual progress heartbeat wording, duration formatting, earlier-step folding, heartbeat recognition and bounded truncation.</li>
+<li><code>lib/color.cedr</code> — CSS hex, rgb()/rgba(), hsl()/hsla() and named color parsing to RGBA bytes.</li>
+<li><code>lib/script.cedr</code> — Cedron script top-level form scanner with comments, strings, nesting and line diagnostics.</li>
+<li><code>lib/vim.cedr</code> — Vim normal-command grammar for motions, counts, operators, text objects and pending input.</li>
+<li><code>lib/audit.cedr</code> + <code>lib/cargo.cedr</code> — Markdown audit parsing and documented cargo command claim extraction.</li>
+<li><code>lib/playbook.cedr</code> — playbook reply unquoting/imagining/defanging, verdicts, naming checks and repair explanations.</li>
+<li><code>lib/agent-tools.cedr</code> — Open Hand tool-group selection and schema withholding policy.</li>
+<li><code>lib/visual-status.cedr</code> — portfolio status labels/tones, roster filters, patch node summaries and connection validation.</li>
+<li><code>lib/telegram-command.cedr</code> — Telegram slash-command tokenization, CLI argv mapping and validation.</li>
+<li><code>lib/robots.cedr</code> — robots.txt parsing, agent-group selection, wildcard matching and allow/deny decisions.</li>
+<li><code>lib/visual-runs.cedr</code> — visual run header parsing, status/detached wording, source comments and spoken-question filtering.</li>
+<li><code>lib/orbit-cli.cedr</code> — Orbit CLI argument parsing for evaluation, solving, stage subcommands and file queries.</li>
+<li><code>lib/config.cedr</code> — configuration tokenization/program parsing and persistent setting value validation.</li>
+<li><code>lib/visual-graph.cedr</code> — run-graph timeline clock/duration/tick policy, call-output previews and chip titles.</li>
+<li><code>lib/computer.cedr</code> — computer-use capability aliases, strict allow-setting parsing and truthy flags.</li>
+<li><code>lib/window-model.cedr</code> — window cursor/button/dialog/capture enum aliases and scalar spec validation.</li>
+<li><code>lib/agent-context.cedr</code> — deterministic context compression policy over the host <code>ctx/*</code> bindings (Orbit derives excerpt budgets).</li>
+<li><code>lib/agent-turn.cedr</code> — turn governor returning action, evidence budget, compression level and reason (Orbit/action policy over <code>gov/*</code> bindings).</li>
+<li><code>lib/agent-tool-free.cedr</code> — explicit tool-free request detection.</li>
+</ul>
+</section><section><h2 id="use">Use</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check lab-kernel
+cedron-lab plugin install lab-kernel
+cedron-lab plugin try lab-kernel classify "fix the panic in the parser"
+cedron-lab plugin try lab-kernel compact "START middle END" 12
+cedron-lab plugin try lab-kernel iso-day 1798329600000
+cedron-lab plugin try lab-kernel price "3000000,15000000,300000,usd" usd
+cedron-lab plugin try lab-kernel files-named "fix src/lib.rs and README.md"
+cedron-lab plugin try lab-kernel court-for "fix src/lib.rs and README.md"
+cedron-lab plugin try lab-kernel format-currency 1234570000 usd
+cedron-lab plugin try lab-kernel quote 3000000 15000000 300000 1000 100 800
+cedron-lab plugin try lab-kernel rgb '#ff8040'
+cedron-lab plugin try lab-kernel budget 1000000 true 0
+cedron-lab plugin try lab-kernel schedule-key "The Check — HOST!"
+cedron-lab plugin try lab-kernel outcome-summary abstained
+cedr lab-kernel/test.cedr</code></pre></div>
+<p>Cedron Lab embeds the same workflow, roster, project, cost, plugin, bundle, UI, core, forgetting, outcome, think, scheduler, agent-progress, visual-progress, color, script, vim, cargo, audit, playbook, agent-tools, visual-status, telegram-command, robots, visual-runs, orbit-cli, config, visual-graph, computer, window-model, agent-hint, visual-prose and token-formatting policies across its crates; the agent governor policies are the default pure-Cedron policies in <code>cedron-agent</code>, with Rust safety enforcement and fallback.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/lab-kernel">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/lab-kernel/plugin.cedr">Open lab-kernel/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Lab Kernel — pure-Cedron policy libraries shared by Cedron Lab.
+; Exposes workflow and roster policy hooks plus agent policy sources.
+(import "lib/workflow")
+(import "lib/roster")
+(import "lib/project")
+(import "lib/cost")
+(import "lib/plugin")
+(import "lib/bundle")
+(import "lib/forgetting")
+(import "lib/outcome")
+(import "lib/think")
+(import "lib/scheduler")
+(import "lib/agent-progress")
+(import "lib/visual-progress")
+(import "lib/color")
+(import "lib/script")
+(import "lib/vim")
+(import "lib/cargo")
+(import "lib/playbook")
+(import "lib/agent-tools")
+(import "lib/visual-status")
+(import "lib/telegram-command")
+(import "lib/robots")
+(import "lib/visual-runs")
+(import "lib/orbit-cli")
+(import "lib/config")
+(import "lib/visual-graph")
+(import "lib/computer")
+(import "lib/window-model")
+(import "lib/ui")
+(import "lib/core")
+(import "lib/agent-hint")
+(import "lib/visual")
+(import "lib/tokens")
+(import "lib/tabs")
+(import "lib/fold")
+(import "lib/time")
+
+(define (lk-number value what)
+  (let ((n (string-&gt;number (if (string? value) (trim value) (number-&gt;string value)))))
+    (if (integer? n) n (error (string-append "lab-kernel: expected integer " what) value))))
+
+(plugin "lab-kernel"
+  (version "0.1.0")
+  (page "Lab Kernel" ui)
+  (tool compact "Bound a prompt head-and-tail with an omission marker, preserving UTF-8 boundaries.")
+  (tool estimate-tokens "Estimate tokens from UTF-8 byte length using the four-bytes-per-token convention.")
+  (tool iso-day "Convert Unix epoch milliseconds to a UTC YYYY-MM-DD day.")
+  (tool price "Parse a CEDRON_PRICING entry: input,output,cached,currency in micros per million tokens.")
+  (tool classify "Classify a task description into a Roster routing domain.")
+  (tool competence "Compute Roster competence percent for a home domain and task domain.")
+  (tool files-named "List file paths named in an objective for project admission sizing.")
+  (tool name-purpose "Derive a short concrete name from an objective or task.")
+  (tool name-for-id "Build a stable Coordinator identifier fallback for an older workspace id.")
+  (tool court-for "Compute how many workers an objective earns (one per named file, capped at four).")
+  (tool queue-key "Compute the coalescing key for a queued coordination message.")
+  (tool queue-subject "Extract the body subject text from an envelope-wrapped message.")
+  (tool is-ack-only "Check whether a coordination message only reports receipt.")
+  (tool format-tokens "Format a token count with thousands separators.")
+  (tool format-currency "Format integer currency micros with exact cents or six-decimal precision.")
+  (tool quote "Quote prompt/output/cached token usage at micros-per-million rates.")
+  (tool validate-relative "Validate a sandboxed relative plugin path.")
+  (tool validate-name "Validate a plugin directory name.")
+  (tool successor "Check whether a canonical semantic version strictly advances another.")
+  (tool bundle-file-check "Validate a plugin supporting file path and byte size against bundle limits.")
+  (tool forgetting-decide "Decide which memory entries to keep, protect or remove under a forgetting policy.")
+  (tool outcome-summary "Format outcome labels, summaries and exit codes.")
+  (tool think-parse "Parse thinking effort configuration words and /think commands.")
+  (tool scheduler-builds "Check whether a Scheduler request asks to build or act.")
+  (tool scheduler-chatter "Check whether a Scheduler request is greeting or chatter.")
+  (tool scheduler-social "Check whether a message is only social acknowledgement.")
+  (tool scheduler-framework "Check whether a Scheduler request wants portfolio/framework work.")
+  (tool schedule-key "Build the deduplication key for a scheduled note.")
+  (tool progress-badge "Format an agent progress badge for a step detail line.")
+  (tool progress-step-state "Classify an agent step detail into failed, queued, done or running.")
+  (tool progress-command "Describe a shell command in user-facing progress wording.")
+  (tool progress-action "Describe an agent tool action and target.")
+  (tool progress-narration "Project a narration line into user-facing prose.")
+  (tool progress-activity "Project an activity line into user-facing status text.")
+  (tool progress-still "Format a still-working heartbeat with elapsed seconds.")
+  (tool progress-earlier "Append folded earlier steps to a latest progress line.")
+  (tool progress-heartbeat "Recognize a progress heartbeat line.")
+  (tool progress-cut "Truncate text to a character bound with an ellipsis.")
+  (tool color-parse "Parse #hex, rgb()/hsl() or named color into RGBA bytes.")
+  (tool script-scan "Scan top-level Cedron script forms with line numbers.")
+  (tool vim-parse "Parse Vim normal-mode commands into motions, operators or pending input.")
+  (tool cargo-claims "Collect documented cargo command claims from Markdown text.")
+  (tool playbook-defang "Clean playbook reply seals/field markers into user text.")
+  (tool playbook-verdict "Classify a playbook verdict token as yes/no/unknown.")
+  (tool playbook-title "Derive a playbook identifier slug from prompt text.")
+  (tool agent-tool-select "Select optional web/Cedron/memory/timer tool groups for an agent intent.")
+  (tool agent-tool-schema "Decide whether an agent tool schema should stay visible.")
+  (tool visual-status-label "Label a portfolio/worker status token.")
+  (tool visual-roster-filter "Validate a portfolio roster filter and test inclusion.")
+  (tool telegram-command "Parse a Telegram slash command into a Cedron Lab CLI argv or error.")
+  (tool robots-allows "Check whether a robots.txt policy allows a path for cedron-browser.")
+  (tool visual-run-line "Format a visual run status or one-line summary.")
+  (tool visual-run-header "Parse saved visual run header fields.")
+  (tool orbit-query "Parse Orbit CLI query arguments into a typed query.")
+  (tool config-validate "Validate a Cedron configuration value against its key/kind/bounds.")
+  (tool visual-graph-clock "Format a visual run-graph millisecond clock or duration.")
+  (tool computer-allow "Parse a computer-use allow setting into off/all/tokens or an error.")
+  (tool window-cursor "Parse a window cursor enum alias.")
+  (tool rgb "Validate and parse a #rrggbb color into RGB bytes.")
+  (tool rgba "Validate and parse a 6- or 8-digit hexadecimal color into RGBA bytes.")
+  (tool budget "Compute context token/byte allocation for a model window.")
+  (tool schedule-grant "Clamp requested queued/held/working milliseconds to host bounds.")
+  (tool hint-allowance "Parse a CEDRON_HINTS allowance (shots/every) into normalized shot and step counts.")
+  (tool moment "Classify an agent step (failed, barren, seeking or plain) for hint policy.")
+  (tool prose-heading "Classify a Markdown heading line for the visual prose renderer.")
+  (tool prose-cells "Split a Markdown table row into trimmed cells.")
+  (tool thousands "Format a token count with thousands separators.")
+  (tool token-compact "Format a token count compactly (3.4K / 1.3M).")
+  (tool usage-summary "Render a token usage summary line.")
+  (tool unique-tab-title "Number a duplicate tab title (chat -&gt; chat 2).")
+  (tool fold-classify "Classify a fold wire marker line as open, close, loud or line.")
+  (tool fold-preview "Trim and truncate a fold preview line to 96 characters.")
+  (tool fold-is-stream "Recognize a model-text stream section title.")
+  (tool time-rate "Parse a time rate (2, 1/2, 0.25) into a reduced ratio.")
+  (tool time-scope "Parse a clock scope key (bundle, zone:id, unit:id, associate:unit/worker).")
+  (tool time-span "Format seconds as 90s, 15m, 2h or 2d.")
+  (tool time-window "Return chain-depth rate and leap bounds.")
+  (hook compact (text limit)
+    (wf-compact-text text (lk-number limit "limit")))
+  (hook estimate-tokens (bytes)
+    (number-&gt;string (wf-estimate-tokens (lk-number bytes "bytes"))))
+  (hook iso-day (ms)
+    (wf-iso-day (lk-number ms "ms")))
+  (hook price (spec currency)
+    (let ((parsed (wf-parse-price-spec spec (if (string-blank? currency) "usd" currency))))
+      (if parsed
+          (string-append "input=" (number-&gt;string (list-ref parsed 1))
+                         " output=" (number-&gt;string (list-ref parsed 2))
+                         " cached=" (number-&gt;string (list-ref parsed 3))
+                         " currency=" (list-ref parsed 4))
+          "invalid price spec")))
+  (hook classify (task)
+    (roster-classify task))
+  (hook files-named (objective)
+    (string-join (lp-files-named objective) " "))
+  (hook name-purpose (text fallback)
+    (lp-name-purpose text fallback))
+  (hook name-for-id (id)
+    (lp-name-for-id id))
+  (hook court-for (objective)
+    (number-&gt;string (lp-court-for objective)))
+  (hook queue-key (message)
+    (lp-key-of message))
+  (hook queue-subject (message)
+    (lp-subject-text message))
+  (hook is-ack-only (message)
+    (if (lp-ack-only message) "true" "false"))
+  (hook format-tokens (count)
+    (wc-format-tokens count))
+  (hook format-currency (micros currency)
+    (wc-format-currency micros (if (string-blank? currency) "usd" currency)))
+  (hook quote (input-rate output-rate cached-rate input output cached)
+    (wc-dispatch (list "quote" input-rate output-rate cached-rate input output cached)))
+  (hook validate-relative (path)
+    (let ((error (plg-relative-error path)))
+      (if (string=? error "") "ok" error)))
+  (hook validate-name (name)
+    (let ((error (plg-validate-name name)))
+      (if (string=? error "") "ok" error)))
+  (hook successor (previous candidate)
+    (if (plg-successor? previous candidate) "true" "false"))
+  (hook bundle-file-check (path bytes)
+    (let ((error (bnd-file-error path bytes)))
+      (if (string=? error "") "ok" error)))
+  (hook forgetting-decide (kind arg ids)
+    (let* ((id-list (if (string-blank? ids) '() (string-split ids " ")))
+           (result (fp-decide kind arg id-list '())))
+      (string-join (map number-&gt;string (list (car result))) " ")))
+  (hook outcome-summary (kind)
+    (number-&gt;string (oc-exit-code kind)))
+  (hook think-parse (value)
+    (tp-parse value))
+  (hook scheduler-builds (text)
+    (if (agent-builds? text) "true" "false"))
+  (hook scheduler-chatter (text)
+    (if (agent-chatter? text) "true" "false"))
+  (hook scheduler-social (text)
+    (if (agent-social-message? text) "true" "false"))
+  (hook scheduler-framework (text)
+    (if (agent-wants-framework? text) "true" "false"))
+  (hook schedule-key (note)
+    (agent-schedule-key note))
+  (hook progress-badge (body)
+    (let ((pair (pp-display-badge body)))
+      (if pair (string-append (car pair) "\n" (cadr pair)) "invalid")))
+  (hook progress-step-state (detail)
+    (pp-step-state detail))
+  (hook progress-command (command)
+    (pp-command command))
+  (hook progress-action (kind target)
+    (pp-action kind target))
+  (hook progress-narration (content)
+    (let ((text (pp-narration content)))
+      (if text text "")))
+  (hook progress-activity (content)
+    (let ((text (pp-activity content)))
+      (if text text "")))
+  (hook progress-still (activity seconds)
+    (vpg-still activity (lk-number seconds "seconds")))
+  (hook progress-earlier (latest earlier)
+    (let ((rows (if (string-blank? earlier) '() (cdr (string-split earlier "\n")))))
+      (vpg-with-earlier latest rows)))
+  (hook progress-heartbeat (line prefix)
+    (if (vpg-is-heartbeat line prefix) "true" "false"))
+  (hook progress-cut (text max)
+    (vpg-cut text (lk-number max "max")))
+  (hook color-parse (text)
+    (let ((parsed (clr-parse text)))
+      (if (string=? (car parsed) "ok")
+          (string-join (map (lambda (v) (if (number? v) (number-&gt;string v) v)) parsed) " ")
+          (cadr parsed))))
+  (hook script-scan (text)
+    (write-to-string (sp-scan text)))
+  (hook vim-parse (text)
+    (write-to-string (vim-parse-normal text)))
+  (hook cargo-claims (text)
+    (write-to-string (cargo-claims text)))
+  (hook playbook-defang (text)
+    (pt-defang text))
+  (hook playbook-verdict (text)
+    (number-&gt;string (pt-verdict text)))
+  (hook playbook-title (text)
+    (pt-title-from-text text))
+  (hook agent-tool-select (intent has-memory)
+    (let ((selected (tsp-select intent (string=? has-memory "true"))))
+      (string-join (map (lambda (v) (if v "true" "false")) selected) " ")))
+  (hook agent-tool-schema (name edits bash)
+    (if (tsp-keeps-schema name (string=? edits "true") (string=? bash "true")) "true" "false"))
+  (hook visual-status-label (token)
+    (vsp-status-label token))
+  (hook visual-roster-filter (filter status paused held queued)
+    (if (vsp-roster-includes filter status (string=? paused "true") (string=? held "true")
+                             (string-&gt;number queued)) "true" "false"))
+  (hook telegram-command (text)
+    (write-to-string (command-cli text)))
+  (hook robots-allows (text path)
+    (let ((rules (car (robots-parse text "cedron-browser"))))
+      (if (robots-allows path rules) "true" "false")))
+  (hook visual-run-line (text)
+    (vrp-one-line text))
+  (hook visual-run-header (text)
+    (write-to-string (vrp-header text)))
+  (hook orbit-query (text)
+    (write-to-string (orbit-query (if (string-blank? text) '() (string-split text " ")))))
+  (hook config-validate (key value kind min max)
+    (let ((result (cfg-validate-value key value #t kind min max '())))
+      (if (string=? (car result) "ok") "ok" (cadr result))))
+  (hook visual-graph-clock (ms)
+    (vrg-duration (lk-number ms "ms")))
+  (hook computer-allow (value)
+    (write-to-string (policy-parse-allow value)))
+  (hook window-cursor (text)
+    (let ((cursor (model-parse-cursor text)))
+      (if cursor cursor "invalid")))
+  (hook rgb (hex)
+    (let ((parsed (ui-rgb hex)))
+      (if parsed (string-append "#" hex) "invalid")))
+  (hook rgba (hex)
+    (let ((parsed (ui-rgba hex)))
+      (if parsed (string-append "#" hex) "invalid")))
+  (hook hint-allowance (raw)
+    (let ((parsed (ah-parse-allowance raw)))
+      (if parsed (string-append (number-&gt;string (car parsed)) "/" (number-&gt;string (cadr parsed)))
+          "invalid")))
+  (hook moment (kind observation nothing-new)
+    (ah-moment kind observation (string=? nothing-new "true")))
+  (hook prose-heading (line)
+    (let ((parsed (vp-heading line)))
+      (if parsed (string-append (number-&gt;string (car parsed)) " " (cadr parsed)) "invalid")))
+  (hook prose-cells (line)
+    (string-join (vp-cells line) " | "))
+  (hook thousands (n) (tk-thousands n))
+  (hook token-compact (n) (tk-compact n))
+  (hook unique-tab-title (wanted existing)
+    (tb-unique-title (cdr (string-split existing "\n")) wanted))
+  (hook fold-classify (line)
+    (string-join (fd-classify line) " "))
+  (hook fold-preview (line)
+    (fd-preview-line line))
+  (hook fold-is-stream (title)
+    (if (fd-is-stream title) "true" "false"))
+  (hook time-rate (rate)
+    (let ((p (tp-parse-rate rate)))
+      (if p (tp-rate-label (car p) (cadr p)) "invalid")))
+  (hook time-scope (key)
+    (let ((p (tp-parse-scope key)))
+      (if p (string-join p " ") "invalid")))
+  (hook time-span (seconds)
+    (tp-span (lk-number seconds "seconds")))
+  (hook time-window (depth)
+    (string-join (map number-&gt;string (tp-window-at (lk-number depth "depth"))) " "))
+  (hook usage-summary (prompt output calls cached written)
+    (tk-line (string-&gt;number prompt) (string-&gt;number output)
+             (string-&gt;number calls) (string-&gt;number cached)
+             (string-&gt;number written)))
+  (hook schedule-grant (queued held working max-queued max-held max-working)
+    (string-join (map number-&gt;string
+                      (cp-schedule-grant (string-&gt;number queued) (string-&gt;number held)
+                                         (string-&gt;number working) (string-&gt;number max-queued)
+                                         (string-&gt;number max-held) (string-&gt;number max-working))) " "))
+  (hook budget (window cached request)
+    (let ((values (cp-budget (string-&gt;number window)
+                             (string=? cached "true")
+                             (string-&gt;number request))))
+      (string-append (number-&gt;string (list-ref values 0)) " "
+                     (number-&gt;string (list-ref values 1)) " "
+                     (number-&gt;string (list-ref values 2)))))
+  (hook competence (home task)
+    (number-&gt;string (roster-competence home task)))
+  (hook ui (event value)
+    (list "right"
+      (list "heading" "Lab Kernel")
+      (list "label" "Pure-Cedron policy modules shared with Cedron Lab: workflow prompt compaction, token/day/pricing rules, Roster domain routing and agent context/turn policies.")
+      (list "row"
+        (list "button" "classify" "Classify a task")
+        (list "button" "compact" "Compact a prompt"))
+      (if (equal? event "classify")
+          (list "code" (roster-classify "fix the panic in the parser") "text")
+          (if (equal? event "compact")
+              (list "code" (wf-compact-text "START middle END" 12) "text")
+              (list "markdown" "Choose an action or inspect `lib/agent-context.cedr`, `lib/agent-turn.cedr`, `lib/agent-tool-free.cedr`, `lib/workflow.cedr` and `lib/roster.cedr`."))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-orbit-lab.html"><small>Previous</small>Orbit Lab</a><a href="wiki-example-geometry-lab.html"><small>Next</small>Geometry Lab</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/lab-kernel/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#modules">Modules</a><a href="#use">Use</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

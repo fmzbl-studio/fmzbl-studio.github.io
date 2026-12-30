@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Cards · FMZBL Lab</title>
+<meta name="description" content="Install Cards as an offline writing studio in your browser or as a plugin in Cedron Lab, with a pure-Cedron writing engine, Card format exports and an offline editor agent.">
+<link rel="canonical" href="https://fmzbl.com/cards/install.html">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="../commons.css"><link rel="stylesheet" href="../supporting.css">
+<style>
+.cards-install-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(30px,6vw,80px);align-items:end;width:min(88%,1280px);margin:0 auto;padding:clamp(52px,7vw,104px) 0 clamp(40px,5vw,72px);border-bottom:1px solid var(--rule)}
+.cards-install-hero h1{font:clamp(52px,8.5vw,120px)/.95 Georgia,serif;letter-spacing:-.055em;margin:0 0 22px;color:var(--ink)}
+.cards-install-hero .lede{font-size:clamp(18px,1.6vw,23px);line-height:1.45;color:#484741;max-width:52ch;margin:0}
+.cards-install-hero .mark{display:block;width:min(100%,280px);height:auto;margin-left:auto;border-radius:24px;box-shadow:0 18px 50px #172f2926}
+.cards-install-hero .eyebrow{font:11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--action);margin:0 0 18px}
+.install-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.install-actions a{padding:11px 16px;border:1px solid var(--ink);font-size:14px;text-decoration:none}
+.install-actions .primary{background:var(--ink);color:var(--paper)}
+.install-sections{width:min(88%,1280px);margin:0 auto}
+.install-section{display:grid;grid-template-columns:minmax(160px,230px) minmax(0,1fr);gap:clamp(24px,5vw,70px);padding:clamp(42px,5vw,74px) 0;border-bottom:1px solid var(--rule);scroll-margin-top:80px}
+.install-section h2{font:clamp(30px,3.4vw,48px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0}
+.install-section .kicker-num{font:11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--action);display:block;margin-bottom:10px}
+.install-section>*{min-width:0}
+.install-section p,.install-section li{font-size:15px;line-height:1.7;color:#393832}
+.install-section p{max-width:70ch;margin:0 0 14px}
+.install-section h3{font-size:21px;letter-spacing:-.03em;margin:24px 0 8px}
+.install-section ol,.install-section ul{padding-left:20px;margin:0 0 16px}
+.install-section li{padding:3px 0}
+.install-section code{font:.88em var(--mono);background:rgba(23,23,21,.06);padding:.12em .32em;border-radius:3px}
+.install-section pre{font:12px/1.65 var(--mono);background:#24231f;color:#f9f8f3;padding:16px;border-radius:6px;overflow:auto;margin:14px 0;max-width:100%}
+.install-section a{color:inherit;text-decoration-color:rgba(187,50,31,.42);text-underline-offset:3px}
+.install-note{background:#d3ead9;color:#172f29;padding:14px 16px;border-radius:10px;margin:18px 0 0!important;font-size:14px!important}
+.install-shot{margin:20px 0 0}
+.install-shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);box-shadow:0 10px 28px #172f2920}
+.install-shot figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.install-card{border:1px solid var(--rule);padding:16px;background:#fff9}
+.install-card strong{display:block;font-size:16px;margin-bottom:4px}
+.install-card small{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+.install-foot{width:min(88%,1280px);margin:0 auto;padding:34px 0 70px;display:flex;flex-wrap:wrap;gap:18px 28px;font-size:14px}
+@media(max-width:800px){
+ .cards-install-hero{grid-template-columns:1fr;align-items:start}
+ .cards-install-hero .mark{width:150px;margin:0}
+ .install-section{grid-template-columns:1fr;gap:16px}
+ .install-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="support-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="/"><img src="/assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a><nav aria-label="Main"><a href="/index.html#products">Products</a><a href="/collection.html">Collection</a><a href="/playgrounds.html">Playgrounds</a><a href="/wiki.html">Wiki</a><a href="/about.html">About</a></nav></div></header>
+<main id="main">
+<section class="cards-install-hero" id="install">
+<div><p class="eyebrow">Cards · Installation</p>
+<h1>Install Cards</h1>
+<p class="lede">A quiet writing workspace with a local AI editor and the Flock, a 78-card editorial deck. Use it as an installable offline app in your browser, or install the same workspace as a plugin in Cedron Lab.</p>
+<div class="install-actions"><a class="primary" href="../cards/">Open Cards →</a><a href="#browser">Install as an app</a><a href="#plugin">Install in Cedron Lab</a><a href="../cards/cards.zip" download>Download plugin ↓</a></div></div>
+<img class="mark" src="mark.svg" width="512" height="512" alt="Cards mark: a bird, leaf and star in the FMZBL Lab palette">
+</section>
+<div class="install-sections">
+<section class="install-section" id="browser">
+<div><span class="kicker-num">01 · App</span><h2>Install as an app</h2></div>
+<div>
+<p>Cards runs entirely in your browser and keeps each project in local IndexedDB storage on this device. The app shell works offline after the first visit. It opens on a starter Card that explains the workspace, writing engine and Card format; the same guide is always available under <strong>File ↓ → Help</strong>.</p>
+<ol>
+<li>Open <a href="../cards/">fmzbl.com/cards/</a>.</li>
+<li>Choose <strong>File → Install Cards</strong>, or use your browser menu’s <strong>Install app</strong> option. On iPhone or iPad, choose <strong>Share → Add to Home Screen</strong>.</li>
+<li>Wait for <strong>Offline workspace ready on this device</strong> in the File menu before disconnecting.</li>
+</ol>
+<h3>First open</h3>
+<p>Open **Chat** from the header to talk to the Cards agent (role labels and a thinking spinner show while it works), or **Settings** from the header at any time for appearance, assistant, editing style, review timing and in-editor recommendations. Cards asks how you want the editor to work before you start. Pick <strong>Cedron checks only</strong> for repeated words and spacing without any download, choose a local model (LFM2.5 350M, 229 MB, or Qwen2.5 0.5B, 398 MB), or choose <strong>Off</strong>. In-editor recommendations are off by default; when enabled, suggestions appear as recommendations only and always wait for <strong>Accept edit</strong>. You can change the choice at any time under <strong>✦ Editor</strong>. Cards opens in light field paper; the <strong>Night</strong> button in the header switches to the dark bench and remembers the choice.</p>
+<div class="install-grid">
+<div class="install-card"><strong>On-device editing</strong><small>Model weights download once from Hugging Face; inference runs locally. Suggestions are recommendations only and always wait for <strong>Accept edit</strong>; showing them while writing is optional in Settings.</small></div>
+<div class="install-card"><strong>The Flock</strong><small>Seventy-eight illustrated editorial prompts in five families. Draw one every five minutes for a fresh angle.</small></div>
+<div class="install-card"><strong>Backups</strong><small><strong>File → Back up workspace as Cards file</strong> saves projects, snapshots, trash and tasks in the Cards backup format. Importing creates independent copies.</small></div>
+<div class="install-card"><strong>No account</strong><small>There is no sign-in or background sync. Bring a backup when moving to another device.</small></div>
+</div>
+<figure class="install-shot"><a href="../assets/guides/cards-file-menu.png"><img src="../assets/guides/cards-file-menu.png" loading="lazy" alt="Cards File menu with Render &amp; export, Cards backup, import, Help and installation links"></a><figcaption>The File menu holds Render &amp; export, Cards backup, import, Help, installation and the Cards wiki guide.</figcaption></figure>
+<p class="install-note">Cards projects and Folio projects share the same browser storage keys, so earlier Folio projects appear in Cards on first use in the same browser profile. Use <strong>＋ Template</strong> for the built-in writing templates, <strong>Agent chat</strong> and <strong>Agent context</strong> in the right side panel to plan before edits, and <strong>File ↓ → Render &amp; export</strong> for Card format (<code>.card.cedr</code> / <code>.cards.cedr</code>), Markdown, plain text, PDF via the browser print dialog and Cards backups.</p>
+</div>
+</section>
+<section class="install-section" id="plugin">
+<div><span class="kicker-num">02 · Plugin</span><h2>Install in Cedron Lab</h2></div>
+<div>
+<p>Cards is also a Cedron Lab plugin. The archive includes the plugin manifest, the Cedron programs, the browser app source and the command line tools.</p>
+<ol>
+<li>Download <a href="../cards/cards.zip" download>cards.zip ↓</a> and extract it.</li>
+<li>From the extracted folder’s parent directory, run:</li>
+</ol>
+<pre><code>cedron-lab plugin install cards
+cedron-lab visual</code></pre>
+<p>If Cards is already installed, update it with <code>cedron-lab plugin update cards</code>. Cards requests only the state capability.</p>
+<h3>Coming from the former Folio plugin</h3>
+<p>Cedron Lab stores plugin state by plugin ID. A fresh Cards install starts with its own empty workspace. To keep your original workspace, close Lab and run the compatibility update from the extracted folder:</p>
+<pre><code>sh cards/upgrade-folio.sh
+cedron-lab visual</code></pre>
+<p>For an original global installation run <code>sh cards/upgrade-folio.sh --global</code>. This updates the original plugin in place, keeping its <code>folio</code> ID and displaying <strong>Cards</strong> in the application strip. Use the same command for later updates of that workspace. You can also export each project as Markdown before installing.</p>
+<h3>Work with files</h3>
+<p>With the Cedron runtime installed, use the command line tools in a folder per project:</p>
+<pre><code>cedr write.cedr coast new "A field guide to the coast"
+cedr write.cedr coast write "The path along the estuary disappears at high tide."
+cedr write.cedr coast note "Interview the harbor master about winter crossings."
+cedr write.cedr coast task "Confirm the local name for the inlet"
+cedr write.cedr coast status
+cedr write.cedr coast plan 2400 6
+cedr write.cedr coast export &gt; coast.md</code></pre>
+<p class="install-note">The browser app, the Lab plugin and the command line folders keep separate copies. Use the Markdown export or Cards backup file to move writing between them.</p>
+</div>
+</section>
+<section class="install-section" id="help">
+<div><span class="kicker-num">03 · Help</span><h2>Read more</h2></div>
+<div>
+<ul>
+<li><a href="../cards/">Open the Cards workspace</a> and its <strong>File</strong> menu.</li>
+<li><a href="../wiki-example-cards.html">Cards guide and plugin source</a> in the wiki.</li>
+<li><a href="../collection.html">Cedron Collection storefront</a> for apps and plugins.</li>
+<li><a href="../cedron-start.html#install">Install Cedron Lab</a> and the Cedron command line tools.</li>
+<li><a href="https://github.com/fmzbl-studio/cedron-collection/tree/main/cards" target="_blank" rel="noopener">Cards source on GitHub ↗</a></li>
+</ul>
+</div>
+</section>
+</div>
+<div class="install-foot"><a href="../cards/">Cards →</a><a href="../collection.html">Cedron Collection →</a><a href="../wiki.html">Wiki →</a></div>
+</main>
+<footer class="lab-end" id="company"><div>
+<div><a class="lab-wordmark" href="/"><img src="/assets/mark-white.svg" width="38" height="38" alt="">FMZBL Lab</a><p>Montevideo, Uruguay</p><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a></div>
+<div><strong>Products</strong><a href="/cedron-lab.html">Cedron Lab</a><a href="/script.html">Cedron</a><a href="/cards/">Cards</a><a href="/collection.html">Cedron Collection</a></div>
+<div><strong>Resources</strong><a href="/cards/install.html">Install Cards</a><a href="/wiki-example-cards.html">Cards guide</a><a href="/collection.html">Storefront</a><a href="/wiki.html">Wiki</a></div>
+<div><strong>Lab</strong><a href="/about.html">About us</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub <i class="lab-diagonal" aria-hidden="true"></i></a><a href="/about.html#contact">Contact</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,14 @@
+; Geometry Lab browser/CLI command bridge. Run with:
+;   cedr geometry.cedr catalog
+;   cedr geometry.cedr solve '{"points":[...]}'
+;   cedr geometry.cedr agent '{"action":"send","message":"explain thales"}'
+;   cedr geometry.cedr lesson thales
+(import "lib/geom/base")
+(import "lib/geom/analytic")
+(import "lib/geom/proofs")
+(import "lib/geom/constructions")
+(import "lib/geom/catalog")
+(import "lib/geom/agent")
+(import "lib/geom/command")
+
+(gn-command args)

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Lab · FMZBL Lab</title>
+<meta name="description" content="Geometry Lab is a standalone and Cedron Lab geometry playground for learning by doing: dynamic constructions, exact measurements, Orbit proofs, lessons, theorems and a planning geometry agent.">
+<meta property="og:title" content="Geometry Lab · FMZBL Lab"><meta property="og:description" content="A geometry playground for constructing, measuring, proving and learning by doing.">
+<link rel="canonical" href="https://fmzbl.com/geometry-lab.html">
+<link rel="icon" href="assets/geometry-lab.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script>
+<style>
+.geometry-lab .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink)}
+.geometry-lab .band.detail{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:8%;align-items:start}
+.geometry-lab .band.detail>*{min-width:0}
+.geometry-lab .band p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;max-width:58ch;margin-top:14px}
+.geometry-lab .band .under{display:inline-block;margin-top:20px;font-size:16px}
+.geometry-lab .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:24px}
+.geometry-lab .feature-list article{border-top:2px solid var(--ink);padding-top:12px}
+.geometry-lab .feature-list h3{font-size:clamp(21px,1.7vw,28px);line-height:1.1}
+.geometry-lab .feature-list p{font-size:15px;line-height:1.55;margin-top:6px}
+.geometry-lab .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:34px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.geometry-lab .index a{display:block;padding:24px 0 26px;border-bottom:1px solid var(--rule);min-width:0}
+.geometry-lab .index a:nth-last-child(-n+2){border-bottom:0}
+.geometry-lab .index h3{font-size:clamp(23px,1.9vw,30px);line-height:1.1}
+.geometry-lab .index p{margin-top:8px;font-size:15px;line-height:1.5}
+@media(max-width:760px){
+ .geometry-lab .band{padding:38px 0}
+ .geometry-lab .band.detail{grid-template-columns:1fr;gap:26px}
+ .geometry-lab .feature-list,.geometry-lab .index{grid-template-columns:1fr}
+ .geometry-lab .index a:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+ .geometry-lab .index a:last-child{border-bottom:0}
+}
+.geometry-lab .product-image.geometry-lab{background:#b6ee72}
+</style>
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="cards/feature.css">
+</head><body class="lab-home geometry-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="collection.html">Collection</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main"><section class="mast showcase">
+<div><p class="eyebrow">Cedron Collection · Geometry</p><h1><img src="assets/geometry-lab.svg" width="64" height="64" alt="">Geometry Lab</h1>
+<p class="intro">A geometry playground for studying by doing: construct, drag, measure and prove with exact Orbit receipts and a planning agent at your side.</p></div>
+<div><p class="intro">Build points, lines, circles and polygons with dependent constructions. Watch distances, angles, areas, slopes and theorems update live, learn with guided lessons, and ask the agent to explain or propose a construction before approving it.</p>
+<div class="actions"><a class="solid" href="/geometry/">Open Geometry Lab →</a><a class="under" href="wiki-example-geometry-lab.html">Wiki guide →</a><a class="under" href="/geometry/geometry-lab.zip" download>Get the plugin ↓</a></div></div>
+</section>
+<div class="product-art" aria-hidden="true"></div>
+<a class="product-image geometry-lab" href="assets/geometry-lab.png"><img src="assets/geometry-lab.png" loading="lazy" alt="Geometry Lab workspace with draggable triangle, measurements, Orbit receipts and agent chat"></a>
+<section class="band detail" id="doing"><div><h2>Study geometry by doing it.</h2><p>Not a page of buttons and sliders — a real construction workspace where every figure is data and every claim can be measured and checked.</p><a class="under" href="/geometry/">Open the playground →</a></div>
+<div class="feature-list">
+<article><h3>Constructions</h3><p>Midpoints, perpendiculars, parallels, intersections, angle bisectors, circles through three points, triangle centers and rigid motions.</p></article>
+<article><h3>Live measures</h3><p>Drag a free point and watch exact distances, slopes, angles, polygon areas, circle equations and vector pairs recompute.</p></article>
+<article><h3>Orbit proofs</h3><p>12 Orbit-checked theorems and exact <code>o[]o</code> receipts cover Thales, Pythagoras, angle bisectors, triangle centers, similarity and transformations.</p></article>
+<article><h3>Guided lessons</h3><p>Eleven interactive lessons with goals, steps, hints and starter scenes encourage construction before conclusions; an extended curriculum catalog adds more practice.</p></article>
+</div></section>
+<section class="band detail" id="agent"><div><h2>Plan with an agent.</h2><p>Chat in a collapsible side panel with project context notes, a fixed 12-message memory and explicit Approve/Deny before any scene edit. The agent explains theorems, suggests next steps and proposes constructions without changing your work until you agree.</p><a class="under" href="wiki-example-geometry-lab.html">Read the Geometry Lab wiki →</a></div>
+<div><p>Everything runs in pure Cedron: the construction kernel, analytic geometry, symbolic Orbit proofs, lesson catalog and offline agent are shared by the standalone browser app and the Cedron Lab plugin.</p><p>Save projects in the browser or export your construction as a readable <code>.geom.cedr</code> file.</p></div></section>
+<section class="band"><h2>Explore Geometry Lab</h2><div class="index">
+<a href="wiki-example-geometry-lab.html"><h3>Wiki guide</h3><p>Read the engine API, lesson catalog, theorem checks, plugin tools and source guide.</p></a>
+<a href="wiki-catalog.html"><h3>Plugin catalog</h3><p>Compare Geometry Lab with the rest of Cedron Collection.</p></a>
+<a href="/geometry/"><h3>Open the app</h3><p>Start constructing in your browser or install the plugin in Cedron Lab.</p></a>
+<a href="collection.html"><h3>Cedron Collection</h3><p>Browse all apps, libraries and compiler tools.</p></a>
+</div></section></main>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+</body></html>

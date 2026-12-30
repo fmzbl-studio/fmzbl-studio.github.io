@@ -1,0 +1,16 @@
+; Validate a two-branch AI review workflow offline, then run a deterministic
+; local workflow. No model is called; ai-run evaluates only its local body.
+(import (std ai))
+
+(define review
+  '([p"Compare the two reviews and list unresolved risks."]
+    (-> p"Inspect the change for missing tests."
+        p"Propose the smallest regression test.")
+    (-> p"Inspect the change for compatibility risks."
+        p"Identify which callers could break.")))
+
+(define adjustment "(= x (&) |(+ x 2)|)")
+
+(if (ai-typecheck-ok? review)
+    (string-append "workflow=valid total=" (ai-run adjustment (car args)))
+    "workflow=invalid")

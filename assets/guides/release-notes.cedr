@@ -1,0 +1,51 @@
+; Read one Git subject per line. Keep optional short hashes in the text.
+(import "std/string")
+(import "std/regex")
+
+; Each entry pairs a heading with the commit types it collects.
+(define groups
+  '(("Breaking changes")
+    ("Fixes" "fix" "revert")
+    ("New features" "feat")
+    ("Performance" "perf")
+    ("Documentation" "docs")
+    ("Engineering" "test" "build" "ci" "refactor" "chore" "style")
+    ("Review manually")))
+
+(define header
+  (regex-compile "^[a-zA-Z0-9_-]+([(].+[)])?!?$"))
+
+(define (classify subject)
+  (let* ((prefix (car (string-split subject ": ")))
+         (kind (car (string-split (string-downcase prefix) "("))))
+    (cond
+      ((or (= (string-length prefix) (string-length subject))
+           (not (regex-full-match header prefix)))
+       "Review manually")
+      ((string-suffix? prefix "!") "Breaking changes")
+      (else
+        (let loop ((rows groups))
+          (cond ((null? rows) "Review manually")
+                ((member kind (cdr (car rows))) (car (car rows)))
+                (else (loop (cdr rows)))))))))
+
+(define (entry line)
+  (let ((subject (trim line)))
+    (cons (classify subject) (string-append "- " subject))))
+
+(define changes
+  (map entry
+    (filter (lambda (line) (not (string-blank? line)))
+            (string-lines (os/read-all)))))
+
+(define (section group)
+  (let* ((title (car group))
+         (matches (filter (lambda (row) (string=? title (car row))) changes)))
+    (if (null? matches) ""
+        (string-append "## " title "\n\n" (string-join (map cdr matches) "\n")))))
+
+(define title (if (null? args) "Unreleased" (string-join args " ")))
+(define sections (filter (lambda (s) (not (string-empty? s))) (map section groups)))
+(string-append "# " title "\n\n"
+  (if (null? changes) "No commits in this range."
+      (string-join sections "\n\n")))

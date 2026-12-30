@@ -1,0 +1,68 @@
+[
+  {
+    "id": "invoice-validation",
+    "title": "Invoice validation",
+    "claim": "One invalid line rejects the whole invoice batch.",
+    "file": "assets/proofs/total.cedr",
+    "sha256": "b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9",
+    "args": [
+      "120",
+      "80"
+    ],
+    "expected": "200",
+    "cli": "cedr --safe assets/proofs/total.cedr 120 80",
+    "runtime": "browser WebAssembly + cedr CLI"
+  },
+  {
+    "id": "invoice-rejection",
+    "title": "Invoice rejection",
+    "claim": "A malformed amount returns a validation message instead of a partial total.",
+    "file": "assets/proofs/total.cedr",
+    "sha256": "b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9",
+    "args": [
+      "120",
+      "bad",
+      "80"
+    ],
+    "expected": "Enter one or more nonnegative amounts in cents",
+    "cli": "cedr --safe assets/proofs/total.cedr 120 bad 80",
+    "runtime": "browser WebAssembly + cedr CLI"
+  },
+  {
+    "id": "csv-summary",
+    "title": "CSV summary",
+    "claim": "A CSV score column produces row count, sum, mean and median.",
+    "file": "assets/proofs/csv_summary.cedr",
+    "sha256": "53a2a993261275807168a2d82fc291667d4952ee2e112c1033dfb98145c36364",
+    "args": [
+      "name,score\nana,4\nbo,8\n"
+    ],
+    "expected": "rows=2 sum=12 mean=6 median=6",
+    "cli": "cedr --safe assets/proofs/csv_summary.cedr",
+    "runtime": "browser WebAssembly + cedr CLI"
+  },
+  {
+    "id": "ai-workflow-gate",
+    "title": "AI workflow gate",
+    "claim": "A typed review workflow typechecks offline; ai-run executes the deterministic local body.",
+    "file": "assets/proofs/release-ai-gate.cedr",
+    "sha256": "a63ef377779dd2fd14e9c8cc06ad88cbd8d62fde028b52931a9b3bc90e5557a9",
+    "args": [
+      "40"
+    ],
+    "expected": "workflow=valid total=42",
+    "cli": "cedr --safe assets/proofs/release-ai-gate.cedr 40",
+    "runtime": "browser WebAssembly + cedr CLI"
+  },
+  {
+    "id": "orbit",
+    "title": "Symbolic discovery",
+    "claim": "Orbit finds a power that fits three examples and predicts the result for 5.",
+    "file": "assets/proofs/orbit.cedr",
+    "sha256": "02e941c0d0e9f2a3406e47a828165d88be48c754a0a3bf194d4b9946455eb431",
+    "args": [],
+    "expected": "25",
+    "cli": "cedr --safe assets/proofs/orbit.cedr",
+    "runtime": "browser WebAssembly + current source build"
+  }
+]

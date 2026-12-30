@@ -1,0 +1,25 @@
+(plugin "release-panel"
+  (version "0.1.0")
+  (setting limit "20")
+  (page "Release panel" ui)
+  (hook ui (event value)
+    (define max (string->number (cedron-lab/setting "limit")))
+    (define title (trim value))
+    (define (verdict)
+      (cond
+        ((not (and (exact-integer? max) (> max 0)))
+         "Set limit to a positive whole number in Plugins.")
+        ((not (string=? event "check"))
+         "Enter a commit title to check.")
+        ((not (string-prefix? title "APP-")) "Start with APP-")
+        ((> (string-length title) max)
+         (string-append "Over limit by "
+                        (number->string (- (string-length title) max))))
+        (else "OK")))
+    (define text (verdict))
+    (list "right"
+      (list "heading" "Release readiness")
+      (list "label" (string-append "Title limit: " (cedron-lab/setting "limit")))
+      (list "input" "check" "Commit title" "Check title")
+      (list "card" (list "strong" text)
+                   (list "copy" "Copy verdict" text)))))

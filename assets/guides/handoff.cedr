@@ -1,0 +1,27 @@
+; Read a small set of window counters. No transcript or task content is copied.
+(plugin "handoff"
+  (version "0.1.0")
+  (capability observe)
+  (page "Handoff" ui)
+  (hook ui (event value)
+    (define (read-count key)
+      (or (cedron-lab/read (string-append "/state/" key)) "unknown"))
+    (define runs (read-count "runs_active"))
+    (define actions (read-count "actions_active"))
+    (define pending (read-count "confirmation_pending"))
+    (define decision
+      (cond ((string=? pending "true") "Review the open decision")
+            ((string=? pending "false") "No confirmation open")
+            (else "Window status unavailable")))
+    (define summary
+      (string-append "Active runs: " runs
+                     "\nActive actions: " actions "\n" decision))
+    (list "right"
+      (list "refresh" 5000)
+      (list "heading" "Workspace handoff")
+      (list "badge" (if (string=? pending "false") "neutral" "warning") decision)
+      (list "label" (string-append "Active runs: " runs))
+      (list "label" (string-append "Active actions: " actions))
+      (list "rule")
+      (list "copy" "Copy status" summary)
+      (list "label" "Add the next owner and deadline before sharing."))))

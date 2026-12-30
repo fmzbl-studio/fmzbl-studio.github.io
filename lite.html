@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedron Lab Lite · FMZBL Lab</title>
+<meta name="description" content="A browser studio for developing Cedron applications with live visual previews.">
+<meta property="og:title" content="Cedron Lab Lite · FMZBL Lab"><meta property="og:description" content="A browser studio for developing Cedron applications with live visual previews.">
+<link rel="canonical" href="https://fmzbl.com/lite.html">
+<link rel="icon" href="assets/cedron-lite.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="launch.js"></script><script defer src="commons.js"></script>
+<style>
+.lite-bites{margin:clamp(48px,6vw,96px) 0 clamp(56px,7vw,104px)}
+.lite-bites .bite-body{max-width:860px}
+.lite-bites .bite-body>p{max-width:62ch;margin-bottom:22px;color:#494944;letter-spacing:-.01em}
+.lite-bites .sample{max-width:760px;background:#1c1c1b;color:var(--paper);border-radius:10px;margin:22px 0;overflow:hidden;padding:0}
+.lite-bites .sample figcaption{font:11px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ff907e;padding:16px 22px 0}
+.lite-bites .sample pre{padding:18px 22px 22px;margin:0;white-space:pre;overflow-x:auto;font:clamp(12px,1.05vw,14.5px)/1.65 var(--mono)}
+.lite-bites .sample code{font:inherit;background:none;padding:0;color:inherit}
+.lite-bites .lite-try{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:4px 0 26px}
+.lite-bites .lite-models{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);max-width:760px}
+.lite-bites .lite-models li{padding:18px 18px 20px 0}
+.lite-bites .lite-models li+li{border-left:1px solid var(--rule);padding-left:18px}
+.lite-bites .lite-models strong{display:block;font-size:clamp(21px,1.8vw,27px);line-height:1.1;letter-spacing:-.03em}
+.lite-bites .lite-models span{display:block;margin-top:5px;font:11px/1.5 var(--mono);color:#62625c}
+@media(max-width:760px){
+.lite-bites .lite-models{grid-template-columns:1fr}
+.lite-bites .lite-models li+li{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+}
+</style>
+<link rel="stylesheet" href="showcase.css">
+</head><body class="lab-home lite" data-app>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main"><section class="mast showcase">
+<div><h1><img src="assets/cedron-lite.svg" width="64" height="64" alt="">Cedron Lab Lite</h1>
+<p class="intro">A browser studio for developing Cedron applications with live visual previews.</p></div>
+<div><p class="intro">The editor displays the source and interface together. Projects can be saved locally and exported for use in Cedron Lab. Optional AI models run on the device.</p>
+<div class="actions"><a class="solid" href="agent.html#workspace">Open the studio →</a><a class="under" href="#see">Visual projects</a><a class="under" href="wiki-cedron-lab-browser.html">Wiki guide →</a></div></div>
+</section>
+<div class="product-art" aria-hidden="true"></div>
+<a class="product-image lite" href="assets/guides/lite.png"><img src="assets/guides/lite.png" loading="lazy" alt="Cedron Lab Lite editor and live preview of the release panel"></a>
+
+<nav class="bites lite-bites" aria-label="Start here">
+<ol>
+<li><details class="bite" id="project">
+<summary><span class="num">01</span><span class="bite-title">A project in a tab.</span><span class="bite-note">Files and runs</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>The sample project opens with an app and a workflow already in it. Edit the source, run any file, and read the result beside the code. The editor runs the same Cedron runtime as the <a href="cedron.html#play">playground</a>, compiled to WebAssembly, so a file that runs here runs in the terminal too.</p>
+<div class="lite-try"><a class="solid" href="agent.html#workspace">Open the workspace <span aria-hidden="true">→</span></a><a class="under" href="wiki-learn.html">Start with your first program</a></div>
+<p>Your project lives in this browser's storage. On a supported browser you can grant access to a real folder on your computer, and Cedron Lab Lite reads and writes the files there. Export a copy before clearing site data. Without the editor, the <a href="cedron.html#play">Cedron playground</a> runs single scripts, workflows and visual apps in the page.</p>
+<p class="bite-more"><span>Reference</span><a class="under" href="agent.html">Browser workspace</a><a class="under" href="cedron.html#play">Playground</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="see">
+<summary><span class="num">02</span><span class="bite-title">See what the program draws.</span><span class="bite-note">Visual previews</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>A Cedron file can return an interface: metrics, panels, actions and charts as JSON with <code>std/json</code>. Cedron Lab Lite renders it next to the source and sends every click or form value back to the program as data. Change a line, preview again.</p>
+<div class="sample"><figcaption>visual-app.cedr</figcaption><pre><code>(import "std/json")
+(json-encode
+  (json-parse "{\"title\":\"Release checks\",
+    \"metrics\":[{\"label\":\"Tests\",\"value\":\"42 / 42\"}],
+    \"actions\":[{\"id\":\"rerun\",\"label\":\"Run checks\"}]}"))</code></pre></div>
+<p>It is the same idea as a Cedron Lab desktop page: plain data out of a program, drawn natively by the host. The JSON document runs anywhere; only the host that draws it changes.</p>
+<p class="bite-more"><span>More to read</span><a class="under" href="wiki-recipes.html">Visual app recipe</a><a class="under" href="cedron-lab.html">Cedron Lab for desktop</a></p>
+</div>
+</details></li>
+
+<li><details class="bite" id="assistant">
+<summary><span class="num">03</span><span class="bite-title">An assistant, only if you ask.</span><span class="bite-note">Local model</span><i class="plus" aria-hidden="true"></i></summary>
+<div class="bite-body">
+<p>The editor works without a model. If you want help reading or repairing a project, choose one of three models to download. Nothing is fetched until you pick one, and after setup the model runs on your device; prompts and output do not leave the tab.</p>
+<ul class="lite-models">
+<li><strong>Lite</strong> <span>LFM2.5-350M · 229 MB</span></li>
+<li><strong>Balanced</strong> <span>Qwen2.5-0.5B · 398 MB</span></li>
+<li><strong>Full</strong> <span>Qwen2.5-1.5B · 986 MB</span></li>
+</ul>
+<p>The workspace adds review and repair modes, a workflow tree preview and a run ledger that records each local run at $0.00. During the download you can keep editing; the model loads into the page when it is ready.</p>
+<p class="bite-more"><span>Open the workspace</span><a class="under" href="agent.html">Cedron Lab Lite</a></p>
+</div>
+</details></li>
+
+
+</ol>
+</nav></main>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+</body></html>

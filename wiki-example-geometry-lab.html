@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry Lab · FMZBL Lab wiki</title>
+<meta name="description" content="Geometry Lab · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-geometry-lab.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="geometry-lab">Geometry Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Geometry Lab is a standalone and Cedron Lab plugin geometry playground for studying geometry by building constructions, measuring them and checking theorems with exact symbolic receipts. Every calculation runs in pure Cedron: the construction kernel, analytic geometry, transformations, Orbit proofs, lesson catalog and offline agent are shared by the browser worker, CLI and Cedron Lab plugin.</p>
+<section><h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Primitives</strong>: points, segments, lines, circles (center+radius or through three points), polygons and vectors.</li>
+<li><strong>Dependent constructions</strong>: midpoint, point on segment/line/circle/object, perpendicular, parallel, intersection of lines/circles, circle through three points, angle bisector, reflection, rotation, translation, centroid, circumcenter, incenter, orthocenter and equilateral triangle.</li>
+<li><strong>Exact and symbolic computation</strong>: rational JSON/scene parsing (decimals and exponents become exact rationals), exact distance squared, slopes, shoelace areas, angle dots/crosses, circle equations, Orbit <code>o[]o</code> operators and <code>orbit-run</code> symbolic solving/verification with human-readable construction/proof receipts.</li>
+<li><strong>Theorem checks</strong>: equilateral, perpendicular bisector, angle bisector, parallel, perpendicular, circle through three points, triangle centers, Thales, Pythagorean, similar triangles, transformations and coordinate geometry.</li>
+<li><strong>Lessons</strong>: 11 orbit-checked starter playlists in the engine catalog (equilateral triangle, perpendicular bisector, angle bisector, parallel/perpendicular lines, circle through three points/circumcenter, triangle centers, Thales, Pythagorean, similar triangles, transformations/rigid motions and coordinate geometry), plus an extended curriculum in <code>lib/lessons.cedr</code> with 19 interactive lessons and executable geometry checks, and <code>lib/theorems.cedr</code> with 22 theorem references. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/geometry-lab/docs/CURRICULUM.md">docs/CURRICULUM.md</a>.</li>
+<li><strong>Offline agent</strong>: deterministic geometry chat, theorem explanations, planning with project context notes, fixed 12-message cycling memory, and scene edits proposed with a preview that require <code>approve</code> or <code>deny</code>.</li>
+</ul>
+</section><section><h2 id="browser-bridge-and-bundle">Browser bridge and bundle</h2>
+<p><code>web/engine.js</code> exports <code>callEngine(command, ...args)</code>. The worker loads a single gzip+base64 bundle <code>web/engine.bundle.txt</code> built from the <code>.cedr</code> modules (see <code>build.sh</code>) and runs it with <code>/assets/play/runtime.js</code>. Commands:</p>
+<div class="sample"><div class="bar">js<button type="button">Copy</button></div><pre class="js" tabindex="0"><code>await callEngine('catalog')
+await callEngine('solve', JSON.stringify(scene))
+await callEngine('agent', JSON.stringify(payload))
+await callEngine('lesson', 'pythagorean-squares')
+await callEngine('symbolic', JSON.stringify({ query: 'thales', scene }))</code></pre></div>
+<p><code>solve</code>, <code>catalog</code>, <code>agent</code>, <code>lesson</code>, <code>theorems</code> and <code>symbolic</code> are documented in exact detail in <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/geometry-lab/API.md">API.md</a>. The plugin hooks <code>catalog</code>, <code>solve</code>, <code>agent</code>, <code>lesson</code> expose the same engine.</p>
+</section><section><h2 id="cedron-lab-plugin">Cedron Lab plugin</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check geometry-lab
+cedron-lab plugin install geometry-lab
+cedron-lab visual</code></pre></div>
+<p><code>plugin.cedr</code> declares version <code>0.1.0</code>, <code>(capability state)</code>, the <strong>Geometry Lab</strong> page with Lab / Lessons / Agent / Help tabs, and tools/hooks <code>catalog</code>, <code>solve</code>, <code>lesson</code>, <code>agent</code>. The native page shows a solved scene report, an Orbit-verified canvas drawing, a scene JSON editor, an add-point box, lesson playlist selector/loader, agent transcript, pending-edit preview with Approve/Deny, context notes and help.</p>
+</section><section><h2 id="cli-usage">CLI usage</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr geometry.cedr catalog
+cedr geometry.cedr solve '{"points":[{"id":"A","x":0,"y":0},{"id":"B","x":3,"y":0},{"id":"C","x":0,"y":4}],"queries":[{"type":"theorem","theorem":"pythagorean","a":"A","b":"B","c":"C"}]}'
+cedr geometry.cedr agent '{"action":"send","message":"explain thales"}'
+cedr geometry.cedr lesson pythagorean-squares</code></pre></div>
+</section><section><h2 id="build-and-tests">Build and tests</h2>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>sh geometry-lab/build.sh
+cedr --safe geometry-lab/test.cedr
+cedr --safe geometry-lab/test-agent.cedr
+cedr --safe geometry-lab/test-lessons.cedr
+cedron-lab plugin check geometry-lab</code></pre></div>
+<p><code>build.sh</code> generates <code>geometry.cedr</code> if missing and regenerates <code>web/engine.bundle.txt</code> (gzip+base64). Source modules live under <code>lib/geom/</code>:</p>
+<ul>
+<li><code>base.cedr</code> — JSON-compatible objects, rational-aware JSON reader/writer, helpers</li>
+<li><code>analytic.cedr</code> — points/lines/circles, distances, angles, areas, centers, intersections, transformations, Orbit helpers</li>
+<li><code>proofs.cedr</code> — Orbit symbolic theorem verification and receipts</li>
+<li><code>constructions.cedr</code> — scene normalization, dependent constructions, measures, queries</li>
+<li><code>catalog.cedr</code> — tools, modes, theorems and lesson playlists with starter scenes</li>
+<li><code>agent.cedr</code> — offline agent, memory window, planning, edit confirmation</li>
+<li><code>command.cedr</code> — JSON command dispatch and symbolic query bridge</li>
+</ul>
+</section><section><h2 id="notes-and-limitations">Notes and limitations</h2>
+<ul>
+<li>All runtime uses pure Cedron; no network or model runs. The agent is deterministic rule-based rather than an LLM.</li>
+<li>Rotation is exact for right-angle multiples; other angles are computed numerically. Irrational coordinates (for example the height of an equilateral triangle) are approximate, and theorem comparisons accept a <code>1e-8</code> tolerance for inexact coordinates while exact rational checks use exact equality.</li>
+<li>Circle-circle intersections are exact when their square roots are rational and otherwise numeric.</li>
+<li>Auxiliary points created for derived lines/circles use predictable IDs: <code>&lt;lineId&gt;_dir</code>, <code>&lt;circleId&gt;_center</code>, <code>&lt;bisectorId&gt;_foot</code>, <code>&lt;reflectLineId&gt;_a/_b</code>.</li>
+<li>General rotations/transformations of whole lines or circles are not implemented; reflect supports point/line/circle, rotate/translate support points.</li>
+<li>Agent construction edits are materialized as concrete derived primitives in the returned scene so both the browser model and engine scene adopt them; direct <code>solve</code> payloads support full dependent <code>constructions</code>.</li>
+</ul>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/geometry-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/geometry-lab/plugin.cedr">Open geometry-lab/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Geometry Lab — Cedron Lab plugin manifest and native report/lesson/agent UI.
+(import "lib/geom/base")
+(import "lib/geom/analytic")
+(import "lib/geom/proofs")
+(import "lib/geom/constructions")
+(import "lib/geom/catalog")
+(import "lib/geom/agent")
+(import "lib/geom/command")
+
+; ── Plugin state helpers ──────────────────────────────────────────────────
+(define (gl-demo-scene)
+  (g-obj
+    (cons "points" (list (g-raw-point "A" 0 0) (g-raw-point "B" 4 0) (g-raw-point "C" 0 3)))
+    (cons "segments" (list (g-raw-segment "AB" "A" "B")
+                           (g-raw-segment "BC" "B" "C")
+                           (g-raw-segment "CA" "C" "A")))
+    (cons "polygons" (list (g-raw-polygon "ABC" (list "A" "B" "C"))))
+    (cons "queries"
+          (list (g-raw-query "theorem"
+                  (g-obj (cons "id" "q-pythagorean")
+                         (cons "theorem" "pythagorean")
+                         (cons "a" "A") (cons "b" "B") (cons "c" "C")
+                         (cons "right" "A")))))))
+
+(define (gl-scene-text)
+  (let ((s (cedron-lab/get "scene" "")))
+    (if (or (not (string? s)) (string-blank? s))
+        (g-jencode (gl-demo-scene))
+        s)))
+
+(define (gl-scene-object)
+  (let ((parsed (try (g-json-parse (gl-scene-text)) (catch err #f))))
+    (if (g-obj? parsed) parsed (gl-demo-scene))))
+
+(define (gl-put-scene scene)
+  (cedron-lab/put "scene" (g-jencode scene)))
+
+(define (gl-load-session)
+  (let* ((text (cedron-lab/get "agent-session" ""))
+         (parsed (if (string-blank? text) #f (try (g-json-parse text) (catch err #f)))))
+    (if (g-obj? parsed) (g-agent-normalize-session parsed) (g-agent-default-session))))
+
+(define (gl-load-workspace)
+  (let* ((text (cedron-lab/get "agent-workspace" ""))
+         (parsed (if (string-blank? text) #f (try (g-json-parse text) (catch err #f)))))
+    (if (g-obj? parsed)
+        (g-agent-normalize-workspace parsed)
+        (g-obj (cons "context" (cedron-lab/get "context" ""))
+               (cons "scene" (gl-scene-object))))))
+
+(define (gl-report-markdown result)
+  (let* ((ok (g-get result "ok" #f))
+         (points (g-get result "points" '()))
+         (lines (g-get result "lines" '()))
+         (circles (g-get result "circles" '()))
+         (segments (g-get result "segments" '()))
+         (polygons (g-get result "polygons" '()))
+         (derived (g-get result "derived" '()))
+         (measures (g-get result "measures" '()))
+         (facts (g-get result "facts" '()))
+         (issues (g-get result "issues" '())))
+    (string-append
+      "### Scene report\n\n"
+      (if ok "**Verified by Orbit** · no issues." "**Issues found** — see below.")
+      "\n\n- Points: " (number-&gt;string (length points))
+      " · Segments: " (number-&gt;string (length segments))
+      " · Lines: " (number-&gt;string (length lines))
+      " · Circles: " (number-&gt;string (length circles))
+      " · Polygons: " (number-&gt;string (length polygons))
+      " · Derived: " (number-&gt;string (length derived))
+      "\n\n#### Measures\n\n"
+      "- Distances: " (g-join
+                        (map (lambda (d)
+                               (string-append (g-get d "a" "") (g-get d "b" "") "="
+                                              (g-get d "exact" "")))
+                             (g-take (g-get measures "distances" '()) 8)) ", ")
+      "\n- Angles: " (g-join
+                       (map (lambda (a)
+                              (string-append (g-get a "vertex" "") ":"
+                                             (g-coord-&gt;string (g-get a "degrees" 0)) "°"))
+                            (g-take (g-get measures "angles" '()) 8)) ", ")
+      "\n- Areas: " (g-join
+                      (map (lambda (a)
+                             (string-append (g-get a "id" "") "=" (g-get a "exact" "")))
+                           (g-get measures "areas" '())) ", ")
+      "\n- Slopes: " (g-join
+                       (map (lambda (s)
+                              (string-append (g-get s "id" "") "="
+                                             (display-to-string (g-get s "slope" 'null))))
+                            (g-take (g-get measures "slopes" '()) 6)) ", ")
+      "\n- Circles: " (g-join
+                        (map (lambda (c) (string-append (g-get c "id" "") ": " (g-get c "equation" "")))
+                             (g-get measures "circles" '())) "; ")
+      "\n\n#### Construction &amp; Orbit receipts\n\n"
+      (if (null? facts) "- None yet."
+          (g-join (map (lambda (f) (string-append "- " f)) (g-take facts 12)) "\n"))
+      (if (null? issues) ""
+          (string-append "\n\n#### Issues\n\n"
+                         (g-join (map (lambda (f) (string-append "- " f)) issues) "\n"))))))
+
+(define (gl-solve-and-store scene)
+  (let* ((res (g-solve-scene scene))
+         (report (gl-report-markdown res))
+         (json (g-jencode res)))
+    (gl-put-scene scene)
+    (cedron-lab/put "report" report)
+    (cedron-lab/put "report-json" (g-clip json 60000))
+    (cedron-lab/put "scene-ok" (if (g-get res "ok" #f) "yes" "no"))
+    res))
+
+(define (gl-do-solve)
+  (let* ((scene (gl-scene-object))
+         (res (gl-solve-and-store scene)))
+    (if (g-get res "ok" #f)
+        (string-append "Scene solved: " (number-&gt;string (length (g-get res "points" '())))
+                       " points, " (number-&gt;string (length (g-get res "facts" '())))
+                       " Orbit receipts.")
+        (string-append "Scene solved with issues: "
+                       (g-join (g-take (g-get res "issues" '()) 3) "; ")))))
+
+; ── Geometry canvas drawing (validated native canvas display list) ───────
+(define (gl-canvas-points result)
+  (let ((pts (g-get result "points" '()))
+        (circles (g-get result "circles" '())))
+    (let* ((xs (append (map (lambda (p) (g-pt-x p)) pts)
+                       (apply append (map (lambda (c)
+                                            (list (- (g-get c "centerX" 0) (g-get c "r" 0))
+                                                  (+ (g-get c "centerX" 0) (g-get c "r" 0))))
+                                          circles))))
+           (ys (append (map (lambda (p) (g-pt-y p)) pts)
+                       (apply append (map (lambda (c)
+                                            (list (- (g-get c "centerY" 0) (g-get c "r" 0))
+                                                  (+ (g-get c "centerY" 0) (g-get c "r" 0))))
+                                          circles)))))
+      (cond
+        ((null? xs) #f)
+        (else
+         (let* ((minx (apply min (map inexact xs)))
+                (maxx (apply max (map inexact xs)))
+                (miny (apply min (map inexact ys)))
+                (maxy (apply max (map inexact ys)))
+                (rx (- maxx minx)) (ry (- maxy miny))
+                (rx (if (= rx 0) 2 rx)) (ry (if (= ry 0) 2 ry))
+                (minx (- minx (/ rx 10))) (maxx (+ maxx (/ rx 10)))
+                (miny (- miny (/ ry 10))) (maxy (+ maxy (/ ry 10))))
+           (g-obj (cons "minx" minx) (cons "maxx" maxx)
+                  (cons "miny" miny) (cons "maxy" maxy))))))))
+
+(define (gl-canvas-x bounds x w margin)
+  (let* ((minx (g-get bounds "minx" 0)) (maxx (g-get bounds "maxx" 1))
+         (span (if (= maxx minx) 1 (- maxx minx)))
+         (v (+ margin (* (/ (- (inexact x) minx) span) (- w (* 2 margin))))))
+    (max 0 (min w (inexact-&gt;exact (round v))))))
+(define (gl-canvas-y bounds y h margin)
+  (let* ((miny (g-get bounds "miny" 0)) (maxy (g-get bounds "maxy" 1))
+         (span (if (= maxy miny) 1 (- maxy miny)))
+         (v (- h margin (* (/ (- (inexact y) miny) span) (- h (* 2 margin))))))
+    (max 0 (min h (inexact-&gt;exact (round v))))))
+
+(define (gl-canvas-command result bounds event w h)
+  (let* ((pts (g-get result "points" '()))
+         (by-id (lambda (id) (g-find-object pts id)))
+         (margin 26)
+         (mx (lambda (x) (gl-canvas-x bounds x w margin)))
+         (my (lambda (y) (gl-canvas-y bounds y h margin)))
+         (polys
+           (apply append
+                  (map (lambda (poly)
+                         (let* ((ids (g-get poly "points" '()))
+                                (ps (filter (lambda (p) (and p #t))
+                                            (map (lambda (id) (g-find-object pts id)) ids))))
+                           (if (&gt;= (length ps) 3)
+                               (let* ((coords (apply append
+                                                     (map (lambda (p) (list (mx (g-pt-x p)) (my (g-pt-y p)))) ps))))
+                                 (list (append (list "polygon" "#dbeafe") coords)))
+                               '())))
+                       (g-get result "polygons" '()))))
+         (segs
+           (map (lambda (seg)
+                  (let ((a (g-find-object pts (g-get seg "a" "")))
+                        (b (g-find-object pts (g-get seg "b" ""))))
+                    (if (and a b)
+                        (list "path" 2 "#2563eb" (mx (g-pt-x a)) (my (g-pt-y a))
+                              (mx (g-pt-x b)) (my (g-pt-y b)))
+                        '())))
+                (g-get result "segments" '())))
+         (circs
+           (map (lambda (c)
+                  (let* ((cx (mx (g-get c "centerX" 0)))
+                         (cy (my (g-get c "centerY" 0)))
+                         (minx (g-get bounds "minx" 0)) (maxx (g-get bounds "maxx" 1))
+                         (scale (if (= maxx minx) 1 (/ (- w (* 2 margin)) (- maxx minx))))
+                         (r (max 1 (min 4096 (inexact-&gt;exact (round (* (inexact (g-get c "r" 0)) (inexact scale))))))))
+                    (list "circle" cx cy r "#93c5fd66")))
+                (g-get result "circles" '())))
+         (dots
+           (apply append
+                  (map (lambda (p)
+                         (list (list "circle" (mx (g-pt-x p)) (my (g-pt-y p)) 4 "#1d4ed8")
+                               (list "text" (min (- w 30) (+ 5 (mx (g-pt-x p))))
+                                     (max 14 (- (my (g-pt-y p)) 6)) 11 "#0f172a"
+                                     (g-pt-id p))))
+                       pts))))
+    (append
+      (list "canvas" w h event
+            (list "rect" 0 0 w h "#f8fafc")
+            (list "rect" 0 0 w h "#00000000"))
+      polys segs circs dots)))
+
+(define (gl-scene-view result)
+  (let ((bounds (gl-canvas-points result)))
+    (if (not bounds)
+        (list "small" "Add points or load a lesson to see the drawing.")
+        (let ((cmd (gl-canvas-command result bounds "" 460 280)))
+          (if (and (list? cmd) (&gt; (length cmd) 0))
+              cmd
+              (list "small" "Drawing unavailable."))))))
+
+; ── Agent bridge for plugin hooks and UI ─────────────────────────────────
+(define (gl-merge-agent-payload parsed)
+  (let* ((session (let ((s (g-get parsed "session" 'null)))
+                    (if (g-obj? s) s (gl-load-session))))
+         (workspace (let ((w (g-get parsed "workspace" 'null)))
+                      (if (g-obj? w) w (gl-load-workspace))))
+         (scene (let ((s (g-get parsed "scene" 'null)))
+                  (cond ((g-obj? s) s)
+                        ((g-obj? (g-get workspace "scene" 'null)) (g-get workspace "scene" 'null))
+                        (else (gl-scene-object)))))
+         (context (let ((c (g-get parsed "context" #f)))
+                    (if (string? c) c (cedron-lab/get "context" ""))))
+         (action (let ((a (g-get parsed "action" "send"))) (if (string? a) a "send")))
+         (message (let ((m (g-get parsed "message" ""))) (if (string? m) m ""))))
+    (g-obj (cons "action" action) (cons "message" message)
+           (cons "context" context) (cons "scene" scene)
+           (cons "session" session) (cons "workspace" workspace))))
+
+(define (gl-agent-call payload)
+  (let* ((parsed (cond ((g-obj? payload) payload)
+                       ((string? payload)
+                        (let ((p (try (g-json-parse payload) (catch err #f))))
+                          (cond ((g-obj? p) p)
+                                ((string-blank? payload) (g-obj (cons "action" "send") (cons "message" "")))
+                                (else (g-obj (cons "action" "send") (cons "message" payload))))))
+                       (else (g-obj (cons "action" "send") (cons "message" "")))))
+         (merged (gl-merge-agent-payload parsed))
+         (result (g-agent-execute merged))
+         (session (g-get result "session" (gl-load-session)))
+         (workspace (g-get result "workspace" (gl-load-workspace)))
+         (scene (g-get result "scene" (gl-scene-object)))
+         (context (g-get workspace "context" ""))
+         (pending (g-get result "pending" 'null)))
+    (cedron-lab/put "agent-session" (g-clip (g-jencode session) 60000))
+    (cedron-lab/put "agent-workspace" (g-clip (g-jencode workspace) 60000))
+    (cedron-lab/put "context" (g-clip context 4000))
+    (cedron-lab/put "agent-answer" (g-clip (g-get result "answer" "") 12000))
+    (cedron-lab/put "agent-preview" (if (g-obj? pending) (g-get pending "preview" "") ""))
+    (cedron-lab/put "agent-pending" (if (g-obj? pending) "yes" "no"))
+    (cedron-lab/put "agent-plan" (g-join (g-get result "plan" '()) "\n- "))
+    (if (and (equal? (g-get result "status" "") "applied")
+             (g-obj? scene))
+        (gl-solve-and-store scene)
+        (if (or (equal? (g-get result "status" "") "send")
+                (equal? (g-get result "status" "") "ok"))
+            #t #t))
+    result))
+
+; ── Lesson helpers ────────────────────────────────────────────────────────
+(define (gl-current-lesson-id)
+  (let ((id (cedron-lab/get "lesson" "pythagorean-squares")))
+    (if (or (not (string? id)) (string-blank? id)) "pythagorean-squares" id)))
+
+(define (gl-current-lesson)
+  (let ((l (g-lesson-find (gl-current-lesson-id))))
+    (if l l (car g-cat-lessons))))
+
+(define (gl-load-lesson-lesson)
+  (let* ((lesson (gl-current-lesson))
+         (scene (g-get lesson "scene" (gl-demo-scene))))
+    (gl-solve-and-store scene)
+    (string-append "Loaded lesson · " (g-get lesson "title" "") " ("
+                   (g-get lesson "id" "") "). Orbit checks completed.")))
+
+(define (gl-lessons-markdown)
+  (g-join
+    (map (lambda (l)
+           (string-append "- **" (g-get l "title" "") "** (`" (g-get l "id" "")
+                          "`) — " (g-get l "description" "")))
+         g-cat-lessons)
+    "\n"))
+
+(define (gl-theorem-markdown lesson)
+  (let ((th (g-theorem-find (g-get lesson "theoremId" ""))))
+    (if (not th) ""
+        (string-append "### " (g-get th "title" "") "\n\n"
+                       (g-get th "statement" "") "\n\n"
+                       "**Orbit:** `" (g-get th "orbit" "") "`\n\n"
+                       (g-join (map (lambda (p) (string-append "- " p))
+                                    (g-get th "proof" '())) "\n")))))
+
+(define (gl-lesson-steps-markdown lesson)
+  (string-append
+    "### " (g-get lesson "title" "") "\n\n"
+    (g-get lesson "description" "") "\n\n"
+    (g-join
+      (map (lambda (s)
+             (string-append "1. **" (g-get s "title" "") "** — " (g-get s "text" "")))
+           (g-get lesson "steps" '()))
+      "\n")
+    "\n\n" (gl-theorem-markdown lesson)))
+
+(define (gl-parse-add-point text scene)
+  (let* ((message (string-append "add point " (trim text)))
+         (ops (try (g-agent-parse-ops message scene) (catch err #f)))
+         (applied (if (and ops (pair? ops)) (g-agent-apply-ops scene ops) #f)))
+    (if (and applied (g-get applied "ok" #f))
+        (g-get applied "scene" scene)
+        #f)))
+
+; ── UI hook ───────────────────────────────────────────────────────────────
+(define (gl-ui event value)
+  (define (key? k) (string=? event k))
+  (define (scene) (gl-scene-object))
+  (define (solve-current) (gl-do-solve))
+  (define (ensure-scene)
+    (when (string-blank? (cedron-lab/get "scene" ""))
+      (gl-solve-and-store (gl-demo-scene)))
+    (when (string-blank? (cedron-lab/get "report" ""))
+      (gl-solve-and-store (scene))))
+  (ensure-scene)
+  (let* ((message (cedron-lab/get "message" ""))
+         (lesson (gl-current-lesson))
+         (res (g-solve-scene (scene)))
+         (report (gl-report-markdown res))
+         (report-json (g-get (g-obj (cons "v" (cedron-lab/get "report-json" ""))) "v" ""))
+         (session (gl-load-session))
+         (transcript (g-agent-transcript session))
+         (pending? (equal? (cedron-lab/get "agent-pending" "no") "yes"))
+         (preview (cedron-lab/get "agent-preview" ""))
+         (answer (cedron-lab/get "agent-answer" ""))
+         (plan (cedron-lab/get "agent-plan" ""))
+         (context (cedron-lab/get "context" ""))
+         (lesson-id (gl-current-lesson-id)))
+    (let ((new-message
+            (cond
+              ((or (key? "solve") (key? "refresh"))
+               (solve-current))
+              ((key? "load-lesson")
+               (gl-load-lesson-lesson))
+              ((key? "load-demo")
+               (gl-solve-and-store (gl-demo-scene))
+               "Loaded the 3-4-5 demo triangle.")
+              ((key? "clear-scene")
+               (gl-solve-and-store (g-empty-scene))
+               "Scene cleared. Add points or load a lesson.")
+              ((key? "add-point")
+               (let ((new-scene (gl-parse-add-point value (scene))))
+                 (if new-scene
+                     (begin
+                       (gl-solve-and-store new-scene)
+                       (string-append "Point added: " (trim value)))
+                     "Use: Name x y, for example C 0 3 (adds point C).")))
+              ((key? "scene-input")
+               (let ((parsed (try (g-json-parse value) (catch err #f))))
+                 (if (g-obj? parsed)
+                     (begin (gl-solve-and-store parsed) "Scene JSON saved and solved.")
+                     "Scene must be a JSON object.")))
+              ((key? "lesson-pick")
+               (cedron-lab/put "lesson" value)
+               (string-append "Selected lesson: " value))
+              ((key? "context")
+               (cedron-lab/put "context" value)
+               (let ((w (gl-load-workspace)))
+                 (cedron-lab/put "agent-workspace"
+                                 (g-jencode (g-put w "context" value))))
+               "Project context notes saved.")
+              ((key? "agent-input")
+               (if (string-blank? value)
+                   "Type a message for the geometry agent."
+                   (let ((r (gl-agent-call (g-obj (cons "action" "send") (cons "message" value)))))
+                     (g-clip (g-get r "answer" "") 300))))
+              ((key? "agent-approve")
+               (let ((r (gl-agent-call (g-obj (cons "action" "approve")))))
+                 (g-clip (g-get r "answer" "") 300)))
+              ((key? "agent-deny")
+               (let ((r (gl-agent-call (g-obj (cons "action" "deny")))))
+                 (g-clip (g-get r "answer" "") 300)))
+              ((key? "agent-summarize")
+               (let ((r (gl-agent-call (g-obj (cons "action" "summarize")))))
+                 (g-clip (g-get r "answer" "") 300)))
+              ((key? "agent-reset")
+               (let ((r (gl-agent-call (g-obj (cons "action" "reset")))))
+                 (cedron-lab/put "agent-plan" "")
+                 (g-clip (g-get r "answer" "") 300)))
+              (else ""))))
+      (when (not (string-blank? new-message))
+        (cedron-lab/put "message" new-message))
+      (let* ((message (cedron-lab/get "message" ""))
+             (lesson (gl-current-lesson))
+             (res (g-solve-scene (scene)))
+             (report (gl-report-markdown res))
+             (session (gl-load-session))
+             (transcript (g-agent-transcript session))
+             (pending? (equal? (cedron-lab/get "agent-pending" "no") "yes"))
+             (preview (cedron-lab/get "agent-preview" ""))
+             (answer (cedron-lab/get "agent-answer" ""))
+             (plan (cedron-lab/get "agent-plan" ""))
+             (context (cedron-lab/get "context" ""))
+             (lesson-id (gl-current-lesson-id))
+             (scene-ok (if (g-get res "ok" #f) "accuracy" "warning"))
+             (status-label (if (g-get res "ok" #f) "Orbit verified" "Needs attention")))
+        (list "desktop"
+          (list "heading" "Geometry Lab")
+          (list "row"
+            (list "badge" scene-ok status-label)
+            (list "badge" "info" (string-append (number-&gt;string (length (g-get res "points" '()))) " points"))
+            (list "badge" "neutral" (string-append (number-&gt;string (length (g-get res "derived" '()))) " derived")))
+          (list "small" message)
+          (list "tabs"
+            (list "tab" "Lab"
+              (list "markdown" report)
+              (gl-scene-view res)
+              (list "row"
+                (list "button" "solve" "Solve scene")
+                (list "button" "load-lesson" "Load lesson scene")
+                (list "button" "load-demo" "Demo 3-4-5")
+                (list "button" "clear-scene" "Clear scene"))
+              (list "input" "add-point" "Add point: Name x y (e.g. D 2 2)" "Add point")
+              (list "collapsible" "Scene JSON editor"
+                (list "multiline" "scene-input" "Scene JSON (points, lines, circles, segments, polygons, vectors, constructions, queries)" "Save and solve")
+                (list "copy" "Copy solved JSON" report-json)
+                (list "copy" "Copy current scene JSON" (gl-scene-text))))
+            (list "tab" "Lessons"
+              (list "select" "lesson-pick" "Lesson playlist" lesson-id
+                    "equilateral-triangle" "perpendicular-bisector" "angle-bisector"
+                    "parallel-through-point" "circumcenter" "triangle-centers"
+                    "thales-circle" "pythagorean-squares" "similar-triangles" "rigid-motions"
+                    "coordinate-distance-midpoint")
+              (list "row"
+                (list "button" "load-lesson" "Load starter scene")
+                (list "button" "solve" "Solve"))
+              (list "markdown" (gl-lesson-steps-markdown lesson))
+              (list "collapsible" "All lessons" (list "markdown" (gl-lessons-markdown))))
+            (list "tab" "Agent"
+              (list "markdown" "### Geometry agent\n\nOffline deterministic agent-core chat. It explains theorems, plans study steps, remembers the last 12 messages and uses your project context notes. Scene edits are proposed with a preview and require approval.")
+              (list "multiline" "agent-input" "Ask: explain thales, add midpoint M of A and B, plan next steps…" "Send")
+              (list "row"
+                (list "button" "agent-approve" "Approve pending edit")
+                (list "button" "agent-deny" "Deny")
+                (list "button" "agent-summarize" "Summarize")
+                (list "button" "agent-reset" "Reset chat"))
+              (if pending?
+                  (list "card"
+                    (list "strong" "Pending scene edit — confirmation required")
+                    (list "code-block" "text" preview)
+                    (list "row"
+                      (list "button" "agent-approve" "Approve and apply")
+                      (list "button" "agent-deny" "Deny")))
+                  (list "label" "No scene edit is waiting for confirmation."))
+              (if (string-blank? answer) '()
+                  (list "card" (list "strong" "Latest answer") (list "markdown" answer)))
+              (list "collapsible" "Transcript"
+                (list "markdown" (if (string-blank? transcript) "No messages yet." transcript)))
+              (list "collapsible" "Plan and context"
+                (list "markdown" (if (string-blank? plan) "No plan yet." (string-append "- " plan)))
+                (list "multiline" "context" "Project context notes for the agent" "Save context")
+                (list "small" (if (string-blank? context) "No context notes yet." context))))
+            (list "tab" "Help"
+              (list "markdown"
+                "### Geometry Lab
+Pure-Cedron construction kernel, analytic geometry, transformations, symbolic Orbit proofs and offline agent.
+
+- **Solve** evaluates points, segments, lines, circles, polygons and vectors plus dependent constructions: midpoint, point-on-object, perpendicular, parallel, intersection, circle-through, angle bisector, reflection, rotation, translation, triangle centers and equilateral.
+- **Lessons** load Orbit-checked starter scenes: equilateral triangle, perpendicular bisector, angle bisector, parallel/perpendicular, circle through three points, triangle centers, Thales, Pythagorean, similar triangles, transformations and coordinate geometry.
+- **Facts** are human-readable construction/proof/Orbit receipts; **measures** include distances, angles, areas, slopes and circle equations.
+- **Agent** requires confirmation for mutating scene edits and keeps a 12-message memory window with project context notes.")
+              (list "copy" "Copy catalog JSON" (gn-catalog-text))
+              (list "small" "Browser bridge: callEngine('catalog'), callEngine('solve', JSON.stringify(scene)), callEngine('agent', JSON.stringify(payload))."))))))))
+
+(plugin "geometry-lab"
+  (version "0.1.0")
+  (capability state)
+  (page "Geometry Lab" ui)
+
+  (tool catalog "List Geometry Lab tools, modes, theorems and lesson playlists as JSON.")
+  (hook catalog ()
+    (gn-catalog-text))
+
+  (tool solve "Resolve a geometry scene JSON: primitives, constructions, measures, queries and Orbit proofs.")
+  (hook solve (payload)
+    (if (string-blank? payload)
+        (gn-solve-text (gl-scene-text))
+        (gn-solve-text payload)))
+
+  (tool lesson "Read a geometry lesson playlist by id, or list all lessons when id is empty.")
+  (hook lesson (id)
+    (gn-lesson-text id))
+
+  (tool agent "Chat with the offline geometry agent; scene edits require approval.")
+  (hook agent (payload)
+    (let ((result (gl-agent-call payload)))
+      (g-jencode result)))
+
+  (hook ui (event value)
+    (gl-ui event value)))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-lab-kernel.html"><small>Previous</small>Lab Kernel</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-collection/blob/main/geometry-lab/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#what-it-does">What it does</a><a href="#browser-bridge-and-bundle">Browser bridge and bundle</a><a href="#cedron-lab-plugin">Cedron Lab plugin</a><a href="#cli-usage">CLI usage</a><a href="#build-and-tests">Build and tests</a><a href="#notes-and-limitations">Notes and limitations</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedron Collection · Apps and plugins storefront · FMZBL Lab</title>
+<meta name="description" content="Cedron Collection is the storefront for Cards, Geometry Lab, Agent Core, Writing Engine, WebAssembly Forge, Assembly Studio, Orbit Lab and Lab Kernel: pure-Cedron apps, libraries and plugins you can inspect, install and adapt.">
+<meta property="og:title" content="Cedron Collection · Apps and plugins · FMZBL Lab">
+<meta property="og:description" content="Apps and plugins built with Cedron. Standalone apps also install into Cedron Lab.">
+<link rel="canonical" href="https://fmzbl.com/collection.html">
+<link rel="icon" href="assets/cedron-collection.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script>
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="cards/feature.css">
+<style>
+/* Cedron Collection storefront */
+.storefront{width:min(89%,1440px);margin:0 auto;padding:clamp(30px,4vw,64px) 0 clamp(50px,6vw,96px)}
+.store-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5%;align-items:end;margin-bottom:clamp(26px,3vw,44px)}
+.store-intro h2{font-size:clamp(40px,4.06vw,68px);line-height:1.04;letter-spacing:-.035em}
+.store-intro p{font-size:17px;line-height:1.55;max-width:56ch;color:#494944;margin-top:12px}
+.store-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:26px}
+.store-search{display:flex;align-items:center;gap:10px;flex:1;min-width:220px;max-width:420px}
+.store-search input{font:inherit;font-size:15px;width:100%;min-width:0;border:1px solid var(--rule);background:#fff8;border-radius:30px;padding:9px 14px;color:var(--ink)}
+.store-filters{display:flex;gap:7px;flex-wrap:wrap}
+.store-filters button{font:500 13px/1.2 InterTight,Arial,sans-serif;border:1px solid var(--rule);border-radius:30px;padding:8px 13px;color:var(--ink);cursor:pointer;background:transparent}
+.store-filters button:hover{border-color:var(--ink)}
+.store-filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.store-count{font:11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#62625c;width:100%}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.product-card[hidden]{display:none}
+.product-card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--rule);border-radius:4px;padding:20px 20px 16px;background:#fff7;transition:border-color .18s,transform .18s,background .18s}
+.product-card:hover{border-color:var(--ink);background:#fff;transform:translateY(-2px)}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.badge{font:10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:20px;border:1px solid transparent;white-space:nowrap}
+.badge.app{background:#ff5135;color:#191918}
+.badge.plugin{border-color:var(--ink);color:var(--ink)}
+.badge.bundled{background:#b6ee72;color:#191918}
+.badge.optin{background:#c4aaff;color:#191918}
+.badge.example{background:#76dbff;color:#191918}
+.badge.plain{border-color:var(--rule);color:#62625c}
+.product-card h3{font:500 clamp(23px,1.8vw,29px)/1.1 InterTight,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 9px}
+.product-card h3 a{color:inherit;text-decoration:none}
+.product-card h3 a::after{content:"";position:absolute;inset:0;border-radius:4px}
+.product-card:focus-within{border-color:var(--ink);background:#fff}
+.product-card p{font-size:14.5px;line-height:1.52;color:#494944;flex:1;margin:0 0 17px}
+.card-actions{position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px}
+.card-action{border-bottom:1px solid;line-height:1.4}
+.card-guide{color:#62625c}
+.copy-cmd{font:11px/1.3 var(--mono);border:1px solid var(--rule);border-radius:20px;padding:5px 9px;cursor:pointer;color:var(--ink);background:transparent;margin-left:auto}
+.copy-cmd:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.store-empty{padding:36px 0;font-size:16px;color:#62625c}
+.collection-how{width:min(89%,1440px);margin:0 auto;padding:clamp(30px,4vw,54px) 0 clamp(50px,6vw,90px);border-top:1px solid var(--rule)}
+.collection-how h2{font-size:clamp(32px,3.4vw,54px);letter-spacing:-.035em;margin-bottom:18px}
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.how-grid article{border-top:2px solid var(--ink);padding-top:14px}
+.how-grid h3{font-size:22px;letter-spacing:-.035em;margin-bottom:8px}
+.how-grid p{font-size:15px;line-height:1.55;color:#494944;margin-bottom:10px}
+.how-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;font-size:15px}
+.how-links a{border-bottom:1px solid;line-height:1.5}
+@media(max-width:850px){
+ .store-intro{grid-template-columns:1fr;gap:10px}
+ .how-grid{grid-template-columns:1fr;gap:18px}
+ .product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="lab-home plugins-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="collection.html" aria-current="page">Collection</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main" class="support-page">
+<section class="mast showcase">
+<div><p class="eyebrow">Storefront</p><h1><img src="assets/cedron-collection.svg" width="64" height="64" alt="">Cedron Collection</h1>
+<p class="intro">Apps and plugins built with Cedron. Every entry includes its source so you can read the rules, install it and adapt it.</p></div>
+<div><p class="intro">Eight focused products built in pure Cedron: a writing studio, a geometry playground, an agent engine, a reusable writing library, WebAssembly and native assembly compilers, a symbolic lab and the Lab policy kernel. Every source file is readable before you install it.</p>
+<div class="actions"><a class="solid" href="#storefront">Browse storefront ↓</a><a class="under" href="#featured">Featured apps</a><a class="under" href="wiki.html">Wiki →</a><a class="under" href="https://github.com/fmzbl-studio/cedron-collection" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+</section>
+<div class="product-art" aria-hidden="true"></div>
+
+<div id="featured">
+<section id="cards" aria-labelledby="cards-heading"><div><h2 id="cards-heading">Cards</h2><p>Write in a field-paper studio with a pure-Cedron writing engine. Cards offers nine writing templates, own-format Cards backups, grammar/rhetoric/prosody/narrative analysis, next-section prediction, portable Card files, PDF/Markdown/text export, a five-minute Flock deck and a collapsible Agent chat and context side panel.</p>
+<div class="install-box" id="cards-install"><strong>Install Cards</strong><p><a href="/cards/">Open Cards →</a> · <a href="/cards/install.html">Installation guide →</a> · <a href="/cards/cards.zip" download>Get the plugin ↓</a></p><p>Install as an offline app from <strong>File → Install Cards</strong>, or run <code>cedron-lab plugin install cards</code> in Cedron Lab.</p></div></div>
+<a href="/cards/"><img src="assets/cards.png" width="1370" height="850" loading="lazy" alt="Cards writing workspace with its local AI editor and editorial deck"></a></section>
+<section id="geometry" class="cedron-lab-card" style="background:#d3ead9;color:#172f29" aria-labelledby="geometry-heading"><div><h2 id="geometry-heading">Geometry Lab</h2><p>A standalone geometry playground for studying by doing: construct points, lines, circles and polygons, watch exact measurements update as you drag, check theorems with Orbit proof receipts, follow guided lessons and plan with the geometry agent before approving an edit.</p>
+<div class="install-box" id="geometry-install"><strong>Open Geometry Lab</strong><p><a href="/geometry/">Open the playground →</a> · <a href="wiki-example-geometry-lab.html">Wiki guide →</a> · <a href="/geometry/geometry-lab.zip" download>Get the plugin ↓</a></p><p>Save projects locally or export <code>.geom.cedr</code> files, or run <code>cedron-lab plugin install geometry-lab</code> in Cedron Lab.</p></div></div>
+<a href="/geometry/"><img src="assets/geometry-lab.png" width="1440" height="950" loading="lazy" alt="Geometry Lab workspace with a draggable triangle, measurements, Orbit receipts and agent chat"></a></section>
+</div>
+
+<section class="storefront" id="storefront" aria-labelledby="storefront-heading">
+<div class="store-intro"><div><p class="eyebrow">Cedron Collection · Storefront</p><h2 id="storefront-heading">Every app and plugin in one place.</h2></div>
+<p>Search or filter by craft. Apps open in the browser and install into Cedron Lab; libraries and compiler plugins expose hooks, tools and pages for Lab and Scheduler.</p></div>
+<div class="store-tools" role="search">
+<div class="store-search"><label for="store-search" class="sr-only">Search products</label><input id="store-search" type="search" placeholder="Search apps and plugins…" autocomplete="off"></div>
+<div class="store-filters" role="group" aria-label="Filter products">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="apps" aria-pressed="false">Apps</button>
+<button type="button" data-filter="writing" aria-pressed="false">Writing</button>
+<button type="button" data-filter="agents" aria-pressed="false">Agents</button>
+<button type="button" data-filter="compilers" aria-pressed="false">Compilers</button>
+<button type="button" data-filter="geometry" aria-pressed="false">Geometry</button>
+<button type="button" data-filter="symbolic" aria-pressed="false">Symbolic</button>
+<button type="button" data-filter="policy" aria-pressed="false">Policy</button>
+</div>
+<p class="store-count" id="store-count" role="status" aria-live="polite">Showing 8 of 8 products.</p>
+</div>
+<div class="product-grid" id="store-grid">
+<article class="product-card" data-kind="app" data-cats="app writing" data-avail="app" data-search="cards writing studio pure cedron writing engine grammar rhetoric prosody narrative predict next section templates card format cards backup card.cedr pdf markdown txt agent chat context flock 78 deck five minutes auto insert offline app plugin v0.4.0">
+<div class="card-tags"><span class="badge app">App + plugin</span><span class="badge plugin">Writing</span><span class="badge plain">v0.4.0</span></div>
+<h3><a href="wiki-example-cards.html">Cards</a></h3>
+<p>A pure-Cedron writing studio with Card format exports, next-section prediction, writing analysis, PDF/Markdown/text render and an offline agent-core chat that controls the workspace.</p>
+<div class="card-actions"><a class="card-action" href="/cards/">Open Cards →</a><a class="card-action" href="/cards/install.html">Install Cards →</a><a class="card-guide" href="wiki-example-cards.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install cards" title="cedron-lab plugin install cards">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="app" data-cats="app geometry" data-avail="app" data-search="geometry lab geometry playground compass straightedge constructions points lines circles polygons angles area slope theorem proofs orbit o[]o lessons curriculum euclid thales pythagorean similar triangles transformations coordinates agent chat context memory offline app plugin v0.1.0">
+<div class="card-tags"><span class="badge app">App + plugin</span><span class="badge example">Geometry</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-geometry-lab.html">Geometry Lab</a></h3>
+<p>A standalone geometry playground: dynamic constructions, exact analytic measurements, Orbit theorem proofs, guided lessons and an approval-first geometry agent.</p>
+<div class="card-actions"><a class="card-action" href="/geometry/">Open Geometry Lab →</a><a class="card-guide" href="wiki-example-geometry-lab.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install geometry-lab" title="cedron-lab plugin install geometry-lab">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="plugin" data-cats="agents library" data-avail="optin" data-search="agent core reusable pure cedron agent engine chat session workspace memory plans policy host app control tool registry resources prompts confirmations audit mock host offline agent-core plugin optin">
+<div class="card-tags"><span class="badge optin">Library + plugin</span><span class="badge example">Agents</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-agent-core.html">Agent Core</a></h3>
+<p>A reusable pure-Cedron agent engine: observe, plan, act and verify with tool discovery, memory, checkpoints, confirmations, audit and an app-control host protocol.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-agent-core.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install agent-core" title="cedron-lab plugin install agent-core">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="plugin" data-cats="writing library" data-avail="optin" data-search="writing engine grammar style readability rhetoric prosody narrative prediction card format parser renderers library plugin optin">
+<div class="card-tags"><span class="badge optin">Library + plugin</span><span class="badge plugin">Writing</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-writing-engine.html">Writing Engine</a></h3>
+<p>An embeddable pure-Cedron library for grammar, style, readability, rhetoric, prosody, narrative and next-section prediction, plus the Card format parser and Markdown/text/HTML renderers.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-writing-engine.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install writing-engine" title="cedron-lab plugin install writing-engine">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="plugin" data-cats="compilers library" data-avail="optin" data-search="webassembly forge wasm compiler target leb128 ieee754 module builder i32 memory data plugin optin">
+<div class="card-tags"><span class="badge optin">Compiler plugin</span><span class="badge example">WebAssembly</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-wasm-forge.html">WebAssembly Forge</a></h3>
+<p>Pure-Cedron WebAssembly target: build real .wasm modules with LEB128, IEEE-754 constants, sections, memory and data, tables and an i32 subset compiler.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-wasm-forge.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install wasm-forge" title="cedron-lab plugin install wasm-forge">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="plugin" data-cats="compilers" data-avail="optin" data-search="assembly studio x86 64 aarch64 wasm32 elf64 encoder orbit offsets register allocation flow rewrites native compiler plugin optin">
+<div class="card-tags"><span class="badge optin">Compiler plugin</span><span class="badge example">Assembly</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-asm-studio.html">Assembly Studio</a></h3>
+<p>Pure-Cedron native toolchain showcase: x86-64 and AArch64 encoders, ELF64 writer, Orbit offset and register constraints, and assembly flow rewrites.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-asm-studio.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install asm-studio" title="cedron-lab plugin install asm-studio">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="plugin" data-cats="symbolic library" data-avail="optin" data-search="orbit lab symbolic solver verify discover rewrite normalize constraints o[]o library plugin optin">
+<div class="card-tags"><span class="badge optin">Library + plugin</span><span class="badge example">Symbolic</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-orbit-lab.html">Orbit Lab</a></h3>
+<p>A symbolic workbench built on Cedron’s o[]o operator: solve exact equations, verify claims, discover relationships from examples and normalize nested rewrites.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-orbit-lab.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install orbit-lab" title="cedron-lab plugin install orbit-lab">Copy install</button></div>
+</article>
+<article class="product-card" data-kind="plugin" data-cats="policy library" data-avail="optin" data-search="lab kernel pure cedron policy libraries workflow prompt compaction token estimate iso day price spec roster domain routing agent context turn governor lab-kernel plugin optin">
+<div class="card-tags"><span class="badge optin">Library + plugin</span><span class="badge example">Policy</span><span class="badge plain">v0.1.0</span></div>
+<h3><a href="wiki-example-lab-kernel.html">Lab Kernel</a></h3>
+<p>Pure-Cedron policy libraries shared with Cedron Lab: workflow prompt compaction and pricing rules, Roster domain routing and the default agent context and turn governors.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-lab-kernel.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install lab-kernel" title="cedron-lab plugin install lab-kernel">Copy install</button></div>
+</article>
+</div>
+<p class="store-empty" id="store-empty" hidden>No products match that search. Try a shorter word or choose All.</p>
+</section>
+
+<section class="collection-how" id="build" aria-labelledby="build-heading">
+<h2 id="build-heading">Pure Cedron, ready to inspect.</h2>
+<div class="how-grid">
+<article><h3>Apps and libraries</h3><p>Cards runs offline in the browser. Writing Engine and Agent Core ship reusable pure-Cedron libraries under <code>lib/</code> that plugins can import directly.</p></article>
+<article><h3>Compiler targets</h3><p>WebAssembly Forge and Assembly Studio expose real emitters, encoders and constraint solvers written in Cedron: WebAssembly binaries, x86-64/AArch64 code and ELF64 executables.</p></article>
+<article><h3>Inspect first</h3><p>Every product declares its capabilities, hooks and tools. Read the source, run <code>cedron-lab plugin check</code> and try the deterministic hooks before installing.</p></article>
+</div>
+<div class="how-links"><a href="wiki-catalog.html">Read the plugin catalog →</a><a href="inspect.html">Inspect a plugin before installing →</a><a href="wiki-example-geometry-lab.html">Geometry Lab guide →</a><a href="wiki-example-writing-engine.html">Writing Engine guide →</a><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-framework.html">Hooks and events →</a><a href="wiki-cedron-plugins-reference.html">Plugins reference →</a></div>
+</section>
+</main>
+<footer class="lab-end" id="company"></footer>
+<script>
+(() => {
+  const grid = document.getElementById('store-grid')
+  const cards = [...grid.querySelectorAll('.product-card')]
+  const search = document.getElementById('store-search')
+  const count = document.getElementById('store-count')
+  const empty = document.getElementById('store-empty')
+  const buttons = [...document.querySelectorAll('.store-filters button')]
+  let filter = 'all'
+  function apply() {
+    const q = search.value.trim().toLowerCase()
+    let shown = 0
+    for (const card of cards) {
+      const kindOk = filter === 'all' || filter === 'apps' && card.dataset.kind === 'app' ||
+        card.dataset.avail === filter || card.dataset.cats.split(' ').includes(filter)
+      const match = kindOk && (!q || card.dataset.search.includes(q))
+      card.hidden = !match
+      if (match) shown++
+    }
+    count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' products.'
+    empty.hidden = shown !== 0
+  }
+  search.addEventListener('input', apply)
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      filter = button.dataset.filter
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button))
+      apply()
+    })
+  }
+  for (const button of document.querySelectorAll('.copy-cmd')) {
+    button.addEventListener('click', async () => {
+      const command = button.dataset.copy
+      try { await navigator.clipboard.writeText(command) } catch {}
+      const original = button.textContent
+      button.textContent = 'Copied ✓'
+      setTimeout(() => { button.textContent = original }, 1500)
+    })
+  }
+})()
+</script>
+</body>
+</html>

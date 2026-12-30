@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform map · FMZBL Lab</title>
+<meta name="description" content="Every capability, region and guide in the FMZBL Lab platform: language features, wiki index and plugin lifecycle.">
+<link rel="canonical" href="https://fmzbl.com/platform.html"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css?v=lab4">
+<link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><link rel="stylesheet" href="supporting.css">
+<style>
+.power .links{margin-top:auto;padding-top:20px}
+.region h3{margin-top:6px}
+.region>p{max-width:40ch}
+</style>
+</head><body class="support-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
+
+<main id="main">
+<section class="design-platform page-hero">
+  <p class="back-link"><a href="index.html">← FMZBL Lab home</a></p>
+  <h1>Tools and integrations</h1>
+  <p class="lede">The Cedron suite connects a programming language, a desktop workspace and a browser studio. Explore how they work together, from project files to custom interfaces.</p>
+  <div class="hero-actions"><a class="action" href="cedron-lab.html">Compare the patch</a><a class="action action-quiet" href="lite.html">Open Cedron Lab Lite</a></div>
+</section>
+<section id="powers" class="section">
+  <div class="section-head">
+      <h2>One language for scripts, workflows and panels.</h2>
+    <p class="lede">A Cedron file can clean data, enforce a rule, draw a panel, remember state and embed in Rust. Each card links to the reference page that explains the mechanism.</p>
+  </div>
+  <div class="powers-grid">
+    <article class="power">
+      <h3>One language, every surface</h3>
+      <p>Scripts, typed AI workflows, plugins, configuration, panels and tests share one reader and runtime.</p>
+      <span class="power-tags">CLI · plugins · workflow · UI</span>
+      <div class="links"><a href="wiki-values.html">Values and forms</a><a href="wiki-workflows.html">Typed workflows</a></div>
+    </article>
+    <article class="power">
+      <h3>Host permissions</h3>
+      <p>Embedded scripts start without host permissions. Use <code>cedr --safe</code> to disable OS access in the terminal.</p>
+      <span class="power-tags">--safe · --allow · audits</span>
+      <div class="links"><a href="wiki-limits.html">Runtime limits</a><a href="wiki-cli.html">CLI flags</a></div>
+    </article>
+    <article class="power">
+      <h3>Plugins that remember</h3>
+      <p>Settings, persistent state, pages, tools and hooks turn a short script into a tool you keep in every project.</p>
+      <span class="power-tags">state · settings · panels</span>
+      <div class="links"><a href="wiki-plugin-api.html">Plugin API</a><a href="wiki-panels.html">Native panels</a></div>
+    </article>
+    <article class="power">
+      <h3>Workflows you can inspect</h3>
+      <p>Type, category and cost checks run offline. Print the tree and prompt floors before any model is called.</p>
+      <span class="power-tags">--typecheck · --ai-tree · cost</span>
+      <div class="links"><a href="wiki-workflows.html">Workflow reference</a><a href="cedron.html#workflow">Course chapter</a></div>
+    </article>
+    <article class="power">
+      <h3>Browser, terminal and Rust</h3>
+      <p>The same engine runs editable playground programs, the standalone <code>cedr</code> runner and hosts that embed the crate.</p>
+      <span class="power-tags">WebAssembly · cedr · cargo</span>
+      <div class="links"><a href="cedron.html#play">Open playground</a><a href="wiki-embedding.html">Embed in Rust</a></div>
+    </article>
+    <article class="power">
+      <h3>Symbolic work with Orbit</h3>
+      <p>Build and transform S-expressions with unknown values, solve supported constraints and inspect rewrites without evaluating arbitrary calls.</p>
+      <span class="power-tags">symbolic forms · constraints · rewrites</span>
+      <div class="links"><a href="wiki-orbit.html">Orbit reference</a><a href="handbook.html#orbit">Run the example</a></div>
+    </article>
+    <article class="power">
+      <h3>Data in, decisions out</h3>
+      <p>Strings, lists, JSON, CSV, regex, templates, statistics and HTTP live in the portable standard library.</p>
+      <span class="power-tags">53 portable modules · std/*</span>
+      <div class="links"><a href="wiki-stdlib.html">Standard library</a><a href="wiki-cookbook.html">Cookbook</a></div>
+    </article>
+  </div>
+</section>
+<section id="map" class="section">
+  <div class="section-head">
+      <h2>Product directory</h2>
+    <p class="lede">Choose a product, a guide or a reference. The documentation index lists the full manuals.</p>
+  </div>
+  <div class="regions">
+    <article class="region">
+      <h3>Start here</h3>
+      <p>Follow one change from a failing test to reviewed release notes, in four short projects.</p>
+      <ul>
+        <li><a href="cedron-lab.html">Cedron Lab</a></li>
+        <li><a href="script.html">Cedron</a></li>
+        <li><a href="lite.html">Cedron Lab Lite</a></li>
+        <li><a href="wiki-library.html">Documentation index</a></li>
+        <li><a href="wiki-first-fix.html">Validate the invoice batch</a></li>
+        <li><a href="wiki-review-route.html">Turn a diff into a review plan</a></li>
+        <li><a href="wiki-release-desk.html">Build a release review panel</a></li>
+        <li><a href="wiki-release-notes.html">Draft release notes from Git</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <h3>Cedron Lab workspace</h3>
+      <p>How the desktop and terminal workspace organises projects, agents, panels, runs and configuration.</p>
+      <ul>
+        <li><a href="wiki-workspace.html">First project guide</a></li>
+        <li><a href="wiki-project.html">Projects and agents</a></li>
+        <li><a href="wiki-panels.html">Building a native panel</a></li>
+        <li><a href="wiki-portfolio.html">Portfolio and director</a></li>
+        <li><a href="wiki-settings.html">Settings and configuration</a></li>
+        <li><a href="wiki-storage.html">Storage and memory</a></li>
+        <li><a href="wiki-runs.html">Detached runs</a></li>
+        <li><a href="wiki-updates.html">Updates and releases</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <h3>Cedron</h3>
+      <p>The language from first expression to typed workflows, standard library and Rust embedding.</p>
+      <ul>
+        <li><a href="wiki-learn.html">First program: plan a room</a></li>
+        <li><a href="wiki-script-spec.html">Language specification</a></li>
+        <li><a href="wiki-script-reference-complete.html">Complete language reference</a></li>
+        <li><a href="wiki-orbit.html">Orbit and symbolic libraries</a></li>
+        <li><a href="wiki-cli.html">Command line</a></li>
+        <li><a href="wiki-values.html">Values and forms</a></li>
+        <li><a href="wiki-modules.html">Imports and modules</a></li>
+        <li><a href="wiki-stdlib.html">Standard library</a></li>
+        <li><a href="wiki-cookbook.html">Cookbook</a></li>
+        <li><a href="wiki-workflows.html">Typed AI workflows</a></li>
+        <li><a href="wiki-embedding.html">Embed in Rust</a></li>
+        <li><a href="wiki-limits.html">Runtime limits</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <h3>Extend Cedron Lab</h3>
+      <p>Write plugins and configuration in the same language, then connect them to panels, storage and the core API.</p>
+      <ul>
+        <li><a href="wiki-catalog.html">Plugin catalog</a></li>
+        <li><a href="wiki-commit.html">Commit title workshop</a></li>
+        <li><a href="wiki-plugin-api.html">Plugin API</a></li>
+        <li><a href="wiki-framework.html">Hooks and events</a></li>
+        <li><a href="wiki-panels.html">Native panels</a></li>
+        <li><a href="wiki-config-script.html">Script configuration</a></li>
+        <li><a href="wiki-core.html">Core Script API</a></li>
+        <li><a href="wiki-graphics.html">Graphics core</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <h3>Interactive tools</h3>
+      <p>Pages with something to run, tune or download. No account or model is needed for the first steps.</p>
+      <ul>
+        <li><a href="cedron.html#play">Browser playground</a></li>
+        <li><a href="orbit.html">Orbit</a></li>
+        <li><a href="cedron-start.html">Release readiness workshop</a></li>
+        <li><a href="collection.html">Commit title workshop</a></li>
+        <li><a href="handbook.html">Command handbook</a></li>
+        <li><a href="versions.html">Releases and checksums</a></li>
+        <li><a href="proofs.html">Proofs &amp; receipts</a></li>
+        <li><a href="inspect.html">Plugin triage</a></li>
+      </ul>
+    </article>
+    <article class="region">
+      <h3>Open source</h3>
+      <p>Read the code, open an issue or build your own host. Each repository ships with its documentation and tests.</p>
+      <ul>
+        <li><a href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/fmzbl-studio/cedron" target="_blank" rel="noopener">Cedron <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/fmzbl-studio/cedron-collection" target="_blank" rel="noopener">Cedron Collection <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">FMZBL Lab on GitHub <i class="lab-diagonal" aria-hidden="true"></i></a></li>
+        <li><a href="versions.html">Release artifacts</a></li>
+        <li><a href="about.html#contact">Company and contact</a></li>
+      </ul>
+    </article>
+  </div>
+  <div class="section-foot">
+    <a class="action" href="wiki-library.html">Documentation index</a>
+    <a class="text-link" href="wiki.html">Wiki home</a>
+  </div>
+</section>
+</main>
+
+
+</body></html>

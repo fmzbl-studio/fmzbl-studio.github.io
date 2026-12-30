@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedron native windows · FMZBL Lab wiki</title>
+<meta name="description" content="Cedron native windows · FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-windows.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="collection.html">Cedron Collection</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
+<article><h1 id="cedron-native-windows">Cedron native windows</h1>
+<p class="lead">Cedron can create and control real operating-system windows, render arbitrary <code>cedron-graphics</code> scenes inside them, receive pointer, keyboard, focus, resize, move and close events, update live, and use native dialogs, clipboard, notifications and window state controls.</p>
+<p>Windows are Cedron Lab-hosted windows by default. A script running in Cedron Lab asks the active Cedron Lab host for a window, and the host opens a Cedron Lab-managed native viewport through its own egui/eframe stack. Scripts do not spawn a separate external window launcher process. The optional standalone host described below is an in-process fallback built from the same crate, not a required helper binary.</p>
+<p>The implementation is split into two workspace crates:</p>
+<table>
+<thead>
+<tr>
+<th>Crate</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cedron-window</code> (<code>lib cedron_window</code>)</td>
+<td>Platform-neutral window model, backend trait, thread-safe <code>WindowManager</code>, deterministic <code>MockBackend</code>, real Cedron Lab viewport backend, live <code>cedron-graphics</code> egui renderer, deterministic PNG/SVG/HTML/PPM capture, dialogs, clipboard and notification hooks. AGPL-3.0-only, edition 2021, <code>#![forbid(unsafe_code)]</code>.</td>
+</tr>
+<tr>
+<td><code>cedron-window-script</code></td>
+<td>Capability-checked <code>window/*</code> <code>HostDispatch</code> bindings, <code>WindowHost</code>/<code>WindowCapabilities</code>, bounded audit log, <code>combined_bindings()</code> helper, and the pure Cedron prelude <code>std/window</code> at <code>src/std/window.cedr</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The dependency direction is:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>Cedron program
+  -&gt; (import (std window)) prelude or direct window/* bindings
+  -&gt; host dispatch (capabilities, validation, audit)
+  -&gt; WindowManager (limits, serialization, wait/poll)
+  -&gt; WindowBackend
+       |- ViewportBackend -&gt; ViewportHub -&gt; Cedron Lab visual host egui frame -&gt; OS viewport
+       |- MockBackend (headless tests and dry runs)
+       `- StandaloneWindowHost (on-demand fallback, same ViewportHub)</code></pre></div>
+<p>The language crate <code>cedron</code> remains independent of windowing. The prelude uses the ordinary Cedron language and standard library; no special VM hooks are required beyond registering the bindings and the <code>std/window</code> module.</p>
+<section><h2 id="host-integration">Host integration</h2>
+<h3 id="current-cedron-lab-host-wiring">Current Cedron Lab host wiring</h3>
+<p><code>cedron-visual</code> is the primary host for real windows. At startup in <code>run</code>, before any script host or child process runs, it creates one <code>ViewportHub</code> and installs it with <code>cedron_window::install_shared_hub</code>. The first install wins for the process. Its <code>eframe::App::update</code> calls <code>shared_hub().show(ctx)</code> each frame and drains <code>shared_hub().take_notifications()</code> into the visual notification surface.</p>
+<p><code>cedron_window::shared_hub()</code> returns the installed hub. <code>cedron_window::shared_manager()</code> returns one cached <code>WindowManager</code> backed by that hub's <code>ViewportBackend</code>, so script hosts, plugins and other in-process callers running with the visual host share the same Cedron Lab-managed viewports. <code>cedron_window::process_manager()</code> returns the shared manager when present. Spawned CLI and TUI processes cannot share that in-process hub and use the standalone fallback below when a display is available.</p>
+<p>The live Cedron hosts (<code>cedron-project/src/script_host.rs</code> and <code>cedron-plugin/src/lib.rs</code>) register <code>cedron_window_script::BINDINGS</code> alongside the existing host and graphics bindings. <code>std/window</code> is embedded by <code>cedron/src/module.rs</code> and is available through <code>(import "std/window")</code> or <code>(import (std window))</code>. Each host builds <code>WindowCapabilities</code> from its grant set or plugin manifest capability tokens:</p>
+<table>
+<thead>
+<tr>
+<th>Host capability token</th>
+<th><code>WindowCapabilities</code> field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window-control</code> (also <code>windows</code>)</td>
+<td><code>windows</code></td>
+</tr>
+<tr>
+<td><code>window-dialog</code></td>
+<td><code>dialogs</code></td>
+</tr>
+<tr>
+<td><code>window-files</code></td>
+<td><code>files</code></td>
+</tr>
+<tr>
+<td><code>window-clipboard</code></td>
+<td><code>clipboard</code></td>
+</tr>
+<tr>
+<td><code>window-notify</code></td>
+<td><code>notifications</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>cedron-project</code> grants these bits in <code>Capabilities</code> (listed in <code>CAPABILITY_SPECS</code> and <code>Capabilities::ALL</code>), and <code>cedron-plugin</code> accepts the tokens in plugin manifests. Both hosts check <code>capability_for_call</code> before dispatch, so file and folder pickers require <code>window-files</code> rather than <code>window-dialog</code>, record denials in their host audit trail, and forward confirmed calls to <code>cedron_window_script::call</code>.</p>
+<p>Manager selection is lazy and does not open a window by itself:</p>
+<ul>
+<li>Pure operations (schema, capabilities, validation, options, audit, list, info, events, poll, drain, wait and capture) use the shared manager when a visual hub is installed, otherwise an in-memory mock manager. They need no capability and never start a desktop host.</li>
+<li>Gated operations use the shared manager when present. In tests they use a per-host mock manager, so <code>cargo test</code> never opens a real OS window.</li>
+<li>In a plain CLI or TUI process with no installed visual hub, the first gated window operation calls <code>process_manager()</code>, which starts <code>StandaloneWindowHost</code> on demand when <code>display_available()</code> reports a display (<code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code> on Linux, always on macOS and Windows). The standalone host runs a hidden eframe root on a dedicated thread and drives a private <code>ViewportHub</code>.</li>
+<li>When no display is available and no visual host is installed, <code>process_manager()</code> returns <code>WindowError::Unavailable</code>; the script host reports a clear <code>Cedron Lab window host unavailable</code> error instead of opening a window. Terminal apps do not start a window host for pure queries or parsing.</li>
+</ul>
+<p>The fallback is built from the same <code>cedron-window</code> crate, so no separate helper executable or install step is required. Tests use <code>MockBackend</code> or <code>WindowHost::with_mock</code> and never drive a display.</p>
+<h3 id="embedding-directly">Embedding directly</h3>
+<p>Hosts that build their own runner can use the same public API:</p>
+<ol type="1">
+<li>Create one <code>ViewportHub</code>, optionally call <code>install_shared_hub</code>, and call <code>hub.show(ctx)</code> in <code>eframe::App::update</code>.</li>
+<li>Drain <code>hub.take_notifications()</code> into the host notification surface.</li>
+<li>Wrap an existing dispatcher with <code>WindowHost::with_inner(WindowCapabilities, manager, inner)</code> or call <code>cedron_window_script::call</code> after checking <code>capability_for_call</code>. <code>combined_bindings()</code> returns <code>window/*</code> plus <code>graphics/*</code>.</li>
+<li>Register <code>cedron_window_script::BINDINGS</code> and expose <code>std/window</code> as a module or evaluate <code>cedron_window_script::PRELUDE</code>.</li>
+<li>Call <code>manager.close_all()</code> on shutdown if explicit close events are needed; viewports owned by the visual host close with the application.</li>
+</ol>
+<h3 id="real-viewport-backend">Real viewport backend</h3>
+<p><code>ViewportHub</code> owns all script windows in shared state and is driven by an <code>egui::Context</code> passed to <code>show</code>. Each window gets a stable <code>ViewportId</code> derived from its <code>WindowId</code> and a <code>ViewportBuilder</code> carrying title, initial size, position, minimum and maximum size, resizable, decorations, transparency, always-on-top window level, fullscreen, maximized, visible state and inline RGBA icon. Native viewport commands carry later changes: title, inner size, outer position, min/max inner size, fullscreen, maximized, minimized, visibility, focus, decorations, window level, icon and close.</p>
+<p>The renderer in <code>cedron_window::render</code> draws the window's <code>cedron-graphics::Scene</code> inside the viewport:</p>
+<ul>
+<li>Uniform scale-to-fit and centering using the scene's logical width and height.</li>
+<li>Transforms, path flattening and filled/stroked contours, built-in shapes.</li>
+<li>Solid paints, approximated linear/radial gradients using an averaged stop color, and pattern paints approximated by one pixel color.</li>
+<li>Text through the same deterministic <code>layout_text</code> layout as the graphics core, rendered with egui fonts.</li>
+<li>Inline RGBA images with fill, contain and cover fit handling.</li>
+<li>Nested groups, ordering by layer/z/insertion, node transforms, node opacity, clipping by path bounds, and background color.</li>
+<li>Window opacity multiplies the whole rendered content as a content alpha because the egui viewport API has no native per-window opacity command.</li>
+<li>Filters, masks and blend modes are not applied on the live paint thread, matching the documented limits of the visual plugin renderer. SVG/HTML/PNG/PPM capture through <code>cedron-graphics</code> remains the deterministic full renderer path.</li>
+</ul>
+<p>Pointer coordinates are converted from window points to logical scene coordinates through the same fit mapping, and click/drag events carry the hit target resolved by <code>Scene::hit_test</code> (<code>id</code>, otherwise <code>group</code>, otherwise <code>layer</code>). The backend reports pointer move/down/up/click/drag/release/scroll, key down/up with modifiers and repeat flag, committed text plus per-character events, focus/blur, resize, move, visibility and close requests. When the user presses the window close control, the backend emits <code>CloseRequested</code>, sends <code>CancelClose</code> and keeps the window alive until the script calls close. <code>request-close</code> emits the same event without closing. Calling close removes the window, emits <code>Closed</code> and closes the egui viewport.</p>
+<h3 id="mock-backend">Mock backend</h3>
+<p><code>MockBackend</code> is deterministic and headless. Window ids start at 1. It records every command in <code>RecordedCommand</code> entries, stores current window info and scenes, supports multi-window focus/blur transitions, generates resize/move/visibility/close events, renders captures through the same pure graphics renderers, and provides injectable events. Dialogs can return queued responses, default responses or pending tickets completed from the test. Clipboard and notifications are stored in memory. Tests never touch a display, real clipboard, dialog service or the network.</p>
+</section><section><h2 id="capabilities-and-security">Capabilities and security</h2>
+<p><code>WindowCapabilities::default()</code> grants nothing. Pure operations remain available; every OS or host side effect requires an explicit flag:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th><code>WindowCapabilities</code> field</th>
+<th>Bindings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure</td>
+<td>always allowed</td>
+<td><code>window/schema</code>, <code>window/capabilities</code>, <code>window/validate</code>, <code>window/options</code>, <code>window/audit</code>, <code>window/list</code>, <code>window/info</code>, <code>window/events</code>, <code>window/poll</code>, <code>window/drain</code>, <code>window/wait</code>, <code>window/capture</code></td>
+</tr>
+<tr>
+<td><code>window-control</code></td>
+<td><code>windows</code></td>
+<td><code>window/open</code>, <code>window/close</code>, <code>window/close-all</code>, <code>window/request-close</code>, <code>window/update-scene</code>, <code>window/set-scene</code>, <code>window/set-title</code>, <code>window/resize</code>, <code>window/move</code>, <code>window/set-min-size</code>, <code>window/set-max-size</code>, <code>window/fullscreen</code>, <code>window/maximize</code>, <code>window/minimize</code>, <code>window/show</code>, <code>window/hide</code>, <code>window/focus</code>, <code>window/raise</code>, <code>window/lower</code>, <code>window/always-on-top</code>, <code>window/decorations</code>, <code>window/opacity</code>, <code>window/cursor</code>, <code>window/icon</code></td>
+</tr>
+<tr>
+<td><code>window-dialog</code></td>
+<td><code>dialogs</code></td>
+<td><code>window/dialog</code>, <code>window/dialog-open</code>, <code>window/dialog-poll</code>, <code>window/dialog-cancel</code> for message, confirm, text and password requests</td>
+</tr>
+<tr>
+<td><code>window-files</code></td>
+<td><code>files</code></td>
+<td><code>window/dialog</code>, <code>window/dialog-open</code> when the request type is <code>file</code> or <code>folder</code></td>
+</tr>
+<tr>
+<td><code>window-clipboard</code></td>
+<td><code>clipboard</code></td>
+<td><code>window/clipboard-get</code>, <code>window/clipboard-set</code></td>
+</tr>
+<tr>
+<td><code>window-notify</code></td>
+<td><code>notifications</code></td>
+<td><code>window/notify</code></td>
+</tr>
+</tbody>
+</table>
+<p>Convenience constructors are <code>WindowCapabilities::none()</code>, <code>windows_only()</code> and <code>full()</code>. The dialog bindings refine their capability from the request type before dispatch, so a file picker is denied with <code>window-files</code> even when <code>dialogs</code> is granted. <code>window/wait</code> has no authority but is bounded by <code>max_wait_ms</code> (default 1000 ms).</p>
+<p><code>WindowHost</code> enforces the capability matrix before calling a binding, validates arity and arguments, and records every gated operation in a bounded audit log of 256 entries. Each <code>AuditEntry</code> contains a monotonic sequence number, binding name, capability, decision (<code>allowed</code>, <code>denied</code> or <code>failed</code>) and an optional short detail. Denials include the missing capability name and are recorded even though the operation is not attempted. Failed validation or backend calls are recorded as <code>failed</code>. Clipboard contents are never written to the audit detail. The <code>window/audit</code> binding and <code>WindowHost::audit_entries()</code> expose the log.</p>
+<p>Limits enforced by the core and bindings:</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Window dimensions</td>
+<td>1 to 8192 logical pixels per axis</td>
+</tr>
+<tr>
+<td>Simultaneously open windows</td>
+<td>64 per manager by default, configurable with <code>WindowManager::with_max_windows</code></td>
+</tr>
+<tr>
+<td>Title</td>
+<td>1024 bytes, no NUL</td>
+</tr>
+<tr>
+<td>Icon</td>
+<td>512 by 512 pixels maximum, exact <code>width * height * 4</code> unmultiplied RGBA bytes</td>
+</tr>
+<tr>
+<td>Queued events</td>
+<td>4096, oldest dropped when full</td>
+</tr>
+<tr>
+<td>Dialog strings</td>
+<td>4096 bytes, no NUL; at most 16 filters with 64 safe extensions each</td>
+</tr>
+<tr>
+<td>Notification</td>
+<td>256 byte title, 4096 byte body, no NUL</td>
+</tr>
+<tr>
+<td>Clipboard payload</td>
+<td>1 MiB</td>
+</tr>
+<tr>
+<td>Wait</td>
+<td>bounded by <code>WindowCapabilities::max_wait_ms</code></td>
+</tr>
+<tr>
+<td>Scene</td>
+<td>validated by <code>cedron-graphics</code> limits before dispatch</td>
+</tr>
+</tbody>
+</table>
+<p>The crates contain no unsafe code, no FFI, no network access and no shell-out fallback. Arguments cross the host boundary as portable Cedron data and are never evaluated as source.</p>
+</section><section><h2 id="binding-reference">Binding reference</h2>
+<p>All bindings have arity 0 to 3, matching the Cedron host binding contract, and are listed in <code>cedron_window_script::BINDINGS</code>. Maps are Cedron alists; <code>#f</code> / <code>Null</code> means absent where noted.</p>
+<table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Arity</th>
+<th>Capability</th>
+<th>Result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(window/schema)</code></td>
+<td>0</td>
+<td>pure</td>
+<td>Map with binding table, capability names and limits.</td>
+</tr>
+<tr>
+<td><code>(window/capabilities)</code></td>
+<td>0</td>
+<td>pure</td>
+<td>Granted capability flags, <code>max-wait-ms</code> and backend name.</td>
+</tr>
+<tr>
+<td><code>(window/validate spec)</code> / <code>(window/options spec)</code></td>
+<td>1</td>
+<td>pure</td>
+<td>Validate and return the canonical window spec map. Spec may be a map or a title string.</td>
+</tr>
+<tr>
+<td><code>(window/audit)</code></td>
+<td>0</td>
+<td>pure</td>
+<td>Audit entries visible to this host.</td>
+</tr>
+<tr>
+<td><code>(window/open spec)</code></td>
+<td>1</td>
+<td>control</td>
+<td>Validate spec, open window, return window id integer.</td>
+</tr>
+<tr>
+<td><code>(window/close id)</code></td>
+<td>1</td>
+<td>control</td>
+<td>Close and remove, emit <code>Closed</code>.</td>
+</tr>
+<tr>
+<td><code>(window/close-all)</code></td>
+<td>0</td>
+<td>control</td>
+<td>Close every open window.</td>
+</tr>
+<tr>
+<td><code>(window/request-close id)</code></td>
+<td>1</td>
+<td>control</td>
+<td>Emit <code>CloseRequested</code> without closing.</td>
+</tr>
+<tr>
+<td><code>(window/list)</code></td>
+<td>0</td>
+<td>pure</td>
+<td>List of window info maps ordered by id.</td>
+</tr>
+<tr>
+<td><code>(window/info id)</code></td>
+<td>1</td>
+<td>pure</td>
+<td>Current window info map.</td>
+</tr>
+<tr>
+<td><code>(window/update-scene id scene)</code> / <code>(window/set-scene id scene)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Validate and replace scene, return new scene version integer.</td>
+</tr>
+<tr>
+<td><code>(window/set-title id title)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Set title.</td>
+</tr>
+<tr>
+<td><code>(window/resize id width height)</code></td>
+<td>3</td>
+<td>control</td>
+<td>Resize content area and emit <code>Resized</code>.</td>
+</tr>
+<tr>
+<td><code>(window/move id x y)</code></td>
+<td>3</td>
+<td>control</td>
+<td>Move outer position and emit <code>Moved</code>.</td>
+</tr>
+<tr>
+<td><code>(window/set-min-size id width height)</code></td>
+<td>3</td>
+<td>control</td>
+<td>Set minimum content size.</td>
+</tr>
+<tr>
+<td><code>(window/set-max-size id width height)</code></td>
+<td>3</td>
+<td>control</td>
+<td>Set maximum content size.</td>
+</tr>
+<tr>
+<td><code>(window/fullscreen id bool)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Toggle borderless fullscreen.</td>
+</tr>
+<tr>
+<td><code>(window/maximize id bool)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Toggle maximized.</td>
+</tr>
+<tr>
+<td><code>(window/minimize id bool)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Toggle minimized.</td>
+</tr>
+<tr>
+<td><code>(window/show id)</code> / <code>(window/hide id)</code></td>
+<td>1</td>
+<td>control</td>
+<td>Show or hide.</td>
+</tr>
+<tr>
+<td><code>(window/focus id)</code></td>
+<td>1</td>
+<td>control</td>
+<td>Request focus.</td>
+</tr>
+<tr>
+<td><code>(window/raise id)</code> / <code>(window/lower id)</code></td>
+<td>1</td>
+<td>control</td>
+<td>Raise or lower. <code>lower</code> is unsupported by the egui viewport backend and returns an <code>unsupported</code> error there; the mock records it.</td>
+</tr>
+<tr>
+<td><code>(window/always-on-top id bool)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Toggle always-on-top window level.</td>
+</tr>
+<tr>
+<td><code>(window/decorations id bool)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Toggle native decorations (frameless when false).</td>
+</tr>
+<tr>
+<td><code>(window/opacity id number)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Set content opacity in 0 to 1.</td>
+</tr>
+<tr>
+<td><code>(window/cursor id name)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Set cursor shape (<code>default</code>, <code>pointer</code>, <code>text</code>, <code>crosshair</code>, <code>move</code>, <code>wait</code>, <code>not-allowed</code>, <code>help</code>, <code>grab</code>, <code>grabbing</code>, resize names).</td>
+</tr>
+<tr>
+<td><code>(window/icon id icon-or-#f)</code></td>
+<td>2</td>
+<td>control</td>
+<td>Set inline <code>{width,height,rgba}</code> icon or clear with <code>#f</code>.</td>
+</tr>
+<tr>
+<td><code>(window/events)</code> / <code>(window/poll)</code> / <code>(window/drain)</code></td>
+<td>0</td>
+<td>pure</td>
+<td>Drain queued event maps.</td>
+</tr>
+<tr>
+<td><code>(window/wait ms)</code></td>
+<td>1</td>
+<td>pure</td>
+<td>Wait up to <code>ms</code> (clamped by host ceiling) for events; returns event maps. In host viewport mode call from a worker thread or use polling; in the standalone fallback it may block the script thread while the UI thread runs.</td>
+</tr>
+<tr>
+<td><code>(window/capture id format)</code></td>
+<td>2</td>
+<td>pure</td>
+<td>Render current scene as <code>png</code>, <code>svg</code>, <code>html</code> or <code>ppm</code>; returns <code>{format,width,height,version,data}</code> where <code>data</code> is a bytevector for binary formats and a string for SVG/HTML.</td>
+</tr>
+<tr>
+<td><code>(window/dialog request)</code></td>
+<td>1</td>
+<td>dialog or files</td>
+<td>Run a dialog and return a response map.</td>
+</tr>
+<tr>
+<td><code>(window/dialog-open request)</code></td>
+<td>1</td>
+<td>dialog or files</td>
+<td>Start a dialog; returns <code>{status:"ready",response:...}</code> or <code>{status:"pending",id:ticket}</code>.</td>
+</tr>
+<tr>
+<td><code>(window/dialog-poll ticket)</code></td>
+<td>1</td>
+<td>dialog</td>
+<td>Poll a pending ticket; returns a response map or <code>#f</code>.</td>
+</tr>
+<tr>
+<td><code>(window/dialog-cancel ticket)</code></td>
+<td>1</td>
+<td>dialog</td>
+<td>Cancel a pending ticket.</td>
+</tr>
+<tr>
+<td><code>(window/clipboard-get)</code></td>
+<td>0</td>
+<td>clipboard</td>
+<td>Read clipboard text.</td>
+</tr>
+<tr>
+<td><code>(window/clipboard-set text)</code></td>
+<td>1</td>
+<td>clipboard</td>
+<td>Write clipboard text.</td>
+</tr>
+<tr>
+<td><code>(window/notify notification)</code></td>
+<td>1</td>
+<td>notify</td>
+<td>Deliver a notification map <code>{title,body}</code> or string body.</td>
+</tr>
+</tbody>
+</table>
+<p>Window spec fields accepted by <code>window/open</code> and <code>window/validate</code> (snake_case or kebab-case keys): <code>title</code>, <code>width</code>, <code>height</code>, <code>min_size</code>/<code>max_size</code> as <code>[w,h]</code> or <code>{width,height}</code>, <code>min_width</code>, <code>min_height</code>, <code>max_width</code>, <code>max_height</code>, <code>x</code>, <code>y</code>, <code>position</code> as <code>[x,y]</code>, <code>resizable</code>, <code>decorations</code>, <code>frameless</code>, <code>transparent</code>, <code>always_on_top</code>, <code>fullscreen</code>, <code>maximized</code>, <code>minimized</code>, <code>hidden</code>, <code>visible</code>, <code>opacity</code>, <code>cursor</code>, <code>icon</code> as <code>{width,height,rgba}</code>, <code>background</code> color, and <code>scene</code> as a <code>cedron-graphics</code> scene map. Defaults are 640 by 480, resizable with decorations, opacity 1, default cursor, visible.</p>
+<p>Event maps contain <code>window</code> and <code>type</code>. Additional fields depend on the event:</p>
+<table>
+<thead>
+<tr>
+<th>Event type</th>
+<th>Extra fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>opened</code>, <code>close-requested</code>, <code>closed</code>, <code>focused</code>, <code>blurred</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>resized</code></td>
+<td><code>width</code>, <code>height</code></td>
+</tr>
+<tr>
+<td><code>moved</code></td>
+<td><code>x</code>, <code>y</code></td>
+</tr>
+<tr>
+<td><code>pointer-moved</code></td>
+<td><code>x</code>, <code>y</code>, <code>target</code></td>
+</tr>
+<tr>
+<td><code>pointer-down</code>, <code>pointer-up</code>, <code>click</code>, <code>drag</code>, <code>release</code></td>
+<td><code>x</code>, <code>y</code>, <code>button</code>, <code>target</code></td>
+</tr>
+<tr>
+<td><code>scroll</code></td>
+<td><code>x</code>, <code>y</code>, <code>dx</code>, <code>dy</code></td>
+</tr>
+<tr>
+<td><code>key-down</code></td>
+<td><code>key</code>, <code>modifiers</code>, <code>repeat</code></td>
+</tr>
+<tr>
+<td><code>key-up</code></td>
+<td><code>key</code>, <code>modifiers</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>char</code></td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td><code>visible</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>target</code> is the scene hit node id, group or layer, or <code>#f</code>. <code>button</code> is <code>left</code>, <code>right</code>, <code>middle</code>, <code>back</code> or <code>forward</code>. <code>modifiers</code> is a list containing any of <code>ctrl</code>, <code>shift</code>, <code>alt</code>, <code>command</code>.</p>
+<p>Dialog requests accept <code>type</code> (<code>message</code>, <code>confirm</code>, <code>text</code>, <code>password</code>, <code>file</code>, <code>folder</code>), <code>title</code>, <code>message</code>, optional <code>default</code>, <code>placeholder</code>, <code>level</code> (<code>info</code>, <code>warning</code>, <code>error</code>), <code>save</code>, <code>multiple</code>, <code>directory</code>, <code>file_name</code>, and <code>filters</code> as a list of <code>{name,extensions}</code> maps. Dialog responses contain <code>status</code> (<code>ok</code>, <code>cancel</code>, <code>yes</code>, <code>no</code>), <code>canceled</code>, and <code>text</code>, <code>path</code> or <code>paths</code> as appropriate.</p>
+</section><section><h2 id="cedron-api-import-std-window">Cedron API: <code>(import (std window))</code></h2>
+<p>The prelude <code>cedron_window_script::PRELUDE</code> (source <code>cedron-window-script/src/std/window.cedr</code>) is pure Cedron over the bindings. Scripts can bypass it and call <code>window/*</code> directly. Maps use <code>(w/opts key value ...)</code>.</p>
+<h3 id="options-and-specs">Options and specs</h3>
+<ul>
+<li><code>(w/opts key value ...)</code>, <code>(w/kv list)</code>, <code>(w/ref alist key default)</code>, <code>(w/put alist key value)</code>, <code>(w/merge base extra)</code>, <code>(w/without alist keys)</code>, <code>(w/str value)</code></li>
+<li><code>(w/spec . key-values)</code>, <code>(w/options . key-values)</code>, <code>(w/spec-map spec)</code>, <code>(w/spec-merge spec extra)</code></li>
+<li><code>(w/validate spec)</code>, <code>(w/schema)</code>, <code>(w/capabilities)</code>, <code>(w/audit)</code></li>
+<li><code>(w/open title width height . options)</code> returns a window id</li>
+<li><code>(w/open-spec spec)</code> opens a full spec map or title string</li>
+<li><code>(w/open-scene scene title width height . options)</code> opens a window displaying a <code>std/graphics</code> scene</li>
+<li><code>(w/open-many specs)</code> opens several windows and returns their ids</li>
+</ul>
+<h3 id="window-controls">Window controls</h3>
+<ul>
+<li><code>(w/close id)</code>, <code>(w/close-all)</code>, <code>(w/request-close id)</code></li>
+<li><code>(w/list)</code>, <code>(w/windows)</code>, <code>(w/info id)</code></li>
+<li><code>(w/set-title id title)</code>, <code>(w/resize id width height)</code>, <code>(w/move id x y)</code></li>
+<li><code>(w/set-min-size id width height)</code>, <code>(w/set-max-size id width height)</code></li>
+<li><code>(w/fullscreen id value)</code>, <code>(w/maximize id value)</code>, <code>(w/minimize id value)</code></li>
+<li><code>(w/show id)</code>, <code>(w/hide id)</code>, <code>(w/focus id)</code>, <code>(w/raise id)</code>, <code>(w/lower id)</code></li>
+<li><code>(w/always-on-top id value)</code>, <code>(w/decorations id value)</code>, <code>(w/frameless id value)</code></li>
+<li><code>(w/opacity id value)</code>, <code>(w/cursor id cursor)</code>, <code>(w/icon id icon-or-#f)</code></li>
+<li><code>(w/set-scene id scene)</code>, <code>(w/update-scene id scene)</code></li>
+<li><code>(w/capture id format)</code>, <code>(w/capture-png id)</code>, <code>(w/capture-svg id)</code>, <code>(w/capture-html id)</code>, <code>(w/capture-ppm id)</code></li>
+</ul>
+<p>Scene values are ordinary <code>std/graphics</code> values. A script can rebuild a scene and call <code>w/update-scene</code> or <code>w/set-scene</code> at any time; the next host frame repaints the window with the new scene version.</p>
+<h3 id="events-and-loops">Events and loops</h3>
+<ul>
+<li><code>(w/poll)</code>, <code>(w/drain)</code>, <code>(w/events)</code>, <code>(w/wait ms)</code></li>
+<li><code>(w/event-type event)</code></li>
+<li><code>(w/dispatch-event event handlers)</code> looks up a handler for the event type, then for <code>'*</code>, and calls it with the event.</li>
+<li><code>(w/on-event events handlers)</code> dispatches a list of events and returns handler results.</li>
+<li><code>(w/pump handlers)</code> drains queued events once and dispatches them.</li>
+<li><code>(w/run-loop handlers tick max-steps)</code> pumps events, calls <code>(tick step)</code>, stops when <code>tick</code> returns <code>#f</code>, and returns the step count.</li>
+</ul>
+<p>Handlers are an alist from event type symbol or string to a one-argument procedure, for example <code>(list (cons 'click (lambda (e) ...)) (cons 'close-requested ...))</code>.</p>
+<p>In the Cedron Lab visual host, scripts execute inside the host frame. A script should return promptly after opening/updating windows or pumping events; the host decides when to re-run or tick the script. An unbounded <code>w/wait</code> loop would block the egui frame in that mode. The standalone fallback runs egui on a dedicated thread, so a wait loop can run while viewports repaint. <code>examples/window_demo.cedr</code> supports both styles and uses <code>--loop</code> for standalone-style looping.</p>
+<h3 id="dialogs-clipboard-and-notifications">Dialogs, clipboard and notifications</h3>
+<ul>
+<li><code>(w/dialog request)</code>, <code>(w/dialog-open request)</code>, <code>(w/dialog-poll ticket)</code>, <code>(w/dialog-cancel ticket)</code></li>
+<li><code>(w/dialog-request kind title message . options)</code></li>
+<li><code>(w/response-status response)</code>, <code>(w/response-canceled? response)</code>, <code>(w/response-ok? response)</code>, <code>(w/response-text response)</code>, <code>(w/response-path response)</code>, <code>(w/response-paths response)</code></li>
+<li><code>(w/alert title message . options)</code> returns true when acknowledged</li>
+<li><code>(w/confirm? title message . options)</code> returns true for OK or Yes</li>
+<li><code>(w/ask title prompt . options)</code> returns text or <code>#f</code></li>
+<li><code>(w/password title prompt . options)</code> returns masked prompt text or <code>#f</code></li>
+<li><code>(w/choose-file . options)</code>, <code>(w/save-file . options)</code>, <code>(w/choose-folder . options)</code></li>
+<li><code>(w/clipboard)</code>, <code>(w/set-clipboard text)</code>, <code>(w/copy text)</code></li>
+<li><code>(w/notify title body)</code>, <code>(w/toast message)</code></li>
+</ul>
+<p>Native dialogs in the viewport backend:</p>
+<ul>
+<li>Message, confirm and file/folder requests can use native <code>rfd</code> dialogs from a host worker or the standalone fallback.</li>
+<li>In the host viewport backend, <code>window/dialog-open</code> opens host-rendered egui modals for message, confirm, text and password requests. The modal is drawn in the Cedron Lab root viewport and completes with a ticket polled by <code>window/dialog-poll</code>. This avoids blocking the Cedron Lab frame while waiting for script-side input.</li>
+<li>Synchronous <code>window/dialog</code> for text and password is supported by the standalone blocking backend and the mock. In the non-blocking host viewport backend it returns an <code>unsupported</code> diagnostic directing scripts to <code>dialog-open</code> and <code>dialog-poll</code>.</li>
+<li>File and folder dialogs are always synchronous through the native picker and should be invoked from a worker or standalone script thread when the host frame must keep painting.</li>
+</ul>
+<p>Clipboard access uses <code>arboard</code> in the real backend and in-memory state in the mock. Clipboard failures (for example no display clipboard owner) return an <code>io</code> error.</p>
+<p>Notifications are queued on the backend. The mock records them for assertions. The viewport backend exposes them through <code>ViewportHub::take_notifications()</code> so the Cedron Lab visual host can display them in its own notification surface without adding a notification daemon dependency. A host can extend delivery by draining that queue.</p>
+<h3 id="multi-window-helpers">Multi-window helpers</h3>
+<ul>
+<li><code>(w/window-ids)</code>, <code>(w/find-window pred)</code>, <code>(w/find-by-title title)</code>, <code>(w/first-window)</code>, <code>(w/for-each-window proc)</code>, <code>(w/close-others keep-id)</code></li>
+</ul>
+<p>Every window is independent: ids are stable positive integers, each has its own scene, controls, state and hit targets, and events carry the window id. Only one window is focused at a time; focusing another window emits <code>Blurred</code> for the previously focused window and <code>Focused</code> for the new one in the mock backend, while the real backend tracks focus from the OS viewport.</p>
+</section><section><h2 id="lifecycle-and-event-model">Lifecycle and event model</h2>
+<ol type="1">
+<li><code>window/open</code> validates the spec and scene, checks the manager window ceiling, allocates the next id and emits <code>Opened</code> for that window. The initial scene version is 1.</li>
+<li><code>window/update-scene</code> validates the scene, replaces it, increments the scene version and returns the new version. Scene updates do not emit an event; callers can read <code>scene_version</code> from <code>window/info</code> or poll.</li>
+<li>Pointer and key input arrives asynchronously from the host viewport. Events accumulate in a bounded queue and are drained by <code>window/poll</code>, <code>window/events</code>, <code>window/drain</code> or <code>window/wait</code>.</li>
+<li>A click is a press and release with less than 2 points of movement; moving with a button held emits <code>Drag</code> and releasing after movement emits <code>Release</code> instead of <code>Click</code>. Both include the hit target under the current pointer position.</li>
+<li>Focus, resize, move and minimized/maximized/fullscreen changes update <code>WindowInfo</code> and emit <code>Focused</code>, <code>Blurred</code>, <code>Resized</code> and <code>Moved</code> when they change after the first viewport frame. State-only changes are visible through <code>window/info</code> and <code>window/list</code>.</li>
+<li><code>request-close</code> and the user close control emit <code>CloseRequested</code> without removing the window. The script decides whether to close. <code>close</code> removes the window, emits <code>Closed</code> and releases backend resources.</li>
+<li><code>close-all</code> closes every window in id order and emits one <code>Closed</code> per window. Dropping a <code>StandaloneWindowHost</code> closes all windows and stops its event-loop thread. Dropping the Cedron Lab visual host closes its viewports with the application.</li>
+<li><code>window/wait ms</code> polls without holding the manager lock between checks, so another host thread can open or inject events. Timeout zero returns immediately with currently queued events.</li>
+</ol>
+<p>Captures (<code>window/capture</code>) are deterministic scene renders of the window's current scene, not compositor framebuffer grabs. PNG and PPM bytes come from the software rasterizer, SVG and HTML come from the vector/HTML renderers, and both are bounded by the existing <code>cedron-graphics</code> limit of 4096 raster pixels per axis. Captures work identically in headless tests, the mock backend and the real backend.</p>
+</section><section><h2 id="platform-notes">Platform notes</h2>
+<ul>
+<li>Linux X11 and Wayland are enabled through eframe's existing workspace features. Windows and macOS use eframe's native backends with the same code path.</li>
+<li>Wayland compositors may ignore programmatic position, focus or raise requests; those operations return success but their effect is compositor-controlled.</li>
+<li><code>lower</code> has no egui viewport command and returns <code>WindowError::Unsupported</code> in the real backend. Use minimize or hide where lowering is not required.</li>
+<li>Per-window opacity is rendered as content opacity because egui viewports do not expose native window opacity. Transparent windows require compositor support.</li>
+<li><code>rfd</code> is already a workspace dependency with its default features; file and message dialogs may depend on the platform's portal or GTK stack. <code>arboard</code> is the existing workspace clipboard dependency.</li>
+<li>The standalone fallback uses the existing eframe/glow stack and requires a real display advertised by <code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code>. <code>display_available()</code> is a pure environment check. In headless CI all tests use <code>MockBackend</code>, and the viewport backend can be constructed and exercised without calling <code>show</code>.</li>
+<li>No additional external executable or binary install step is required. Any Cedron Lab binary or host that embeds <code>cedron-window</code> contains both the host viewport backend and the optional standalone fallback.</li>
+</ul>
+</section><section><h2 id="examples-and-testing">Examples and testing</h2>
+<p><code>examples/window_demo.cedr</code> opens an interactive Cedron Lab graphics window with gradients, paths, text, inline pixels, groups, clipping and hit targets. It reacts to button clicks, pointer hover and Space/Escape keys and closes on the close request. It needs the host bindings plus <code>std/graphics</code> and <code>std/window</code>; pass <code>--loop</code> in a standalone-style host.</p>
+<p>Focused checks:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cargo fmt --all -- --check
+cargo check --offline --locked -p cedron-window -p cedron-window-script --all-targets
+cargo clippy --offline --locked -p cedron-window -p cedron-window-script --all-targets -- -D warnings
+TMPDIR=target/test-scratch cargo test --offline --locked -p cedron-window -p cedron-window-script</code></pre></div>
+<p>Tests use only <code>MockBackend</code>, private in-memory scenes and headless egui contexts. They never open a real OS window, touch the real clipboard, invoke a real dialog, read <code>~/.cedron</code> or contact the network. The viewport backend is compile-tested and headlessly exercised for state, capture and pending dialogs without driving a display.</p>
+</section><section><h2 id="extension-points">Extension points</h2>
+<ul>
+<li>Implement <code>WindowBackend</code> for a new host transport (for example an IPC bridge from the CLI to the running Cedron Lab visual app) and pass it to <code>WindowManager::new</code>. Backends receive validated specs and return structured <code>WindowError</code> values.</li>
+<li>Implement or wrap a host dispatcher for notifications and dialogs. <code>ViewportHub::take_notifications</code> is the notification extension point; host-rendered modal dialogs and <code>DialogRequest</code>/<code>DialogResponse</code> are the dialog extension point.</li>
+<li>Add new capture formats through <code>cedron-window</code> capture helpers and the <code>window/capture</code> binding, classified in <code>cedron_window_script::capability</code>.</li>
+<li>Reuse <code>cedron_window::render::{draw_scene, draw_scene_in}</code> to embed script scenes inside existing Cedron Lab panels without creating an OS window.</li>
+<li>Add higher-level Cedron helpers to <code>std/window</code> without new Rust bindings whenever the operation composes existing window and graphics primitives.</li>
+<li>Hosts gate new effects by adding a <code>WindowCapabilities</code> field, a <code>Capability</code> variant, and an audit check in <code>WindowHost</code>, keeping pure operations authority-free by default.</li>
+</ul>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-workflows.html"><small>Previous</small>Workflow runtime</a><a href="wiki-cedron-lab-window-management.html"><small>Next</small>Window management</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/WINDOWS.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#host-integration">Host integration</a><a href="#capabilities-and-security">Capabilities and security</a><a href="#binding-reference">Binding reference</a><a href="#cedron-api-import-std-window">Cedron API: (import (std window))</a><a href="#lifecycle-and-event-model">Lifecycle and event model</a><a href="#platform-notes">Platform notes</a><a href="#examples-and-testing">Examples and testing</a><a href="#extension-points">Extension points</a></aside></div></body></html>
