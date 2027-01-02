@@ -21,7 +21,11 @@ checking. It compiles its supported subset to native executables, separately
 from the browser WebAssembly runtime. The guide and command sequence are in
 [Native Cedron](https://github.com/fmzbl-studio/cedron/blob/main/docs/NATIVE.md).
 The Collection's [native-core](https://github.com/fmzbl-studio/cedron-collection/tree/main/native-core)
-is a library of pure integer and function-composition helpers for Cedron native.
+is a library of pure integer and function-composition helpers for Cedron native;
+its example uses relative `(include "path")` modules, with signatures collected
+before definitions. After the first seed build, `scripts/native.sh rebuild`
+repeats the native fixed-point check using the generated compiler without
+starting the Rust runner.
 Linux x64 and Linux arm64 (under QEMU) have verified native self-compilation;
 macOS x64/arm64 and Windows x64 currently produce assembly only.
 

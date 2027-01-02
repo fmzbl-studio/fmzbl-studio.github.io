@@ -166,6 +166,20 @@
 <article><h3>Compiler targets</h3><p>WebAssembly Forge and Assembly Studio expose emitters, encoders and constraint solvers written in Cedron. Cedron's native compiler checks a typed functional subset and self-compiles to Linux x64 and Linux arm64 executables; macOS x64/arm64 and Windows x64 targets currently emit assembly. Collection's native-core is a helper library of pure integer and function-composition operations.</p></article>
 <article><h3>Inspect first</h3><p>Every product declares its capabilities, hooks and tools. Read the source, run <code>cedron-lab plugin check</code> and try the deterministic hooks before installing.</p></article>
 </div>
+<article class="fs-example"><h3>Native modules use relative includes</h3><p>Native Core demonstrates nested module files: the example includes helper modules, and each helper includes its signature file. The resolver collects signatures before definitions.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>(include "functions.cedr")
+(include "integers.cedr")
+
+(if
+  (= (compose-apply
+        (&amp; increment)
+        (&amp; square)
+        6)
+       37)
+    (if (= (sum-to 1000000)
+           500000500000)
+        0
+        1)
+    2)</code></pre><p><a href="https://github.com/fmzbl-studio/cedron-collection/tree/main/native-core" target="_blank" rel="noopener">Browse the Native Core files ↗</a></p></article>
 <div class="how-links"><a href="wiki-catalog.html">Read the plugin catalog →</a><a href="inspect.html">Inspect a plugin before installing →</a><a href="wiki-example-geometry-lab.html">Geometry Lab guide →</a><a href="wiki-example-writing-engine.html">Writing Engine guide →</a><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-framework.html">Hooks and events →</a><a href="wiki-cedron-plugins-reference.html">Plugins reference →</a></div>
 </section>
 </main>
