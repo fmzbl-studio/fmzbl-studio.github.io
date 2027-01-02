@@ -75,7 +75,7 @@
 <section class="mast showcase">
 <div><p class="eyebrow">Storefront</p><h1><img src="assets/cedron-collection.svg" width="64" height="64" alt="">Cedron Collection</h1>
 <p class="intro">Apps and plugins built with Cedron. Every entry includes its source so you can read the rules, install it and adapt it.</p></div>
-<div><p class="intro">Eight focused products built in pure Cedron: a writing studio, a geometry playground, an agent engine, a reusable writing library, WebAssembly and native assembly compilers, a symbolic lab and the Lab policy kernel. Every source file is readable before you install it.</p>
+<div><p class="intro">Eight focused products built in pure Cedron: a writing studio, a geometry playground, an agent engine, a reusable writing library, WebAssembly and native compilers, a symbolic lab and the Lab policy kernel. Every source file is readable before you install it.</p>
 <div class="actions"><a class="solid" href="#storefront">Browse storefront ↓</a><a class="under" href="#featured">Featured apps</a><a class="under" href="wiki.html">Wiki →</a><a class="under" href="https://github.com/fmzbl-studio/cedron-collection" target="_blank" rel="noopener">GitHub ↗</a></div></div>
 </section>
 <div class="product-art" aria-hidden="true"></div>
@@ -137,11 +137,11 @@
 <p>Pure-Cedron WebAssembly target: build real .wasm modules with LEB128, IEEE-754 constants, sections, memory and data, tables and an i32 subset compiler.</p>
 <div class="card-actions"><a class="card-guide" href="wiki-example-wasm-forge.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install wasm-forge" title="cedron-lab plugin install wasm-forge">Copy install</button></div>
 </article>
-<article class="product-card" data-kind="plugin" data-cats="compilers" data-avail="optin" data-search="assembly studio x86 64 aarch64 wasm32 elf64 encoder orbit offsets register allocation flow rewrites native compiler plugin optin">
+<article class="product-card" data-kind="plugin" data-cats="compilers" data-avail="optin" data-search="assembly studio x86 64 aarch64 wasm32 elf64 encoder orbit offsets register allocation flow rewrites native compiler Cedron compiler native-core helper library functional typecheck type checking plugin optin">
 <div class="card-tags"><span class="badge optin">Compiler plugin</span><span class="badge example">Assembly</span><span class="badge plain">v0.1.0</span></div>
 <h3><a href="wiki-example-asm-studio.html">Assembly Studio</a></h3>
-<p>Pure-Cedron native toolchain showcase: x86-64 and AArch64 encoders, ELF64 writer, Orbit offset and register constraints, and assembly flow rewrites.</p>
-<div class="card-actions"><a class="card-guide" href="wiki-example-asm-studio.html">Guide →</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install asm-studio" title="cedron-lab plugin install asm-studio">Copy install</button></div>
+<p>Pure-Cedron native toolchain showcase: x86-64 and AArch64 encoders, ELF64 writer, Orbit constraints and assembly flow rewrites. Cedron also has a separate self-hosted compiler experiment with static functional type checks; Collection's native-core provides pure integer and function-composition helpers for Cedron native.</p>
+<div class="card-actions"><a class="card-guide" href="wiki-example-asm-studio.html">Assembly Studio guide →</a><a class="card-guide" href="https://github.com/fmzbl-studio/cedron-collection/tree/main/native-core" target="_blank" rel="noopener">Native core ↗</a><a class="card-guide" href="https://github.com/fmzbl-studio/cedron/blob/main/docs/NATIVE.md" target="_blank" rel="noopener">Compiler guide ↗</a><button type="button" class="copy-cmd" data-copy="cedron-lab plugin install asm-studio" title="cedron-lab plugin install asm-studio">Copy install</button></div>
 </article>
 <article class="product-card" data-kind="plugin" data-cats="symbolic library" data-avail="optin" data-search="orbit lab symbolic solver verify discover rewrite normalize constraints o[]o library plugin optin">
 <div class="card-tags"><span class="badge optin">Library + plugin</span><span class="badge example">Symbolic</span><span class="badge plain">v0.1.0</span></div>
@@ -163,7 +163,7 @@
 <h2 id="build-heading">Pure Cedron, ready to inspect.</h2>
 <div class="how-grid">
 <article><h3>Apps and libraries</h3><p>Cards runs offline in the browser. Writing Engine and Agent Core ship reusable pure-Cedron libraries under <code>lib/</code> that plugins can import directly.</p></article>
-<article><h3>Compiler targets</h3><p>WebAssembly Forge and Assembly Studio expose real emitters, encoders and constraint solvers written in Cedron: WebAssembly binaries, x86-64/AArch64 code and ELF64 executables.</p></article>
+<article><h3>Compiler targets</h3><p>WebAssembly Forge and Assembly Studio expose emitters, encoders and constraint solvers written in Cedron. Cedron's native compiler checks a typed functional subset and self-compiles to Linux x64 and Linux arm64 executables; macOS x64/arm64 and Windows x64 targets currently emit assembly. Collection's native-core is a helper library of pure integer and function-composition operations.</p></article>
 <article><h3>Inspect first</h3><p>Every product declares its capabilities, hooks and tools. Read the source, run <code>cedron-lab plugin check</code> and try the deterministic hooks before installing.</p></article>
 </div>
 <div class="how-links"><a href="wiki-catalog.html">Read the plugin catalog →</a><a href="inspect.html">Inspect a plugin before installing →</a><a href="wiki-example-geometry-lab.html">Geometry Lab guide →</a><a href="wiki-example-writing-engine.html">Writing Engine guide →</a><a href="wiki-plugin-api.html">Plugin API →</a><a href="wiki-framework.html">Hooks and events →</a><a href="wiki-cedron-plugins-reference.html">Plugins reference →</a></div>

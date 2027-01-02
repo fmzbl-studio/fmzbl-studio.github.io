@@ -9,12 +9,21 @@
 | Product | Guide |
 | --- | --- |
 | <img src="assets/cedron-lab.svg" width="48" alt=""> [Cedron Lab](https://github.com/fmzbl-studio/cedron-lab) | [First project walkthrough](https://fmzbl.com/cedron-start.html) |
-| <img src="assets/cedron.svg" width="48" alt=""> [Cedron](https://github.com/fmzbl-studio/cedron) | [Language guide](https://fmzbl.com/script.html) |
+| <img src="assets/cedron.svg" width="48" alt=""> [Cedron](https://github.com/fmzbl-studio/cedron) | [Language guide](https://fmzbl.com/script.html) · [Native compiler](https://github.com/fmzbl-studio/cedron/blob/main/docs/NATIVE.md) |
 | <img src="assets/geometry-lab.svg" width="28" alt=""> [Geometry Lab](https://fmzbl.com/geometry-lab.html) | [Geometry playground](https://fmzbl.com/geometry/) |
 | <img src="assets/cedron-collection.svg" width="28" alt=""> [Cedron Collection](https://github.com/fmzbl-studio/cedron-collection) | [Apps and plugins](https://fmzbl.com/collection.html) |
 | <img src="assets/cedron-lite.svg" width="28" alt=""> [Cedron Lab Lite](https://fmzbl.com/lite.html) | [Browser workspace](https://fmzbl.com/agent.html) |
 
 [Product logos and downloads](docs/logos/)
+
+Cedron has a self-hosted native compiler experiment with functional type
+checking. It compiles its supported subset to native executables, separately
+from the browser WebAssembly runtime. The guide and command sequence are in
+[Native Cedron](https://github.com/fmzbl-studio/cedron/blob/main/docs/NATIVE.md).
+The Collection's [native-core](https://github.com/fmzbl-studio/cedron-collection/tree/main/native-core)
+is a library of pure integer and function-composition helpers for Cedron native.
+Linux x64 and Linux arm64 (under QEMU) have verified native self-compilation;
+macOS x64/arm64 and Windows x64 currently produce assembly only.
 
 ## Site structure
 
